@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2240" height="1260" viewBox="0 0 2240 1260">
+<rect x="0" y="0" width="2240" height="1260" rx="0" fill="#FFFFFF" stroke="none" stroke-width="2"/>
+<text x="80" y="88.68" fill="#172A30" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="52" font-weight="700" text-anchor="start">S-VC: the survival paradox and I-element escape</text>
+<text x="82" y="140.2" fill="#51656A" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="30" font-weight="400" text-anchor="start">A small linear genome faces a high relative cost; the proposed insertion route enlarges the genome and lowers that relative burden.</text>
+<line x1="82" y1="166" x2="2158" y2="166" stroke="#9CAEB1" stroke-width="2" stroke-linecap="round"/>
+<text x="100" y="278.56" fill="#006B65" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="34" font-weight="700" text-anchor="start">Why is escape difficult?</text>
+<rect x="155" y="330" width="700" height="245" rx="15" fill="#EAF5F3" stroke="#9CAEB1" stroke-width="2"/>
+<polyline points="245.0,410.0 249.5,416.24683745437113 254.0,422.3143231473505 258.5,428.0282546518373 263.0,433.22458036775595 267.5,437.754109576327 272.0,441.4867958264036 276.5,444.3154706733825 281.0,446.15892057202313 285.5,446.9642185830906 290.0,446.7082439486357 294.5,445.39834590767674 299.0,443.07213269359676 303.5,439.7963917713115 308.0,435.6651723150738 312.5,430.79708498052884 317.0,425.3318964967515 321.5,419.4265168502851 326.0,413.2504942723775 330.5,406.9811473719782 335.0,400.7984741749004 339.5,394.8799842347551 344.0,389.39560218993705 348.5,384.5027890896681 353.0,380.34202155977755 357.5,377.0327586050304 362.0,374.6700118443742 366.5,373.32161765042827 371.0,373.0262895122982 375.5,373.7925065399575 380.0,375.5982700221347 384.5,378.39173502712606 389.0,382.09269891276415 393.5,386.5949040092144 398.0,391.7690883627132 402.5,397.4666969509242 407.0,403.5241468179148 411.5,409.76752367327435 416.0,416.0175751122107 420.5,422.0948570972329 425.0,427.82488594176345 429.5,433.04314787806015 434.0,437.5998223806947 438.5,441.36408363514806 443.0,444.22785665287495 447.5,446.10892019173366 452.0,446.95326739442265 456.5,446.7366563690831 461.0,445.4653061936429 465.5,443.1757183610537 470.0,439.93362879187305" fill="none" stroke="#078F84" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="545" y="375" width="245" height="55" rx="8" fill="#E07028" stroke="none" stroke-width="2"/>
+<text x="665" y="479.36" fill="#172A30" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="29" font-weight="700" text-anchor="middle">high relative cost</text>
+<text x="365" y="538.2" fill="#172A30" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="30" font-weight="700" text-anchor="middle">small linear genome</text>
+<line x1="505" y1="600" x2="505" y2="680" stroke="#E07028" stroke-width="4" stroke-linecap="round"/>
+<polygon points="505,680 512.68,664.0 497.32,664.0" fill="#E07028"/>
+<rect x="155" y="705" width="700" height="245" rx="15" fill="#FFFFFF" stroke="#9CAEB1" stroke-width="2"/>
+<polyline points="210.0,800.0 216.0,805.740337120233 222.0,811.3158645137815 228.0,816.5665042746613 234.0,821.3415062838839 240.0,825.5037763674356 246.0,828.9338123810195 252.0,831.5331352133785 258.0,833.2271162013186 264.0,833.9671197790562 270.0,833.7318998446923 276.0,832.5282097530003 282.0,830.3906084211429 288.0,827.3804681141781 294.0,823.5842123976354 300.0,819.1108348469725 306.0,814.0887697537717 312.0,808.662204673235 318.0,802.9869406827253 324.0,797.2259192066826 330.0,791.544543836395 336.0,786.1059314589642 342.0,781.0662290394016 348.0,776.5701305148301 354.0,772.7467225143902 360.0,769.7057781775954 366.0,767.5346054786141 372.0,766.2955405436368 378.0,766.02415793022 384.0,766.7282492529339 390.0,768.3875994797994 396.0,770.954567322224 402.0,774.3554530549725 408.0,778.4926144949538 414.0,783.2472703873581 420.0,788.4829107116601 426.0,794.0492159948407 432.0,799.786373105171 438.0,805.5296636166261 444.0,811.1141930082681 450.0,816.3796249194584 456.0,821.1747845365958 462.0,825.3619989444222 468.0,828.8210498268928 474.0,831.4526250323715 480.0,833.1811699059174 486.0,833.9570565246046 492.0,833.7580085553736 498.0,832.5897408265907 504.0,830.4857952506981 510.0,827.5065778087483" fill="none" stroke="#078F84" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="680" y="802.36" fill="#172A30" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="29" font-weight="700" text-anchor="middle">requires costly</text>
+<text x="680" y="844.36" fill="#172A30" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="29" font-weight="700" text-anchor="middle">gene acquisition</text>
+<text x="390" y="925.2" fill="#172A30" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="30" font-weight="700" text-anchor="middle">larger genome</text>
+<line x1="160" y1="815" x2="110" y2="815" stroke="#E07028" stroke-width="4" stroke-linecap="round"/>
+<polygon points="110,815 123.0,821.24 123.0,808.76" fill="#E07028"/>
+<line x1="110" y1="815" x2="110" y2="460" stroke="#E07028" stroke-width="4" stroke-linecap="round"/>
+<polygon points="110,460 103.76,473.0 116.24,473.0" fill="#E07028"/>
+<line x1="110" y1="460" x2="150" y2="460" stroke="#E07028" stroke-width="4" stroke-linecap="round"/>
+<polygon points="150,460 137.0,453.76 137.0,466.24" fill="#E07028"/>
+<line x1="975" y1="205" x2="975" y2="1100" stroke="#9CAEB1" stroke-width="2" stroke-linecap="round"/>
+<text x="1030" y="278.56" fill="#006B65" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="34" font-weight="700" text-anchor="start">Proposed escape via I-element insertion</text>
+<rect x="1103" y="430" width="58" height="34" rx="5" fill="#078F84" stroke="none" stroke-width="2"/>
+<rect x="1166" y="430" width="58" height="34" rx="5" fill="#078F84" stroke="none" stroke-width="2"/>
+<line x1="1250" y1="470" x2="1332" y2="470" stroke="#006B65" stroke-width="4" stroke-linecap="round"/>
+<polygon points="1332,470 1316.0,462.32 1316.0,477.68" fill="#006B65"/>
+<rect x="1373" y="430" width="58" height="34" rx="5" fill="#078F84" stroke="none" stroke-width="2"/>
+<rect x="1436" y="430" width="58" height="34" rx="5" fill="#078F84" stroke="none" stroke-width="2"/>
+<rect x="1373" y="475" width="58" height="34" rx="5" fill="#E07028" stroke="none" stroke-width="2"/>
+<line x1="1520" y1="470" x2="1602" y2="470" stroke="#006B65" stroke-width="4" stroke-linecap="round"/>
+<polygon points="1602,470 1586.0,462.32 1586.0,477.68" fill="#006B65"/>
+<rect x="1643" y="430" width="58" height="34" rx="5" fill="#078F84" stroke="none" stroke-width="2"/>
+<rect x="1706" y="430" width="58" height="34" rx="5" fill="#078F84" stroke="none" stroke-width="2"/>
+<rect x="1643" y="475" width="58" height="34" rx="5" fill="#E07028" stroke="none" stroke-width="2"/>
+<rect x="1706" y="475" width="58" height="34" rx="5" fill="#E07028" stroke="none" stroke-width="2"/>
+<line x1="1790" y1="470" x2="1872" y2="470" stroke="#006B65" stroke-width="4" stroke-linecap="round"/>
+<polygon points="1872,470 1856.0,462.32 1856.0,477.68" fill="#006B65"/>
+<rect x="1913" y="430" width="58" height="34" rx="5" fill="#078F84" stroke="none" stroke-width="2"/>
+<rect x="1976" y="430" width="58" height="34" rx="5" fill="#078F84" stroke="none" stroke-width="2"/>
+<rect x="1913" y="475" width="58" height="34" rx="5" fill="#E07028" stroke="none" stroke-width="2"/>
+<rect x="1976" y="475" width="58" height="34" rx="5" fill="#E07028" stroke="none" stroke-width="2"/>
+<rect x="1913" y="520" width="58" height="34" rx="5" fill="#E07028" stroke="none" stroke-width="2"/>
+<text x="1555" y="637.72" fill="#172A30" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="33" font-weight="700" text-anchor="middle">cumulative genome insertion</text>
+<text x="1030" y="713.56" fill="#006B65" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="34" font-weight="700" text-anchor="start">Relative cost (paper’s conditional model)</text>
+<rect x="1055" y="769.5" width="108" height="195.49999999999997" rx="5" fill="#E07028" stroke="none" stroke-width="2"/>
+<text x="1109" y="756.02" fill="#172A30" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="28" font-weight="700" text-anchor="middle">85%</text>
+<text x="1109" y="1012.16" fill="#172A30" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="24" font-weight="400" text-anchor="middle">0</text>
+<rect x="1255" y="847.7" width="108" height="117.3" rx="5" fill="#078F84" stroke="none" stroke-width="2"/>
+<text x="1309" y="834.22" fill="#172A30" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="28" font-weight="700" text-anchor="middle">51%</text>
+<text x="1309" y="1012.16" fill="#172A30" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="24" font-weight="400" text-anchor="middle">1,000</text>
+<rect x="1455" y="919.0" width="108" height="46.0" rx="5" fill="#078F84" stroke="none" stroke-width="2"/>
+<text x="1509" y="905.52" fill="#172A30" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="28" font-weight="700" text-anchor="middle">20%</text>
+<text x="1509" y="1012.16" fill="#172A30" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="24" font-weight="400" text-anchor="middle">5,000</text>
+<rect x="1655" y="939.7" width="108" height="25.299999999999997" rx="5" fill="#078F84" stroke="none" stroke-width="2"/>
+<text x="1709" y="926.22" fill="#172A30" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="28" font-weight="700" text-anchor="middle">11%</text>
+<text x="1709" y="1012.16" fill="#172A30" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="24" font-weight="400" text-anchor="middle">10,000</text>
+<rect x="1855" y="960.4" width="108" height="4.6" rx="5" fill="#078F84" stroke="none" stroke-width="2"/>
+<text x="1909" y="946.92" fill="#172A30" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="28" font-weight="700" text-anchor="middle">2%</text>
+<text x="1909" y="1012.16" fill="#172A30" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="24" font-weight="400" text-anchor="middle">50,000</text>
+<text x="1500" y="1071.84" fill="#51656A" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="26" font-weight="700" text-anchor="middle">generation (categories, not a linear time axis)</text>
+<rect x="82" y="1142" width="2076" height="72" rx="12" fill="#EAF5F3" stroke="none" stroke-width="2"/>
+<text x="1120" y="1185.36" fill="#006B65" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="29" font-weight="700" text-anchor="middle">Hypothetical progression assumes 2.5 kb per insertion and 0.1 insertion/generation; values are from the paper, not observations.</text>
+</svg>

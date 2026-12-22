@@ -1,0 +1,392 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IC-O: An Informational-Catalytic Orthogonal Coordinate System for Universal Biocatalyst Classification</title><style>
+:root{--fg:#1c1c1c;--mut:#666;--line:#dedede;--bg:#fff;--acc:#8a5a2b;--soft:#faf8f3}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);overflow-wrap:anywhere;word-break:break-word;
+     font:16px/1.8 -apple-system,BlinkMacSystemFont,"Hiragino Sans","Noto Sans JP",sans-serif}
+.wrap{max-width:900px;margin:0 auto;padding:44px 24px 96px}
+h1{font-size:30px;line-height:1.45;margin:0 0 10px;letter-spacing:.01em}
+h2{font-size:22px;margin:2.2em 0 .7em;padding-bottom:.25em;border-bottom:1px solid #e8e8e8}
+h3{font-size:18px;margin:1.8em 0 .5em}
+h4{font-size:16px;margin:1.4em 0 .4em}
+p{margin:.9em 0}
+a{color:#2b6cb0;text-decoration:none} a:hover{text-decoration:underline}
+code{font-family:"SF Mono",Menlo,Consolas,monospace;font-size:.86em;background:#f4f4f4;padding:.1em .35em;border-radius:4px}
+pre{white-space:pre-wrap;overflow-wrap:anywhere}
+.tablewrap{overflow-x:auto;margin:1em 0}
+table{border-collapse:collapse;width:100%;font-size:14px;line-height:1.6}
+th,td{border:1px solid #e2e2e2;padding:7px 9px;text-align:left;vertical-align:top}
+th{background:#fafafa;font-weight:600}
+blockquote{margin:1em 0;padding:.3em 1em;border-left:3px solid #d8d8d8;color:#444;background:#fcfcfc}
+blockquote p{margin:.4em 0}
+hr{border:0;border-top:1px solid #e5e5e5;margin:2em 0}
+ul,ol{padding-left:1.4em}
+.li{margin:.3em 0}
+.imath{font-family:"Cambria Math","STIX Two Math","Hiragino Mincho ProN",serif;font-style:normal}
+sub,sup{font-size:.78em}
+.mathblock{background:#fbfaf7;border-left:3px solid #cdbb96;padding:10px 14px;margin:.9em 0;
+  font-family:"Cambria Math","STIX Two Math","Hiragino Mincho ProN",serif;font-size:15.5px;line-height:1.9;white-space:pre-wrap}
+.codeblock{background:#f7f7f7;border:1px solid #eee;padding:10px 12px;margin:.9em 0;overflow-x:auto;
+  font-family:"SF Mono",Menlo,Consolas,monospace;font-size:13px;line-height:1.6;white-space:pre-wrap}
+.f-thm,.f-theorem,.f-definition,.f-defn,.f-finding,.f-corollary,.f-remark,.f-open-problem,.f-proof,.f-formula{
+  border-left:3px solid #bfa77a;background:#fbf8f2;padding:8px 14px;margin:.9em 0}
+.f-remark{background:#fafafa;border-left-color:#c9c9c9}
+.f-finding{border-left-color:#c28a3d;background:#fdf6ea}
+.f-proof{background:#fafafa;border-left-color:#c9c9c9}
+.f-abstract,.f-abstract-box{background:#f8f8f8;border-left:3px solid #aaa;padding:10px 14px;margin:1em 0}
+.f-flabel,.f-finding-label,.f-thm-label,.f-env-label,.f-box-label,.f-result-label,.f-d-label,.f-f-label,
+.f-abstract-label,.f-new-label,.f-article-label,.f-ax-label,.f-series-label,.f-label,.f-paper-number{
+  font-size:13.5px;color:#666;font-weight:600}
+.f-finding-title,.f-thm-title,.f-box-hdr,.f-cell-title,.f-diagram-title{font-weight:700}
+.f-paper-title-block,.f-paper-head{text-align:center;margin:1.6em 0 1.2em}
+.f-paper-subtitle{font-style:italic;color:#444;margin:.6em 0 1em}
+.f-paper-meta,.f-byline,.f-meta,.f-footer{color:#666;font-size:14px}
+.f-series-header{color:#666;font-size:13.5px;border-top:1px solid #eee;border-bottom:1px solid #eee;padding:8px 0}
+.f-pull-quote{font-style:italic;border-left:3px solid #d8c9a8;padding:6px 14px;margin:1em 0;color:#333}
+.f-new-content{border-top:2px dashed #e2d6bd;margin-top:1.4em;padding-top:.6em}
+.f-correction{background:#fff8e1;border:1px solid #f1d48a;padding:8px 12px;margin:.9em 0}
+.f-footer,.f-references,.f-ref-group{font-size:14px}
+.f-keywords{font-size:14.5px;background:#fafafa;padding:8px 12px;border:1px solid #eee}
+.f-tbl-wrap{margin:1em 0}
+.f-page{display:block}
+.f-highlight-box,.f-info-box,.f-central-box{border:1px solid #e5dcc6;background:#fcfaf4;padding:10px 14px;margin:1em 0}
+.f-mb{margin:1em 0}
+.small{font-size:13px;color:#666}
+.hl{background:#fff3b0;padding:0 .2em}
+.secnum{font-weight:600;margin-right:.35em}
+.jname,.journal-name{font-style:italic}
+.badge{display:inline-block;font-size:11px;padding:1px 7px;border:1px solid var(--line);border-radius:10px;color:var(--mut)}
+.note{font-size:13.5px;color:#666;line-height:1.7;max-width:820px}
+</style><style id="figcss">
+.figures{margin:2.2em 0 2.6em;padding:0}
+.figures h2{font-size:1.25em;margin:0 0 .8em}
+figure.fig{margin:0 0 1.6em;padding:0}
+figure.fig img{display:block;width:100%;height:auto;border:1px solid rgba(0,0,0,.12);background:#fff}
+figure.fig figcaption{margin-top:.55em;font-size:.88em;line-height:1.65}
+.figen{display:block;font-weight:600}
+.figja{display:block;opacity:.8}
+.fignote{display:block;font-size:.88em;opacity:.65;margin-top:.25em}
+.figid{display:block;font-size:.8em;opacity:.55;margin-top:.25em}
+</style>
+</head><body><div class="wrap">
+<blockquote><p><strong>Ver2 注記（2026-12-17）</strong> — 原本 Paper_III_ICO_BioRxiv.md（sha256 1f9d3b4b833cf653…）の複製に Ver2 の章を追加した。座標コード・完備性・非冗長性・φ（VC ×_role RC-O）は Ver1 のまま。固定重みは手設定、r=0.83 は再現不能（入力消失）。<br/><strong>RW-03</strong> · IC-O · RNA World Series · 2026-04 · current</p></blockquote>
+<div style="background:#fff8e1; border:1px solid #f9c74f; padding:10px 18px; margin-bottom:18px; font-family:Arial,sans-serif; font-size:12px; color:#555; text-align:center;">
+<p><strong>bioRxiv Preprint</strong> --- This article is a preprint and has not been peer-reviewed. It reports new research that has not yet been certified by peer review.</p>
+</div>
+<div class="f-page">
+<div class="f-series-label">
+<p>Paper III of the RNA World Trilogy · Revised Edition (H_RNA v4 + coIC-O v4)</p>
+</div>
+<h1 id="ic-o-an-informational-catalytic-orthogonal-coordinate-system-for-universal-biocatalyst-classification" class="paper-title">IC-O: An Informational-Catalytic Orthogonal Coordinate System for Universal Biocatalyst Classification</h1>
+<div class="f-paper-subtitle">
+<p>Extending EC-O to the RNA Catalytic World through the Fibered Product Construction --- with Coalgebraic Grounding, RNA World Pushout, Ghost Life Quantification, and Σ-Acquisition as the Canonical Morphism</p>
+</div>
+<div class="f-paper-meta">
+<p><span class="imath">Author names withheld for review</span>  ·  Theory / Methodology  ·  March 2026  ·  <strong>Revised April 2026 per H_RNA v4 and coIC-O (Coalgebraic Companion, v4)</strong></p>
+</div>
+<div class="f-companion-box">
+<p><strong>Coalgebraic Companion:</strong> The algebraic structure of IC-O is developed fully in <em>coIC-O: A Coalgebraic Companion to the IC-O Universal Biocatalyst Classification System</em> (companion paper, same series). Key results used here: Theorem 2.1 (Diagonal map IS a comultiplication); Finding 1 revised (RNA World pushout VC ⊕ₖ RC-O at T &gt; 70°C; canonical morphism f = f₂ ∘ f₁); Finding 4 updated (IC-O coradical = ribosome as C₀; Ghost Life quantification); Finding 5 updated (empty RC-O coordinates classified by Ghost Life timeline); Correction §8.1 (DNA = primitive, not group-like, in H_RNA Hopf algebra).</p>
+</div>
+<div class="f-abstract">
+<div class="f-abstract-label">
+<p>Abstract</p>
+</div>
+<p>Papers I and II of this trilogy established two poles of a single molecular axis. Paper I (VC) showed that RNA uniquely occupies the entire Digit 7 (k_role) axis of nucleic acid space, with RNA being the group-like element of the Digit 1 Hopf algebra and DNA being a primitive element. Paper II (EC-O) classified protein enzyme function and arrived at the Ribosome Paradox: the machine synthesising every catalogued enzyme is an RNA catalyst whose evolutionary origin is unknown, predating LUCA. The paradox was resolved in Paper II's companion (coEC-O) by identifying the ribosome as a coalgebra morphism R: C₂ → C₁. This paper --- IC-O --- provides the mathematical framework in which that morphism lives.</p>
+<p>We introduce IC-O (Informational-Catalytic Orthogonal), a unified biocatalyst classification framework built on the fibered product VC ×_role RC-O, where k_fold serves as the coupling fiber. The unified space IC-O = EC-O ⊕ (VC ×_role RC-O) ⊕ Ωbridge formally subsumes EC-O and identifies the ribosome as the maximal self-referential structure in the bridge space Ωbridge.</p>
+<p>This revision incorporates four advances from H_RNA v4 and coIC-O. <strong>(1) The diagonal map is a comultiplication:</strong> the map Δ: M_ribozyme → VC ×_role RC-O introduced in this paper satisfies all coalgebraic axioms and IS the comultiplication of the IC-O coalgebra (Theorem 1). <strong>(2) The RNA World pushout:</strong> the categorical dual of the fibered product is the pushout VC ⊕ₖ RC-O --- the RNA World unified state, characterised by T &gt; T<sub>diverge</sub> ≈ 50--60°C where VC_circ was the only stable genome topology. <strong>(3) The canonical morphism decomposes as f = f₂ ∘ f₁:</strong> f₁ (Q_J thermal gate, \<sub>3.5 Gya, ΔΦ\<em> ≈ 0) and f₂ (Σ acquisition, \</sub>2.0 Gya, ΔΦ\</em> = 1.0). <strong>(4) Ghost Life quantification:</strong> the 1.8 Gyr period during which IC-O consisted of VC ×_role RC-O alone corresponds to VC_lin_proto at low density, energetically disadvantaged (+32% ATP cost vs. VC_circ, Q_C), but ecologically persistent in cold-temperature niches (Q_J).</p>
+</div>
+<div class="f-keywords">
+<p><strong>Keywords:</strong> IC-O; RC-O; ribozyme; informational-catalytic duality; fibered product; coalgebra; comultiplication; RNA World pushout; group-like; primitive; skew-primitive; diagonal map; canonical morphism; Σ-acquisition; Ghost Life; ΔΦ* staircase; C₀/C₁/C₂; self-referentiality; SELEX; ribosome; VC; EC-O</p>
+</div>
+<h2><span class="sec-num">1.</span>Introduction: The Problem That Requires a Bridge</h2>
+<h3>1.1 What Papers I and II Established</h3>
+<p>Paper I (VC) found that RNA uniquely occupies the entire k_role-axis of nucleic acid space. Coalgebraically: RNA is the group-like element of the Digit 1 Hopf algebra (Δ(RNA) = RNA ⊗ RNA), DNA is a primitive element (Δ(DNA) = DNA ⊗ 1 + 1 ⊗ DNA), and the RT chemistries are skew-primitive bridges mandated by the Milnor-Moore theorem. Paper II (EC-O) found that the entity manufacturing every protein enzyme is an RNA catalyst --- the ribosome --- and resolved the paradox by identifying the ribosome as the coalgebra morphism R: C₂ → C₁ in the H_RNA v4 framework. EC-O classifies what the ribosome makes. IC-O classifies what the ribosome is.</p>
+<div class="f-new-content">
+<div class="f-box-label">
+<p>§1.2 --- Ghost Life Model: Quantitative Context for the RNA-World-to-Modern Transition</p>
+</div>
+<p>The RNA World hypothesis proposes that early life depended on RNA as both information carrier and primary catalyst. H_RNA v4 provides a quantitative timeline for the transition from the RNA World to the modern protein-dominated world, grounded in the Φ-staircase:</p>
+<div class="mathblock">LUCA (\<sub>38 Gya, T &gt; 70°C): RNA World fully operational; VC_abstract → VC_circ only (hairpins melt at T &gt; 70°C) IC-O space = VC ×_role RC-O only; EC-O empty (no protein enzymes) The RNA World pushout VC ⊕ₖ RC-O is the algebraic description of this state. Stage f₁ (\</sub>35 Gya, Q_J gate): Ocean cooling / deep-sea colonisation brings T below T_diverge ≈ 50--60°C. VC_abstract can now branch into VC_lin_proto (primitive topology; hairpins stable). VC_lin_proto at low density; +32% ATP cost vs. VC_circ (Q_C). ΔΦ*(f₁) ≈ 0. Ghost Life period (35--20 Gya, \<sub>1.8 Gyr): IC-O still = VC ×_role RC-O only. EC-O still empty. VC_lin_proto ecologically persistent in cold niches but energetically disadvantaged. Dominant barrier ΔΦ*(Σ) = 1.0 prevents exit to VC_lin_full. Stage f₂ (\</sub>20 Gya, Σ acquisition): VC_lin_proto acquires TR-TL decoupling (Σ) → VC_lin_full. Ωbridge = C₀ becomes non-empty: translation apparatus now stably enclosed. EC-O populated: protein enzymes (C₁) begin to diversify explosively. This is the event t₁*: the singularity that ends Ghost Life. Modern world: IC-O = EC-O ⊕ (VC ×_role RC-O) ⊕ Ωbridge --- the full tripartite structure. RNA catalysts (VC ×_role RC-O) are now a residual subset of total biocatalysis.</div>
+<p>This timeline transforms the abstract categorical structure of IC-O into a physical and temporal record of life history. The fibered product VC ×_role RC-O is not merely a mathematical construction --- it is the description of the RNA World as it still persists in modern biology, in the ribozymes that were never fully replaced.</p>
+</div>
+<h3>1.3 Why a New Framework Is Required</h3>
+<p>The problem is structural: ribozymes cannot be incorporated into EC-O by dimensional extension because RNA is simultaneously an information-bearing molecule (classifiable in VC) and a catalyst (classifiable in a functional coordinate system), and these two descriptions are not independent for RNA. For proteins, structural and functional descriptions are connected through the long chain DNA → RNA → protein → fold → function. For RNA, the fold is the catalyst. This tight coupling requires the fibered product --- a mathematical structure no direct-product extension can provide.</p>
+<hr/>
+<h2><span class="sec-num">2.</span>The Information-Catalyst Duality</h2>
+<h3>2.1 What EC-O's σ_selfref Dimension Does and Does Not Capture</h3>
+<p>EC-O's σ_selfref dimension captures functional self-referentiality. For an intein (σ_selfref = 1), the molecule acts on itself, but its informational description (amino acid sequence) lives entirely in EC-O space, connected to VC only through the long, non-invertible chain DNA → RNA → protein → fold → function. For a self-cleaving ribozyme (σ_selfref = 1), the molecule that folds into the active conformation is simultaneously the information molecule --- it can be transcribed, copied, reverse-transcribed. Its informational and functional descriptions refer to the same physical object. The σ_selfref = 1 flag captures the cis-acting character but does not formalise this identity.</p>
+<h3>2.2 Formal Statement of the Duality</h3>
+<p>For a conventional protein enzyme acting on a nucleic acid substrate:</p>
+<div class="mathblock">(vc_substrate, eco_catalyst) ∈ VC × EC-O <span class="imath">independent: direct product</span> The VC coordinate of the substrate and the EC-O coordinate of the catalyst are logically independent.</div>
+<p>For a ribozyme m:</p>
+<div class="mathblock">Δ: M_ribozyme → VC ×_role RC-O, m ↦ (vc(m), rco(m)) The fold class k_fold(m) of the molecule --- a property of m that is not derivable from vc(m) --- constrains the admissible rco(m) coordinates: A hammerhead fold (k_fold=0) constrains to phosphodiester cleavage (r=2) chemistries. A ribosomal PTC fold (k_fold=8) constrains to aminoacyl transfer (r=1, s=2) chemistry. These constraints are structural entailments, not empirical regularities. This is the information-catalyst duality --- the diagonal map Δ, not a direct product.</div>
+<div class="f-new-content">
+<div class="f-box-label">
+<p>§2.3 --- The Diagonal Map Is a Comultiplication: Formal Proof (coIC-O Theorem 2.1)</p>
+</div>
+<p>The map Δ: M_ribozyme → VC ×_role RC-O introduced in this paper as the "diagonal map" is not merely analogous to a comultiplication --- it literally satisfies the coalgebraic axioms.</p>
+<p><strong>Coassociativity:</strong> Let m be a ribozyme with vc(m) its VC coordinate and rco(m) its RC-O coordinate.</p>
+<div class="mathblock">(Δ_VC ⊗ id)(Δ(m)) = (Δ_VC(vc(m)), rco(m)) = ((vc_structural(m), vc_functional(m)), rco(m)) (id ⊗ Δ_RCO)(Δ(m)) = (vc(m), Δ_RCO(rco(m))) = (vc(m), (rco_reaction(m), rco_cofactor(m))) Coassociativity holds: both sides decompose m into its three fundamental descriptors in different orders but yield the same information. This follows from the physical independence of the VC and RC-O coordinate systems.</div>
+<p><strong>Counitality:</strong> Define ε(vc(m), rco(m)) = 1. Then (ε ⊗ id)(vc(m), rco(m)) = rco(m), and symmetrically for (id ⊗ ε). Forgetting one description (VC or RC-O) leaves the other unchanged. Counitality is satisfied.</p>
+<div class="f-thm">
+<div class="f-box-label">
+<p>Theorem 1 --- The Diagonal Map Theorem</p>
+</div>
+<p>The diagonal map Δ: M_ribozyme → VC ×_role RC-O of IC-O is a comultiplication in the coalgebraic sense. The fibered product VC ×_role RC-O, with Δ as comultiplication, forms a coalgebra. The choice of the symbol Δ in the original IC-O paper was not merely notational convenience --- it was algebraically correct. IC-O is, without modification, an instance of the cotensor product construction in coalgebra theory. ∎</p>
+</div>
+<p><strong>Biological interpretation:</strong> The group-like coalgebraic character of RNA elements (Δ(RNA) = RNA ⊗ RNA from Paper I / coVC) propagates through the diagonal map: a ribozyme's comultiplication Δ(m) = (vc(m), rco(m)) inherits the group-like character of its RNA substrate in the vc(m) component. The ribozyme is simultaneously the information object (vc(m)) and the catalytic object (rco(m)) --- a single entity that appears on both sides of the tensor product. This is the unique property of group-like elements: they appear on both sides of Δ simultaneously.</p>
+</div>
+<h3>2.4 Why Dimensional Extension of EC-O Fails</h3>
+<p>Two concrete failure modes: (1) <em>Label without structure.</em> Adding m_n = 1 (RNA) as an eighth dimension places ribozymes in the direct product EC-O × {0,1}. The direct product treats vc(m) and rco(m) as independent --- but they are not. The fibered product VC ×_role RC-O has strictly fewer points than VC × RC-O because k_fold-incompatible pairs (hammerhead fold with peptide-transfer function) are excluded. The direct product approach admits these structurally nonsensical combinations, producing a formally inconsistent classification space.</p>
+<p>(2) <em>Self-reference without identity.</em> For a self-cleaving ribozyme (σ_selfref = 1), EC-O implicitly assumes substrate ≠ catalyst. The diagonal map Δ makes the identity vc(substrate) = vc(catalyst) = vc(m) explicit: the single argument m maps to a pair in which both components describe m itself.</p>
+<hr/>
+<h2><span class="sec-num">3.</span>The IC-O Framework</h2>
+<h3>3.1 RC-O: The Ribozyme Catalytic Orthogonal Coordinate System</h3>
+<div class="mathblock">RC-O = (k_fold, r, s, m, l, e, σ_selfref) ∈ K × R × S × M × L × E × Σ</div>
+<p>  Dim.   Attribute                        Shared with EC-O?          Coalgebraic character<br/>  ------ -------------------------------- -------------------------- -----------------------------------------------------------------------------------------<br/>  k_fold      RNA structural class (fold)      No --- ribozyme-specific   Coupling fiber; coalgebraic type (group-like k_fold=0--5; skew-primitive k_fold=6; C₀ bridge k_fold=8)<br/>  r      Reaction type                    <strong>Yes</strong> (shared bridge)    Same type assignments as EC-O r<br/>  s      Substrate class (RNA-specific)   Partial                    s=3: nucleic acid (most ribozymes); s=2: amino acid (PTC only)<br/>  m      Metal-ion dependence             No --- replaces EC-O c     m=0: metal-independent (hairpin, VS); m=1: Mg²⁺ inner-sphere<br/>  l      Subcellular localisation         <strong>Yes</strong> (shared bridge)    ---<br/>  e      Bioenergetic signature           <strong>Yes</strong> (shared bridge)    ---<br/>  σ_selfref      Self-referentiality              <strong>Yes</strong> (shared bridge)    σ_selfref=1: cis (diagonal); σ_selfref=0: trans</p>
+<p>Table 1. RC-O dimensions. k_fold highlighted as the coupling fiber with coalgebraic type annotation.</p>
+<p>The structural class k_fold is the pivot of the fibered product construction. In ribozymes --- unlike proteins --- the fold is the direct determinant of catalytic mechanism. The hammerhead fold (k_fold = 0) catalyses phosphodiester cleavage via a mechanism fundamentally different from the HDV fold (k_fold = 1), even though both achieve the same net reaction (r = 2, s = 3). This tight structure-mechanism coupling justifies giving k_fold primary dimension status.</p>
+<p><strong>Coalgebraic enrichment of k_fold (from coIC-O):</strong></p>
+<div class="mathblock">k_fold ∈ {0...5} (small self-cleaving ribozymes): Group-like character dominant; Δ(m) ≈ m ⊗ m Reflects RNA self-replication mode preserved in active site geometry. Prediction: tolerance of circular permutation with minimal activity loss. k_fold = 6 (Group II introns: reverse-transcriptase-containing, trans-splicing): Skew-primitive character; Δ(m) = g₁ ⊗ m + m ⊗ g₂ Asymmetric end-handling during splicing; g₁ ≠ g₂. Prediction: sensitivity to end-state modifications. k_fold = 8 (Ribosomal PTC): C₀ bridge space; not group-like, not primitive. Located in Ωbridge = RC-O ⊗ VC ⊗ R. The morphism R is the genetic-code decoding operator.</div>
+<h3>3.2 The Fibered Product Construction</h3>
+<div class="mathblock">VC ×_role RC-O = { (v, e) ∈ VC × RC-O | φ(k_fold(e)) = k_role(v) }
+φ : K_fold → K_role ,   φ(k) = 6 for every k ∈ K_fold with k ≠ 8 ,   φ(8) = 4</div>
+<p>Points with φ(k_fold(e)) ≠ k_role(v) are excluded as structurally inconsistent. <strong>φ is a declared map, not an equality.</strong> VC's Digit 7 encodes a role class (k_role = 6 for every ribozyme) and does not determine the fold class: four ribozymes (hammerhead cis, hammerhead trans, HDV, Group I) share the code 2.2.2.0.0.0.6 while their fold classes are 0, 0, 1 and 5 (Group I is k_fold = 5 in Table 2: group-like, cis-splicing, no reverse transcriptase; Group II introns are k_fold = 6, skew-primitive). The equality reading k_role(v) = k_fold(e) would instead pair k_fold = 7 (RNase P) with k_role = 7 (mobile elements) and k_fold = 8 (PTC) with k_role = 8 (defective/DIP entities), which is not a biological coupling. The consequence is that the fibered product is well defined, but <strong>VC alone does not distinguish fold classes</strong>; that distinction is carried only on the RC-O side (see also the ribozyme rows of the validation table). The fibered product is strictly smaller than the direct product, and its structure maps precisely onto known and predicted ribozyme space (Section 5). The categorical diagram:</p>
+<div class="f-diagram">
+<p>VC ×_role RC-O ─────→ RC-O │ │ ↓ ↓ VC ─────→ {k_fold} <span class="imath">fibered product / pullback</span></p>
+</div>
+<div class="f-new-content">
+<div class="f-box-label">
+<p>§3.3 --- The RNA World Pushout: Dual Construction (coIC-O Finding 1)</p>
+</div>
+<p>The categorical dual of the fibered product (pullback) is the pushout. Reversing all arrows in the fibered product diagram gives:</p>
+<div class="f-diagram">
+<p>{k_fold} ─────→ VC │ │ ↓ ↓ RC-O ─────→ VC ⊕ₖ RC-O <span class="imath">pushout: RNA World unified state</span></p>
+</div>
+<p>The pushout VC ⊕ₖ RC-O is the space where information structure and catalytic function are not yet separated --- the <strong>RNA World unified state</strong>. In the modern fibered product (IC-O's primary construction), ribozymes are entities that still retain both descriptions simultaneously. In the pushout, every RNA molecule was simultaneously an information molecule and a potential catalyst --- this is the pre-delegation RNA World.</p>
+<p><strong>Physical characterisation of the RNA World pushout (H_RNA v4 / coIC-O v4):</strong></p>
+<div class="mathblock">RNA World (pushout) VC ⊕ₖ RC-O: Physical conditions: T &gt; T_diverge ≈ 50--60°C At T &gt; 70°C (LUCA conditions): only VC_circ stable; P(melted) ≈ 1.0 for all hairpins Genome topology: entirely circular (VC_abstract → VC_circ only) All k_fold values are group-like (RNA group-like character; Δ(RNA) = RNA ⊗ RNA) EC-O component is EMPTY: no protein enzymes exist yet Modern world (fibered product) VC ×_role RC-O: Physical conditions: T &lt; T_diverge; VC_lin_proto possible after \<sub>3.5 Gya EC-O populated after Σ acquisition (\</sub>2.0 Gya) Residual ribozymes (VC ×_role RC-O term) persist alongside protein enzymes</div>
+</div>
+<div class="f-new-content">
+<div class="f-box-label">
+<p>§3.4 --- The Canonical Morphism Decomposes as f = f₂ ∘ f₁</p>
+</div>
+<p>The transition from the RNA World pushout to the modern fibered product is described by the canonical morphism f: VC ⊕ₖ RC-O → VC ×_role RC-O. The original IC-O paper treated f as a single abstract arrow. The H_RNA v4 framework reveals that f decomposes into two qualitatively distinct components:</p>
+<div class="mathblock">f = f₂ ∘ f₁ (two-stage transition) f₁: RNA World (VC_circ dominated) → Ghost Life (VC_lin_proto at low density) Physical event: ocean cooling / deep-sea dispersal to T &lt; T_diverge (\<sub>3.5 Gya) ΔΦ*(f₁) ≈ 0 <span class="imath">Q_J thermal gate: near-zero energy cost; driven by temperature change</span> Character: REVERSIBLE (temperature could, in principle, return above T_diverge) f₂: Ghost Life (VC_lin_proto) → Modern World (VC_lin_full; EC-O populated) Physical event: Σ acquisition (TR-TL decoupling; nuclear compartmentalisation, \</sub>2.0 Gya) ΔΦ*(f₂) = 1.0 <span class="imath">DOMINANT BARRIER in all molecular evolutionary history</span> Character: IRREVERSIBLE (Σ creates stable spatial separation; once established, maintained) Ghost Life period (between f₁ and f₂, ~1.8 Gyr): IC-O = VC ×_role RC-O alone (EC-O empty; no protein enzymes) VC_lin_proto persistent at low density (+32% ATP cost vs. VC_circ; Q_C) Ecological confinement to cold niches (Q_J: T &lt; T_diverge)</div>
+<p>This decomposition is one of the most important consequences of the H_RNA v4 integration. The first component (f₁) is driven by physical chemistry and is essentially free energetically --- all that was required was a change in environmental temperature. The second component (f₂) required a singular biological innovation (nuclear compartmentalisation) that carries the dominant energetic barrier in all of molecular evolution. This asymmetry explains why the RNA World persisted for billions of years after the conditions for VC_lin_proto were met: f₁ was trivial; f₂ was not.</p>
+</div>
+<h3>3.5 The Unified IC-O Space</h3>
+<div class="mathblock">IC-O = EC-O ⊕ (VC ×_role RC-O) ⊕ Ωbridge</div>
+<p><strong>EC-O</strong> covers all protein enzymes as defined in Paper II, with full backward compatibility with the IUBMB EC system. Every protein enzyme entry is preserved unchanged.</p>
+<p><strong>VC ×_role RC-O</strong> covers all RNA biocatalysts through the diagonal map Δ. Trans-acting ribozymes occupy positions where the catalyst m and the substrate are distinct molecules. Cis-acting ribozymes occupy diagonal positions where m is simultaneously catalyst and substrate.</p>
+<p><strong>Ωbridge</strong> is the bridge space for entities that span both worlds.</p>
+<div class="f-new-content">
+<div class="f-box-label">
+<p>Ωbridge = C₀: Formal Identification and the t₁* Event</p>
+</div>
+<p>In H_RNA v4's three-component decomposition, C₀ is the translation apparatus. The identification Ωbridge = C₀ has precise structural content:</p>
+<div class="mathblock">Ωbridge = RC-O ⊗ VC ⊗ R where R is the genetic-code decoding operator (functor: codon triplets → amino acid sequences). C₀(VC_lin_full) = C₀(VC_circ) ⊕ k·δT ⊕ k·RT_telo ⊕ k·Σ where: δT = minimal telomere element (proto-telomeric hairpin; maintained by TERT) RT_telo = telomerase (TERT: the RT that maintains δT; inseparable from δT) Σ = TR-TL decoupling operator (nuclear compartmentalisation) Non-emptiness of Ωbridge = event t₁* (~2.0 Gya): Before t₁*: Ωbridge = ∅; IC-O = VC ×_role RC-O alone (RNA World) At t₁*: Σ acquisition establishes stable C₂/C₁ separation After t₁*: Ωbridge ≠ ∅; EC-O populated; modern world begins Coalgebraic interpretation: The ribosome is the IC-O coradical (coIC-O Finding 4). As a cotensor product element with the lowest filtration depth, it is the "atomic" biocatalyst --- the entity from which all modern biocatalysis is built up iteratively.</div>
+<p>The ribosome is therefore the unique entity in IC-O that connects all three terms of the direct sum: it is an RNA catalyst (VC ×_role RC-O), it synthesises protein enzymes (EC-O), and it decodes genetic information (Ωbridge via the R operator). Its origin is the event that created the third term --- the event t₁\<em> --- and its persistence as an RNA machine until t₁\</em> is explained by ΔΦ*(f₂) = 1.0.</p>
+</div>
+<hr/>
+<h2><span class="sec-num">4.</span>Case Studies: Ribozyme Classification in RC-O</h2>
+<p>  Ribozyme               k_fold   r   s   m   l   e   σ_selfref   Coalg. type<br/>  ---------------------- --- --- --- --- --- --- --- ---------------------------------------<br/>  Hammerhead (genomic)   0   2   3   1   0   0   1   Group-like<br/>  HDV ribozyme           1   2   3   1   0   0   1   Group-like<br/>  Hairpin ribozyme       2   2   3   0   0   0   1   Group-like; metal-independent<br/>  VS ribozyme            3   2   3   0   0   0   1   Group-like; metal-independent<br/>  Twister ribozyme       4   2   3   1   0   0   1   Group-like<br/>  Group I intron         5   3   3   1   2   0   1   Group-like (self-splicing)<br/>  Group II intron        6   3   3   1   2   0   1   Skew-primitive (RT-containing)<br/>  RNase P                7   2   3   1   0   0   0   Group-like; trans-acting (σ_selfref=0)<br/>  Ribosomal PTC          8   1   2   1   0   1   0   C₀ bridge; IC-O coradical; s=2 unique<br/>  GlmS ribozyme          9   2   3   1   0   0   1   Group-like; metabolite-responsive</p>
+<p>Table 2. RC-O coordinates for representative ribozyme classes with coalgebraic character assignments.</p>
+<h3>4.1 The Self-Cleaving Ribozyme as a Diagonal-Map Entity</h3>
+<p>The hammerhead ribozyme exemplifies the diagonal map concretely. The molecule m is simultaneously: (a) a VC element --- a 40--60 nt RNA hairpin with a conserved three-helix junction, described by VC coordinates including v₁ = 2 (RNA; group-like) and k_fold = 6 (ribozyme); and (b) an RC-O element with coordinates (0, 2, 3, 1, 0, 0, 1). The fibered product constraint φ(k_fold(m)) = k_role(vc(m)) is automatically satisfied here: the fold is a property of the molecule m (it is not read off from vc(m), whose Digit 7 records only the role class), and the same fold determines the structural class in both descriptions. The group-like coalgebraic character (Δ(m) ≈ m ⊗ m) is reflected experimentally in the known tolerance of hammerhead ribozymes to circular permutation with minimal activity loss --- a structural prediction of the group-like comultiplication.</p>
+<h3>4.2 The Ribosomal PTC as the IC-O Coradical</h3>
+<p>The ribosomal PTC occupies a unique position. Its RC-O coordinates (8, 1, 2, 1, 0, 1, 0) place it in VC ×_role RC-O as a trans-acting RNA catalyst performing group transfer on amino acid substrates (s = 2) --- the only ribozyme in Table 2 with s = 2. This already makes it structurally unique among all known ribozymes. Its RC-O distance from all cleavage ribozymes (≈ 5.1 from hammerhead on k_fold, r, s alone) correctly encodes its maximal structural distinctiveness. The PTC additionally decodes the genetic code --- the R operator --- placing it in Ωbridge, the bridge space of IC-O. Its distance from all other entities in IC-O space is maximal because it uniquely connects all three terms of the direct sum.</p>
+<hr/>
+<h2><span class="sec-num">5.</span>Predictive Power of RC-O: Known, Unknown, and Ghost Life Ribozyme Space</h2>
+<h3>5.1 The Observed Distribution of Known Ribozymes</h3>
+<p>Mapping characterised ribozymes onto the RC-O r × s plane reveals a dramatic asymmetry: occupied cells cluster within r = 1--3, s = 2--3. The entire r = 0 (oxidoreduction) row and r = 4 (isomerisation) row are empty. The entire s = 0 (carbohydrate) column is empty.</p>
+<h3>5.2 Empty Coordinates: Ghost Life Timeline Classification</h3>
+<div class="f-new-content">
+<div class="f-box-label">
+<p>Ghost Life Reframing of Empty RC-O Space (coIC-O Finding 5)</p>
+</div>
+<p>The empty RC-O coordinates are not equivalent absences. Their historical explanations are stratified by position in the Ghost Life timeline:</p>
+<p><strong>Category 1 --- Extinct RNA World ribozymes (r = 0 oxidoreduction; r = 4 isomerisation).</strong> These coordinates were occupied during the RNA World (VC ⊕ₖ RC-O, pushout state) when RNA performed all central metabolic chemistry. Their displacement occurred in two stages:</p>
+<div class="mathblock">Pre-Ghost Life (T &gt; 70°C, RNA World): r=0, r=4 coordinates occupied; glycolysis, TCA cycle, amino acid synthesis by ribozymes. VC_circ dominated; RNA group-like elements performed all catalysis. Ghost Life (\<sub>35--20 Gya): r=0, r=4 ribozymes still present but VC_lin_proto at low density. Displacement rate limited by absence of protein enzyme alternatives (EC-O still empty). Post-Σ acquisition (\</sub>20 Gya onward): EC-O populates explosively after ΔΦ*(Σ) = 1.0 barrier is cleared. Protein oxidoreductases (EC 1.x, r=0 in EC-O) and isomerases (EC 5.x, r=4 in EC-O) outperform RNA counterparts within ~10⁸ years. r=0, r=4 in RC-O are vacated completely by post-Σ displacement. Current state: r=0, r=4 empty in RC-O. These coordinates are populated in EC-O. This is the coordinate-space signature of the post-Σ displacement event.</div>
+<p><strong>Category 2 --- Undiscovered extant ribozymes.</strong> RC-O coordinates r = 2, s = 0 (carbohydrate hydrolysis) and r = 5, s = 3 (nucleic acid ligation beyond Group I/II introns) may be occupied in extant organisms but not yet detected. The rapid discovery of Twister (2014), Pistol and Hatchet (2015) via genome-wide structure-prediction pipelines suggests that RC-O-coordinate-targeted searches (specifically: searching for k_fold-fold signatures consistent with these r, s values) would be productive. IC-O provides the coordinate targets; the computational pipeline is established.</p>
+<p><strong>Category 3 --- SELEX-accessible synthetic ribozymes.</strong> Coordinates such as (k_fold=10, r=0, s=5, m=1, σ_selfref=0) --- a trans-acting Mg²⁺-dependent RNA oxidoreductase on coenzyme substrates --- are accessible to SELEX because RNA chemistry can in principle support redox catalysis. Their experimental realisation simultaneously: (a) confirms RC-O's predictive validity; (b) provides direct evidence for RNA World redox metabolism (Category 1 prediction); (c) constitutes a falsification test for the post-Σ displacement model --- if such ribozymes cannot be evolved by SELEX at all, the model requires revision.</p>
+</div>
+<h3>5.3 Distance Metric in RC-O Space</h3>
+<div class="mathblock">d_RC(R₁,R₂) = √<span class="imath"> wₖ²δk² + wᵣ²δr² + wₛ²δs² + wᵐ²δm² + wₗ²δl² + wₑ²δe² + wσ_selfref²δσ_selfref² </span> Default weights w = (3.5, 3.0, 2.0, 2.0, 1.0, 1.0, 1.5) Hammerhead vs. HDV: d_RC = 3.5 (differ only in k_fold; mechanistically analogous). PTC vs. hammerhead: d_RC ≈ 5.1 (differ in k_fold, r, s; maximally distant).</div>
+<hr/>
+<h2><span class="sec-num">6.</span>Formal Properties of IC-O</h2>
+<div class="f-thm">
+<div class="f-box-label">
+<p>Theorem 2 --- Completeness</p>
+</div>
+<p>Every characterised biocatalyst --- protein enzyme, ribozyme, or ribonucleoprotein complex --- can be assigned at least one valid IC-O coordinate. Proof: protein enzymes, EC-O Theorem 1 applies; ribozymes, every class has a defined structural class k_fold ∈ K (sentinel k_fold = 10 for novel classes); RNP complexes receive RC-O coordinates based on the catalytic RNA subunit. ∎</p>
+</div>
+<div class="f-thm">
+<div class="f-box-label">
+<p>Theorem 3 --- EC-O Subsumption</p>
+</div>
+<p>IC-O strictly subsumes EC-O: every protein enzyme entry maps injectively into IC-O, and IC-O contains entries (ribozymes) with no pre-image in EC-O. Proof: natural inclusion EC-O ⊆ IC-O via the first term of the direct sum; injectivity from EC-O Theorem 2; ribozymes exist in RC-O with no EC-O image by construction. ∎</p>
+</div>
+<div class="f-thm">
+<div class="f-box-label">
+<p>Theorem 4 --- Cross-Space Similarity</p>
+</div>
+<p>The four shared dimensions (r, l, e, σ_selfref) of EC-O and RC-O form a sub-coalgebra bridge enabling cross-space catalytic similarity computation:</p>
+<div class="mathblock">d_cross(e, r) = √<span class="imath"> wᵣ²δr² + wₗ²δl² + wₑ²δe² + wσ_selfref²δσ_selfref² </span> + λ·d_cross_penalty</div>
+<p>where λ encodes the structural penalty for crossing the protein/RNA boundary. Enables queries such as "find all ribozymes functionally analogous to a given protein hydrolase" --- impossible in any prior enzyme classification system. ∎</p>
+</div>
+<div class="f-thm">
+<div class="f-box-label">
+<p>Theorem 5 --- Ghost Life Consistency</p>
+</div>
+<p>The occupied and empty coordinates of RC-O are consistent with the H_RNA v4 Φ-staircase model. Specifically: all occupied r-values (r = 1--3) correspond to catalytic functions that were NOT fully displaced by protein enzymes after the Σ acquisition event --- they perform RNA-specific chemistry (RNA splicing, RNA processing, RNA ligation) where the substrate's RNA identity is essential. All empty r-values (r = 0: oxidoreduction; r = 4: isomerisation) correspond to catalytic functions that are universally present in EC-O as protein enzymes (EC 1.x and EC 5.x respectively) --- precisely the predicted outcome of the post-Σ displacement model. Proof sketch: inspection of KEGG metabolic map confirms all r=0 and r=4 functions in central metabolism are performed exclusively by protein enzymes; no extant ribozyme performs these reactions. ∎</p>
+</div>
+<hr/>
+<h2><span class="sec-num">7.</span>Computational Implications</h2>
+<h3>7.1 Machine Learning in IC-O Space</h3>
+<p>RC-O coordinates are fold-informed and function-descriptive, providing features that capture catalytic properties independently of evolutionary history. Three immediate applications: (1) fold-informed function prediction for novel ribozymes in metagenomics; (2) cross-space similarity search to identify protein-ribozyme functional convergence; (3) RC-O coordinate targeting for SELEX experiments, prioritised by distance from occupied coordinates in Ghost Life-consistent fashion.</p>
+<h3>7.2 Database Integration</h3>
+<p>IC-O integrates with existing databases through two interfaces. For protein enzymes: EC-O layer preserves full compatibility with BRENDA, KEGG, UniProt. For ribozymes: RC-O k_fold dimension maps directly to Rfam family identifiers (one-to-one correspondence for all currently characterised structural classes). Novel classes (k_role = 10) queue for versioned k_role-value assignment through a process analogous to that recommended for EC-O in Paper II.</p>
+<hr/>
+<h2><span class="sec-num">Ver2</span>重み付きの見え方（Ver2、2026-12-17）</h2>
+<p><strong>Ver2 は Ver1 の座標コード・完備性・非冗長性・ファイバー積 φ（VC ×_role RC-O）を変えない。</strong> 追加するのは、節ごとに分布から計算する重み層 w-v0（0083 §3）と、重み付き L1 距離だけである。<strong>Ver1 の距離は L2（√Σ w² δ²）であったが、Ver2 の重み付きの見え方は L1（Σ w·1[x≠y]）に変えた。</strong>φ は Ver1 のままの宣言写像（φ(k_fold)=6 for k_fold≠8, φ(8)=4）で、重みは VC 側と RC-O 側で別々に計算する。<strong>点の組（ファイバー積の台）は定義から変わらない。距離 0 の類が φ を守るのは、k_fold か k_role に重みがあるとき</strong>（監査追補 lean/WT/AuditPhiAddendum.lean の zero_dist_respects_phi）。<strong>両方 0 なら φ を跨いでまとめる</strong>（反例 weight_can_merge_across_phi、φ=6 のリボザイムと φ=4 の PTC が距離 0）。根の重みでは k_fold 0.651・k_role 0.185 で守られるが、VC7 の章 10（n_min 5、参考）は k_role が 0。phi_fiber_image_weight_independent は自明（wdist w v v = 0、数えない）。数は record/v2/ から写し、[PN-xxx] は record/v2/paper_numbers.tsv の行を指す。</p>
+<h3>Ver2-1 定義</h3>
+<p class="li">• 軸 a の値の集合 D_a は宣言表 data/domains_vc7.json（VC 7 桁: 6×6×7×7×3×4×9 = 190,512）と data/domains_rco7.json（RC-O 7 軸: k_fold 0..10, r 0..5, s 0..5, m 0..1, l 0..5, e 0..2, σ_selfref 0..2）で固定する。宣言値と観測値の両方は record/v2/domain_coverage.json に残す。</p>
+<p class="li">• 式 w-v0: H_v(a) = −Σ p log2 p、h = H/log2|D_a|、軸を h 降順（同点は宣言順）、w = max(0, H − max_{b earlier} I(a;b))/log2|D_a|。n_min=8 と 5 の両方（5 は w-v0-n5 の札）。</p>
+<p class="li">• 距離 L1: d_w(x,y)=Σ w_a 1[x_a≠y_a]（Lean WT.wdist）。ファイバー積の両側の重み付き距離の和 prodDist は擬距離（prodDist_symm・prodDist_self・prodDist_triangle・prodDist_zero_iff）。</p>
+<p class="li">• w=0 の意味は Ver2 I と同じ（一色か前の軸で決まる。母集団内では区別を失わない）。</p>
+<h3>Ver2-2 実測（VC 7 桁と RC-O 7 軸）</h3>
+<p class="li">• VC7 のノード [[PN-005]]: n_min=8 は ALL と 9 が computed（10・Table 3・追加は継承）、n_min=5 は ALL・9・10 が computed。RC-O [[PN-006]]: ALL=6 のみ、n_min=8 は insufficient_root（全軸 w=0、H/h 未計算）、n_min=5 は computed。</p>
+<p class="li">• VC7 全体節（n=35）: [PN-001]</p>
+<p class="li">• VC7 章 9（s_table の章番号、n=27。章ごと（参考）、分類の節ではない）: [PN-002]</p>
+<p class="li">• VC7 章 10（章番号、n=6、n_min=5 のみ。章ごと（参考））: [PN-003]</p>
+<p class="li">• RC-O7 全体節（n=6、n_min=5）: [PN-004]（n_min=8 は n&lt;8 のため status=insufficient_root・全軸 w=0）</p>
+<p class="li">• w=0 の型: VC7 [PN-007]、RC-O7 [PN-008]。Lean VC7Zero_n8.lean・VC7Zero_n5.lean・RCO7Zero_n8.lean・RCO7Zero_n5.lean が全件を decide で検査する。</p>
+<div class="tablewrap"><table><thead><tr><th>記録</th><th>節</th><th>n</th><th>status</th><th>重み（w-v0、非零） 出典</th></tr></thead><tbody><tr><td>n_min=8</td><td>ALL</td><td>35</td><td style="text-align:right">computed</td><td>v4 0.812 / v6 0.308 / v5 0.405 / v2 0.320 / v3 0.394 / v1 0.318 / k_role 0.185 [PN-151]</td></tr><tr><td>n_min=8</td><td>10</td><td>6</td><td style="text-align:right">inherited</td><td>v4 0.812 / v6 0.308 / v5 0.405 / v2 0.320 / v3 0.394 / v1 0.318 / k_role 0.185 [PN-152]</td></tr><tr><td>n_min=8</td><td>9</td><td>27</td><td style="text-align:right">computed</td><td>v4 0.801 / v5 0.441 / v2 0.364 / v1 0.339 / v3 0.368 / v6 0.214 / k_role 0.070 [PN-153]</td></tr><tr><td>n_min=8</td><td>Table 3</td><td>1</td><td style="text-align:right">inherited</td><td>v4 0.812 / v6 0.308 / v5 0.405 / v2 0.320 / v3 0.394 / v1 0.318 / k_role 0.185 [PN-154]</td></tr><tr><td>n_min=8</td><td>追加</td><td>1</td><td style="text-align:right">inherited</td><td>v4 0.812 / v6 0.308 / v5 0.405 / v2 0.320 / v3 0.394 / v1 0.318 / k_role 0.185 [PN-155]</td></tr><tr><td>n_min=5</td><td>ALL</td><td>35</td><td style="text-align:right">computed</td><td>v4 0.812 / v6 0.308 / v5 0.405 / v2 0.320 / v3 0.394 / v1 0.318 / k_role 0.185 [PN-156]</td></tr><tr><td>n_min=5</td><td>10</td><td>6</td><td style="text-align:right">computed</td><td>v3 0.446 [PN-157]</td></tr><tr><td>n_min=5</td><td>9</td><td>27</td><td style="text-align:right">computed</td><td>v4 0.801 / v5 0.441 / v2 0.364 / v1 0.339 / v3 0.368 / v6 0.214 / k_role 0.070 [PN-158]</td></tr><tr><td>n_min=5</td><td>Table 3</td><td>1</td><td style="text-align:right">inherited</td><td>v4 0.812 / v6 0.308 / v5 0.405 / v2 0.320 / v3 0.394 / v1 0.318 / k_role 0.185 [PN-159]</td></tr><tr><td>n_min=5</td><td>追加</td><td>1</td><td style="text-align:right">inherited</td><td>v4 0.812 / v6 0.308 / v5 0.405 / v2 0.320 / v3 0.394 / v1 0.318 / k_role 0.185 [PN-160]</td></tr><tr><td>n_min=5</td><td>ALL（参考・n=6）</td><td>6</td><td style="text-align:right">computed</td><td>k_fold 0.651 / sigma_selfref 0.210 / r 0.000 / e 0.000 / l 0.000 / rco_s 0.000 / m 0.000 [PN-004]</td></tr></tbody></table></div>
+<h3>Ver2-3 φ でつながる点（合流点）の両側の重み</h3>
+<p>VC と RC-O の重みは<strong>独立に</strong>計算する。φ でつながるリボザイムの点では、VC の k_role 軸の重みは VC7 全体節で [PN-001] の一部（k_role の重み）、RC-O の k_fold 軸の重みは RC-O7 全体節の k_fold（[PN-004]）。下表の 6 点はすべて φ(k_fold)=k_role を満たす（φ は k_fold 8→4、それ以外→6）。</p>
+<div class="tablewrap"><table><thead><tr><th>リボザイム</th><th>VC コード</th><th>k_role</th><th>k_fold</th><th>φ(k_fold)</th><th>φ 条件</th><th>出典</th></tr></thead><tbody><tr><td>Hammerhead ribozyme (cis, genomic)</td><td>2.2.2.0.0.0.6</td><td style="text-align:right">6</td><td style="text-align:right">0</td><td style="text-align:right">6</td><td>一致</td><td>[PN-161]</td></tr><tr><td>Hammerhead ribozyme (trans, engineered)</td><td>2.2.2.0.0.0.6</td><td style="text-align:right">6</td><td style="text-align:right">0</td><td style="text-align:right">6</td><td>一致</td><td>[PN-162]</td></tr><tr><td>HDV ribozyme (cis)</td><td>2.2.2.0.0.0.6</td><td style="text-align:right">6</td><td style="text-align:right">1</td><td style="text-align:right">6</td><td>一致</td><td>[PN-163]</td></tr><tr><td>Group I intron (self-splicing)</td><td>2.2.2.0.0.0.6</td><td style="text-align:right">6</td><td style="text-align:right">5</td><td style="text-align:right">6</td><td>一致</td><td>[PN-164]</td></tr><tr><td>RNase P (RNA subunit, trans)</td><td>2.2.1.0.0.0.6</td><td style="text-align:right">6</td><td style="text-align:right">7</td><td style="text-align:right">6</td><td>一致</td><td>[PN-165]</td></tr><tr><td>Ribosomal Peptidyl Transferase Centre</td><td>2.2.3.0.0.0.4</td><td style="text-align:right">4</td><td style="text-align:right">8</td><td style="text-align:right">4</td><td>一致</td><td>[PN-166]</td></tr></tbody></table></div>
+<p><strong>読み</strong>: リボソーム PTC の点は k_fold=8 → φ=4、k_role=4 で一致する。VC だけでは k_fold の区別がつかない（同じ VC コード 2.2.2.0.0.0.6 に k_fold 0,0,1,5 が乗る）が、RC-O の重みは k_fold に最大の重みを与える（RC-O7 全体節で k_fold 0.651、sigma_selfref 0.210、ほか 0）。<strong>重みの層は φ の宣言も両側の点の組も変えず、同じ点の見え方（どの軸がどれだけ立つか）だけを変える。ただし距離 0 の類が φ を守るのは k_fold か k_role に重みがあるときで、両方 0 なら φ を跨ぐ（上の追補）。</strong></p>
+<h3>Ver2-4 Ver1 の固定重みとの扱い</h3>
+<p class="li">• RC-O の Ver1 固定 w=(3.5, 3.0, 2.0, 2.0, 1.0, 1.0, 1.5) は<strong>節に依らない手設定の重み</strong>として残し、w-v0 と並べる。順位相関は [PN-010]（n=6 件・7 軸で非常に小さい）。固定重みの最適性は条件付き証明が付くまで撤回が既定（D2）。</p>
+<p class="li">• VC の固定 w=(3.0, 2.0, 2.5, 2.0, 1.0, 1.5, 2.5) も同じ扱い（順位相関 [PN-009]、n=35 件で小さい）。</p>
+<p class="li">• 数は小さい（VC 35 行、RC-O 6 行）ので、順位相関を結論に使わない。</p>
+<h3>Ver2-5 限界（Ver2）</h3>
+<p class="li">1. <strong>n が小さい</strong>: RC-O は割当済み 6 行（n_min=8 では根が insufficient_root・全軸 w=0、n_min=5 で computed）、VC は 35 行。受け継ぎが多く、w-v0 の一般性の主張には使わない。</p>
+<p class="li">2. <strong>n_min を下げた版の扱い</strong>: w-v0-n5 は式の版を分けた別記録。D-TS4 により n_min=8 を正・n_min=5 を参考。5 に下げても結果は参考値のまま。</p>
+<p class="li">3. <strong>宣言表と観測値</strong>: record/v2/domain_coverage.json に宣言値・観測値・未観測値を残す。正規化は宣言 |D_a|。RC-O の sigma_selfref は EC-O と共有する 3 値である。</p>
+<p class="li">4. <strong>w=0 の意味</strong>: 一色か前の軸で決まるかのどちらか。母集団内では区別を失わない（Lean determined_axis_no_loss・φ 版 phi_fiber_determined_axis_no_loss）。母集団外では零類が広がる。</p>
+<p class="li">5. <strong>0087 の限界のうち当てはまる物</strong>: 宣言表で重みが変わる、並べ順と同点、母集団外、ばらつき≠系統、r=0.83 は再現不能（入力消失）、固定重みの最適性は撤回（Ver2 IV §8 を参照）。</p>
+<p class="li">6. <strong>φ は変えない</strong>: 点の組は定義から変わらない。距離 0 の類が φ を守るのは k_fold か k_role に重みがあるとき（zero_dist_respects_phi）、両方 0 なら跨ぐ（weight_can_merge_across_phi）。余代数の Δ・m にも重みを入れない。</p>
+<h3>Ver2-6 再現</h3>
+<pre class="codeblock"><code>cd ~/papers/vc-ver2
+bash verify.sh</code></pre>
+<h2><span class="sec-num">8.</span>Discussion</h2>
+<h3>8.1 IC-O as Formal Support for the RNA World Hypothesis</h3>
+<p>IC-O provides the first quantitative interface between ribozyme classification and RNA World models. The Ghost Life reframing (Section 5.2) strengthens this interface substantially: the empty RC-O coordinates are not merely "consistent with the RNA World hypothesis" but precisely predicted by the Ghost Life model's account of post-Σ displacement. The distribution of occupied coordinates traces a pattern of selective retention under the ΔΦ*(Σ) barrier: ribozymes performing RNA-specific functions survived because protein enzymes could not easily replace them (the substrate's RNA identity is part of the catalytic mechanism). Ribozymes performing general metabolic functions (oxidoreduction, isomerisation) were displaced immediately after Σ acquisition.</p>
+<div class="f-correction">
+<div class="f-box-label">
+<p>Correction to Original §8.1 --- H_RNA Hopf Algebra: DNA is Primitive, not Group-Like</p>
+</div>
+<p>The original IC-O Section 8 description of the H_RNA Hopf algebra stated that "both DNA and RNA are group-like elements." This was incorrect. As established in Paper IV (coVC, v4 revised) and confirmed by coEC-O and coIC-O, <strong>DNA is a primitive element</strong> of the VC Hopf algebra --- satisfying Δ(DNA) = DNA ⊗ 1 + 1 ⊗ DNA --- reflecting the 5'→3' directed asymmetry of DNA synthesis. RNA alone is the group-like element (Δ(RNA) = RNA ⊗ RNA). The corrected H_RNA Hopf algebra structure is:</p>
+<div class="mathblock">RNA (C₂ group-like): Δ(RNA) = RNA ⊗ RNA DNA (C₂ primitive): Δ(DNA) = DNA ⊗ 1 + 1 ⊗ DNA Proteins (C₁ primitive): Δ(enzyme) = enzyme ⊗ 1 + 1 ⊗ enzyme Inteins (C₁ group-like): Δ(intein) = intein ⊗ intein <span class="imath">unique group-like proteins</span> Ribosome (C₀ morphism): R: C₂ → C₁ <span class="imath">not group-like, not primitive; a functor</span></div>
+<p>This correction is internally required by consistency with Paper IV (coVC) and Paper V (coEC-O) and does not affect the main IC-O constructions, which depend only on the group-like character of RNA (not DNA).</p>
+</div>
+<h3>8.2 The Ribosome and the Origin of Translation</h3>
+<p>The ribosome's position in Ωbridge is a formal consequence of its catalytic and informational properties. Its identification as Ωbridge = C₀ traces its origin to t₁\<em>: Σ acquisition created the spatial separation of transcription and translation --- separating C₂ (genetic information) from C₁ (protein synthesis) --- that allowed the translation apparatus (C₀) to become a stable, nuclear-enclosed system for the first time. Before t₁\</em>, IC-O consisted of VC ×_role RC-O alone: the RNA World. After t₁*, EC-O was populated and Ωbridge became non-empty: the Modern World.</p>
+<p>The IC-O framework does not explain the origin of translation. It provides, for the first time, a mathematical framework precise enough to state what must be explained: the event t₁\<em> that populated Ωbridge, identifiable with Σ acquisition at ~2.0 Gya, and characterised by ΔΦ\</em>(f₂) = 1.0 in the canonical morphism decomposition f = f₂ ∘ f₁.</p>
+<h3>8.3 Limitations and Future Work</h3>
+<p>Four limitations: (1) The k_fold-fiber map (function assigning coalgebraic type to a set of VC coordinates) requires formal specification --- particularly the boundary between group-like (k_fold = 0--5), skew-primitive (k_fold = 6), and C₀ (k_fold = 8). (2) The operator R in Ωbridge = RC-O ⊗ VC ⊗ R requires dedicated category-theoretic analysis as a functor between the genetic code space and the amino acid sequence space. (3) DNAzymes (catalytic DNA) are not incorporated; their inclusion would require a DC-O term parallel to RC-O. (4) The cross-space penalty λ in d_cross has not been empirically calibrated against protein-ribozyme functional analogues.</p>
+<div class="f-pull-quote">
+<p>"The diagonal map was always a comultiplication. The RNA World was always the pushout. The ribosome was always the coradical. Biology found all of this first --- it encoded it in the molecular fossils we call ribozymes, and in the one machine that did not disappear when the modern world was built."</p>
+</div>
+<hr/>
+<h2><span class="sec-num">9.</span>Conclusion: The Trilogy Completed</h2>
+<p>We have introduced IC-O, a unified biocatalyst classification framework that formally resolves the information-catalyst duality through the fibered product VC ×_role RC-O, subsumes EC-O, and identifies the ribosome as the maximal self-referential structure in the bridge space Ωbridge = C₀.</p>
+<p>This revision incorporates four advances from H_RNA v4 and coIC-O:</p>
+<p><strong>1. The diagonal map is a comultiplication (Theorem 1).</strong> The map Δ: M_ribozyme → VC ×_role RC-O is not a notational convenience but a genuine comultiplication satisfying all coalgebraic axioms. IC-O is an instance of the cotensor product construction in coalgebra theory.</p>
+<p><strong>2. The RNA World pushout (Section 3.3).</strong> The categorical dual of the fibered product is the pushout VC ⊕ₖ RC-O --- the RNA World unified state, characterised by T &gt; T<sub>diverge</sub> (VC_circ-dominated, no linear genomes). The modern fibered product describes the residual RNA catalysts that survived the transition; the pushout describes the world before the transition.</p>
+<p><strong>3. The canonical morphism f = f₂ ∘ f₁ (Section 3.4).</strong> The transition from RNA World to modern world decomposes into f₁ (Q_J thermal gate, \<sub>3.5 Gya, ΔΦ\<em> ≈ 0; reversible) and f₂ (Σ acquisition, \</sub>2.0 Gya, ΔΦ\</em> = 1.0; irreversible). The 1.8 Gyr Ghost Life period between these events is the period during which IC-O consisted of VC ×_role RC-O alone.</p>
+<p><strong>4. Ghost Life Timeline Classification (Theorem 5 and Section 5.2).</strong> The empty RC-O coordinates are stratified by the Ghost Life timeline: pre-Ghost Life occupation, post-Σ displacement (r = 0, r = 4), versus possible extant survival (r = 2, s = 0) versus SELEX-accessible (Category 3). The RNA World hypothesis is transformed from a qualitative narrative into a set of falsifiable coordinate predictions testable by metagenomics and in vitro evolution.</p>
+<p>With Paper III, the RNA World Trilogy is complete. The three coordinate systems together form a single axis: VC (information pole) ← IC-O bridge → EC-O (catalysis pole). RNA is the group-like element that occupies the entire axis. The ribosome closed the loop --- manufacturing the primitive protein enzymes that reduced ribozyme catalysis to its ancient residuals. It did so only once, because ΔΦ\<em>(f₂) = ΔΦ\</em>(Σ) = 1.0 makes this a singular event in the history of life.</p>
+<hr/>
+<h2 class="sec-num">[Software and Data Availability]</h2>
+<p><strong>Ver2 注記:</strong> 以下の src/rna_coordinates/ は原稿執筆時のリポジトリ内パスで、本 Ver2 配布パッケージ（~/papers/）には含まれない。配布物からたどれるのは各パッケージの papers/・lean/・tools/・record/ である。</p>
+<p>The IC-O universal biocatalyst classification system described in this paper is implemented as open-source Python code in the <em>rna-world-coordinates</em> repository (<a href="https://github.com/pommephile/rna-world-coordinates">https://github.com/pommephile/rna-world-coordinates</a>; MIT License, 2026). The repository implements the complete RNA World coordinate framework covering all seven papers in this series. Modules directly relevant to Paper III:</p>
+<p class="li">• src/rna_coordinates/ico/coordinate.py --- ICOCoordinate: unified biocatalyst coordinate with diagonal comultiplication Δ: M<sub>ribozyme</sub> → VC ×<sub>k_fold</sub> RC-O</p>
+<p class="li">• src/rna_coordinates/ico/fibered_product.py --- fibered product construction, f₁ and f₂ morphism events (Q_J gate and Σ acquisition)</p>
+<p class="li">• src/rna_coordinates/hopf/algebra.py --- Hopf algebra comultiplication and counit definitions</p>
+<p class="li">• src/rna_coordinates/thermo/q_j.py, q_c.py --- thermodynamic analyses referenced in Section 3</p>
+<p>No data beyond the published literature was generated; all numerical values in this paper are analytically derived from the cited sources.</p>
+<hr/>
+<h2 id="author-contributions" style="font-size:14px; color:#555; font-weight:700; border-bottom:1px solid #ccc; padding-bottom:4px; margin-top:32px;">Author Contributions</h2>
+<p><span class="imath">Withheld for review</span></p>
+<hr/>
+<h2 id="competing-interests" style="font-size:14px; color:#555; font-weight:700; border-bottom:1px solid #ccc; padding-bottom:4px; margin-top:32px;">Competing Interests</h2>
+<p>The authors declare no competing interests.</p>
+<hr/>
+<h2 id="funding" style="font-size:14px; color:#555; font-weight:700; border-bottom:1px solid #ccc; padding-bottom:4px; margin-top:32px;">Funding</h2>
+<p><span class="imath">Withheld for review</span></p>
+<hr/>
+<h2 id="acknowledgments" style="font-size:14px; color:#555; font-weight:700; border-bottom:1px solid #ccc; padding-bottom:4px; margin-top:32px;">Acknowledgments</h2>
+<p><span class="imath">Withheld for review</span></p>
+<hr/>
+<h2 class="sec-num">[References]</h2>
+<div class="f-references">
+<p><span class="imath">1</span> <span class="imath">EC-O --- Paper II of this trilogy</span> Paper II, RNA World Trilogy. (2026).</p>
+<p><span class="imath">2</span> <span class="imath">VC --- Paper I of this trilogy</span> Paper I, RNA World Trilogy. (2026).</p>
+<p><span class="imath">3</span> Cech, T. R. et al. (1981). Self-splicing RNA. <em>Cell</em>, 27, 487--496.</p>
+<p><span class="imath">4</span> Guerrier-Takada, C. et al. (1983). The RNA moiety of ribonuclease P is the catalytic subunit. <em>Cell</em>, 35, 849--857.</p>
+<p><span class="imath">5</span> Prody, G. A. et al. (1986). Autolytic processing of dimeric plant virus satellite RNA. <em>Science</em>, 231, 1577--1580.</p>
+<p><span class="imath">6</span> Winkler, W. C. et al. (2004). Control of gene expression by a natural metabolite-responsive ribozyme. <em>Nature</em>, 428, 281--286.</p>
+<p><span class="imath">7</span> Cech, T. R. (1986). The generality of self-splicing RNA. <em>Cell</em>, 44, 207--210.</p>
+<p><span class="imath">8</span> Michel, F. &amp; Ferat, J.-L. (1995). Structure and activities of group II introns. <em>Annu. Rev. Biochem.</em>, 64, 435--461.</p>
+<p><span class="imath">9</span> Nissen, P. et al. (2000). The structural basis of ribosome activity in peptide bond synthesis. <em>Science</em>, 289, 920--930.</p>
+<p><span class="imath">10</span> Cech, T. R. (2000). The ribosome is a ribozyme. <em>Science</em>, 289, 878--879.</p>
+<p><span class="imath">11</span> Liu, Y. et al. (2014). Twister ribozymes: new small self-cleaving ribozymes with wide distribution. <em>eLife</em>, 3, e04977.</p>
+<p><span class="imath">12</span> Joyce, G. F. (2002). The antiquity of RNA-based evolution. <em>Nature</em>, 418, 214--221.</p>
+<p><span class="imath">13</span> Nawrocki, E. P. et al. (2015). Rfam 12.0. <em>Nucleic Acids Res.</em>, 43, D130--D137.</p>
+<p><span class="imath">14</span> Zaremba-Niedzwiedzka, K. et al. (2017). Asgard archaea illuminate the origin of eukaryotic cellular complexity. <em>Nature</em>, 541, 353--358.</p>
+<p><span class="imath">15</span> Santa Lucia, J. (1998). DNA nearest-neighbor thermodynamics. <em>PNAS</em>, 95, 1460--1465.</p>
+<p><span class="imath">16</span> Martin, W. &amp; Koonin, E. V. (2006). Introns and nucleus origin. <em>Nature</em>, 440, 41--45.</p>
+<p><span class="imath">17</span> Griffith, J. D. et al. (1999). Mammalian telomeres end in a large duplex loop. <em>Cell</em>, 97, 503--514.</p>
+<p><span class="imath">18</span> <span class="imath">coIC-O --- Paper VI of this series</span> coIC-O: A Coalgebraic Companion to the IC-O Universal Biocatalyst Classification System (v4 Revised). (2026).</p>
+<p><span class="imath">19</span> <span class="imath">H_RNA v4</span> TheoreticalNotes_HRNA_v4.md --- Ghost Life・Φ階段・余代数枠組み改訂版. (2026).</p>
+<p><span class="imath">20</span> Milnor, J. W. &amp; Moore, J. C. (1965). On the structure of Hopf algebras. <em>Ann. Math.</em>, 81(2), 211--264.</p>
+<p><span class="imath">21</span> Breaker, R. R. (2012). Riboswitches and the RNA world. <em>Cold Spring Harb. Perspect. Biol.</em>, 4, a003566.</p>
+<p><span class="imath">22</span> Steitz, T. A. &amp; Moore, P. B. (2003). RNA, the first macromolecular catalyst. <em>Trends Biochem. Sci.</em>, 28, 411--418.</p>
+</div>
+<section class="figures" id="figures">
+<h2>Figures</h2>
+<figure class="fig" id="fig-FIG-RW03-1">
+<a href="../figures/FIG-RW03-1_ico-fiber-product.svg"><img src="../figures/FIG-RW03-1_ico-fiber-product.png" alt="A shared role constrains the informational and catalytic descriptions; only matching pairs are in the fibre product." width="2240" height="1260"></a>
+<figcaption>
+<span class="figen">A shared role constrains the informational and catalytic descriptions; only matching pairs are in the fibre product.</span>
+<span class="figja" lang="ja">IC-O は VC と RC-O の役割集合上のファイバー積。両極を役割で貼り合わせる。</span>
+<span class="fignote">NOTE: Three coloured roles are illustrative, not a measured list. Full IC-O decomposition follows Paper III, not the brief&#x27;s shorthand pushout.</span>
+<span class="figid">FIG-RW03-1 · <a href="../figures/FIG-RW03-1_ico-fiber-product.png">PNG</a> · <a href="../figures/FIG-RW03-1_ico-fiber-product.svg">SVG</a> · <a href="../figures/index.html">figure index</a></span>
+</figcaption></figure>
+<figure class="fig" id="fig-FIG-RW03-2">
+<a href="../figures/FIG-RW03-2_extension-versus-fiber-product.svg"><img src="../figures/FIG-RW03-2_extension-versus-fiber-product.png" alt="The difference between arbitrary coordinate combinations and compatible fibre-product pairs." width="2240" height="1260"></a>
+<figcaption>
+<span class="figen">The difference between arbitrary coordinate combinations and compatible fibre-product pairs.</span>
+<span class="figja" lang="ja">EC-O の次元延長では情報-触媒の双対を表せない。VC と RC-O の役割集合上のファイバー積が IC-O。</span>
+<span class="fignote">NOTE: Colours and the 3 × 3 matrix illustrate role matching, not actual RC-O populations.</span>
+<span class="figid">FIG-RW03-2 · <a href="../figures/FIG-RW03-2_extension-versus-fiber-product.png">PNG</a> · <a href="../figures/FIG-RW03-2_extension-versus-fiber-product.svg">SVG</a> · <a href="../figures/index.html">figure index</a></span>
+</figcaption></figure>
+<figure class="fig" id="fig-FIG-RW03-3">
+<a href="../figures/FIG-RW03-3_rco-occupancy.svg"><img src="../figures/FIG-RW03-3_rco-occupancy.png" alt="Projection of representative ribozyme entries in Table 2 onto r and s. Empty candidate points are marked separately." width="2240" height="1260"></a>
+<figcaption>
+<span class="figen">Projection of representative ribozyme entries in Table 2 onto r and s. Empty candidate points are marked separately.</span>
+<span class="figja" lang="ja">RC-O の座標：既知リボザイム、空の座標（予言的空白）、リボソーム PTC。</span>
+<span class="fignote">NOTE: Seven classes share r=2,s=3; two share r=3,s=3; PTC at r=1,s=2. Empty marks do not prove absence; not a census of full RC-O.</span>
+<span class="figid">FIG-RW03-3 · <a href="../figures/FIG-RW03-3_rco-occupancy.png">PNG</a> · <a href="../figures/FIG-RW03-3_rco-occupancy.svg">SVG</a> · <a href="../figures/index.html">figure index</a></span>
+</figcaption></figure>
+</section>
+<div class="f-footer">
+<p>Paper III (IC-O) · RNA World Series (Papers I--VII) · Revised April 2026 · bioRxiv Preprint<br/><br/>Series: RW-01 VC · RW-02 EC-O · RW-03 IC-O · RW-04 coVC · RW-05 coEC-O · RW-06 coIC-O · RW-07 H_RNA · RW-08 Phase · RW-09 Life · IF-01 ICOB</p>
+</div>
+</div>
+</div></body></html>

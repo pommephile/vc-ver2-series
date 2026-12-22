@@ -1,0 +1,2 @@
+JA: 仮説 VC-1：VC_abstract は skew-primitive 余元で、VC_circ / VC_lin の共通祖先。
+EN: Common-ancestor hypothesis of S-VC and assigned algebraic types.

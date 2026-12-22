@@ -1,0 +1,3 @@
+JA: H_RNA の対蹠写像は進化時間の反転として読める。
+EN: Three proposed assignments for S in Paper VII, visualised as a map toward antecedents.
+NOTE: Arrows follow S from descendant toward proposed antecedent, not inverse chemical reactions.

@@ -1,0 +1,111 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2240" height="1260" viewBox="0 0 2240 1260">
+<rect x="0" y="0" width="2240" height="1260" rx="0" fill="#FFFFFF" stroke="none" stroke-width="2"/>
+<text x="80" y="88.68" fill="#172A30" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="52" font-weight="700" text-anchor="start">MC: mechanistic coalgebra</text>
+<text x="82" y="140.2" fill="#51656A" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="30" font-weight="400" text-anchor="start">A mechanism is an ordered sequence of elementary steps; the coproduct separates that sequence into an ordered prefix and suffix.</text>
+<line x1="82" y1="166" x2="2158" y2="166" stroke="#9CAEB1" stroke-width="2" stroke-linecap="round"/>
+<text x="90" y="248.56" fill="#006B65" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="34" font-weight="700" text-anchor="start">Complete mechanism</text>
+<rect x="648" y="285" width="265" height="164" rx="12" fill="#EAF5F3" stroke="#078F84" stroke-width="2"/>
+<line x1="745.366" y1="347.0" x2="778.0" y2="321.359" stroke="#172A30" stroke-width="4" stroke-linecap="round"/>
+<line x1="778.0" y1="321.359" x2="810.634" y2="347.0" stroke="#172A30" stroke-width="4" stroke-linecap="round"/>
+<line x1="810.634" y1="347.0" x2="778.0" y2="372.641" stroke="#172A30" stroke-width="4" stroke-linecap="round"/>
+<line x1="778.0" y1="372.641" x2="745.366" y2="347.0" stroke="#172A30" stroke-width="4" stroke-linecap="round"/>
+<circle cx="745.366" cy="347.0" r="8.19" fill="#078F84" stroke="#172A30" stroke-width="2"/>
+<circle cx="778.0" cy="321.359" r="8.19" fill="#FFFFFF" stroke="#172A30" stroke-width="2"/>
+<circle cx="810.634" cy="347.0" r="8.19" fill="#078F84" stroke="#172A30" stroke-width="2"/>
+<circle cx="778.0" cy="372.641" r="8.19" fill="#FFFFFF" stroke="#172A30" stroke-width="2"/>
+<text x="780" y="426.68" fill="#172A30" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="27" font-weight="700" text-anchor="middle">step 1</text>
+<rect x="983" y="285" width="265" height="164" rx="12" fill="#EAF5F3" stroke="#078F84" stroke-width="2"/>
+<line x1="1075.704" y1="347.0" x2="1101.345" y2="327.4196" stroke="#172A30" stroke-width="4" stroke-linecap="round"/>
+<line x1="1101.345" y1="327.4196" x2="1129.317" y2="355.3916" stroke="#172A30" stroke-width="4" stroke-linecap="round"/>
+<line x1="1129.317" y1="355.3916" x2="1154.958" y2="335.345" stroke="#172A30" stroke-width="4" stroke-linecap="round"/>
+<circle cx="1075.704" cy="347.0" r="8.19" fill="#078F84" stroke="#172A30" stroke-width="2"/>
+<circle cx="1101.345" cy="327.4196" r="8.19" fill="#FFFFFF" stroke="#172A30" stroke-width="2"/>
+<circle cx="1129.317" cy="355.3916" r="8.19" fill="#078F84" stroke="#172A30" stroke-width="2"/>
+<circle cx="1154.958" cy="335.345" r="8.19" fill="#FFFFFF" stroke="#172A30" stroke-width="2"/>
+<text x="1115" y="426.68" fill="#172A30" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="27" font-weight="700" text-anchor="middle">step 2</text>
+<line x1="918" y1="367" x2="973" y2="367" stroke="#006B65" stroke-width="4" stroke-linecap="round"/>
+<polygon points="973,367 957.0,359.32 957.0,374.68" fill="#006B65"/>
+<rect x="1318" y="285" width="265" height="164" rx="12" fill="#EAF5F3" stroke="#078F84" stroke-width="2"/>
+<line x1="1420.028" y1="327.4196" x2="1473.641" y2="327.4196" stroke="#172A30" stroke-width="4" stroke-linecap="round"/>
+<line x1="1473.641" y1="327.4196" x2="1473.641" y2="366.5804" stroke="#172A30" stroke-width="4" stroke-linecap="round"/>
+<line x1="1473.641" y1="366.5804" x2="1420.028" y2="366.5804" stroke="#172A30" stroke-width="4" stroke-linecap="round"/>
+<line x1="1420.028" y1="366.5804" x2="1420.028" y2="327.4196" stroke="#172A30" stroke-width="4" stroke-linecap="round"/>
+<circle cx="1420.028" cy="327.4196" r="8.19" fill="#078F84" stroke="#172A30" stroke-width="2"/>
+<circle cx="1473.641" cy="327.4196" r="8.19" fill="#FFFFFF" stroke="#172A30" stroke-width="2"/>
+<circle cx="1473.641" cy="366.5804" r="8.19" fill="#078F84" stroke="#172A30" stroke-width="2"/>
+<circle cx="1420.028" cy="366.5804" r="8.19" fill="#FFFFFF" stroke="#172A30" stroke-width="2"/>
+<text x="1450" y="426.68" fill="#172A30" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="27" font-weight="700" text-anchor="middle">step 3</text>
+<line x1="1253" y1="367" x2="1308" y2="367" stroke="#006B65" stroke-width="4" stroke-linecap="round"/>
+<polygon points="1308,367 1292.0,359.32 1292.0,374.68" fill="#006B65"/>
+<line x1="1120" y1="475" x2="1120" y2="565" stroke="#006B65" stroke-width="4" stroke-linecap="round"/>
+<polygon points="1120,565 1127.68,549.0 1112.32,549.0" fill="#006B65"/>
+<text x="90" y="618.56" fill="#006B65" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="34" font-weight="700" text-anchor="start">Ordered decomposition</text>
+<rect x="680" y="655" width="265" height="164" rx="12" fill="#EAF5F3" stroke="#078F84" stroke-width="2"/>
+<line x1="777.366" y1="717.0" x2="810.0" y2="691.359" stroke="#172A30" stroke-width="4" stroke-linecap="round"/>
+<line x1="810.0" y1="691.359" x2="842.634" y2="717.0" stroke="#172A30" stroke-width="4" stroke-linecap="round"/>
+<line x1="842.634" y1="717.0" x2="810.0" y2="742.641" stroke="#172A30" stroke-width="4" stroke-linecap="round"/>
+<line x1="810.0" y1="742.641" x2="777.366" y2="717.0" stroke="#172A30" stroke-width="4" stroke-linecap="round"/>
+<circle cx="777.366" cy="717.0" r="8.19" fill="#078F84" stroke="#172A30" stroke-width="2"/>
+<circle cx="810.0" cy="691.359" r="8.19" fill="#FFFFFF" stroke="#172A30" stroke-width="2"/>
+<circle cx="842.634" cy="717.0" r="8.19" fill="#078F84" stroke="#172A30" stroke-width="2"/>
+<circle cx="810.0" cy="742.641" r="8.19" fill="#FFFFFF" stroke="#172A30" stroke-width="2"/>
+<text x="812" y="796.68" fill="#172A30" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="27" font-weight="700" text-anchor="middle">step 1</text>
+<rect x="1080" y="655" width="265" height="164" rx="12" fill="#EAF5F3" stroke="#078F84" stroke-width="2"/>
+<line x1="1172.704" y1="717.0" x2="1198.345" y2="697.4196" stroke="#172A30" stroke-width="4" stroke-linecap="round"/>
+<line x1="1198.345" y1="697.4196" x2="1226.317" y2="725.3916" stroke="#172A30" stroke-width="4" stroke-linecap="round"/>
+<line x1="1226.317" y1="725.3916" x2="1251.958" y2="705.345" stroke="#172A30" stroke-width="4" stroke-linecap="round"/>
+<circle cx="1172.704" cy="717.0" r="8.19" fill="#078F84" stroke="#172A30" stroke-width="2"/>
+<circle cx="1198.345" cy="697.4196" r="8.19" fill="#FFFFFF" stroke="#172A30" stroke-width="2"/>
+<circle cx="1226.317" cy="725.3916" r="8.19" fill="#078F84" stroke="#172A30" stroke-width="2"/>
+<circle cx="1251.958" cy="705.345" r="8.19" fill="#FFFFFF" stroke="#172A30" stroke-width="2"/>
+<text x="1212" y="796.68" fill="#172A30" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="27" font-weight="700" text-anchor="middle">step 2</text>
+<line x1="1015" y1="652" x2="1015" y2="830" stroke="#E07028" stroke-width="5" stroke-linecap="round"/>
+<rect x="1415" y="655" width="265" height="164" rx="12" fill="#EAF5F3" stroke="#078F84" stroke-width="2"/>
+<line x1="1517.028" y1="697.4196" x2="1570.641" y2="697.4196" stroke="#172A30" stroke-width="4" stroke-linecap="round"/>
+<line x1="1570.641" y1="697.4196" x2="1570.641" y2="736.5804" stroke="#172A30" stroke-width="4" stroke-linecap="round"/>
+<line x1="1570.641" y1="736.5804" x2="1517.028" y2="736.5804" stroke="#172A30" stroke-width="4" stroke-linecap="round"/>
+<line x1="1517.028" y1="736.5804" x2="1517.028" y2="697.4196" stroke="#172A30" stroke-width="4" stroke-linecap="round"/>
+<circle cx="1517.028" cy="697.4196" r="8.19" fill="#078F84" stroke="#172A30" stroke-width="2"/>
+<circle cx="1570.641" cy="697.4196" r="8.19" fill="#FFFFFF" stroke="#172A30" stroke-width="2"/>
+<circle cx="1570.641" cy="736.5804" r="8.19" fill="#078F84" stroke="#172A30" stroke-width="2"/>
+<circle cx="1517.028" cy="736.5804" r="8.19" fill="#FFFFFF" stroke="#172A30" stroke-width="2"/>
+<text x="1547" y="796.68" fill="#172A30" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="27" font-weight="700" text-anchor="middle">step 3</text>
+<line x1="1350" y1="737" x2="1405" y2="737" stroke="#006B65" stroke-width="4" stroke-linecap="round"/>
+<polygon points="1405,737 1389.0,729.32 1389.0,744.68" fill="#006B65"/>
+<text x="540" y="744.2" fill="#E07028" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="30" font-weight="700" text-anchor="middle">cut 1</text>
+<rect x="680" y="880" width="265" height="164" rx="12" fill="#EAF5F3" stroke="#078F84" stroke-width="2"/>
+<line x1="777.366" y1="942.0" x2="810.0" y2="916.359" stroke="#172A30" stroke-width="4" stroke-linecap="round"/>
+<line x1="810.0" y1="916.359" x2="842.634" y2="942.0" stroke="#172A30" stroke-width="4" stroke-linecap="round"/>
+<line x1="842.634" y1="942.0" x2="810.0" y2="967.641" stroke="#172A30" stroke-width="4" stroke-linecap="round"/>
+<line x1="810.0" y1="967.641" x2="777.366" y2="942.0" stroke="#172A30" stroke-width="4" stroke-linecap="round"/>
+<circle cx="777.366" cy="942.0" r="8.19" fill="#078F84" stroke="#172A30" stroke-width="2"/>
+<circle cx="810.0" cy="916.359" r="8.19" fill="#FFFFFF" stroke="#172A30" stroke-width="2"/>
+<circle cx="842.634" cy="942.0" r="8.19" fill="#078F84" stroke="#172A30" stroke-width="2"/>
+<circle cx="810.0" cy="967.641" r="8.19" fill="#FFFFFF" stroke="#172A30" stroke-width="2"/>
+<text x="812" y="1021.68" fill="#172A30" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="27" font-weight="700" text-anchor="middle">step 1</text>
+<rect x="1015" y="880" width="265" height="164" rx="12" fill="#EAF5F3" stroke="#078F84" stroke-width="2"/>
+<line x1="1107.704" y1="942.0" x2="1133.345" y2="922.4196" stroke="#172A30" stroke-width="4" stroke-linecap="round"/>
+<line x1="1133.345" y1="922.4196" x2="1161.317" y2="950.3916" stroke="#172A30" stroke-width="4" stroke-linecap="round"/>
+<line x1="1161.317" y1="950.3916" x2="1186.958" y2="930.345" stroke="#172A30" stroke-width="4" stroke-linecap="round"/>
+<circle cx="1107.704" cy="942.0" r="8.19" fill="#078F84" stroke="#172A30" stroke-width="2"/>
+<circle cx="1133.345" cy="922.4196" r="8.19" fill="#FFFFFF" stroke="#172A30" stroke-width="2"/>
+<circle cx="1161.317" cy="950.3916" r="8.19" fill="#078F84" stroke="#172A30" stroke-width="2"/>
+<circle cx="1186.958" cy="930.345" r="8.19" fill="#FFFFFF" stroke="#172A30" stroke-width="2"/>
+<text x="1147" y="1021.68" fill="#172A30" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="27" font-weight="700" text-anchor="middle">step 2</text>
+<line x1="950" y1="962" x2="1005" y2="962" stroke="#006B65" stroke-width="4" stroke-linecap="round"/>
+<polygon points="1005,962 989.0,954.32 989.0,969.68" fill="#006B65"/>
+<rect x="1415" y="880" width="265" height="164" rx="12" fill="#EAF5F3" stroke="#078F84" stroke-width="2"/>
+<line x1="1517.028" y1="922.4196" x2="1570.641" y2="922.4196" stroke="#172A30" stroke-width="4" stroke-linecap="round"/>
+<line x1="1570.641" y1="922.4196" x2="1570.641" y2="961.5804" stroke="#172A30" stroke-width="4" stroke-linecap="round"/>
+<line x1="1570.641" y1="961.5804" x2="1517.028" y2="961.5804" stroke="#172A30" stroke-width="4" stroke-linecap="round"/>
+<line x1="1517.028" y1="961.5804" x2="1517.028" y2="922.4196" stroke="#172A30" stroke-width="4" stroke-linecap="round"/>
+<circle cx="1517.028" cy="922.4196" r="8.19" fill="#078F84" stroke="#172A30" stroke-width="2"/>
+<circle cx="1570.641" cy="922.4196" r="8.19" fill="#FFFFFF" stroke="#172A30" stroke-width="2"/>
+<circle cx="1570.641" cy="961.5804" r="8.19" fill="#078F84" stroke="#172A30" stroke-width="2"/>
+<circle cx="1517.028" cy="961.5804" r="8.19" fill="#FFFFFF" stroke="#172A30" stroke-width="2"/>
+<text x="1547" y="1021.68" fill="#172A30" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="27" font-weight="700" text-anchor="middle">step 3</text>
+<line x1="1350" y1="877" x2="1350" y2="1055" stroke="#E07028" stroke-width="5" stroke-linecap="round"/>
+<text x="540" y="969.2" fill="#E07028" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="30" font-weight="700" text-anchor="middle">cut 2</text>
+<rect x="82" y="1142" width="2076" height="72" rx="12" fill="#EAF5F3" stroke="none" stroke-width="2"/>
+<text x="1120" y="1185.36" fill="#006B65" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="29" font-weight="700" text-anchor="middle">The rule acts on an ordered mechanism, not an unordered collection of reactions.</text>
+</svg>

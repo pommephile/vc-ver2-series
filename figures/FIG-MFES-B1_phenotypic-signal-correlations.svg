@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2240" height="1260" viewBox="0 0 2240 1260">
+<rect x="0" y="0" width="2240" height="1260" rx="0" fill="#FFFFFF" stroke="none" stroke-width="2"/>
+<text x="80" y="88.68" fill="#172A30" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="52" font-weight="700" text-anchor="start">Phenotypic dimensions and their correlations</text>
+<text x="82" y="140.2" fill="#51656A" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="30" font-weight="400" text-anchor="start">Eight trait dimensions in the historical summary: the reported pair correlations do not establish general independence.</text>
+<line x1="82" y1="166" x2="2158" y2="166" stroke="#9CAEB1" stroke-width="2" stroke-linecap="round"/>
+<text x="100" y="248.56" fill="#006B65" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="34" font-weight="700" text-anchor="start">phenotypic dimensions · reported λ</text>
+<text x="103" y="339.36" fill="#006B65" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="29" font-weight="700" text-anchor="start">D2</text>
+<text x="265" y="339.36" fill="#172A30" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="29" font-weight="700" text-anchor="start">Body plan</text>
+<rect x="610" y="315" width="490" height="39" rx="5" fill="#F3F6F6" stroke="#9CAEB1" stroke-width="1"/>
+<rect x="610" y="315" width="303.31" height="39" rx="5" fill="#078F84" stroke="none" stroke-width="2"/>
+<text x="1120" y="337.68" fill="#172A30" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="27" font-weight="700" text-anchor="start">0.619</text>
+<text x="103" y="429.36" fill="#006B65" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="29" font-weight="700" text-anchor="start">D3</text>
+<text x="265" y="429.36" fill="#172A30" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="29" font-weight="700" text-anchor="start">Terrestriality</text>
+<rect x="610" y="405" width="490" height="39" rx="5" fill="#F3F6F6" stroke="#9CAEB1" stroke-width="1"/>
+<rect x="610" y="405" width="243.53" height="39" rx="5" fill="#078F84" stroke="none" stroke-width="2"/>
+<text x="1120" y="427.68" fill="#172A30" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="27" font-weight="700" text-anchor="start">0.497</text>
+<text x="103" y="519.36" fill="#006B65" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="29" font-weight="700" text-anchor="start">D4</text>
+<text x="265" y="519.36" fill="#172A30" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="29" font-weight="700" text-anchor="start">Reproduction</text>
+<rect x="610" y="495" width="490" height="39" rx="5" fill="#F3F6F6" stroke="#9CAEB1" stroke-width="1"/>
+<rect x="610" y="495" width="352.8" height="39" rx="5" fill="#078F84" stroke="none" stroke-width="2"/>
+<text x="1120" y="517.68" fill="#172A30" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="27" font-weight="700" text-anchor="start">0.720</text>
+<text x="103" y="609.36" fill="#006B65" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="29" font-weight="700" text-anchor="start">D5′</text>
+<text x="265" y="609.36" fill="#172A30" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="29" font-weight="700" text-anchor="start">Brain × lifespan</text>
+<rect x="610" y="585" width="490" height="39" rx="5" fill="#F3F6F6" stroke="#9CAEB1" stroke-width="1"/>
+<rect x="610" y="585" width="282.23999999999995" height="39" rx="5" fill="#078F84" stroke="none" stroke-width="2"/>
+<text x="1120" y="607.68" fill="#172A30" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="27" font-weight="700" text-anchor="start">0.576</text>
+<text x="103" y="699.36" fill="#006B65" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="29" font-weight="700" text-anchor="start">D6</text>
+<text x="265" y="699.36" fill="#172A30" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="29" font-weight="700" text-anchor="start">Neural</text>
+<rect x="610" y="675" width="490" height="39" rx="5" fill="#F3F6F6" stroke="#9CAEB1" stroke-width="1"/>
+<rect x="610" y="675" width="370.44" height="39" rx="5" fill="#078F84" stroke="none" stroke-width="2"/>
+<text x="1120" y="697.68" fill="#172A30" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="27" font-weight="700" text-anchor="start">0.756</text>
+<text x="103" y="789.36" fill="#006B65" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="29" font-weight="700" text-anchor="start">D7_NB</text>
+<text x="265" y="789.36" fill="#172A30" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="29" font-weight="700" text-anchor="start">Neural-behavior</text>
+<rect x="610" y="765" width="490" height="39" rx="5" fill="#F3F6F6" stroke="#9CAEB1" stroke-width="1"/>
+<rect x="610" y="765" width="178.85" height="39" rx="5" fill="#078F84" stroke="none" stroke-width="2"/>
+<text x="1120" y="787.68" fill="#172A30" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="27" font-weight="700" text-anchor="start">0.365</text>
+<text x="103" y="879.36" fill="#006B65" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="29" font-weight="700" text-anchor="start">D7_LH</text>
+<text x="265" y="879.36" fill="#172A30" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="29" font-weight="700" text-anchor="start">Life history</text>
+<rect x="610" y="855" width="490" height="39" rx="5" fill="#F3F6F6" stroke="#9CAEB1" stroke-width="1"/>
+<rect x="610" y="855" width="64.19" height="39" rx="5" fill="#078F84" stroke="none" stroke-width="2"/>
+<text x="1120" y="877.68" fill="#172A30" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="27" font-weight="700" text-anchor="start">0.131</text>
+<text x="103" y="969.36" fill="#006B65" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="29" font-weight="700" text-anchor="start">D8</text>
+<text x="265" y="969.36" fill="#172A30" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="29" font-weight="700" text-anchor="start">Social</text>
+<rect x="610" y="945" width="490" height="39" rx="5" fill="#F3F6F6" stroke="#9CAEB1" stroke-width="1"/>
+<rect x="610" y="945" width="317.03000000000003" height="39" rx="5" fill="#078F84" stroke="none" stroke-width="2"/>
+<text x="1120" y="967.68" fill="#172A30" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="27" font-weight="700" text-anchor="start">0.647</text>
+<line x1="1210" y1="205" x2="1210" y2="1100" stroke="#9CAEB1" stroke-width="2" stroke-linecap="round"/>
+<text x="1290" y="248.56" fill="#006B65" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="34" font-weight="700" text-anchor="start">reported trait correlations</text>
+<circle cx="1410" cy="405" r="53" fill="#EAF5F3" stroke="#006B65" stroke-width="3"/>
+<circle cx="2030" cy="405" r="53" fill="#EAF5F3" stroke="#006B65" stroke-width="3"/>
+<line x1="1465" y1="405" x2="1975" y2="405" stroke="#006B65" stroke-width="13" stroke-linecap="round"/>
+<text x="1410" y="501.84" fill="#172A30" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="26" font-weight="700" text-anchor="middle">D6 • Neural</text>
+<text x="2030" y="501.84" fill="#172A30" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="26" font-weight="700" text-anchor="middle">D8 • Social</text>
+<text x="1720" y="373.88" fill="#006B65" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="32" font-weight="700" text-anchor="middle">r = 0.889</text>
+<circle cx="1410" cy="665" r="53" fill="#EAF5F3" stroke="#006B65" stroke-width="3"/>
+<circle cx="2030" cy="665" r="53" fill="#EAF5F3" stroke="#006B65" stroke-width="3"/>
+<line x1="1465" y1="665" x2="1975" y2="665" stroke="#006B65" stroke-width="2" stroke-linecap="round"/>
+<text x="1410" y="761.84" fill="#172A30" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="26" font-weight="700" text-anchor="middle">D7_NB</text>
+<text x="2030" y="761.84" fill="#172A30" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="26" font-weight="700" text-anchor="middle">D7_LH</text>
+<text x="1720" y="633.88" fill="#006B65" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="32" font-weight="700" text-anchor="middle">r = 0.049</text>
+<rect x="1290" y="844" width="820" height="196" rx="13" fill="#EAF5F3" stroke="none" stroke-width="2"/>
+<text x="1700" y="896.88" fill="#172A30" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="32" font-weight="700" text-anchor="middle">Branch 2 · convergence / progenesis</text>
+<text x="1700" y="947.36" fill="#172A30" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="29" font-weight="700" text-anchor="middle">Axolotl · Penguin · Dolphin · Whale</text>
+<text x="1700" y="1002.36" fill="#006B65" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="29" font-weight="700" text-anchor="middle">shared direction: reduced terrestriality</text>
+<rect x="82" y="1142" width="2076" height="72" rx="12" fill="#EAF5F3" stroke="none" stroke-width="2"/>
+<text x="1120" y="1185.36" fill="#006B65" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="29" font-weight="700" text-anchor="middle">Values and Branch 2 membership are printed in the superseded M-FES summary; no independent re-estimation or verification.</text>
+</svg>

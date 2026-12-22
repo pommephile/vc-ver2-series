@@ -1,0 +1,3 @@
+JA: Hammett の σ–ρ 構造は 𝔅_OC の定量チャート。折れはホロノミーに対応する。
+EN: Schematic comparison of one Hammett slope and a mechanism-change break.
+NOTE: No fitted Hammett series, numerical slope or independent holonomy measurement is implied.

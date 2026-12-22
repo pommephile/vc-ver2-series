@@ -1,0 +1,3 @@
+JA: M-FES の幾何：表現型多様体 M、BHV 樹空間 F、Jacobian から来る計量。
+EN: Phenotype manifold, decoder pullback metric and BHV tree-space fibre in M-FES.
+NOTE: The paper's introductory wording varies; §2.2 defines phenotypic M as base and BHV F as fibre.

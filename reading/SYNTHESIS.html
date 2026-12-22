@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>分解の型が、対象を決める。 — Ver2 研究シリーズ 統合総説</title>
+<style>
+:root{color-scheme:light}
+body{margin:0;background:#fff;color:#242424;font-family:"Hiragino Mincho ProN","Yu Mincho","Times New Roman",serif;line-height:2.0;}
+main{max-width:760px;margin:0 auto;padding:56px 24px 96px;}
+h1{font-size:30px;line-height:1.5;margin:0 0 8px;font-weight:700;letter-spacing:.02em;}
+h2{font-size:22px;margin:2.6em 0 .8em;padding-bottom:.25em;border-bottom:1px solid #e8e8e8;font-weight:700;}
+h3{font-size:17px;color:#666;font-weight:500;margin:0 0 4px;line-height:1.7;}
+p{margin:1.1em 0;font-size:16.5px;}
+h1 + h3 + p{color:#666;font-size:14px;}
+hr{border:0;border-top:1px solid #eee;margin:2.2em 0;}
+a{color:#2b6cb0;text-decoration:none;} a:hover{text-decoration:underline;}
+code{font-family:"SF Mono",Menlo,Consolas,monospace;font-size:.86em;background:#f5f5f5;padding:.12em .4em;border-radius:4px;}
+.table-scroll{overflow-x:auto;margin:1.2em 0;}
+table{border-collapse:collapse;width:100%;min-width:650px;font-size:14.5px;line-height:1.7;}
+th,td{border:1px solid #e2e2e2;padding:8px 10px;text-align:left;vertical-align:top;}
+th{background:#fafafa;font-weight:600;}
+td code{overflow-wrap:anywhere;}
+tr:target{background:#eef6ff;}
+blockquote{margin:1.4em 0;padding:.4em 1em;border-left:3px solid #d8d8d8;color:#555;background:#fafafa;}
+ul,ol{padding-left:1.4em;font-size:16.5px;}
+li{margin:.35em 0;}
+.toc{margin:2.2em 0;padding:14px 20px;border:1px solid #eee;border-radius:10px;background:#fcfcfc;}
+.toc-title{font-weight:700;margin-bottom:.2em;font-size:15px;color:#555;}
+.toc ul{margin:0;padding:0;font-size:15px;line-height:1.9;list-style:none;}
+</style>
+<style id="figcss">
+.figures{margin:2.2em 0 2.6em;padding:0}
+.figures h2{font-size:1.25em;margin:0 0 .8em}
+figure.fig{margin:0 0 1.6em;padding:0}
+figure.fig img{display:block;width:100%;height:auto;border:1px solid rgba(0,0,0,.12);background:#fff}
+figure.fig figcaption{margin-top:.55em;font-size:.88em;line-height:1.65}
+.figen{display:block;font-weight:600}
+.figja{display:block;opacity:.8}
+.fignote{display:block;font-size:.88em;opacity:.65;margin-top:.25em}
+.figid{display:block;font-size:.8em;opacity:.55;margin-top:.25em}
+</style>
+</head>
+<body>
+<main>
+<h1>分解の型が、対象を決める。</h1>
+<h3>Ver2 研究シリーズ 統合総説 — 座標から余代数へ、余代数から必然へ</h3>
+<p>魚田 Shin Uota · 2026-12-21 · 読み物（道標）</p>
+<nav class="toc" aria-label="目次"><div class="toc-title">目次</div><ul><li><a href="#sec-1">1. 一つの思想</a></li><li><a href="#sec-2">2. 四つの層</a></li><li><a href="#sec-3">3. 四つの具体例</a></li><li><a href="#sec-4">4. 読者ルート（道標）</a></li><li><a href="#sec-5">5. 論文別道標</a></li><li><a href="#sec-6">6. 撤回されたこと、まだ分からないこと</a></li><li><a href="#sec-7">7. 全体の地図</a></li><li><a href="#sec-8">8. この総説の位置づけ</a></li></ul></nav>
+<p><strong>一行でいうと</strong> — Ver2 研究シリーズは、分子から細胞、生物の形質までをどう記述し、どう分け、その規則から何が言え、どの違いを重く見るかを問う。</p>
+<p>ここでいう「Ver2 研究シリーズ」は、RNA ワールドと有機化学の本体、実証研究、スピンオフ、横断研究、細胞分類の拡張、関連する総説・コラムを含む。核酸を記述する VC（RW-01）は、その中の一つの座標系である。</p>
+<p>英語原稿　<a href="OVERVIEW_HISTORY_EN.html">Ver1 to Ver2</a> ／ <a href="OVERVIEW_BEGINNER_EN.html">Beginner</a> ／ <a href="OVERVIEW_INTERMEDIATE_EN.html">Intermediate</a> ／ <a href="OVERVIEW_ADVANCED_EN.html">Advanced</a></p>
+<p>日本語版　<a href="OVERVIEW_HISTORY_JA.html">Ver1からVer2へ</a> ／ <a href="OVERVIEW_BEGINNER_JA.html">初級</a> ／ <a href="OVERVIEW_INTERMEDIATE_JA.html">中級</a> ／ <a href="OVERVIEW_ADVANCED_JA.html">上級</a></p>
+<p>コラム　<a href="COLUMN_BEGINNER.html">初学者向け</a> ／ <a href="COLUMN_INTERMEDIATE.html">中級者向け</a></p>
+<h2 id="sec-1">1. 一つの思想</h2>
+<p>座標を選ぶと比較の単位が決まる。その座標や対象の集まりに、関係や分解の規則を与えると、分類の先に数学的な問いが生まれる。</p>
+<p>はじまりは座標系だった。核酸の 7 軸（VC、RW-01）、酵素の 7 軸（EC-O、RW-02）、汎用生体触媒の情報-触媒直交座標（IC-O、RW-03）。有機化学では構造（SC、OC-01）とその位相拡張（SC⁺、OC-02）、機能（FC、OC-03）、機構（MC、OC-04）が、同じように組まれる。座標は対象を比較するための台であり、余積などの演算を定義するには、さらに規則が要る。</p>
+<p>次に、<strong>矢印を反転する</strong>。積は二つの入力を一つに合わせる。余積 Δ の矢印は逆向きで、一つの入力を二つの因子の組み合わせとして表す。余代数は余積 Δ と余単位 ε を備える。Hopf 代数では、これに両立する積・単位と対蹠写像 S が加わる。</p>
+<p>そこで、<strong>何が必然か</strong>を問う。VC の 7 軸は 6 軸の組と役割軸に分けて読める（RW-04、§2）。RNA ワールドのモデルでは、RNA を群様元、リボソームを橋渡しの成分として扱う（RW-07、§2–3）。有機側では、構造から機能への写像を束・接続・曲率の言葉で記述する（OC-05、§5–8）。どの結論にも、その規則が適用できる範囲がある。</p>
+<p>そして、その上に<strong>重み</strong>が乗る。Ver2 の節ごとの w-v0 と重み付き L1 距離は、同じ台の上でどの座標差を大きく数えるかを変える。ここで扱う Δ・m・φ や束の定義は、重みを指定する前に与えられている。</p>
+<p>座標、余代数、必然、重みの四つは、研究シリーズの諸論文を行き来するための手掛かりになる。どの問いを中心に据えるかは、扱う対象と論文によって異なる。</p>
+<h2 id="sec-2">2. 四つの層</h2>
+<h3>第 0 層 — 座標（何が存在するか）</h3>
+<p>対象を座標の組で記述する。VC は核酸の 7 軸、EC-O は酵素の 7 軸を使う。IC-O では情報相と触媒相を区別し、役割が一致する組をファイバー積で扱う（RW-03）。座標の積は成分を取り出す手掛かりになる。余代数として扱う段階では、余積に必要な整合条件を別に確かめる。</p>
+<p>入口: RW-01（VC）、RW-02（EC-O）、RW-03（IC-O）、OC-01〜OC-04。</p>
+<h3>第 1 層 — 余代数（どう分解されるか）</h3>
+<p>座標から線形な空間を作り、そこに余積 Δ を与える。coVC（RW-04）、coEC-O（RW-05）、coIC-O（RW-06）、RNA ワールドの Hopf 代数 H_RNA（RW-07）では、分解の規則を手掛かりにモデルを読む。群様元（group-like）・原始元（primitive）などは、Δ で表される数学的な型である。複製などの生物学的解釈には、それぞれの論文で置いた対応を用いる。</p>
+<p>入口: RW-04、RW-05、RW-06、RW-07。</p>
+<h3>第 2 層 — 必然（何が数学的に強制されるか）</h3>
+<p>RW-07 §3 の T1–T3（coradical exclusion）は、モデル内の成分の区分と写像の性質を前提とする。RW-08 では H_RNA の連結性を仮定して Q1 を論じ、Q3b は代謝閉包数 n_mc に条件を置く。Q4 の部分一意性が及ぶのはコドンの家族構造などで、アミノ酸割当には別の根拠が要る。</p>
+<p>「必然」と読める範囲は、仮定と結論を一緒に読むと分かる。たとえば RW-04 §3.2 は DNA-RT と RNA-RT を橋渡しとして記述する。通常の <a href="https://www.sas.rochester.edu/mth/sites/doug-ravenel/otherpapers/Milnor-Moore.pdf">Milnor–Moore の構造定理（定理 5.18・付録）</a> は原始元と包絡代数に関するもので、この二つの橋の存在を導くにはモデル固有の追加の論証が要る。さらに、§3.2 に印字された RNA-RT の余積式は、そのままでは論文自身の余単位律と両立しない。</p>
+<p>入口: RW-08、RW-09、OC-05、OC-06、SP-01、SP-02、XC-01、XC-02。</p>
+<h3>第 3 層 — 重み（見え方）</h3>
+<p>座標分類で使う重み w-v0 と重み付き L1 距離は、与えられた座標や分解の規則の上で、違いの数え方を定める。固定重み (3.0, 2.0, 2.5, 2.0, 1.0, 1.5, 2.5) の最適性（RW-04 Cor. 7.1）は撤回され、旧相関 r=0.83 / r=0.87 は入力消失のため再現できないので根拠に使わない。重みで分類の一致が上がるという一般化も撤回済みである（VER2_JUDGEMENT.md）。M-FES で形質の進化モデルに由来する λ は、w-v0 と別に定義される（XC-02 §Ver2-2）。</p>
+<p>入口: vc-ver2/papers/VER2_JUDGEMENT.md、vc-ver2-xc/LEAN_COVERAGE.md。</p>
+<h2 id="sec-3">3. 四つの具体例</h2>
+<h3>3.1 核酸 — 座標から Hopf 代数へ（RW-01 → RW-04 → RW-07）</h3>
+<p>VC は 7 軸の座標として始まる。coVC の §2 では、対角の規則、座標の成分分け、区間の切り分けをそれぞれ扱う。H_RNA では、RNA の群様性やリボソームの役割をモデル内で記述する。ここを順に読むと、座標での記述、余積の選択、その余積からの帰結が見分けやすくなる。</p>
+<h3>3.2 有機化学 — 構造・位相・機能・機構から束へ（OC-01〜OC-06）</h3>
+<p>有機側は、構造の余代数 SC（OC-01）、その位相拡張 SC⁺（OC-02）、機能の余代数 FC（OC-03）、機構の余代数 MC（OC-04）を並べる。OC-05 はそれらを束として組み合わせ、構造から機能への写像 μ を「有機遺伝暗号」と呼ぶ。存在・一意性の議論を読む際は、§Ver2-2〜3 にある FC の座標の意味・値域の食い違いも参照したい。本編 5 本の先には、情報プリミティブ ι を扱う橋渡しの OC-06 がある。</p>
+<h3>3.3 生命度と相転移（RW-08・RW-09・SP-01・SP-02）</h3>
+<p>RW-07 は、連続的生命度 λ_c を閾値で区切って離散的生命度 λ を与える。λ = 7 は λ_c が未定義の RNA World の特例である。表 4.3 には閾値の式との不一致が残る（§Ver2-2）。RW-08 は相転移問題のうち、Q1 を連結性の下で、Q3b を n_mc = 64 の下で扱う。Q2 は保留、Q3a は経験的問題、Q4 は構造層の部分解である（§Ver2-2）。RW-09 は 2-Leibniz 不変量と生命度の指標を扱う。SP-01 と SP-02 は、モデルを特殊化リボソームや進化史の仮説へ広げる読み口になる。</p>
+<h3>3.4 横断研究と細胞分類（XC-01・XC-02・CL-01・CL-02）</h3>
+<p>BEC（XC-01）は、核酸側の座標を底に置き、候補となる酵素の組と、その組を許す条件を分けて扱う。M-FES（XC-02）は、脊椎動物の形質に系統の履歴がどれほど表れるかを形質ごとに問う。細胞分類の拡張では MC-O／pMC-O（CL-01）と UC-O（CL-02）を扱い、M-FES–UC-O の橋渡しでは、形質の進化モデルと細胞の座標の対応を検討する。</p>
+<h2 id="sec-4">4. 読者ルート（道標）</h2>
+<h3>ルート A — 思想だけ（15 分）</h3>
+<ol><li>この総説の §1〜§2 を読む。</li><li><code>vc-ver2-xc/papers/RNAWorldTrilogy_CoalgebraicCompanion_Complete_Ver2.md</code> の「Three Comultiplications, Three Structures」の節を読む。</li><li>各行き先は下の「論文別道標」から選ぶ。</li></ol>
+<h3>ルート B — 最短の核酸三部作（60 分）</h3>
+<p>RW-01（VC）→ RW-04（coVC）→ RW-07（H_RNA）。座標 → 余代数 → Hopf 代数という、一つの思想の最小の一周である。</p>
+<h3>ルート C — 本体 15 本を順に</h3>
+<p>RW-01 → RW-02 → RW-03 → RW-04 → RW-05 → RW-06 → RW-07 → RW-08 → RW-09 → OC-01 → OC-02 → OC-03 → OC-04 → OC-05 → OC-06。</p>
+<h3>ルート D — 有機化学だけ</h3>
+<p>OC-01 → OC-02 → OC-03 → OC-04 → OC-05 → OC-06。</p>
+<h3>ルート E — 読み物から入る</h3>
+<ol><li><code>vc-ver2-xc/papers/RNAWorldTrilogy_CoalgebraicCompanion_Complete_Ver2.md</code>（現行の代表）</li><li>同 <code>RNAWorldTrilogy_CoalgebraicCompanion_Ver2.md</code>、<code>RNAWorldTrilogy_NewsArticles_Ver2.md</code>、<code>RNAWorld_Framework_Overview_Ver2.md</code>（歴史的付録・概観）</li><li><code>vc-ver2-xc/papers/HANDOFF_RNA_World_Series_Ver2.md</code>、MFES 統合サマリー 2 版</li></ol>
+<h3>ルート F — 横断・スピンオフ・実証</h3>
+<p>XC-01（BEC）→ XC-02（M-FES）→ SP-01 → SP-02 → IF-01（ICOB、実証系として別扱い）。</p>
+<p>細胞分類の拡張は <code>ver2-extension/VER2_INDEX.md</code>（作業環境では <code>~/Downloads/ver2-extension/VER2_INDEX.md</code>）から、CL-01（MC-O／pMC-O）、CL-02（UC-O）、M-FES–UC-O の橋渡しをたどれる。</p>
+<h3>ルート G — 検証を自分で回す</h3>
+<ol><li><code>vc-ver2-xc/LEAN_COVERAGE.md</code> で Lean が何を確認したかを見る。</li><li><code>vc-ver2/papers/VER2_JUDGEMENT.md</code> で撤回と未決を見る。</li><li>対象パッケージの README に従って <code>bash verify.sh</code> を実行し、終了コードと検査対象を確認する。</li></ol>
+<h2 id="sec-5">5. 論文別道標</h2>
+<p>入口のパスは <code>~/papers/</code> からの相対表記（配布アーカイブでは同じ階層の相対表記）。HTML 版では「次に読む」から該当する行に移動できる。</p>
+<div class="table-scroll" role="region" aria-label="論文別道標" tabindex="0"><table><thead><tr><th scope="col">ID</th><th scope="col">問い</th><th scope="col">思想の中での役割</th><th scope="col">入口</th><th scope="col">次に読む</th></tr></thead><tbody><tr id="rw-01"><th scope="row">RW-01</th><td>核酸は何でできているか</td><td>7 軸座標 VC の台</td><td><code>vc-ver2/papers/Paper_I_VC_Ver2.md</code></td><td><a href="#rw-04">RW-04</a></td></tr><tr id="rw-02"><th scope="row">RW-02</th><td>酵素は何でできているか</td><td>7 軸座標 EC-O</td><td><code>vc-ver2/papers/Paper_II_ECO_Ver2.md</code></td><td><a href="#rw-05">RW-05</a></td></tr><tr id="rw-03"><th scope="row">RW-03</th><td>触媒を情報と触媒に分ける</td><td>直交座標 IC-O</td><td><code>vc-ver2/papers/Paper_III_ICO_Ver2.md</code></td><td><a href="#rw-06">RW-06</a></td></tr><tr id="rw-04"><th scope="row">RW-04</th><td>VC はどう分解されるか</td><td>coVC 余代数・双対ペアリング</td><td><code>vc-ver2/papers/Paper_IV_coVC_Ver2.md</code></td><td><a href="#rw-07">RW-07</a></td></tr><tr id="rw-05"><th scope="row">RW-05</th><td>EC-O はどう分解されるか</td><td>coEC-O 余代数</td><td><code>vc-ver2/papers/Paper_V_coECO_Ver2.md</code></td><td><a href="#rw-06">RW-06</a></td></tr><tr id="rw-06"><th scope="row">RW-06</th><td>IC-O はどう分解されるか</td><td>coIC-O 余代数</td><td><code>vc-ver2/papers/Paper_VI_coICO_Ver2.md</code></td><td><a href="#rw-07">RW-07</a></td></tr><tr id="rw-07"><th scope="row">RW-07</th><td>RNA ワールドとは何か</td><td>H_RNA Hopf 代数</td><td><code>vc-ver2-rw07/papers/Paper_VII_HRNA_Ver2.md</code></td><td><a href="#rw-08">RW-08</a></td></tr><tr id="rw-08"><th scope="row">RW-08</th><td>相転移問題は解けるか</td><td>Q1 の連結性仮定・Q3b の条件付き結論・Q4 の部分一意性</td><td><code>vc-ver2-rw08/papers/Paper_VIII_PhaseTransition_Ver2.md</code></td><td><a href="#rw-09">RW-09</a></td></tr><tr id="rw-09"><th scope="row">RW-09</th><td>生命度 λ とは何か</td><td>2-Leibniz 不変量と life indicator</td><td><code>vc-ver2-rw09/papers/PaperIX_Leibniz_LifeIndicator_Ver2.md</code></td><td><a href="#oc-01">OC-01</a></td></tr><tr id="oc-01"><th scope="row">OC-01</th><td>有機分子の構造を分解する</td><td>構造余代数 SC</td><td><code>vc-ver2-oc01/papers/SC_OrganicCoalgebra_Paper1_Ver2.md</code></td><td><a href="#oc-02">OC-02</a></td></tr><tr id="oc-02"><th scope="row">OC-02</th><td>その位相拡張</td><td>SC⁺</td><td><code>vc-ver2-oc02/papers/SCplus_TopologicalExtension_Paper2_Ver2.md</code></td><td><a href="#oc-03">OC-03</a></td></tr><tr id="oc-03"><th scope="row">OC-03</th><td>有機分子の機能を分解する</td><td>機能余代数 FC</td><td><code>vc-ver2-oc03/papers/FC_FunctionalCoalgebra_Paper3_Ver2.md</code></td><td><a href="#oc-04">OC-04</a></td></tr><tr id="oc-04"><th scope="row">OC-04</th><td>機構を分解する</td><td>機構余代数 MC</td><td><code>vc-ver2-oc04/papers/MC_MechanisticCoalgebra_Paper4_Ver2.md</code></td><td><a href="#oc-05">OC-05</a></td></tr><tr id="oc-05"><th scope="row">OC-05</th><td>有機化学の束</td><td>𝔅~OC~ の束・接続・曲率</td><td><code>vc-ver2-oc05/papers/BOC_OrganicFiberBundle_Paper5_Ver2.md</code></td><td><a href="#oc-06">OC-06</a></td></tr><tr id="oc-06"><th scope="row">OC-06</th><td>情報のプリミティブ</td><td>ι（橋渡し）</td><td><code>vc-ver2-oc06/papers/Iota_InformationPrimitive_Paper5_Ver2.md</code></td><td><a href="#sp-01">SP-01</a></td></tr><tr id="sp-01"><th scope="row">SP-01</th><td>真核生物の起源と特殊化リボソーム</td><td>S-EU スピンオフ</td><td><code>vc-ver2-sp01/papers/SpinoffSEU_v2_2_Ver2.md</code></td><td><a href="#sp-02">SP-02</a></td></tr><tr id="sp-02"><th scope="row">SP-02</th><td>生存のパラドックスと脱出経路</td><td>S-VC スピンオフ</td><td><code>vc-ver2-sp02/papers/SpinoffSVC_v1_Ver2.md</code></td><td><a href="#xc-01">XC-01</a></td></tr><tr id="xc-01"><th scope="row">XC-01</th><td>BEC のファイバー束</td><td>横断（束）</td><td><code>vc-ver2-xc01/papers/BEC_FiberBundle_Paper_Ver2.md</code></td><td><a href="#xc-02">XC-02</a></td></tr><tr id="xc-02"><th scope="row">XC-02</th><td>M-FES</td><td>横断（多階層・族）</td><td><code>vc-ver2-xc02/papers/MFES_paper_draft_Ver2.md</code></td><td><a href="#if-01">IF-01</a></td></tr><tr id="if-01"><th scope="row">IF-01</th><td>IC-O Bound の報告と検証範囲</td><td>実証系（ICOB、別扱い）</td><td><code>vc-ver2-if01/papers/IC_O_Bound_paper_v2_Ver2.md</code></td><td><a href="#xc-03-a">XC-03-A</a></td></tr><tr id="xc-03-a"><th scope="row">XC-03-A</th><td>三つの comultiplication の読み物</td><td>現行の代表総説</td><td><code>vc-ver2-xc/papers/RNAWorldTrilogy_CoalgebraicCompanion_Complete_Ver2.md</code></td><td><a href="#xc-03-b">XC-03-B</a></td></tr><tr id="xc-03-b"><th scope="row">XC-03-B</th><td>旧版の comultiplication ノート</td><td>歴史的付録</td><td><code>vc-ver2-xc/papers/RNAWorldTrilogy_CoalgebraicCompanion_Ver2.md</code></td><td><a href="#xc-03-c">XC-03-C</a></td></tr><tr id="xc-03-c"><th scope="row">XC-03-C</th><td>ニュース・コラム</td><td>読み物</td><td><code>vc-ver2-xc/papers/RNAWorldTrilogy_NewsArticles_Ver2.md</code></td><td><a href="#xc-03-d">XC-03-D</a></td></tr><tr id="xc-03-d"><th scope="row">XC-03-D</th><td>RNA ワールド系列の旧概観</td><td>読み物</td><td><code>vc-ver2-xc/papers/RNAWorld_Framework_Overview_Ver2.md</code></td><td><a href="#extra-handoff">EXTRA-HANDOFF</a></td></tr><tr id="extra-handoff"><th scope="row">EXTRA-HANDOFF</th><td>2026-04-14 の引き継ぎ</td><td>読み物</td><td><code>vc-ver2-xc/papers/HANDOFF_RNA_World_Series_Ver2.md</code></td><td><a href="#extra-mfes">EXTRA-MFES</a></td></tr><tr id="extra-mfes"><th scope="row">EXTRA-MFES</th><td>M-FES 統合サマリー 2 版</td><td>読み物</td><td><code>vc-ver2-xc/papers/MFES_統合理論サマリー_v8完結_Ver2.md</code></td><td><a href="#extra-mfes-b">EXTRA-MFES-B</a></td></tr><tr id="extra-mfes-b"><th scope="row">EXTRA-MFES-B</th><td>M-FES 統合サマリーの別版</td><td>読み物（同一グループ内の別版）</td><td><code>vc-ver2-xc/papers/MFES_统合理論サマリー_Ver2.md</code></td><td>—</td></tr></tbody></table></div>
+<h2 id="sec-6">6. 撤回されたこと、まだ分からないこと</h2>
+<ul><li>撤回: 固定重みの最適性（RW-04 Cor. 7.1）、旧相関 r=0.83（RW-01・RW-04・各総説）と r=0.87（RW-02）、「重みで分類の一致が上がる」の一般化。</li><li>Lean が確認した範囲は、印字された算術・表・有限計算・抽象化した論理核。RW-08 なら Q1 の抽象的一意性、Q3b の順序計算、Q4 の有限な家族構造が該当する。経験的入力と論文全体の議論については、<code>vc-ver2-xc/LEAN_COVERAGE.md</code> の「Lean 化していないもの」を参照。</li><li>未計算・未検証: RW-08 の n~mc~、OC-03 の FC 母集団重み、XC-02 の新規 OU 推定、IF-01 の元データと統計手続き。空の RC-O 座標は禁止ではなく空白（未観測の候補）で、消失リボザイム予言は検証待ちの仮説である。</li><li>異版 41 本は <code>vc-ver2-archive/</code> にアーカイブ済み。原本コーパス（64 件）は変更していない。</li></ul>
+<h2 id="sec-7">7. 全体の地図</h2>
+<ul><li>原本 64 件から整理した正規 23 グループ。本体 15（RW-01〜09、OC-01〜06）、実証 1（IF-01）、スピンオフ 2（SP-01・02）、横断 2（XC-01・02）、読み物 3（XC-03・EXTRA-HANDOFF・EXTRA-MFES）。</li><li>細胞分類の拡張。CL-01（MC-O／pMC-O）、CL-02（UC-O）、M-FES–UC-O の橋渡しは、上の 23 グループとは別に拡張の統合索引から案内する。</li><li>正本: 論文と Lean は各パッケージ、台帳は <code>vc-ver2-xc/COVERAGE_64.md</code>・<code>LEAN_COVERAGE.md</code>、索引は <code>vc-ver2/papers/VER2_INDEX.md</code> と <code>vc-ver2-xc/VER2_XC_INDEX.md</code>。</li><li>検証: この総説の <code>bash verify.sh</code> は配布ファイルの SHA、HTML の再生成、道標の入口などを確認する。共通パッケージの <code>vc-ver2/verify.sh</code> は作業コピーで実行し、既定では作業コピーとログを削除する。<code>KEEP_WORK=1</code> を指定すると残る。</li></ul>
+<h2 id="sec-8">8. この総説の位置づけ</h2>
+<p>この総説は道標である。定理の証明・数値・仮定の正本は各 Ver2 論文と Lean にあり、この文章はそれらを置き換えない。道標の機械可読な正本は <code>SIGNPOSTS.tsv</code> にある。総説を書き直す・増やすときは <code>GUIDELINES.md</code> に従い、<code>bash verify.sh</code> で道標のパスと禁止語を機械検査する。</p>
+<section class="figures" id="figures">
+<h2>図</h2>
+<figure class="fig" id="fig-FIG-SYN-1">
+<a href="../figures/FIG-SYN-1_four-layers_visual-v6-self-explaining.svg"><img src="../figures/FIG-SYN-1_four-layers_visual-v6-self-explaining.png" alt="Four questions about the same carriage sequences. Record the color of the first car and the number of cars as comparison coordinates; separately define the coproduct as all order-preserving single cuts. The pictured two routes to the same ordered triple illustrate one case of coassociativity, not a proof of all its terms. Weights affect the categorical coordinate distance without changing the sequences, the cut rule, or its consequence. The weights 3 and 1 are illustrative choices." width="2240" height="1260"></a>
+<figcaption>
+<span class="figen" lang="ja">同じ車両列に対する四つの問い。比較のために先頭車両の色と車両数を座標として記録する。余代数では、順序を保つ一回の切断の全てを余積として別途定める。二つの同じ切断位置を異なる順序で切ると同じ順序付き三つ組になることは余結合律の代表例であり、図はその全ての項の証明ではない。重みは座標差の評価を変えるだけで、車両列、余積規則、余結合律を変更しない。重み3と1は説明用の選択である。</span>
+<span class="figid">FIG-SYN-1 · <a href="../figures/FIG-SYN-1_four-layers_visual-v6-self-explaining.png">PNG</a> · <a href="../figures/FIG-SYN-1_four-layers_visual-v6-self-explaining.svg">SVG</a> · <a href="../figures/index.html">figure index</a></span>
+</figcaption></figure>
+<figure class="fig" id="fig-FIG-SYN-2">
+<a href="../figures/FIG-SYN-2_research-series-map.svg"><img src="../figures/FIG-SYN-2_research-series-map.png" alt="Signpost map of the 23 groups in the supplied figure brief." width="2240" height="1260"></a>
+<figcaption>
+<span class="figen" lang="ja">道標の地図：本体15本、実証・スピンオフ・横断、読み物の配置。</span>
+<span class="figid">FIG-SYN-2 · <a href="../figures/FIG-SYN-2_research-series-map.png">PNG</a> · <a href="../figures/FIG-SYN-2_research-series-map.svg">SVG</a> · <a href="../figures/index.html">figure index</a></span>
+</figcaption></figure>
+</section>
+</main>
+</body>
+</html>

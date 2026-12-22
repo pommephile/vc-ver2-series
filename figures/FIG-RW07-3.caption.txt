@@ -1,0 +1,3 @@
+JA: VC の位相：VC_circ/VC_lin の分解と単一の相転移。
+EN: The same genetic-code abstraction with two physical implementations in H_topology.
+NOTE: Avoid implying that circular genomes disappeared after t*; both branches are retained.

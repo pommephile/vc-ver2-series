@@ -1,0 +1,3 @@
+JA: VC の7軸。Digits 1–6 が閉じた座標、Digit 7（k_role）が役割を記す開いた軸。
+EN: Seven VC coordinates, with six structural axes and an open structural-role axis.
+NOTE: Icons are schematic examples, not a catalogue of all coordinate values.

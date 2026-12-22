@@ -1,0 +1,3 @@
+JA: VC・IC-O・EC-O を1つの Hopf 代数として統合。対蹠写像は進化時間の反転。空の RC-O 座標は予言的空白。
+EN: The proposed integrated framework and opposite arrows for the evolutionary interpretation and antipode.
+NOTE: IC-O is not itself a time series. The antipode interpretation is the paper's model, not physical time reversal.

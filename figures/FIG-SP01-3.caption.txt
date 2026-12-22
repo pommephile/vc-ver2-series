@@ -1,0 +1,3 @@
+JA: 拡張セグメント ES は R_lin のフィルター座席として翻訳制御を担う。
+EN: A ribosomal expansion segment is depicted as an interaction site mediating a proposed cell-type-specific filter.
+NOTE: The biological example motivating the paper includes ES9S/5′ UTR interaction; no specific binding selectivity or percentages are invented.

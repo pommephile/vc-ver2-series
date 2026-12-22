@@ -1,0 +1,3 @@
+JA: FC の7座標 (r, e, s, c, k, λ, σ) は P(FC) の双対基底。
+EN: Kronecker pairing of the primitive basis and its dual, followed by the paper’s seven functional descriptors.
+NOTE: Ver2 flags conflicts among FC electronic-character formulas and printed tables. No disputed numerical formula is imposed here.

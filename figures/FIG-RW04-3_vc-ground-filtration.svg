@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2240" height="1260" viewBox="0 0 2240 1260">
+<rect x="0" y="0" width="2240" height="1260" rx="0" fill="#FFFFFF" stroke="none" stroke-width="2"/>
+<text x="80" y="88.68" fill="#172A30" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="52" font-weight="700" text-anchor="start">VC filtration: the RNA World as a ground layer</text>
+<text x="82" y="140.2" fill="#51656A" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="30" font-weight="400" text-anchor="start">The structural filtration starts with naked, non-autonomous entities and adds increasing organisational complexity.</text>
+<line x1="82" y1="166" x2="2158" y2="166" stroke="#9CAEB1" stroke-width="2" stroke-linecap="round"/>
+<rect x="690.0" y="830" width="860" height="175" rx="16" fill="#EAF5F3" stroke="#006B65" stroke-width="3"/>
+<text x="1120" y="975.2" fill="#006B65" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="30" font-weight="700" text-anchor="middle">F₀ · v₄ = v₅ = v₆ = 0</text>
+<polyline points="975.0,922.25 997.0,922.25 1016.25,903.0 1016.25,867.25 1030.0,853.5 1044.3,867.25 1044.3,905.75 1061.35,922.25 1085.0,922.25" fill="none" stroke="#078F84" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+<line x1="1016.25" y1="896.4" x2="1044.3" y2="896.4" stroke="#9CAEB1" stroke-width="3" stroke-linecap="round"/>
+<line x1="1016.25" y1="887.6" x2="1044.3" y2="887.6" stroke="#9CAEB1" stroke-width="3" stroke-linecap="round"/>
+<line x1="1016.25" y1="878.8" x2="1044.3" y2="878.8" stroke="#9CAEB1" stroke-width="3" stroke-linecap="round"/>
+<polyline points="1155.0,922.25 1177.0,922.25 1196.25,903.0 1196.25,867.25 1210.0,853.5 1224.3,867.25 1224.3,905.75 1241.35,922.25 1265.0,922.25" fill="none" stroke="#078F84" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+<line x1="1196.25" y1="896.4" x2="1224.3" y2="896.4" stroke="#9CAEB1" stroke-width="3" stroke-linecap="round"/>
+<line x1="1196.25" y1="887.6" x2="1224.3" y2="887.6" stroke="#9CAEB1" stroke-width="3" stroke-linecap="round"/>
+<line x1="1196.25" y1="878.8" x2="1224.3" y2="878.8" stroke="#9CAEB1" stroke-width="3" stroke-linecap="round"/>
+<rect x="525.0" y="610" width="1190" height="175" rx="16" fill="#F3F6F6" stroke="#9CAEB1" stroke-width="2"/>
+<text x="1120" y="755.2" fill="#51656A" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="30" font-weight="700" text-anchor="middle">higher structural layer</text>
+<circle cx="940.0" cy="678" r="49" fill="#FFFFFF" stroke="#006B65" stroke-width="3"/>
+<polyline points="900.0,699.0 916.0,699.0 930.0,685.0 930.0,659.0 940.0,649.0 950.4,659.0 950.4,687.0 962.8,699.0 980.0,699.0" fill="none" stroke="#078F84" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+<line x1="930.0" y1="680.2" x2="950.4" y2="680.2" stroke="#9CAEB1" stroke-width="3" stroke-linecap="round"/>
+<line x1="930.0" y1="673.8" x2="950.4" y2="673.8" stroke="#9CAEB1" stroke-width="3" stroke-linecap="round"/>
+<line x1="930.0" y1="667.4" x2="950.4" y2="667.4" stroke="#9CAEB1" stroke-width="3" stroke-linecap="round"/>
+<circle cx="1120.0" cy="678" r="49" fill="#FFFFFF" stroke="#006B65" stroke-width="3"/>
+<polyline points="1080.0,699.0 1096.0,699.0 1110.0,685.0 1110.0,659.0 1120.0,649.0 1130.4,659.0 1130.4,687.0 1142.8,699.0 1160.0,699.0" fill="none" stroke="#078F84" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+<line x1="1110.0" y1="680.2" x2="1130.4" y2="680.2" stroke="#9CAEB1" stroke-width="3" stroke-linecap="round"/>
+<line x1="1110.0" y1="673.8" x2="1130.4" y2="673.8" stroke="#9CAEB1" stroke-width="3" stroke-linecap="round"/>
+<line x1="1110.0" y1="667.4" x2="1130.4" y2="667.4" stroke="#9CAEB1" stroke-width="3" stroke-linecap="round"/>
+<circle cx="1300.0" cy="678" r="49" fill="#FFFFFF" stroke="#006B65" stroke-width="3"/>
+<polyline points="1260.0,699.0 1276.0,699.0 1290.0,685.0 1290.0,659.0 1300.0,649.0 1310.4,659.0 1310.4,687.0 1322.8,699.0 1340.0,699.0" fill="none" stroke="#078F84" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+<line x1="1290.0" y1="680.2" x2="1310.4" y2="680.2" stroke="#9CAEB1" stroke-width="3" stroke-linecap="round"/>
+<line x1="1290.0" y1="673.8" x2="1310.4" y2="673.8" stroke="#9CAEB1" stroke-width="3" stroke-linecap="round"/>
+<line x1="1290.0" y1="667.4" x2="1310.4" y2="667.4" stroke="#9CAEB1" stroke-width="3" stroke-linecap="round"/>
+<rect x="365.0" y="390" width="1510" height="175" rx="16" fill="#F3F6F6" stroke="#9CAEB1" stroke-width="2"/>
+<text x="1120" y="535.2" fill="#51656A" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="30" font-weight="700" text-anchor="middle">higher structural layer</text>
+<circle cx="850.0" cy="458" r="52" fill="#FFFFFF" stroke="#326083" stroke-width="5"/>
+<polyline points="810.0,479.0 826.0,479.0 840.0,465.0 840.0,439.0 850.0,429.0 860.4,439.0 860.4,467.0 872.8,479.0 890.0,479.0" fill="none" stroke="#078F84" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+<line x1="840.0" y1="460.2" x2="860.4" y2="460.2" stroke="#9CAEB1" stroke-width="3" stroke-linecap="round"/>
+<line x1="840.0" y1="453.8" x2="860.4" y2="453.8" stroke="#9CAEB1" stroke-width="3" stroke-linecap="round"/>
+<line x1="840.0" y1="447.4" x2="860.4" y2="447.4" stroke="#9CAEB1" stroke-width="3" stroke-linecap="round"/>
+<circle cx="886.0" cy="421" r="11" fill="#E07028" stroke="none" stroke-width="2"/>
+<circle cx="1030.0" cy="458" r="52" fill="#FFFFFF" stroke="#326083" stroke-width="5"/>
+<polyline points="990.0,479.0 1006.0,479.0 1020.0,465.0 1020.0,439.0 1030.0,429.0 1040.4,439.0 1040.4,467.0 1052.8,479.0 1070.0,479.0" fill="none" stroke="#078F84" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+<line x1="1020.0" y1="460.2" x2="1040.4" y2="460.2" stroke="#9CAEB1" stroke-width="3" stroke-linecap="round"/>
+<line x1="1020.0" y1="453.8" x2="1040.4" y2="453.8" stroke="#9CAEB1" stroke-width="3" stroke-linecap="round"/>
+<line x1="1020.0" y1="447.4" x2="1040.4" y2="447.4" stroke="#9CAEB1" stroke-width="3" stroke-linecap="round"/>
+<circle cx="1066.0" cy="421" r="11" fill="#E07028" stroke="none" stroke-width="2"/>
+<circle cx="1210.0" cy="458" r="52" fill="#FFFFFF" stroke="#326083" stroke-width="5"/>
+<polyline points="1170.0,479.0 1186.0,479.0 1200.0,465.0 1200.0,439.0 1210.0,429.0 1220.4,439.0 1220.4,467.0 1232.8,479.0 1250.0,479.0" fill="none" stroke="#078F84" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+<line x1="1200.0" y1="460.2" x2="1220.4" y2="460.2" stroke="#9CAEB1" stroke-width="3" stroke-linecap="round"/>
+<line x1="1200.0" y1="453.8" x2="1220.4" y2="453.8" stroke="#9CAEB1" stroke-width="3" stroke-linecap="round"/>
+<line x1="1200.0" y1="447.4" x2="1220.4" y2="447.4" stroke="#9CAEB1" stroke-width="3" stroke-linecap="round"/>
+<circle cx="1246.0" cy="421" r="11" fill="#E07028" stroke="none" stroke-width="2"/>
+<circle cx="1390.0" cy="458" r="52" fill="#FFFFFF" stroke="#326083" stroke-width="5"/>
+<polyline points="1350.0,479.0 1366.0,479.0 1380.0,465.0 1380.0,439.0 1390.0,429.0 1400.4,439.0 1400.4,467.0 1412.8,479.0 1430.0,479.0" fill="none" stroke="#078F84" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+<line x1="1380.0" y1="460.2" x2="1400.4" y2="460.2" stroke="#9CAEB1" stroke-width="3" stroke-linecap="round"/>
+<line x1="1380.0" y1="453.8" x2="1400.4" y2="453.8" stroke="#9CAEB1" stroke-width="3" stroke-linecap="round"/>
+<line x1="1380.0" y1="447.4" x2="1400.4" y2="447.4" stroke="#9CAEB1" stroke-width="3" stroke-linecap="round"/>
+<circle cx="1426.0" cy="421" r="11" fill="#E07028" stroke="none" stroke-width="2"/>
+<line x1="200" y1="990" x2="200" y2="390" stroke="#006B65" stroke-width="5" stroke-linecap="round"/>
+<polygon points="200,390 190.4,410.0 209.6,410.0" fill="#006B65"/>
+<text x="215" y="370.88" fill="#006B65" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="32" font-weight="700" text-anchor="start">filtration</text>
+<rect x="82" y="1142" width="2076" height="72" rx="12" fill="#EAF5F3" stroke="none" stroke-width="2"/>
+<text x="1120" y="1185.36" fill="#006B65" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="29" font-weight="700" text-anchor="middle">Finding 4 identifies the RNA World ground stratum; the RNA ribozyme subset has additional conditions.</text>
+</svg>

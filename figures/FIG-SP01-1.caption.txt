@@ -1,0 +1,3 @@
+JA: S-EU：細胞型空間の上の特殊化リボソームのファイバー束。
+EN: A specialised ribosome profile is visualised as a section across fibres of possible ribosome variants.
+NOTE: Hypothesis only; example profiles, cell types and counts are symbolic.

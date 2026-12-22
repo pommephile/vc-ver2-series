@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2240" height="1260" viewBox="0 0 2240 1260">
+<rect x="0" y="0" width="2240" height="1260" rx="0" fill="#FFFFFF" stroke="none" stroke-width="2"/>
+<text x="80" y="88.68" fill="#172A30" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="52" font-weight="700" text-anchor="start">Three charts: mechanism explains the structure–function map</text>
+<text x="82" y="140.2" fill="#51656A" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="30" font-weight="400" text-anchor="start">Axiom C_OC compares the route via a mechanism with the direct structure-to-function map.</text>
+<line x1="82" y1="166" x2="2158" y2="166" stroke="#9CAEB1" stroke-width="2" stroke-linecap="round"/>
+<rect x="130" y="543" width="520" height="294" rx="15" fill="#FFFFFF" stroke="#9CAEB1" stroke-width="2"/>
+<text x="390" y="594.4" fill="#006B65" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="35" font-weight="700" text-anchor="middle">SC · structure</text>
+<line x1="317.48" y1="725.0" x2="390.0" y2="668.02" stroke="#172A30" stroke-width="4" stroke-linecap="round"/>
+<line x1="390.0" y1="668.02" x2="462.52" y2="725.0" stroke="#172A30" stroke-width="4" stroke-linecap="round"/>
+<line x1="462.52" y1="725.0" x2="390.0" y2="781.98" stroke="#172A30" stroke-width="4" stroke-linecap="round"/>
+<line x1="390.0" y1="781.98" x2="317.48" y2="725.0" stroke="#172A30" stroke-width="4" stroke-linecap="round"/>
+<circle cx="317.48" cy="725.0" r="18.2" fill="#078F84" stroke="#172A30" stroke-width="2"/>
+<circle cx="390.0" cy="668.02" r="18.2" fill="#FFFFFF" stroke="#172A30" stroke-width="2"/>
+<circle cx="462.52" cy="725.0" r="18.2" fill="#078F84" stroke="#172A30" stroke-width="2"/>
+<circle cx="390.0" cy="781.98" r="18.2" fill="#FFFFFF" stroke="#172A30" stroke-width="2"/>
+<rect x="860" y="218" width="520" height="294" rx="15" fill="#EAF5F3" stroke="#9CAEB1" stroke-width="2"/>
+<text x="1120" y="269.4" fill="#006B65" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="35" font-weight="700" text-anchor="middle">MC · mechanism</text>
+<polyline points="985,450 1044,430 1106,320 1142,310 1200,430 1255,450" fill="none" stroke="#006B65" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="1590" y="543" width="520" height="294" rx="15" fill="#FFFFFF" stroke="#9CAEB1" stroke-width="2"/>
+<text x="1850" y="594.4" fill="#006B65" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="35" font-weight="700" text-anchor="middle">FC · function</text>
+<rect x="1750" y="658" width="200" height="128" rx="13" fill="#EAF5F3" stroke="#9CAEB1" stroke-width="2"/>
+<text x="1850" y="739.32" fill="#078F84" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="48" font-weight="700" text-anchor="middle">••</text>
+<line x1="650" y1="620" x2="860" y2="435" stroke="#006B65" stroke-width="4" stroke-linecap="round"/>
+<polygon points="860,435 843.9851951673771,439.51287338322237 853.5040349875707,450.31804290884753" fill="#006B65"/>
+<line x1="1380" y1="435" x2="1590" y2="620" stroke="#006B65" stroke-width="4" stroke-linecap="round"/>
+<polygon points="1590,620 1583.5040349875705,604.6819570911525 1573.985195167377,615.4871266167777" fill="#006B65"/>
+<text x="735" y="449.88" fill="#006B65" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="32" font-weight="700" text-anchor="middle">φ_SC→MC</text>
+<text x="1505" y="449.88" fill="#006B65" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="32" font-weight="700" text-anchor="middle">φ_MC→FC</text>
+<line x1="660" y1="782" x2="1580" y2="782" stroke="#E07028" stroke-width="4" stroke-linecap="round"/>
+<polygon points="1580,782 1565.0,774.8 1565.0,789.2" fill="#E07028"/>
+<text x="1120" y="837.4" fill="#E07028" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="35" font-weight="700" text-anchor="middle">φ_SC→FC · direct</text>
+<text x="1120" y="1030.24" fill="#172A30" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="36" font-weight="700" text-anchor="middle">two routes agree when the cocycle condition holds</text>
+<rect x="82" y="1142" width="2076" height="72" rx="12" fill="#EAF5F3" stroke="none" stroke-width="2"/>
+<text x="1120" y="1185.36" fill="#006B65" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="29" font-weight="700" text-anchor="middle">The paper&#x27;s SC→MC map can be set-valued; the drawing represents the intended compatibility condition, not its proof.</text>
+</svg>

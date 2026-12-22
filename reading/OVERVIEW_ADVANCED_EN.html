@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The scope of the mathematics — Ver2 Research Series</title>
+<link rel="alternate" hreflang="ja" href="OVERVIEW_ADVANCED_JA.html">
+<style>
+:root { color-scheme: light; --paper:#f9f7f0; --panel:#fffdf9; --ink:#232820; --muted:#4c5249; --rule:#d5d6c9; --accent:#31593f; --wash:#e9eee3; }
+body[data-level="history"] { --paper:#fbf7ef; --panel:#fffdf8; --ink:#29261f; --muted:#565244; --rule:#dcd1ba; --accent:#725121; --wash:#f3ead6; }
+body[data-level="intermediate"] { --paper:#f2f6f8; --panel:#fcfeff; --ink:#1b2930; --muted:#42525a; --rule:#c6d6dd; --accent:#18556b; --wash:#e5eff4; }
+body[data-level="advanced"] { --paper:#faf5f0; --panel:#fffdfa; --ink:#2d2420; --muted:#5b4d45; --rule:#ddcec2; --accent:#85462b; --wash:#f3e7dc; }
+* { box-sizing:border-box; }
+body { margin:0; background:var(--paper); color:var(--ink); font:1.09rem/1.72 Georgia, "Hiragino Mincho ProN", "Yu Mincho", serif; overflow-wrap:break-word; }
+:lang(ja) body { line-height:1.95; }
+header.site, main { width:min(calc(100% - 2.25rem), 46rem); margin-inline:auto; }
+header.site { border-bottom:1px solid var(--rule); padding-block:.8rem; }
+header.site nav, .levels, .toc ul { display:flex; flex-wrap:wrap; gap:.25rem 1.1rem; align-items:baseline; margin:0; padding:0; list-style:none; }
+header.site nav, .toc, .kicker, .facts dt, small { font-family:system-ui, "Hiragino Sans", sans-serif; }
+header.site nav { font-size:.86rem; }
+header.site strong { flex:1 0 100%; font-size:.95rem; }
+@media(min-width:42rem) { header.site strong { flex:1 0 auto; } }
+main { padding-block:clamp(2rem, 6vw, 3.6rem) 4rem; }
+a { color:var(--accent); text-underline-offset:.17em; }
+a:focus-visible, summary:focus-visible { outline:2px solid var(--accent); outline-offset:3px; }
+.kicker { color:var(--accent); font-size:.84rem; font-weight:700; margin:0 0 .6rem; }
+h1 { font-size:clamp(2.1rem, 5.7vw, 3.25rem); letter-spacing:-.025em; line-height:1.21; margin:0 0 .6rem; text-wrap:balance; }
+.lead { margin:.9rem 0 1.4rem; font-size:1.19rem; color:var(--muted); }
+.toc { font-size:.84rem; border-block:1px solid var(--rule); padding:.55rem 0; }
+section { margin:2.25rem 0 0; scroll-margin-top:1rem; }
+h2 { font-size:clamp(1.34rem, 3.4vw, 1.78rem); margin:0 0 .55rem; line-height:1.38; text-wrap:balance; }
+p { margin:.65rem 0 .95rem; }
+ul, ol { padding-inline-start:1.3rem; }
+li { margin-block:.22rem; }
+dl.facts { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,2fr); gap:.55rem .8rem; margin:1rem 0; padding:1rem; background:var(--panel); border:1px solid var(--rule); }
+.facts dt { color:var(--accent); font-size:.9rem; font-weight:700; line-height:1.6; }
+.facts dd { margin:0; line-height:1.65; }
+@media(max-width:29rem) { dl.facts { grid-template-columns:1fr; gap:.16rem; } .facts dd + dt { margin-top:.55rem; } }
+figure, .equation, details { margin:1rem 0; padding:.85rem 1rem; background:var(--panel); border:1px solid var(--rule); }
+figcaption, summary { font-weight:700; color:var(--accent); }
+summary { cursor:pointer; }
+.cuts { display:flex; flex-wrap:wrap; gap:.35rem .65rem; list-style:none; padding:0; margin:.5rem 0 0; }
+.cuts li { background:var(--wash); padding:.1rem .45rem; margin:0; }
+.equation { margin-block:1rem; font-family:"Cambria Math","STIX Two Math",serif; line-height:1.65; }
+.equation span { display:inline-block; }
+code { font-size:.86em; overflow-wrap:anywhere; }
+footer { margin-top:3rem; border-top:1px solid var(--rule); padding-top:1rem; }
+footer h2 { font-size:1.12rem; }
+@media print { body { background:#fff; } header.site nav { display:none; } figure, .equation, dl { break-inside:avoid; } }
+</style>
+<style id="figcss">
+.figures{margin:2.2em 0 2.6em;padding:0}
+.figures h2{font-size:1.25em;margin:0 0 .8em}
+figure.fig{margin:0 0 1.6em;padding:0}
+figure.fig img{display:block;width:100%;height:auto;border:1px solid rgba(0,0,0,.12);background:#fff}
+figure.fig figcaption{margin-top:.55em;font-size:.88em;line-height:1.65}
+.figen{display:block;font-weight:600}
+.figja{display:block;opacity:.8}
+.fignote{display:block;font-size:.88em;opacity:.65;margin-top:.25em}
+.figid{display:block;font-size:.8em;opacity:.55;margin-top:.25em}
+</style>
+</head>
+<body data-level="advanced">
+<header class="site"><nav aria-label="Series navigation">
+<strong>Ver2 Research Series</strong>
+<ul class="levels"><li><a href="OVERVIEW_HISTORY_EN.html">Ver1 to Ver2</a></li>
+<li><a href="OVERVIEW_BEGINNER_EN.html">Beginner</a></li>
+<li><a href="OVERVIEW_INTERMEDIATE_EN.html">Intermediate</a></li>
+<li><a href="OVERVIEW_ADVANCED_EN.html" aria-current="page">Advanced</a></li></ul>
+<a lang="ja" hreflang="ja" href="OVERVIEW_ADVANCED_JA.html">日本語版</a>
+</nav></header>
+<main>
+<article>
+<header>
+<p class="kicker">Advanced overview</p>
+<h1>The scope of the mathematics</h1>
+<p class="lead">Read the Ver2 Research Series as a collection of typed models. The central task is to identify the spaces and maps in each paper, follow what its assumptions imply, and locate the boundary between formal verification and empirical interpretation.</p>
+<nav class="toc" aria-label="Contents"><ul><li><a href="#typing">Start with the objects and the types of maps</a></li><li><a href="#implications">Read algebraic claims at the scale of their hypotheses</a></li><li><a href="#metrics">Weights induce a metric only at the level they distinguish</a></li><li><a href="#evidence">Follow the evidence across the whole series</a></li></ul></nav>
+</header>
+<section id="typing">
+<h2>Start with the objects and the types of maps</h2>
+<p>RW-01 and RW-02 supply finite coordinate systems for nucleic acid entities (VC) and enzymes (EC-O), respectively. RW-03 pairs information-side and catalysis-side data through a common role. If <i>r</i><sub>I</sub> and <i>r</i><sub>C</sub> take values in a shared role set <i>R</i>, read the fiber product as the pairs (<i>x</i>, <i>y</i>) for which <i>r</i><sub>I</sub>(<i>x</i>) = <i>r</i><sub>C</sub>(<i>y</i>). A change to a comparison weight leaves that equality in place. A change to either role map may change which pairs exist.</p>
+<p>For a counital coalgebra over <i>k</i>, Δ has type <i>C</i> → <i>C</i> ⊗ <i>C</i> and ε has type <i>C</i> → <i>k</i>. A coordinate split into <i>C</i><sub>1</sub> ⊗ <i>C</i><sub>2</sub> makes the two factors explicit. To use it as a coproduct on <i>C</i>, specify how those factors are interpreted in the common space and check the identities there. In a Hopf algebra the coproduct also interacts with the multiplication and unit, and an antipode satisfies its own identities. A map presented as preserving a coalgebra decomposition must satisfy both Δ′<i>f</i> = (<i>f</i> ⊗ <i>f</i>)Δ and ε′<i>f</i> = ε. <a href="https://www.math.purdue.edu/~otsymbal/MATH%20667%20%28Spring%202018%29/MATH667_LectureNotes/01.%20Lecture%201.pdf#page=1">Coalgebra definitions and morphisms</a>.</p>
+</section>
+<section id="implications">
+<h2>Read algebraic claims at the scale of their hypotheses</h2>
+<p>The bridge discussion in RW-04 §3.2 gives a short internal check. With <i>g</i> group-like, ε(<i>g</i>) = 1. Applying ε ⊗ id to the printed expression <i>g</i> ⊗ 1 + <i>g</i> ⊗ <i>x</i> gives 1 + <i>x</i>; the counit law requires <i>x</i>. This identifies a problem with the displayed coproduct for the designated element. Milnor–Moore describes a connected graded cocommutative Hopf algebra over a characteristic-zero field in terms of the universal enveloping algebra of its primitives. An existence claim about a particular bridge element requires a model-specific construction or theorem. <a href="https://www.sas.rochester.edu/mth/sites/doug-ravenel/otherpapers/Milnor-Moore.pdf">Milnor–Moore, Theorem 5.18 and the appendix</a>.</p>
+<p>RW-07’s coradical exclusion arguments use particular components and maps of H<sub>RNA</sub>. The Lean files encode an abstract logical core and selected finite threshold calculations. RW-08 then gives three distinct examples of proof scope: Q1 invokes connectedness, Q3b needs the uncalculated input <i>n</i><sub>mc</sub> = 64, and Q4 addresses codon-family structure up to the stated symmetry while individual amino acid assignments require additional information. Q2 remains open and Q3a remains empirical. RW-09 likewise distinguishes a Boolean core checked in Lean from its broader biological reading of the life indicator.</p>
+</section>
+<section id="metrics">
+<h2>Weights induce a metric only at the level they distinguish</h2>
+<p>For fixed nonnegative weights, ∑<sub>i</sub> <i>w</i><sub>i</sub> · 1[<i>x</i><sub>i</sub> ≠ <i>y</i><sub>i</sub>] is a pseudometric on the coordinate tuples. Zero distance is equality on the positive-weight coordinates. It becomes a metric on the resulting equivalence classes and on any population where projecting to the retained axes is injective. For an observation map π from a finer space, the pulled-back comparison <i>d</i><sub>w</sub>(π(<i>x</i>), π(<i>y</i>)) can collapse further distinctions when π maps different objects to the same coordinates.</p>
+<dl class="facts">
+<dt>FC and the organic bundle</dt><dd>OC-03 mixes discrete and real-valued coordinates. A discrete comparison requires a specified observation or binning map, and bins can collapse distinct raw values. OC-05’s proposed map into FC also needs a consistent interpretation and range for <i>e</i>. The available example table does not supply a reaction population for estimating FC weights.</dd>
+<dt>BEC and admissible configurations</dt><dd>XC-01 separates the base, candidate fibers, and admissibility. When both base and fiber are represented in fixed finite coordinate spaces, the sum of their fixed weighted comparisons obeys the triangle inequality. With fiber coordinates held fixed, the sum reduces to the base comparison. The admissibility condition comes from the model.</dd>
+<dt>M-FES and cellular observations</dt><dd>XC-02 uses λ from an Ornstein–Uhlenbeck trait-evolution model. The M-FES–UC-O bridge addresses how to compare representations with explicit observation maps. The cellular extensions MC-O, pMC-O, and UC-O have their own populations and coordinate systems. A correspondence between descriptions gives a basis for comparison under its stated assumptions; converting thresholds between models would require another result. The new OU estimates remain uncalculated.</dd>
+</dl>
+</section>
+<section id="evidence">
+<h2>Follow the evidence across the whole series</h2>
+<p>Use the paper and Lean statements to tell apart an abstract implication, a finite check on printed values, and an independently reproduced analysis. For example, RW-07’s threshold checks identify a disagreement with a printed table; they do not settle the biological interpretation of the thresholds. In IF-01 (ICOB), the Ver2 checks examine reported numbers, and the underlying data and analysis code are absent from the corpus. SP-01 and SP-02 contribute evolutionary models with their own assumptions and unresolved empirical inputs. Treat the original inputs and model assumptions as separate requirements for any broader conclusion.</p>
+<p>The series also documents negative results. The unconditional optimality of a fixed weight vector, the old correlations whose inputs were lost, and a general improvement in reference-classification agreement are all withdrawn. A change in distance order is a consequence of comparing with different weights. A claim of improved empirical agreement additionally requires reproducible comparison data and a stated evaluation procedure.</p>
+<p>The <a href="SYNTHESIS.html#sec-7" hreflang="ja">series map</a> links 23 canonical groups from the 64-file corpus: 15 core papers (RW and OC), one empirical study (IF), two spin-offs (SP), two cross-cutting studies (XC), and three groups of background readings. The cellular extensions and their bridge to M-FES are indexed alongside those groups. For the formal results, consult <code>LEAN_COVERAGE.md</code> and the relevant paper’s Ver2 notes. For comparisons, consult <code>VER2_JUDGEMENT.md</code> and the extension files <code>FC_BEC_MFES_Ver2.md</code> and <code>Connections.lean</code>.</p>
+</section>
+
+<section class="figures" id="figures">
+<h2>Figures</h2>
+<figure class="fig" id="fig-FIG-OVA-1">
+<a href="../figures/FIG-OVA-1_types-spaces-maps.svg"><img src="../figures/FIG-OVA-1_types-spaces-maps.png" alt="Type signatures for the coproduct, counit, and matching-role condition for a fiber product." width="2240" height="1260"></a>
+<figcaption>
+<span class="figen">Type signatures for the coproduct, counit, and matching-role condition for a fiber product.</span>
+<span class="figja" lang="ja">上級：空間と写像の型を明示する。Δ と ε、ファイバー積の等式。</span>
+<span class="figid">FIG-OVA-1 · <a href="../figures/FIG-OVA-1_types-spaces-maps.png">PNG</a> · <a href="../figures/FIG-OVA-1_types-spaces-maps.svg">SVG</a> · <a href="../figures/index.html">figure index</a></span>
+</figcaption></figure>
+<figure class="fig" id="fig-FIG-OVA-2">
+<a href="../figures/FIG-OVA-2_lean-verification-scope.svg"><img src="../figures/FIG-OVA-2_lean-verification-scope.png" alt="Lean-checked arithmetic, finite tables, and abstract logical cores are separated from unformalised constructions and empirical inputs." width="2240" height="1260"></a>
+<figcaption>
+<span class="figen">Lean-checked arithmetic, finite tables, and abstract logical cores are separated from unformalised constructions and empirical inputs.</span>
+<span class="figja" lang="ja">上級：Lean の検証範囲（印字算術・有限表・抽象核）と、未検証の範囲。</span>
+<span class="figid">FIG-OVA-2 · <a href="../figures/FIG-OVA-2_lean-verification-scope.png">PNG</a> · <a href="../figures/FIG-OVA-2_lean-verification-scope.svg">SVG</a> · <a href="../figures/index.html">figure index</a></span>
+</figcaption></figure>
+</section>
+<footer>
+<h2>Sources and related reading</h2>
+<ul>
+<li><a href="SYNTHESIS.html#sec-5" hreflang="ja">Detailed paper index (Japanese)</a></li>
+<li><a href="OVERVIEW_ADVANCED_JA.html" hreflang="ja">Japanese translation</a></li>
+</ul>
+</footer>
+</article>
+</main>
+</body>
+</html>

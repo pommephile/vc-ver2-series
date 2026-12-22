@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2240" height="1260" viewBox="0 0 2240 1260">
+<rect x="0" y="0" width="2240" height="1260" rx="0" fill="#FFFFFF" stroke="none" stroke-width="2"/>
+<text x="80" y="88.68" fill="#172A30" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="52" font-weight="700" text-anchor="start">SC: structural coalgebra</text>
+<text x="82" y="140.2" fill="#51656A" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="30" font-weight="400" text-anchor="start">A retrosynthetic cut divides a connected molecular graph into an ordered pair of complementary fragments.</text>
+<line x1="82" y1="166" x2="2158" y2="166" stroke="#9CAEB1" stroke-width="2" stroke-linecap="round"/>
+<line x1="235" y1="570" x2="360" y2="455" stroke="#172A30" stroke-width="7" stroke-linecap="round"/>
+<line x1="360" y1="455" x2="500" y2="570" stroke="#172A30" stroke-width="7" stroke-linecap="round"/>
+<line x1="500" y1="570" x2="640" y2="455" stroke="#172A30" stroke-width="7" stroke-linecap="round"/>
+<line x1="640" y1="455" x2="780" y2="570" stroke="#172A30" stroke-width="7" stroke-linecap="round"/>
+<line x1="780" y1="570" x2="900" y2="470" stroke="#172A30" stroke-width="7" stroke-linecap="round"/>
+<circle cx="235" cy="570" r="38" fill="#078F84" stroke="#172A30" stroke-width="3"/>
+<circle cx="360" cy="455" r="38" fill="#078F84" stroke="#172A30" stroke-width="3"/>
+<circle cx="500" cy="570" r="38" fill="#078F84" stroke="#172A30" stroke-width="3"/>
+<circle cx="640" cy="455" r="38" fill="#E07028" stroke="#172A30" stroke-width="3"/>
+<circle cx="780" cy="570" r="38" fill="#E07028" stroke="#172A30" stroke-width="3"/>
+<circle cx="900" cy="470" r="38" fill="#E07028" stroke="#172A30" stroke-width="3"/>
+<line x1="565" y1="355" x2="565" y2="712" stroke="#E07028" stroke-width="6" stroke-linecap="round"/>
+<text x="565" y="794.4" fill="#E07028" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="35" font-weight="700" text-anchor="middle">retrosynthetic cut</text>
+<line x1="970" y1="540" x2="1140" y2="540" stroke="#006B65" stroke-width="4" stroke-linecap="round"/>
+<polygon points="1140,540 1124.0,532.32 1124.0,547.68" fill="#006B65"/>
+<text x="1180" y="288.56" fill="#006B65" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="34" font-weight="700" text-anchor="start">Ordered complementary pairs</text>
+<line x1="1190" y1="440" x2="1292" y2="350" stroke="#172A30" stroke-width="5" stroke-linecap="round"/>
+<circle cx="1190" cy="440" r="29" fill="#078F84" stroke="#172A30" stroke-width="3"/>
+<circle cx="1292" cy="350" r="29" fill="#078F84" stroke="#172A30" stroke-width="3"/>
+<text x="1635" y="411.2" fill="#172A30" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="55" font-weight="700" text-anchor="middle">⊗</text>
+<line x1="1740" y1="440" x2="1842" y2="350" stroke="#172A30" stroke-width="5" stroke-linecap="round"/>
+<line x1="1842" y1="350" x2="1944" y2="440" stroke="#172A30" stroke-width="5" stroke-linecap="round"/>
+<line x1="1944" y1="440" x2="2046" y2="350" stroke="#172A30" stroke-width="5" stroke-linecap="round"/>
+<circle cx="1740" cy="440" r="29" fill="#078F84" stroke="#172A30" stroke-width="3"/>
+<circle cx="1842" cy="350" r="29" fill="#E07028" stroke="#172A30" stroke-width="3"/>
+<circle cx="1944" cy="440" r="29" fill="#E07028" stroke="#172A30" stroke-width="3"/>
+<circle cx="2046" cy="350" r="29" fill="#E07028" stroke="#172A30" stroke-width="3"/>
+<line x1="1190" y1="685" x2="1292" y2="595" stroke="#172A30" stroke-width="5" stroke-linecap="round"/>
+<line x1="1292" y1="595" x2="1394" y2="685" stroke="#172A30" stroke-width="5" stroke-linecap="round"/>
+<circle cx="1190" cy="685" r="29" fill="#078F84" stroke="#172A30" stroke-width="3"/>
+<circle cx="1292" cy="595" r="29" fill="#078F84" stroke="#172A30" stroke-width="3"/>
+<circle cx="1394" cy="685" r="29" fill="#078F84" stroke="#172A30" stroke-width="3"/>
+<text x="1635" y="656.2" fill="#172A30" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="55" font-weight="700" text-anchor="middle">⊗</text>
+<line x1="1740" y1="685" x2="1842" y2="595" stroke="#172A30" stroke-width="5" stroke-linecap="round"/>
+<line x1="1842" y1="595" x2="1944" y2="685" stroke="#172A30" stroke-width="5" stroke-linecap="round"/>
+<circle cx="1740" cy="685" r="29" fill="#E07028" stroke="#172A30" stroke-width="3"/>
+<circle cx="1842" cy="595" r="29" fill="#E07028" stroke="#172A30" stroke-width="3"/>
+<circle cx="1944" cy="685" r="29" fill="#E07028" stroke="#172A30" stroke-width="3"/>
+<line x1="1190" y1="930" x2="1292" y2="840" stroke="#172A30" stroke-width="5" stroke-linecap="round"/>
+<line x1="1292" y1="840" x2="1394" y2="930" stroke="#172A30" stroke-width="5" stroke-linecap="round"/>
+<line x1="1394" y1="930" x2="1496" y2="840" stroke="#172A30" stroke-width="5" stroke-linecap="round"/>
+<circle cx="1190" cy="930" r="29" fill="#078F84" stroke="#172A30" stroke-width="3"/>
+<circle cx="1292" cy="840" r="29" fill="#078F84" stroke="#172A30" stroke-width="3"/>
+<circle cx="1394" cy="930" r="29" fill="#078F84" stroke="#172A30" stroke-width="3"/>
+<circle cx="1496" cy="840" r="29" fill="#E07028" stroke="#172A30" stroke-width="3"/>
+<text x="1635" y="901.2" fill="#172A30" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="55" font-weight="700" text-anchor="middle">⊗</text>
+<line x1="1740" y1="930" x2="1842" y2="840" stroke="#172A30" stroke-width="5" stroke-linecap="round"/>
+<circle cx="1740" cy="930" r="29" fill="#E07028" stroke="#172A30" stroke-width="3"/>
+<circle cx="1842" cy="840" r="29" fill="#E07028" stroke="#172A30" stroke-width="3"/>
+<text x="1500" y="1031.08" fill="#172A30" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="37" font-weight="700" text-anchor="middle">Δ(molecule) = sum of ordered fragment pairs</text>
+<rect x="82" y="1142" width="2076" height="72" rx="12" fill="#EAF5F3" stroke="none" stroke-width="2"/>
+<text x="1120" y="1185.36" fill="#006B65" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="29" font-weight="700" text-anchor="middle">The graph and alternative cuts are schematic; chemical admissibility depends on the specified SC rule.</text>
+</svg>

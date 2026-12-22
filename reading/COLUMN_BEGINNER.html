@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>「あいう」は、どこで切れる？ — Ver2 研究シリーズ</title>
+<style>
+:root {
+  color-scheme: light;
+  --paper: #faf7f1;
+  --surface: #fffdf8;
+  --ink: #202523;
+  --muted: #504f48;
+  --accent: #8f3c25;
+  --rule: #d9cdbb;
+  --wash: #f2e8d9;
+  font-family: "Hiragino Mincho ProN", "Yu Mincho", "Noto Serif CJK JP", serif;
+}
+body.intermediate {
+  --paper: #f3f7f8;
+  --surface: #fcfefe;
+  --accent: #17576a;
+  --rule: #c3d6dd;
+  --wash: #e7f0f2;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--paper); color: var(--ink); font-size: 1.0625rem; line-height: 1.95; }
+a { color: var(--accent); text-underline-offset: .2em; }
+a:focus-visible, input:focus-visible, summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+.site, main { width: min(calc(100% - 2.25rem), 44rem); margin: auto; }
+.site { padding: 1rem 0; border-bottom: 1px solid var(--rule); }
+.site nav { display: flex; flex-wrap: wrap; column-gap: 1.25rem; row-gap: .2rem; font-size: .88rem; }
+main { padding: 2.8rem 0 3.7rem; }
+.eyebrow, .contents { font: 700 .82rem/1.6 system-ui, sans-serif; }
+.eyebrow { color: var(--accent); letter-spacing: .08em; margin: 0 0 .6rem; }
+h1 { font-size: clamp(1.9rem, 5.3vw, 3.15rem); letter-spacing: -.025em; line-height: 1.32; margin: 0; text-wrap: balance; }
+.lead { font-size: clamp(1.06rem, 2.6vw, 1.24rem); color: var(--muted); margin: 1.1rem 0 1.45rem; }
+.contents ul { display: flex; flex-wrap: wrap; gap: .45rem 1.25rem; list-style: none; padding: 0; }
+section { margin-top: 2.55rem; }
+h2 { font-size: clamp(1.28rem, 3.4vw, 1.75rem); border-top: 1px solid var(--rule); padding-top: .85rem; margin: 0 0 .6rem; line-height: 1.5; }
+h3 { font-size: 1.08rem; margin: 0 0 .35rem; }
+p { margin: .7rem 0 1rem; }
+figure, .exercise, .formula, .claim { margin: 1.15rem 0; border: 1px solid var(--rule); background: var(--surface); padding: clamp(.8rem, 3.3vw, 1.3rem); }
+figcaption { font-weight: bold; margin-bottom: .45rem; }
+.cuts { display: flex; flex-wrap: wrap; gap: .35rem .6rem; list-style: none; padding: 0; margin: .35rem 0; }
+.cuts li { background: var(--wash); border-radius: .2rem; padding: .1rem .48rem; }
+.cuts b { padding: 0 .23em; color: var(--accent); }
+.caption { color: var(--muted); font-size: .89rem; margin-bottom: 0; }
+table { width: 100%; border-collapse: collapse; margin: .45rem 0; font-size: .94rem; }
+th, td { padding: .35rem .4rem; border-bottom: 1px solid var(--rule); text-align: left; vertical-align: top; }
+thead th { color: var(--muted); font-size: .88rem; }
+tbody tr:last-child > * { border-bottom: 0; }
+fieldset { min-inline-size: 0; border: 0; padding: 0; margin: 0; }
+legend { margin-bottom: .25em; font-weight: bold; }
+.choices { display: flex; flex-wrap: wrap; gap: .35rem .85rem; }
+.choices label { min-height: 44px; display: inline-flex; align-items: center; gap: .3rem; padding-inline: .22rem; }
+input { accent-color: var(--accent); }
+output { display: block; font-weight: bold; color: var(--accent); margin-top: .55rem; }
+.formula { line-height: 1.7; font: 1.04rem/1.75 "Cambria Math", "STIX Two Math", serif; overflow-wrap: anywhere; }
+.formula span { display: inline-block; }
+.claim { margin: .6rem 0; border-inline-start: 3px solid var(--accent); }
+.claim p { margin: 0; }
+details { border-block: 1px solid var(--rule); padding: .55rem .2rem; margin: 1.1rem 0; }
+summary { cursor: pointer; color: var(--accent); font-weight: bold; }
+footer { border-top: 1px solid var(--rule); margin-top: 2.8rem; padding-top: 1rem; font-size: .93rem; }
+footer ul { padding-inline-start: 1.2em; margin-top: .2em; }
+@media print {
+  body, body.intermediate { background: #fff; }
+  main { padding-top: 1rem; }
+  figure, .exercise, .formula, .claim { break-inside: avoid; }
+}
+</style>
+<style id="figcss">
+.figures{margin:2.2em 0 2.6em;padding:0}
+.figures h2{font-size:1.25em;margin:0 0 .8em}
+figure.fig{margin:0 0 1.6em;padding:0}
+figure.fig img{display:block;width:100%;height:auto;border:1px solid rgba(0,0,0,.12);background:#fff}
+figure.fig figcaption{margin-top:.55em;font-size:.88em;line-height:1.65}
+.figen{display:block;font-weight:600}
+.figja{display:block;opacity:.8}
+.fignote{display:block;font-size:.88em;opacity:.65;margin-top:.25em}
+.figid{display:block;font-size:.8em;opacity:.55;margin-top:.25em}
+</style>
+</head>
+<body class="beginner">
+<header class="site"><nav aria-label="関連ページ"><a href="SYNTHESIS.html">Ver2 研究シリーズ 統合総説</a><a href="COLUMN_INTERMEDIATE.html">中級者向けへ</a></nav></header>
+<main>
+<article>
+<header>
+<p class="eyebrow">初学者向けコラム</p>
+<h1>「あいう」は、どこで切れる？</h1>
+<p class="lead">核酸、酵素、有機分子、細胞。Ver2 研究シリーズが扱う対象はさまざまだ。「特徴をどう並べるか」「どこで分けるか」「どれを近いと見るか」という問いを、まず短い文字列で考えてみよう。</p>
+<nav class="contents" aria-label="目次"><ul><li><a href="#position">特徴を並べる</a></li><li><a href="#cut">切り方を決める</a></li><li><a href="#weight">近さを比べる</a></li><li><a href="#read">研究シリーズを読む</a></li></ul></nav>
+</header>
+<section id="position">
+<h2>先頭の文字と長さで表す</h2>
+<p>「あい」「あいう」「かい」の三つを眺めよう。先頭の文字と文字数を取り出すと、「あい」は（あ、2）と書ける。ここでの二つの項目が座標軸だ。研究シリーズでは、核酸なら VC、酵素なら EC-O を使って、対象に合わせた項目で特徴を記録する。</p>
+</section>
+<section id="cut">
+<h2>文字列を左右に切る</h2>
+<p>今度は「順番を保って境目を一か所選ぶ」と決める。端で切ると、片方は空になる。この約束で「あいう」を切ると、次の四通りになる。</p>
+<figure>
+<figcaption>「あいう」を一度切ったときの、左右の組</figcaption>
+<ul class="cuts">
+<li>空<b>｜</b>あいう</li><li>あ<b>｜</b>いう</li><li>あい<b>｜</b>う</li><li>あいう<b>｜</b>空</li>
+</ul>
+<p class="caption">縦線は切れ目。「空」は文字が一つもない並びを表す。</p>
+</figure>
+<p>二度切って「あ｜い｜う」にするなら、先に「あ｜いう」と切って右側を分けても、先に「あい｜う」と切って左側を分けても、同じ三つ組になる。この一貫性が、余代数でいう「余結合性」の入り口だ。</p>
+<p>切り方を決めると、次に何が言えるかが決まる。「う｜あい」が一覧に現れないのは、順番を保つという約束から分かる。総説でいう「必然」を読むときも、まずその結論を支える約束を探すとよい。</p>
+</section>
+<section id="weight">
+<h2>どちらが「あい」に近い？</h2>
+<p>「あいう」は長さだけが違い、「かい」は先頭の文字だけが違う。違う項目の点数を足すと、点数が小さいほど「あい」に近い。重く見る項目を選ぶと、近さの順番が変わる。</p>
+<div class="exercise">
+<form id="weights">
+<fieldset>
+<legend>重く見る項目を選ぶ</legend>
+<div class="choices">
+<label><input type="radio" name="axis" value="first" checked> 先頭の文字</label>
+<label><input type="radio" name="axis" value="length"> 文字数</label>
+</div>
+</fieldset>
+</form>
+<table aria-label="「あい」との座標の違いと距離">
+<thead><tr><th scope="col">比べる語</th><th scope="col">座標</th><th scope="col">違う項目</th><th scope="col">距離</th></tr></thead>
+<tbody>
+<tr><th scope="row">あいう</th><td>（あ、3）</td><td>文字数</td><td id="longer">1</td></tr>
+<tr><th scope="row">かい</th><td>（か、2）</td><td>先頭</td><td id="other-first">3</td></tr>
+</tbody>
+</table>
+<p class="caption">選んだ項目は 3 点、もう一方は 1 点。</p>
+<output id="closer" aria-live="polite">「あいう」のほうが近い。</output>
+<noscript><p>先頭を重くすると「あいう」、文字数を重くすると「かい」が近くなる。</p></noscript>
+</div>
+<p>重みを切り替えたあとも、座標の値と「あいう」の四つの切り方はそのままだ。Ver2 でも、重みは座標の差を比べるときに使う。</p>
+</section>
+<section id="read">
+<h2>研究シリーズでは何を比べる？</h2>
+<p>どの特徴を書くか。どんな分け方を選ぶか。その約束から何が言えるか。どの違いを重く見るか。この順番で読むと、座標、余代数、必然、重みが、それぞれどの問いに答えているか見えてくる。</p>
+<p>RNA ワールドの論文は核酸と酵素の役割を考える。有機化学の論文は、分子の構造や働き、反応の進み方に着目する。細胞分類の拡張では細胞の働きを座標で表し、横断研究の M-FES では動物の形質と系統の関係を調べる。</p>
+<p>研究を読み進めるときは、モデルから導く結論と、実験や観測によって確かめる問いを見分けよう。総説の地図から、関心のある対象を選んで読める。</p>
+</section>
+<section class="figures" id="figures">
+<h2>図</h2>
+<figure class="fig" id="fig-FIG-COLB-1">
+<a href="../figures/FIG-COLB-1_four-cuts-aiu.svg"><img src="../figures/FIG-COLB-1_four-cuts-aiu.png" alt="Four possible cuts of the ordered string a-i-u. Both end cuts have an empty part." width="2240" height="1260"></a>
+<figcaption>
+<span class="figen" lang="ja">初学者コラム：「あいう」はどこで切れる？順番を保った4通りの切り方。</span>
+<span class="figid">FIG-COLB-1 · <a href="../figures/FIG-COLB-1_four-cuts-aiu.png">PNG</a> · <a href="../figures/FIG-COLB-1_four-cuts-aiu.svg">SVG</a> · <a href="../figures/index.html">figure index</a></span>
+</figcaption></figure>
+</section>
+<footer>
+<h2>次に読む</h2>
+<ul>
+<li><a href="SYNTHESIS.html#sec-2">統合総説 §2「四つの層」</a></li>
+<li><a href="SYNTHESIS.html#sec-7">本体・実証・横断研究・拡張を見渡す</a></li>
+<li><a href="COLUMN_INTERMEDIATE.html">数式と仮定をたどる中級者向けコラム</a></li>
+</ul>
+</footer>
+</article>
+</main>
+<script>
+document.getElementById("weights").addEventListener("change", (event) => {
+  const firstMattersMore = event.target.value === "first";
+  document.getElementById("longer").textContent = firstMattersMore ? "1" : "3";
+  document.getElementById("other-first").textContent = firstMattersMore ? "3" : "1";
+  document.getElementById("closer").textContent = firstMattersMore
+    ? "「あいう」のほうが近い。"
+    : "「かい」のほうが近い。";
+});
+</script>
+</body>
+</html>

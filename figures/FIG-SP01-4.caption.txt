@@ -1,0 +1,3 @@
+JA: 第二の相転移 t*_life と特殊化リボソームの出現（真核生物の起源）。
+EN: First and second proposed transitions followed by a cell-type-dependent ribosome family.
+NOTE: Uses the source notation t*_lin; no time-scale or evolutionary date asserted.

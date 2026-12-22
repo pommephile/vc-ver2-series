@@ -1,0 +1,3 @@
+JA: Q4：コドンの家族構造の範囲で部分一意性が成り立つが、アミノ酸割当は決めない。
+EN: Codon families and within-family permutations, separate from amino-acid assignment.
+NOTE: The coloured wobble positions are symbolic; degeneracy patterns can restrict permutations to subgroups.

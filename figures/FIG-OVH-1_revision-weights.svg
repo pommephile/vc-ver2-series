@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2240" height="1260" viewBox="0 0 2240 1260">
+<rect x="0" y="0" width="2240" height="1260" rx="0" fill="#FFFFFF" stroke="none" stroke-width="2"/>
+<text x="80" y="88.68" fill="#172A30" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="52" font-weight="700" text-anchor="start">Ver1 to Ver2: what the revision changed</text>
+<text x="82" y="140.2" fill="#51656A" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="30" font-weight="400" text-anchor="start">A single fixed weight vector was replaced by weights attached to individual nodes. The underlying structures remain.</text>
+<line x1="82" y1="166" x2="2158" y2="166" stroke="#9CAEB1" stroke-width="2" stroke-linecap="round"/>
+<line x1="1120" y1="205" x2="1120" y2="1100" stroke="#9CAEB1" stroke-width="2" stroke-linecap="round"/>
+<text x="110" y="263.56" fill="#006B65" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="34" font-weight="700" text-anchor="start">Ver1: fixed weights</text>
+<text x="1180" y="263.56" fill="#006B65" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="34" font-weight="700" text-anchor="start">Ver2: w-v0 per node</text>
+<line x1="600" y1="446" x2="290" y2="614" stroke="#9CAEB1" stroke-width="4" stroke-linecap="round"/>
+<line x1="600" y1="446" x2="910" y2="614" stroke="#9CAEB1" stroke-width="4" stroke-linecap="round"/>
+<line x1="290" y1="614" x2="160" y2="798" stroke="#9CAEB1" stroke-width="4" stroke-linecap="round"/>
+<line x1="290" y1="614" x2="420" y2="798" stroke="#9CAEB1" stroke-width="4" stroke-linecap="round"/>
+<line x1="910" y1="614" x2="780" y2="798" stroke="#9CAEB1" stroke-width="4" stroke-linecap="round"/>
+<line x1="910" y1="614" x2="1040" y2="798" stroke="#9CAEB1" stroke-width="4" stroke-linecap="round"/>
+<circle cx="600" cy="446" r="36" fill="#EAF5F3" stroke="#006B65" stroke-width="3"/>
+<circle cx="290" cy="614" r="36" fill="#EAF5F3" stroke="#006B65" stroke-width="3"/>
+<circle cx="910" cy="614" r="36" fill="#EAF5F3" stroke="#006B65" stroke-width="3"/>
+<circle cx="160" cy="798" r="36" fill="#EAF5F3" stroke="#006B65" stroke-width="3"/>
+<circle cx="420" cy="798" r="36" fill="#EAF5F3" stroke="#006B65" stroke-width="3"/>
+<circle cx="780" cy="798" r="36" fill="#EAF5F3" stroke="#006B65" stroke-width="3"/>
+<circle cx="1040" cy="798" r="36" fill="#EAF5F3" stroke="#006B65" stroke-width="3"/>
+<line x1="1666" y1="446" x2="1356" y2="614" stroke="#9CAEB1" stroke-width="4" stroke-linecap="round"/>
+<line x1="1666" y1="446" x2="1976" y2="614" stroke="#9CAEB1" stroke-width="4" stroke-linecap="round"/>
+<line x1="1356" y1="614" x2="1226" y2="798" stroke="#9CAEB1" stroke-width="4" stroke-linecap="round"/>
+<line x1="1356" y1="614" x2="1486" y2="798" stroke="#9CAEB1" stroke-width="4" stroke-linecap="round"/>
+<line x1="1976" y1="614" x2="1846" y2="798" stroke="#9CAEB1" stroke-width="4" stroke-linecap="round"/>
+<line x1="1976" y1="614" x2="2106" y2="798" stroke="#9CAEB1" stroke-width="4" stroke-linecap="round"/>
+<circle cx="1666" cy="446" r="36" fill="#EAF5F3" stroke="#006B65" stroke-width="3"/>
+<rect x="1714" y="424" width="25" height="11" rx="2" fill="#078F84" stroke="none" stroke-width="2"/>
+<rect x="1714" y="442" width="42" height="11" rx="2" fill="#9CAEB1" stroke="none" stroke-width="2"/>
+<rect x="1714" y="460" width="59" height="11" rx="2" fill="#9CAEB1" stroke="none" stroke-width="2"/>
+<circle cx="1356" cy="614" r="36" fill="#EAF5F3" stroke="#006B65" stroke-width="3"/>
+<rect x="1404" y="592" width="56" height="11" rx="2" fill="#078F84" stroke="none" stroke-width="2"/>
+<rect x="1404" y="610" width="28" height="11" rx="2" fill="#9CAEB1" stroke="none" stroke-width="2"/>
+<rect x="1404" y="628" width="45" height="11" rx="2" fill="#9CAEB1" stroke="none" stroke-width="2"/>
+<circle cx="1976" cy="614" r="36" fill="#EAF5F3" stroke="#006B65" stroke-width="3"/>
+<rect x="2024" y="592" width="42" height="11" rx="2" fill="#078F84" stroke="none" stroke-width="2"/>
+<rect x="2024" y="610" width="59" height="11" rx="2" fill="#9CAEB1" stroke="none" stroke-width="2"/>
+<rect x="2024" y="628" width="31" height="11" rx="2" fill="#9CAEB1" stroke="none" stroke-width="2"/>
+<circle cx="1226" cy="798" r="36" fill="#EAF5F3" stroke="#006B65" stroke-width="3"/>
+<rect x="1274" y="776" width="28" height="11" rx="2" fill="#078F84" stroke="none" stroke-width="2"/>
+<rect x="1274" y="794" width="45" height="11" rx="2" fill="#9CAEB1" stroke="none" stroke-width="2"/>
+<rect x="1274" y="812" width="62" height="11" rx="2" fill="#9CAEB1" stroke="none" stroke-width="2"/>
+<circle cx="1486" cy="798" r="36" fill="#EAF5F3" stroke="#006B65" stroke-width="3"/>
+<rect x="1534" y="776" width="59" height="11" rx="2" fill="#078F84" stroke="none" stroke-width="2"/>
+<rect x="1534" y="794" width="31" height="11" rx="2" fill="#9CAEB1" stroke="none" stroke-width="2"/>
+<rect x="1534" y="812" width="48" height="11" rx="2" fill="#9CAEB1" stroke="none" stroke-width="2"/>
+<circle cx="1846" cy="798" r="36" fill="#EAF5F3" stroke="#006B65" stroke-width="3"/>
+<rect x="1894" y="776" width="45" height="11" rx="2" fill="#078F84" stroke="none" stroke-width="2"/>
+<rect x="1894" y="794" width="62" height="11" rx="2" fill="#9CAEB1" stroke="none" stroke-width="2"/>
+<rect x="1894" y="812" width="34" height="11" rx="2" fill="#9CAEB1" stroke="none" stroke-width="2"/>
+<circle cx="2106" cy="798" r="36" fill="#EAF5F3" stroke="#006B65" stroke-width="3"/>
+<rect x="2154" y="776" width="31" height="11" rx="2" fill="#078F84" stroke="none" stroke-width="2"/>
+<rect x="2154" y="794" width="48" height="11" rx="2" fill="#9CAEB1" stroke="none" stroke-width="2"/>
+<rect x="2154" y="812" width="65" height="11" rx="2" fill="#9CAEB1" stroke="none" stroke-width="2"/>
+<rect x="135" y="322" width="125" height="14" rx="3" fill="#E07028" stroke="none" stroke-width="2"/>
+<rect x="135" y="344" width="180" height="14" rx="3" fill="#E07028" stroke="none" stroke-width="2"/>
+<rect x="135" y="366" width="70" height="14" rx="3" fill="#E07028" stroke="none" stroke-width="2"/>
+<text x="347" y="350.2" fill="#172A30" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="30" font-weight="700" text-anchor="start">one shared weight vector</text>
+<text x="1666" y="917.88" fill="#172A30" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="32" font-weight="700" text-anchor="middle">Each node can carry its own revisable vector</text>
+<text x="600" y="917.88" fill="#172A30" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="32" font-weight="700" text-anchor="middle">All nodes use the same vector</text>
+<rect x="82" y="1142" width="2076" height="72" rx="12" fill="#EAF5F3" stroke="none" stroke-width="2"/>
+<text x="1120" y="1185.36" fill="#006B65" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="29" font-weight="700" text-anchor="middle">Old correlations were retired; weights are revisable, not proof of better agreement.</text>
+</svg>

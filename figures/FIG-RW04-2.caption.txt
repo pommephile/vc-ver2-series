@@ -1,0 +1,3 @@
+JA: Digit 1 の Hopf 代数：RNA は群様元、DNA は原始元、DNA-RT と RNA-RT が橋渡し。
+EN: Proposed Digit 1 group-like and primitive assignments and RT bridge classifications.
+NOTE: The Ver2 synthesis flags the printed RNA-RT coproduct as inconsistent with the stated counit; no unqualified theorem or replication mechanism is implied.

@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2240" height="1260" viewBox="0 0 2240 1260">
+<rect x="0" y="0" width="2240" height="1260" rx="0" fill="#FFFFFF" stroke="none" stroke-width="2"/>
+<text x="80" y="88.68" fill="#172A30" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="52" font-weight="700" text-anchor="start">IC-O: information and catalysis must share a role</text>
+<text x="82" y="140.2" fill="#51656A" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="30" font-weight="400" text-anchor="start">The same RNA entity has an informational description and a catalytic description. A compatible pair is not an arbitrary pair.</text>
+<line x1="82" y1="166" x2="2158" y2="166" stroke="#9CAEB1" stroke-width="2" stroke-linecap="round"/>
+<text x="95" y="253.56" fill="#006B65" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="34" font-weight="700" text-anchor="start">VC · information pole</text>
+<text x="1510" y="253.56" fill="#006B65" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="34" font-weight="700" text-anchor="start">RC-O · catalytic pole</text>
+<polyline points="245.0,396.25 275.0,396.25 301.25,370.0 301.25,321.25 320.0,302.5 339.5,321.25 339.5,373.75 362.75,396.25 395.0,396.25" fill="none" stroke="#078F84" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+<line x1="301.25" y1="361.0" x2="339.5" y2="361.0" stroke="#9CAEB1" stroke-width="3" stroke-linecap="round"/>
+<line x1="301.25" y1="349.0" x2="339.5" y2="349.0" stroke="#9CAEB1" stroke-width="3" stroke-linecap="round"/>
+<line x1="301.25" y1="337.0" x2="339.5" y2="337.0" stroke="#9CAEB1" stroke-width="3" stroke-linecap="round"/>
+<line x1="1838.56" y1="370.0" x2="1880.0" y2="337.44" stroke="#172A30" stroke-width="4" stroke-linecap="round"/>
+<line x1="1880.0" y1="337.44" x2="1921.44" y2="370.0" stroke="#172A30" stroke-width="4" stroke-linecap="round"/>
+<line x1="1921.44" y1="370.0" x2="1880.0" y2="402.56" stroke="#172A30" stroke-width="4" stroke-linecap="round"/>
+<line x1="1880.0" y1="402.56" x2="1838.56" y2="370.0" stroke="#172A30" stroke-width="4" stroke-linecap="round"/>
+<circle cx="1838.56" cy="370.0" r="10.4" fill="#078F84" stroke="#172A30" stroke-width="2"/>
+<circle cx="1880.0" cy="337.44" r="10.4" fill="#FFFFFF" stroke="#172A30" stroke-width="2"/>
+<circle cx="1921.44" cy="370.0" r="10.4" fill="#078F84" stroke="#172A30" stroke-width="2"/>
+<circle cx="1880.0" cy="402.56" r="10.4" fill="#FFFFFF" stroke="#172A30" stroke-width="2"/>
+<circle cx="510" cy="370" r="25" fill="#078F84" stroke="none" stroke-width="2"/>
+<circle cx="1690" cy="370" r="25" fill="#078F84" stroke="none" stroke-width="2"/>
+<line x1="550" y1="370" x2="860" y2="370" stroke="#9CAEB1" stroke-width="3" stroke-linecap="round"/>
+<line x1="1380" y1="370" x2="1650" y2="370" stroke="#9CAEB1" stroke-width="3" stroke-linecap="round"/>
+<rect x="860" y="322" width="520" height="96" rx="12" fill="#EAF5F3" stroke="#078F84" stroke-width="3"/>
+<circle cx="930" cy="370" r="22" fill="#078F84" stroke="none" stroke-width="2"/>
+<text x="1120" y="375.2" fill="#172A30" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="30" font-weight="700" text-anchor="middle">compatible role 1</text>
+<line x1="555" y1="370" x2="850" y2="370" stroke="#078F84" stroke-width="4" stroke-linecap="round"/>
+<polygon points="850,370 834.0,362.32 834.0,377.68" fill="#078F84"/>
+<line x1="1680" y1="370" x2="1390" y2="370" stroke="#078F84" stroke-width="4" stroke-linecap="round"/>
+<polygon points="1390,370 1406.0,377.68 1406.0,362.32" fill="#078F84"/>
+<polyline points="245.0,616.25 275.0,616.25 301.25,590.0 301.25,541.25 320.0,522.5 339.5,541.25 339.5,593.75 362.75,616.25 395.0,616.25" fill="none" stroke="#E07028" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+<line x1="301.25" y1="581.0" x2="339.5" y2="581.0" stroke="#9CAEB1" stroke-width="3" stroke-linecap="round"/>
+<line x1="301.25" y1="569.0" x2="339.5" y2="569.0" stroke="#9CAEB1" stroke-width="3" stroke-linecap="round"/>
+<line x1="301.25" y1="557.0" x2="339.5" y2="557.0" stroke="#9CAEB1" stroke-width="3" stroke-linecap="round"/>
+<line x1="1832.64" y1="590.0" x2="1865.2" y2="565.136" stroke="#172A30" stroke-width="4" stroke-linecap="round"/>
+<line x1="1865.2" y1="565.136" x2="1900.72" y2="600.656" stroke="#172A30" stroke-width="4" stroke-linecap="round"/>
+<line x1="1900.72" y1="600.656" x2="1933.28" y2="575.2" stroke="#172A30" stroke-width="4" stroke-linecap="round"/>
+<circle cx="1832.64" cy="590.0" r="10.4" fill="#E07028" stroke="#172A30" stroke-width="2"/>
+<circle cx="1865.2" cy="565.136" r="10.4" fill="#FFFFFF" stroke="#172A30" stroke-width="2"/>
+<circle cx="1900.72" cy="600.656" r="10.4" fill="#E07028" stroke="#172A30" stroke-width="2"/>
+<circle cx="1933.28" cy="575.2" r="10.4" fill="#FFFFFF" stroke="#172A30" stroke-width="2"/>
+<circle cx="510" cy="590" r="25" fill="#E07028" stroke="none" stroke-width="2"/>
+<circle cx="1690" cy="590" r="25" fill="#E07028" stroke="none" stroke-width="2"/>
+<line x1="550" y1="590" x2="860" y2="590" stroke="#9CAEB1" stroke-width="3" stroke-linecap="round"/>
+<line x1="1380" y1="590" x2="1650" y2="590" stroke="#9CAEB1" stroke-width="3" stroke-linecap="round"/>
+<rect x="860" y="542" width="520" height="96" rx="12" fill="#EAF5F3" stroke="#E07028" stroke-width="3"/>
+<circle cx="930" cy="590" r="22" fill="#E07028" stroke="none" stroke-width="2"/>
+<text x="1120" y="595.2" fill="#172A30" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="30" font-weight="700" text-anchor="middle">compatible role 2</text>
+<line x1="555" y1="590" x2="850" y2="590" stroke="#E07028" stroke-width="4" stroke-linecap="round"/>
+<polygon points="850,590 834.0,582.32 834.0,597.68" fill="#E07028"/>
+<line x1="1680" y1="590" x2="1390" y2="590" stroke="#E07028" stroke-width="4" stroke-linecap="round"/>
+<polygon points="1390,590 1406.0,597.68 1406.0,582.32" fill="#E07028"/>
+<polyline points="245.0,836.25 275.0,836.25 301.25,810.0 301.25,761.25 320.0,742.5 339.5,761.25 339.5,813.75 362.75,836.25 395.0,836.25" fill="none" stroke="#326083" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+<line x1="301.25" y1="801.0" x2="339.5" y2="801.0" stroke="#9CAEB1" stroke-width="3" stroke-linecap="round"/>
+<line x1="301.25" y1="789.0" x2="339.5" y2="789.0" stroke="#9CAEB1" stroke-width="3" stroke-linecap="round"/>
+<line x1="301.25" y1="777.0" x2="339.5" y2="777.0" stroke="#9CAEB1" stroke-width="3" stroke-linecap="round"/>
+<line x1="1844.48" y1="785.136" x2="1912.56" y2="785.136" stroke="#172A30" stroke-width="4" stroke-linecap="round"/>
+<line x1="1912.56" y1="785.136" x2="1912.56" y2="834.864" stroke="#172A30" stroke-width="4" stroke-linecap="round"/>
+<line x1="1912.56" y1="834.864" x2="1844.48" y2="834.864" stroke="#172A30" stroke-width="4" stroke-linecap="round"/>
+<line x1="1844.48" y1="834.864" x2="1844.48" y2="785.136" stroke="#172A30" stroke-width="4" stroke-linecap="round"/>
+<circle cx="1844.48" cy="785.136" r="10.4" fill="#326083" stroke="#172A30" stroke-width="2"/>
+<circle cx="1912.56" cy="785.136" r="10.4" fill="#FFFFFF" stroke="#172A30" stroke-width="2"/>
+<circle cx="1912.56" cy="834.864" r="10.4" fill="#326083" stroke="#172A30" stroke-width="2"/>
+<circle cx="1844.48" cy="834.864" r="10.4" fill="#FFFFFF" stroke="#172A30" stroke-width="2"/>
+<circle cx="510" cy="810" r="25" fill="#326083" stroke="none" stroke-width="2"/>
+<circle cx="1690" cy="810" r="25" fill="#326083" stroke="none" stroke-width="2"/>
+<line x1="550" y1="810" x2="860" y2="810" stroke="#9CAEB1" stroke-width="3" stroke-linecap="round"/>
+<line x1="1380" y1="810" x2="1650" y2="810" stroke="#9CAEB1" stroke-width="3" stroke-linecap="round"/>
+<rect x="860" y="762" width="520" height="96" rx="12" fill="#EAF5F3" stroke="#326083" stroke-width="3"/>
+<circle cx="930" cy="810" r="22" fill="#326083" stroke="none" stroke-width="2"/>
+<text x="1120" y="815.2" fill="#172A30" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="30" font-weight="700" text-anchor="middle">compatible role 3</text>
+<line x1="555" y1="810" x2="850" y2="810" stroke="#326083" stroke-width="4" stroke-linecap="round"/>
+<polygon points="850,810 834.0,802.32 834.0,817.68" fill="#326083"/>
+<line x1="1680" y1="810" x2="1390" y2="810" stroke="#326083" stroke-width="4" stroke-linecap="round"/>
+<polygon points="1390,810 1406.0,817.68 1406.0,802.32" fill="#326083"/>
+<text x="680" y="331.88" fill="#006B65" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="32" font-weight="700" text-anchor="middle">r_I</text>
+<text x="1550" y="331.88" fill="#006B65" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="32" font-weight="700" text-anchor="middle">r_C</text>
+<text x="1120" y="279.4" fill="#172A30" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="35" font-weight="700" text-anchor="middle">role set R (k_fold)</text>
+<text x="1120" y="1068.6" fill="#172A30" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="40" font-weight="700" text-anchor="middle">VC ×_role RC-O = matched informational–catalytic pairs</text>
+<rect x="82" y="1142" width="2076" height="72" rx="12" fill="#EAF5F3" stroke="none" stroke-width="2"/>
+<text x="1120" y="1185.36" fill="#006B65" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="29" font-weight="700" text-anchor="middle">IC-O also includes the protein-enzyme space EC-O and the translation bridge Ω_bridge.</text>
+</svg>

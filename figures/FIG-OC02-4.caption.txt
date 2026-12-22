@@ -1,0 +1,3 @@
+JA: SC⁺：各分子グラフの上に ℝ³ への埋め込みの位相ファイバーが載る。
+EN: Several idealised embedding classes projecting to the same abstract cyclic graph.
+NOTE: The figure-eight uses a parametric closed-curve projection; these are idealised knot classes, not molecular structures.

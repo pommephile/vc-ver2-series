@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2240" height="1260" viewBox="0 0 2240 1260">
+<rect x="0" y="0" width="2240" height="1260" rx="0" fill="#FFFFFF" stroke="none" stroke-width="2"/>
+<text x="80" y="88.68" fill="#172A30" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="52" font-weight="700" text-anchor="start">Map of the Ver2 Research Series</text>
+<text x="82" y="140.2" fill="#51656A" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="30" font-weight="400" text-anchor="start">The research body and its companions have distinct roles; the same questions connect them.</text>
+<line x1="82" y1="166" x2="2158" y2="166" stroke="#9CAEB1" stroke-width="2" stroke-linecap="round"/>
+<text x="100" y="273.56" fill="#172A30" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="34" font-weight="700" text-anchor="start">RNA World body</text>
+<rect x="100" y="305" width="191" height="81" rx="9" fill="#F3F6F6" stroke="#078F84" stroke-width="2"/>
+<text x="195" y="353.2" fill="#172A30" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="30" font-weight="700" text-anchor="middle">RW-01</text>
+<rect x="321" y="305" width="191" height="81" rx="9" fill="#F3F6F6" stroke="#078F84" stroke-width="2"/>
+<text x="416" y="353.2" fill="#172A30" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="30" font-weight="700" text-anchor="middle">RW-02</text>
+<rect x="542" y="305" width="191" height="81" rx="9" fill="#F3F6F6" stroke="#078F84" stroke-width="2"/>
+<text x="637" y="353.2" fill="#172A30" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="30" font-weight="700" text-anchor="middle">RW-03</text>
+<rect x="763" y="305" width="191" height="81" rx="9" fill="#F3F6F6" stroke="#078F84" stroke-width="2"/>
+<text x="858" y="353.2" fill="#172A30" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="30" font-weight="700" text-anchor="middle">RW-04</text>
+<rect x="984" y="305" width="191" height="81" rx="9" fill="#F3F6F6" stroke="#078F84" stroke-width="2"/>
+<text x="1079" y="353.2" fill="#172A30" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="30" font-weight="700" text-anchor="middle">RW-05</text>
+<rect x="1205" y="305" width="191" height="81" rx="9" fill="#F3F6F6" stroke="#078F84" stroke-width="2"/>
+<text x="1300" y="353.2" fill="#172A30" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="30" font-weight="700" text-anchor="middle">RW-06</text>
+<rect x="1426" y="305" width="191" height="81" rx="9" fill="#F3F6F6" stroke="#078F84" stroke-width="2"/>
+<text x="1521" y="353.2" fill="#172A30" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="30" font-weight="700" text-anchor="middle">RW-07</text>
+<rect x="1647" y="305" width="191" height="81" rx="9" fill="#F3F6F6" stroke="#078F84" stroke-width="2"/>
+<text x="1742" y="353.2" fill="#172A30" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="30" font-weight="700" text-anchor="middle">RW-08</text>
+<rect x="1868" y="305" width="191" height="81" rx="9" fill="#F3F6F6" stroke="#078F84" stroke-width="2"/>
+<text x="1963" y="353.2" fill="#172A30" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="30" font-weight="700" text-anchor="middle">RW-09</text>
+<line x1="95" y1="422" x2="2140" y2="422" stroke="#9CAEB1" stroke-width="1.5" stroke-linecap="round"/>
+<text x="100" y="483.56" fill="#172A30" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="34" font-weight="700" text-anchor="start">Organic chemistry body</text>
+<rect x="100" y="515" width="191" height="81" rx="9" fill="#F3F6F6" stroke="#326083" stroke-width="2"/>
+<text x="195" y="563.2" fill="#172A30" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="30" font-weight="700" text-anchor="middle">OC-01</text>
+<rect x="321" y="515" width="191" height="81" rx="9" fill="#F3F6F6" stroke="#326083" stroke-width="2"/>
+<text x="416" y="563.2" fill="#172A30" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="30" font-weight="700" text-anchor="middle">OC-02</text>
+<rect x="542" y="515" width="191" height="81" rx="9" fill="#F3F6F6" stroke="#326083" stroke-width="2"/>
+<text x="637" y="563.2" fill="#172A30" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="30" font-weight="700" text-anchor="middle">OC-03</text>
+<rect x="763" y="515" width="191" height="81" rx="9" fill="#F3F6F6" stroke="#326083" stroke-width="2"/>
+<text x="858" y="563.2" fill="#172A30" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="30" font-weight="700" text-anchor="middle">OC-04</text>
+<rect x="984" y="515" width="191" height="81" rx="9" fill="#F3F6F6" stroke="#326083" stroke-width="2"/>
+<text x="1079" y="563.2" fill="#172A30" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="30" font-weight="700" text-anchor="middle">OC-05</text>
+<rect x="1205" y="515" width="191" height="81" rx="9" fill="#F3F6F6" stroke="#326083" stroke-width="2"/>
+<text x="1300" y="563.2" fill="#172A30" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="30" font-weight="700" text-anchor="middle">OC-06</text>
+<line x1="95" y1="632" x2="2140" y2="632" stroke="#9CAEB1" stroke-width="1.5" stroke-linecap="round"/>
+<text x="100" y="693.56" fill="#172A30" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="34" font-weight="700" text-anchor="start">Empirical · spin-offs · cross-cutting</text>
+<rect x="100" y="725" width="191" height="81" rx="9" fill="#F3F6F6" stroke="#E07028" stroke-width="2"/>
+<text x="195" y="773.2" fill="#172A30" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="30" font-weight="700" text-anchor="middle">IF-01</text>
+<rect x="321" y="725" width="191" height="81" rx="9" fill="#F3F6F6" stroke="#E07028" stroke-width="2"/>
+<text x="416" y="773.2" fill="#172A30" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="30" font-weight="700" text-anchor="middle">SP-01</text>
+<rect x="542" y="725" width="191" height="81" rx="9" fill="#F3F6F6" stroke="#E07028" stroke-width="2"/>
+<text x="637" y="773.2" fill="#172A30" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="30" font-weight="700" text-anchor="middle">SP-02</text>
+<rect x="763" y="725" width="191" height="81" rx="9" fill="#F3F6F6" stroke="#E07028" stroke-width="2"/>
+<text x="858" y="773.2" fill="#172A30" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="30" font-weight="700" text-anchor="middle">XC-01</text>
+<rect x="984" y="725" width="191" height="81" rx="9" fill="#F3F6F6" stroke="#E07028" stroke-width="2"/>
+<text x="1079" y="773.2" fill="#172A30" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="30" font-weight="700" text-anchor="middle">XC-02</text>
+<line x1="95" y1="842" x2="2140" y2="842" stroke="#9CAEB1" stroke-width="1.5" stroke-linecap="round"/>
+<text x="100" y="903.56" fill="#172A30" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="34" font-weight="700" text-anchor="start">Reading and synthesis</text>
+<rect x="100" y="935" width="191" height="81" rx="9" fill="#F3F6F6" stroke="#E9B62E" stroke-width="2"/>
+<text x="195" y="983.2" fill="#172A30" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="30" font-weight="700" text-anchor="middle">XC-03</text>
+<rect x="321" y="935" width="191" height="81" rx="9" fill="#F3F6F6" stroke="#E9B62E" stroke-width="2"/>
+<text x="416" y="983.2" fill="#172A30" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="30" font-weight="700" text-anchor="middle">Synthesis</text>
+<rect x="542" y="935" width="191" height="81" rx="9" fill="#F3F6F6" stroke="#E9B62E" stroke-width="2"/>
+<text x="637" y="983.2" fill="#172A30" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="30" font-weight="700" text-anchor="middle">Guides</text>
+<rect x="82" y="1142" width="2076" height="72" rx="12" fill="#EAF5F3" stroke="none" stroke-width="2"/>
+<text x="1120" y="1185.36" fill="#006B65" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="29" font-weight="700" text-anchor="middle">From coordinates to coalgebra to necessity — with weights as a separate comparative layer.</text>
+</svg>

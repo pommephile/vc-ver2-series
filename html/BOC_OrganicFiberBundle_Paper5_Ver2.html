@@ -1,0 +1,488 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>B_OC: The Organic Fiber Bundle</title><style>
+:root{--fg:#1c1c1c;--mut:#666;--line:#dedede;--bg:#fff;--acc:#8a5a2b;--soft:#faf8f3}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);overflow-wrap:anywhere;word-break:break-word;
+     font:16px/1.8 -apple-system,BlinkMacSystemFont,"Hiragino Sans","Noto Sans JP",sans-serif}
+.wrap{max-width:900px;margin:0 auto;padding:44px 24px 96px}
+h1{font-size:30px;line-height:1.45;margin:0 0 10px;letter-spacing:.01em}
+h2{font-size:22px;margin:2.2em 0 .7em;padding-bottom:.25em;border-bottom:1px solid #e8e8e8}
+h3{font-size:18px;margin:1.8em 0 .5em}
+h4{font-size:16px;margin:1.4em 0 .4em}
+p{margin:.9em 0}
+a{color:#2b6cb0;text-decoration:none} a:hover{text-decoration:underline}
+code{font-family:"SF Mono",Menlo,Consolas,monospace;font-size:.86em;background:#f4f4f4;padding:.1em .35em;border-radius:4px}
+pre{white-space:pre-wrap;overflow-wrap:anywhere}
+.tablewrap{overflow-x:auto;margin:1em 0}
+table{border-collapse:collapse;width:100%;font-size:14px;line-height:1.6}
+th,td{border:1px solid #e2e2e2;padding:7px 9px;text-align:left;vertical-align:top}
+th{background:#fafafa;font-weight:600}
+blockquote{margin:1em 0;padding:.3em 1em;border-left:3px solid #d8d8d8;color:#444;background:#fcfcfc}
+blockquote p{margin:.4em 0}
+hr{border:0;border-top:1px solid #e5e5e5;margin:2em 0}
+ul,ol{padding-left:1.4em}
+.li{margin:.3em 0}
+.imath{font-family:"Cambria Math","STIX Two Math","Hiragino Mincho ProN",serif;font-style:normal}
+sub,sup{font-size:.78em}
+.mathblock{background:#fbfaf7;border-left:3px solid #cdbb96;padding:10px 14px;margin:.9em 0;
+  font-family:"Cambria Math","STIX Two Math","Hiragino Mincho ProN",serif;font-size:15.5px;line-height:1.9;white-space:pre-wrap}
+.codeblock{background:#f7f7f7;border:1px solid #eee;padding:10px 12px;margin:.9em 0;overflow-x:auto;
+  font-family:"SF Mono",Menlo,Consolas,monospace;font-size:13px;line-height:1.6;white-space:pre-wrap}
+.f-thm,.f-theorem,.f-definition,.f-defn,.f-finding,.f-corollary,.f-remark,.f-open-problem,.f-proof,.f-formula{
+  border-left:3px solid #bfa77a;background:#fbf8f2;padding:8px 14px;margin:.9em 0}
+.f-remark{background:#fafafa;border-left-color:#c9c9c9}
+.f-finding{border-left-color:#c28a3d;background:#fdf6ea}
+.f-proof{background:#fafafa;border-left-color:#c9c9c9}
+.f-abstract,.f-abstract-box{background:#f8f8f8;border-left:3px solid #aaa;padding:10px 14px;margin:1em 0}
+.f-flabel,.f-finding-label,.f-thm-label,.f-env-label,.f-box-label,.f-result-label,.f-d-label,.f-f-label,
+.f-abstract-label,.f-new-label,.f-article-label,.f-ax-label,.f-series-label,.f-label,.f-paper-number{
+  font-size:13.5px;color:#666;font-weight:600}
+.f-finding-title,.f-thm-title,.f-box-hdr,.f-cell-title,.f-diagram-title{font-weight:700}
+.f-paper-title-block,.f-paper-head{text-align:center;margin:1.6em 0 1.2em}
+.f-paper-subtitle{font-style:italic;color:#444;margin:.6em 0 1em}
+.f-paper-meta,.f-byline,.f-meta,.f-footer{color:#666;font-size:14px}
+.f-series-header{color:#666;font-size:13.5px;border-top:1px solid #eee;border-bottom:1px solid #eee;padding:8px 0}
+.f-pull-quote{font-style:italic;border-left:3px solid #d8c9a8;padding:6px 14px;margin:1em 0;color:#333}
+.f-new-content{border-top:2px dashed #e2d6bd;margin-top:1.4em;padding-top:.6em}
+.f-correction{background:#fff8e1;border:1px solid #f1d48a;padding:8px 12px;margin:.9em 0}
+.f-footer,.f-references,.f-ref-group{font-size:14px}
+.f-keywords{font-size:14.5px;background:#fafafa;padding:8px 12px;border:1px solid #eee}
+.f-tbl-wrap{margin:1em 0}
+.f-page{display:block}
+.f-highlight-box,.f-info-box,.f-central-box{border:1px solid #e5dcc6;background:#fcfaf4;padding:10px 14px;margin:1em 0}
+.f-mb{margin:1em 0}
+.small{font-size:13px;color:#666}
+.hl{background:#fff3b0;padding:0 .2em}
+.secnum{font-weight:600;margin-right:.35em}
+.jname,.journal-name{font-style:italic}
+.badge{display:inline-block;font-size:11px;padding:1px 7px;border:1px solid var(--line);border-radius:10px;color:var(--mut)}
+.note{font-size:13.5px;color:#666;line-height:1.7;max-width:820px}
+</style><style id="figcss">
+.figures{margin:2.2em 0 2.6em;padding:0}
+.figures h2{font-size:1.25em;margin:0 0 .8em}
+figure.fig{margin:0 0 1.6em;padding:0}
+figure.fig img{display:block;width:100%;height:auto;border:1px solid rgba(0,0,0,.12);background:#fff}
+figure.fig figcaption{margin-top:.55em;font-size:.88em;line-height:1.65}
+.figen{display:block;font-weight:600}
+.figja{display:block;opacity:.8}
+.fignote{display:block;font-size:.88em;opacity:.65;margin-top:.25em}
+.figid{display:block;font-size:.8em;opacity:.55;margin-top:.25em}
+</style>
+</head><body><div class="wrap">
+<blockquote><p><strong>Ver2 注記（2026-12-20）</strong> — 原本 BOC_OrganicFiberBundle_Paper5_v2.md（sha256 e9ab71b04c50af45…）の複製に Ver2 の節を追加した。本論文の定義・定理・証明・命名は Ver1 のまま。Ver2 の重み層（w-v0・L1）は同じ台の上の見え方で、束の写像 π・切断 μ・接続 A<sub>OC</sub>・ホロノミーの構成には入れない。固定重みの最適性・r=0.83/r=0.87・「重みで一致が上がる」の一般化は撤回既定。Lean は表の行数と算術・座標突合のみ検証し、本論文の数学的構成全体を証明しない。<br/><strong>OC-05</strong> · 𝔅_OC · Organic Reconstruction · 2026-04 · current</p></blockquote>
+<div class="f-bioRxiv-banner">
+<p>bioRxiv Preprint · Not peer-reviewed · Posted April 2026</p>
+</div>
+<div class="f-series-header">
+<p>Organic Chemistry Coalgebraic Reconstruction · O-V of O-V<br/><br/><span class="small">Series map: O-I=SC · O-II=SC⁺ · O-III=FC · O-IV=MC · O-V=𝔅~OC~</span><br/><br/>Series: RW-01 VC · RW-02 EC-O · RW-03 IC-O · RW-04 coVC · RW-05 coEC-O · RW-06 coIC-O · RW-07 H_RNA · RW-08 Phase · RW-09 Life · IF-01 ICOB<br/><span class="small">Zero-Based Reconstruction Series · April 2026 · Prerequisite: SC (Paper I), SC⁺ (Paper II), FC (Paper III), MC (Paper IV)</span></p>
+</div>
+<h1>𝔅<sub>OC</sub>: The Organic Fiber Bundle</h1>
+<h2 id="paper-v-full-assembly-of-sc-fc-mc-the-structure-group-goc-the-flat-𝔅oc-theorem-with-complete-proof-and-the-organic-genetic-code-uniqueness" style="border:none; margin-top:0.2em; font-size:1.1em; color:#555; font-weight:normal;">Paper V: Full Assembly of SC, FC, MC; the Structure Group G<sub>OC</sub>; the Flat 𝔅<sub>OC</sub> Theorem with Complete Proof; and the Organic Genetic Code Uniqueness</h2>
+<div class="f-meta">
+<p>Manuscript Type: Mathematical Reconstruction · April 2026<br/><br/>Fifth paper of the Organic Chemistry Reconstruction Series (Papers I--VI)<br/><br/>The IC-O analog: 𝔅<sub>OC</sub> completes the organic trinity as IC-O completes the RNA World trinity</p>
+</div>
+<div class="f-abstract">
+<h3>Abstract</h3>
+<p>The preceding four papers established SC (molecular structure as retrosynthetic coalgebra), SC⁺ (topological extension by mechanical bonds and knots), FC (reactive function as 7-dimensional Leibniz-algebra coalgebra), and MC (reaction mechanism as the bridge between SC and FC, with the transition state as bridge element). The present paper is the <em>total space</em>: it assembles all four structures into the <strong>organic fiber bundle 𝔅<sub>OC</sub></strong>, identifies the structure group G<sub>OC</sub> as the Leibniz-automorphism group of FC, gives the complete proof of the <strong>Flat 𝔅<sub>OC</sub> Theorem</strong> (five equivalent conditions: global flatness, organic cocycle condition, Hammett exactness, Bell--Evans--Polanyi exactness, and canonicity of the organic genetic code), and proves the <strong>Organic Genetic Code Uniqueness Theorem</strong>: the structure-to-function map μ: SC → FC is unique up to wobble symmetry W<sub>OC</sub>, with the Hammett σ-scale providing the canonical representative. We further define the connection form A<sub>OC</sub>, compute its curvature Ω<sub>OC</sub>, interpret holonomy Hol(𝔅<sub>OC</sub>) as the universal measure of deviation from linear free energy relationships, and sketch the extension to 𝔅<sub>OC</sub>⁺ (topological organic fiber bundle incorporating SC⁺). A complete correspondence table between 𝔅<sub>OC</sub> and the IC-O RNA World framework (RNA World Papers IV--VI) closes the series.</p>
+</div>
+<h2>1. The Journey: What We Have Built</h2>
+<p>The reconstruction began with a single observation: IUPAC organic chemistry, in its full diversity of structural naming, functional group classification, reaction type taxonomy, and mechanistic description, is not an arbitrary collection of rules and conventions. It has an underlying algebraic architecture. Our task was to find that architecture from first principles --- ゼロベースで再構築.</p>
+<p>The strategy was the same one that succeeded for the RNA World: build a <em>fiber bundle</em> 𝔅 whose base, fiber, and total space are all <em>coalgebras</em> (or Hopf algebras), and whose transition functions satisfy a <em>cocycle condition</em> Axiom C. In the RNA World this gave VC (sequence) --- EC-O (catalysis) --- IC-O (ribosome) as base --- fiber --- bridge. In organic chemistry it gives:</p>
+<div class="f-central-box">
+<p>SC (structural coalgebra)  ---  FC (functional Leibniz coalgebra)  ---  MC (mechanistic bridge coalgebra)<br/><br/><span style="font-size:0.88em; opacity:0.8;">base space · typical fiber · total space / bridge</span><br/><br/><br/><br/>All three are assembled here into <strong>𝔅<sub>OC</sub></strong>,<br/><br/>the <em>organic fiber bundle</em>.</p>
+</div>
+<p>Papers I--IV established each component in isolation and previewed their interactions. Paper V makes the assembly rigorous: we define 𝔅<sub>OC</sub> formally, identify its structure group G<sub>OC</sub>, state and prove its flatness theorem, and derive the uniqueness of the organic genetic code.</p>
+<h3>1.1 Summary of the Four Coalgebras</h3>
+<p>  Coalgebra            Elements                                          Comultiplication Δ                                     Primitive generators P                                                            Coradical C₀<br/>  -------------------- ------------------------------------------------- ------------------------------------------------------ --------------------------------------------------------------------------------- --------------------------------------------------------------<br/>  <strong>SC</strong> (Paper I)     Finite molecular graphs M                         Retrosynthetic bond disconnection                      Fundamental bond types (σ, π, dative, ...) forming a Lie algebra                  Simple molecules: CH₄, H₂O, NH₃, CO₂, ...<br/>  <strong>SC⁺</strong> (Paper II)   Embedded molecular graphs up to ambient isotopy   SC Δ + mechanical bond decomposition                   P(SC) ∪ {τ<sub>n</sub>, κ<sub>K</sub>} (mechanical bond + knot primitives)                          SC coradical + unknotted simple rings<br/>  <strong>FC</strong> (Paper III)   Molecules-as-reactive-objects; reactive sites     Curly-arrow decomposition                              7 EEE types {ν<sub>LP</sub>, ε<sub>LU</sub>, ν<sub>π</sub>, ε<sub>π</sub>, ρ<sub>rad</sub>, α<sub>CH</sub>, ET} --- <em>Leibniz algebra</em>   7 bare reactive sites (naked nucleophile, electrophile, ...)<br/>  <strong>MC</strong> (Paper IV)    Reaction mechanisms; EEEs with spatial data       Mechanism decomposition with geometric compatibility   P(FC) × (Θ × X) --- curly arrows + Bürgi--Dunitz angle + facial character         7 elementary TS geometries</p>
+<p>Each coalgebra carries its own depth function (λ<sub>SC</sub>, λ<sub>FC</sub>, λ<sub>MC</sub>), its own coradical filtration, its own group-like elements (IUPAC-stable molecular classes, autocatalytic functional groups, catalytic cycles), and its own Milnor--Moore necessity theorem forcing bridge entities whenever two group-like elements coexist.</p>
+<h2>2. The Organic Fiber Bundle: Formal Definition</h2>
+<p>We now assemble the four coalgebras into a single geometric-algebraic object. Recall the IC-O definition of a coalgebraic fiber bundle (RNA World Paper VI, Definition 3.1): a triple (B, F, E) of coalgebras with a projection π: E → B, a typical fiber F, local trivializations φ<sub>α</sub>: π⁻¹(U<sub>α</sub>) → U<sub>α</sub> × F, and transition functions g<sub>αβ</sub>: U<sub>α</sub> ∩ U<sub>β</sub> → G satisfying the cocycle condition. We adapt this definition to 𝔅<sub>OC</sub>.</p>
+<div class="f-definition">
+<p><span class="label">Definition 2.1 --- The Organic Fiber Bundle 𝔅~OC~</span> The organic fiber bundle is the tuple</p>
+<div style="margin: 12px 0 8px 20px;">
+<p>𝔅<sub>OC</sub> = (B<sub>OC</sub>, F<sub>OC</sub>, E<sub>OC</sub>, π<sub>OC</sub>, G<sub>OC</sub>, {U<sub>α</sub>}, {φ<sub>α</sub>})</p>
+</div>
+<p>where:</p>
+<p class="li">• <strong>Base space B<sub>OC</sub> = SC</strong>: the structural coalgebra; points are (classes of) molecular structures.</p>
+<p class="li">• <strong>Typical fiber F<sub>OC</sub> = FC</strong>: the functional Leibniz coalgebra; the fiber over a molecule M is the set of reactive functions FC(M) = {reactive sites of M with their 7-dimensional FC-coordinate}.</p>
+<p class="li">• <strong>Total space E<sub>OC</sub> = MC</strong>: the mechanistic coalgebra; points are reaction mechanisms. The projection π<sub>OC</sub>: MC → SC forgets geometry and mechanism, retaining only the structural transformation: π<sub>OC</sub>(mech) = φ<sub>MC→SC</sub>(mech) ∈ SC.</p>
+<p class="li">• <strong>Structure group G<sub>OC</sub></strong>: see Definition 3.1 below.</p>
+<p class="li">• <strong>Three charts</strong> {U<sub>SC</sub>, U<sub>FC</sub>, U<sub>MC</sub>}: see Section 4.</p>
+<p class="li">• <strong>Local trivializations φ<sub>α</sub></strong>: coalgebra isomorphisms π⁻¹(U<sub>α</sub>) ≅ U<sub>α</sub> × F<sub>OC</sub> compatible with the coalgebra structures.</p>
+</div>
+<div class="f-remark">
+<p><span class="label">Remark 2.2 --- Why MC is the total space, not just the bridge</span> In Paper IV we emphasized the analogy TS = bridge element (as IC-O bridges VC and EC-O). More precisely: the entire mechanistic coalgebra MC plays the role of the <em>total space</em> of 𝔅<sub>OC</sub>, and within MC, the subspace of transition states TS(MC) is the <em>set of bridge elements</em> --- the elements satisfying φ<sub>MC→SC</sub>(TS) = reactant ∈ SC and φ<sub>MC→FC</sub>(TS) = product-function ∈ FC. The total space MC is therefore richer than just the bridge subspace.</p>
+</div>
+<h3>2.1 The Projection and the Fiber</h3>
+<p>The projection π<sub>OC</sub>: MC → SC is the coalgebra morphism that forgets mechanistic and geometric information:</p>
+<pre class="codeblock"><code>π_OC: MC → SC mechanism ↦ structural skeleton (reactant bonds) Fiber over M ∈ SC: π_OC⁻¹(M) = {all mechanisms that begin from structural type M} ≅ FC(M) × Geom(M) ≅ (reactive functions of M) × (geometric trajectories available to M)</code></pre>
+<p>The fiber π<sub>OC</sub>⁻¹(M) is isomorphic to F<sub>OC</sub> = FC up to the geometric decoration (Θ × X), which is part of the structure group action. This is why MC = P(FC) × (Θ × X) as established in Paper IV.</p>
+<h2>3. The Structure Group G<sub>OC</sub></h2>
+<p>In any fiber bundle, the structure group G is the group of automorphisms of the fiber that can appear as transition functions. It measures the <em>symmetry</em> of the fiber --- what changes of coordinate are permitted while preserving the bundle structure.</p>
+<p>For 𝔅<sub>OC</sub>, the fiber is F<sub>OC</sub> = FC, the functional Leibniz coalgebra. The key algebraic property of FC is its Leibniz bracket structure on P(FC). A transition function must preserve this structure: it cannot confuse a nucleophilic generator with a radical generator, for example, since these have fundamentally different bracket identities (<span class="imath">ρ~rad~, ρ~rad~</span> ≠ 0 vs. <span class="imath">ν~LP~, ν~LP~</span> = 0).</p>
+<div class="f-definition">
+<p><span class="label">Definition 3.1 --- Structure Group G~OC~</span> The structure group of 𝔅<sub>OC</sub> is the group of <em>Leibniz-coalgebra automorphisms of FC</em>:</p>
+<div style="margin: 12px 0 8px 20px;">
+<p>G<sub>OC</sub> = Aut<sub>Leib-coal</sub>(FC) = {φ: FC → FC | φ is a coalgebra isomorphism and preserves the Leibniz bracket on P(FC)}</p>
+</div>
+<p>Explicitly, φ ∈ G<sub>OC</sub> must satisfy:</p>
+<p class="li">1. (Δ-compatibility) (φ ⊗ φ) ∘ Δ<sub>FC</sub> = Δ<sub>FC</sub> ∘ φ</p>
+<p class="li">2. (ε-compatibility) ε<sub>FC</sub> ∘ φ = ε<sub>FC</sub></p>
+<p class="li">3. (Leibniz-compatibility) φ(<span class="imath">p, q</span><sub>Leib</sub>) = <span class="imath">φ(p), φ(q)</span><sub>Leib</sub> for all p, q ∈ P(FC)</p>
+</div>
+<h3>3.1 Decomposition of G<sub>OC</sub></h3>
+<p>G<sub>OC</sub> has a natural decomposition by the type of symmetry it implements:</p>
+<p>  Subgroup of G<sub>OC</sub>   Physical Meaning                                                                            Example<br/>  ------------------- ------------------------------------------------------------------------------------------- -----------------------------------------------------------------------<br/>  G<sub>elec</sub> ⊆ G<sub>OC</sub>     Electronic reclassification: shifts σ and ρ values while preserving reaction type           Changing solvent polarity (σ-scale shift)<br/>  G<sub>steric</sub> ⊆ G<sub>OC</sub>   Steric perturbation: modifies geometry Θ × X while preserving EEE identity                  ortho vs. para substitution; A-value corrections<br/>  G<sub>solv</sub> ⊆ G<sub>OC</sub>     Medium change: overall rescaling of the 7-dimensional FC-coordinate                         Gas phase → solution; protic → aprotic solvent<br/>  W<sub>OC</sub> ⊆ G<sub>OC</sub>       <strong>Wobble symmetry</strong>: conformational/configurational isomers with identical FC-coordinates   Chair/boat cyclohexane (same σ-type); E/Z alkenes with same σ-profile</p>
+<div class="f-theorem">
+<p><span class="label">Theorem 3.2 --- Non-Abelianness of G~OC~</span> G<sub>OC</sub> is non-abelian in general. Specifically, the electronic and steric subgroups do not commute:</p>
+<div style="margin:10px 0 6px 20px;">
+<p>G<sub>elec</sub> · G<sub>steric</sub> ≠ G<sub>steric</sub> · G<sub>elec</sub></p>
+</div>
+<div class="f-proof">
+<p><em>Proof.</em> A steric change (e.g., adding a bulky group ortho) modifies the approach trajectory χ ∈ X and therefore the effective Bürgi--Dunitz angle θ ∈ Θ. This in turn rescales the electronic sensitivity ρ of the Hammett plot, because the electronic effect is felt through a changed geometric path. Conversely, an electronic change (e.g., EWG on ring) modifies the partial charge distribution, altering the steric map non-trivially. The two perturbations do not commute: they act on different but coupled components of the P(MC) = P(FC) × (Θ × X) tensor product. ∎</p>
+</div>
+<p>Non-commutativity of G<sub>OC</sub> is the algebraic signature of the classical observation that "electronic and steric effects are not independent in substituted systems."</p>
+</div>
+<div class="f-finding">
+<p><span class="label">Finding 3.3 --- The Wobble Subgroup W~OC~</span> The wobble subgroup W<sub>OC</sub> ⊆ G<sub>OC</sub> is the subgroup that acts trivially on the FC-coordinate (r, e, s, c, k, λ, σ) but non-trivially on the SC-coordinate. It is generated by:</p>
+<p class="li">• Conformational rotations that leave all σ<sub>h</sub>-values unchanged</p>
+<p class="li">• Configurational isomerism at stereocenters that are FC-silent (no difference in reactivity)</p>
+<p class="li">• Ring-flip isomers (chair ↔ twist-boat) in the absence of Curtin--Hammett kinetic selection</p>
+<p>W<sub>OC</sub> is the non-uniqueness kernel of the organic genetic code map μ: distinct SC-structures that map to the same FC-coordinate are precisely W<sub>OC</sub>-orbits.</p>
+</div>
+<h3>3.2 Comparison with IC-O Structure Group</h3>
+<div class="f-remark">
+<p><span class="label">Remark 3.4 --- G~OC~ vs. G~ICO~</span> In the IC-O framework (RNA World Paper VI), the structure group was G<sub>ICO</sub> = Aut<sub>coal</sub>(Bridge<sub>sub</sub>), automorphisms of the bridge subcoalgebra. This is analogous to G<sub>OC</sub> = Aut<sub>Leib-coal</sub>(FC): both are automorphism groups of the fiber, and both have a wobble subgroup (W<sub>OC</sub> ↔ the codon wobble W in the RNA genetic code). The key difference: in IC-O the wobble is <em>tRNA anticodon wobble</em> (base-pairing flexibility at codon position 3); in 𝔅<sub>OC</sub> the wobble is <em>conformational / configurational degeneracy</em> --- molecules that "pair" to the same functional template despite distinct spatial arrangements. The mathematical structure is identical.</p>
+</div>
+<h2>4. The Three Charts of 𝔅<sub>OC</sub></h2>
+<p>A fiber bundle requires an atlas of local trivializations. For 𝔅<sub>OC</sub>, three charts arise naturally, corresponding to the three coalgebras and the three classical viewpoints in organic chemistry.</p>
+<div class="f-definition">
+<p><span class="label">Definition 4.1 --- The Three Organic Charts</span></p>
+<p>  Chart       Open Set                                                    Coordinate                                               Chemical Meaning                                             Typical Objects<br/>  ----------- ----------------------------------------------------------- -------------------------------------------------------- ------------------------------------------------------------ -------------------------------------------------------------------<br/>  <strong>U<sub>SC</sub></strong>   Structurally-resolved region (no resonance ambiguity)       Molecular graph + λ<sub>SC</sub> (retrosynthetic depth)           IUPAC structural formula; connectivity; stereocenters        Saturated molecules, simple aromatics, non-reactive forms<br/>  <strong>U<sub>FC</sub></strong>   Functionally-characterized region (FC-coordinate defined)   (r, e, s, c, k, λ, σ) ∈ ℝ⁷; λ<sub>FC</sub> (functional depth)     Nucleophilicity, electrophilicity, radical character, etc.   Reactive intermediates, functionalized molecules, catalytic sites<br/>  <strong>U<sub>MC</sub></strong>   Mechanistically-resolved region (TS geometry specified)     EEE-sequence + (θ, χ) ∈ Θ × X; λ<sub>MC</sub> (mechanism depth)   Reaction mechanism; transition state geometry                TS structures, reactive complexes, enzyme active sites</p>
+</div>
+<h3>4.1 The Transition Functions</h3>
+<p>Three pairs of charts generate three transition functions:</p>
+<div class="f-definition">
+<p><span class="label">Definition 4.2 --- Organic Transition Functions</span> On the pairwise overlaps U<sub>α</sub> ∩ U<sub>β</sub>:</p>
+<pre class="codeblock"><code>φ_SC→FC : U_SC ∩ U_FC → G_OC M ↦ {the FC-coordinate of M's reactive sites} (the functional group recognition map) φ_MC→SC : U_MC ∩ U_SC → G_OC mech ↦ {the structural change effected by the mechanism} = retrosynthetic projection of the mechanism φ_MC→FC : U_MC ∩ U_FC → G_OC mech ↦ {the functional transformation encoded by the mechanism} = the EEE-sequence stripped of geometric decoration</code></pre>
+</div>
+<p>These three functions are the ones whose compatibility --- the organic cocycle condition Axiom C<sub>OC</sub> --- is the central constraint of the entire series. We now state this axiom in its full generality.</p>
+<div class="f-axiom">
+<p><span class="label">Axiom C~OC~ --- The Organic Cocycle Condition (Full Statement)</span> On all triple overlaps U<sub>SC</sub> ∩ U<sub>FC</sub> ∩ U<sub>MC</sub> ≠ ∅, the transition functions satisfy:</p>
+<div style="margin: 14px 0 10px 24px; font-size: 1.05em;">
+<p>φ<sub>SC→MC</sub> · φ<sub>MC→FC</sub> = φ<sub>SC→FC</sub></p>
+</div>
+<p>as G<sub>OC</sub>-valued maps. Equivalently, the following diagram of coalgebra morphisms commutes:</p>
+<div class="f-diagram">
+<p>MC<br/><br/>↗       ↘<br/><br/>SC    ---→    FC<br/><br/><span style="font-size:0.85em; color:#666">φ~SC→MC~     φ~MC→FC~     φ~SC→FC~</span></p>
+</div>
+<p>The condition must hold for all molecules M ∈ U<sub>SC</sub> ∩ U<sub>FC</sub> ∩ U<sub>MC</sub>: applying φ<sub>SC→MC</sub> (pass from structure to mechanism space) and then φ<sub>MC→FC</sub> (read off functional output) must give the same result as applying φ<sub>SC→FC</sub> directly (functional group recognition).</p>
+</div>
+<div class="f-remark">
+<p><span class="label">Remark 4.3 --- Axiom C~OC~ vs. Axiom C (IC-O)</span> In the IC-O framework (RNA World Paper VI, Axiom C), the cocycle condition was φ<sub>VC→ICO</sub> · φ<sub>ICO→ECO</sub> = φ<sub>VC→ECO</sub>, encoding that the ribosome (IC-O bridge) correctly translates genetic sequence (VC) into catalytic function (EC-O). Axiom C<sub>OC</sub> is the exact organic analog: the reaction mechanism (MC bridge) correctly translates molecular structure (SC) into reactive function (FC). The mathematical content is identical; only the chemical realization differs.</p>
+</div>
+<h2>5. The Connection Form and Curvature</h2>
+<p>In differential geometry, a connection on a principal bundle encodes how to "parallel-transport" fiber elements along paths in the base. The curvature measures whether parallel transport around a loop returns to the start. We define the organic analogs.</p>
+<div class="f-definition">
+<p><span class="label">Definition 5.1 --- The Organic Connection Form A~OC~</span> The connection form A<sub>OC</sub> is the g<sub>OC</sub>-valued 1-form on SC (where g<sub>OC</sub> = Lie(G<sub>OC</sub>) = the Leibniz algebra of P(FC)):</p>
+<div style="margin: 12px 0 8px 20px;">
+<p>A<sub>OC</sub>(M; dM) = ρ · dσ</p>
+</div>
+<p>where M ∈ SC is a molecule, dM is an infinitesimal structural perturbation (substituent change), ρ is the Hammett reaction constant (the FC e-coordinate), and σ is the Hammett substituent constant (the SC e-coordinate introduced in Paper IV).</p>
+</div>
+<div class="f-remark">
+<p><span class="label">Remark 5.2 --- Why A~OC~ = ρ · dσ</span> The Hammett equation log(k/k₀) = ρσ says that as the substituent changes (σ increases by dσ), the log rate changes by ρ · dσ. This is precisely the holonomy accumulated in moving from one structural point M to a nearby point M + dM in SC: the fiber (FC-coordinate of the transition function) shifts by ρ · dσ. The connection form A<sub>OC</sub> thus records, at each structural point, how the FC-fiber twists as we move infinitesimally in SC.</p>
+</div>
+<div class="f-definition">
+<p><span class="label">Definition 5.3 --- The Organic Curvature Form Ω~OC~</span> The curvature of A<sub>OC</sub> is the g<sub>OC</sub>-valued 2-form:</p>
+<div style="margin: 12px 0 8px 20px;">
+<p>Ω<sub>OC</sub> = dA<sub>OC</sub> + A<sub>OC</sub> ∧ A<sub>OC</sub></p>
+</div>
+<p>In coordinates: Ω<sub>OC</sub> = dρ ∧ dσ + ρ<span class="imath">A~OC~, A~OC~</span><sub>Leib</sub>.<br/><br/><br/><br/>The curvature Ω<sub>OC</sub> measures the <em>second-order deviation</em> from the Hammett linearity: it detects not just whether the LFER holds, but how it curves away from linearity in the (ρ, σ)-plane.</p>
+</div>
+<h3>5.1 Physical Interpretation of Ω<sub>OC</sub></h3>
+<p>  Curvature Component       Physical Meaning                                                                                        Chemical Example<br/>  ------------------------- ------------------------------------------------------------------------------------------------------- ---------------------------------------------------------------------------<br/>  dρ ∧ dσ                   ρ varies as substituent changes --- the reaction sensitivity itself is not constant; mechanism change   Hammett plot break: ρ₁ for electron-rich, ρ₂ for electron-poor substrates<br/>  ρ<span class="imath">A~OC~, A~OC~</span><sub>Leib</sub>   The Leibniz bracket of the connection with itself --- radical / non-Lie component                       Radical-polar crossover reactions; homolysis competing with heterolysis<br/>  Ω<sub>OC</sub> = 0                 Globally flat bundle --- LFER exact everywhere                                                          Unperturbed aromatic Hammett series<br/>  Ω<sub>OC</sub> ≠ 0 locally         Non-flat patch --- deviation from LFER in that structural neighborhood                                  Enzyme active site; non-linear Brønsted plot</p>
+<h2>6. The Holonomy of 𝔅<sub>OC</sub></h2>
+<div class="f-definition">
+<p><span class="label">Definition 6.1 --- Organic Holonomy Hol(𝔅~OC~)</span> Let γ: <span class="imath">0,1</span> → SC be a loop of molecular transformations (a reaction sequence returning to the starting structural type). The holonomy of 𝔅<sub>OC</sub> along γ is the G<sub>OC</sub>-element:</p>
+<div style="margin: 12px 0 8px 20px;">
+<p>Hol<sub>γ</sub>(𝔅<sub>OC</sub>) = 𝒫 exp(∮<sub>γ</sub> A<sub>OC</sub>) ∈ G<sub>OC</sub></p>
+</div>
+<p>where 𝒫 denotes path-ordered integration (necessary because G<sub>OC</sub> is non-abelian). The full holonomy group is:</p>
+<div style="margin: 12px 0 8px 20px;">
+<p>Hol(𝔅<sub>OC</sub>) = {Hol<sub>γ</sub>(𝔅<sub>OC</sub>) | γ loop in SC} ⊆ G<sub>OC</sub></p>
+</div>
+</div>
+<div class="f-theorem">
+<p><span class="label">Theorem 6.2 --- Holonomy Classification</span> The holonomy Hol<sub>γ</sub>(𝔅<sub>OC</sub>) for a reaction cycle γ admits the following interpretation:</p>
+<p>  Holonomy Value                  Physical Condition                                                                   Example<br/>  ------------------------------- ------------------------------------------------------------------------------------ ---------------------------------------------------------------------------<br/>  Hol = e ∈ G<sub>OC</sub> (identity)      Flat bundle; LFER exact along γ; reaction cycle is thermodynamically transparent     Linear Hammett series; exact BEP for aliphatic series<br/>  Hol = finite-order element      Discrete symmetry breaking; mechanism change or resonance involvement                Hammett plot break (ρ₂/ρ₁ = Hol); σ vs. σ⁺ vs. σ⁻ crossover<br/>  Hol = continuous, non-trivial   Structural modulation of FC-fiber; reaction mechanism evolves continuously along γ   Marcus parabola (one-loop curvature correction to BEP); enzyme catalysis<br/>  Hol(𝔅<sub>OC</sub>) = G<sub>OC</sub>              Maximally non-flat; full structure group realized as holonomy                        Enzymatic catalysis with solvent + steric + electronic effects all active</p>
+<div class="f-proof">
+<p><em>Proof sketch.</em> The Ambrose--Singer theorem (adapted to coalgebraic bundles) identifies Hol(𝔅<sub>OC</sub>) with the subgroup generated by the values of Ω<sub>OC</sub> at all points. For a flat bundle Ω<sub>OC</sub> = 0, so Hol = {e}. For discrete breaks, Ω<sub>OC</sub> is supported on isolated points (mechanism change loci) generating a discrete subgroup. For continuous non-linearity (Marcus), Ω<sub>OC</sub> = λ<sub>reorg</sub>⁻¹ dΔG ∧ dΔG‡ (the reorganization energy contribution), generating a one-parameter subgroup. ∎</p>
+</div>
+</div>
+<div class="f-finding">
+<p><span class="label">Finding 6.3 --- The Marcus Equation as One-Loop Correction</span> The Marcus equation for electron transfer:</p>
+<div style="margin:10px 0 6px 24px;">
+<p>ΔG‡ = (λ/4)(1 + ΔG°/λ)²</p>
+</div>
+<p>is the first-order curvature correction to the flat BEP metric. In bundle language: BEP is the flat connection (Ω = 0), and the Marcus quadratic term ΔG°²/4λ is the holonomy contribution from the one-loop integral of Ω<sub>OC</sub> in the (ΔG°, ΔG‡) plane. The reorganization energy λ is the curvature radius of the 𝔅<sub>OC</sub> metric at the transition state.</p>
+</div>
+<h2>7. The Flat 𝔅<sub>OC</sub> Theorem --- Complete Proof</h2>
+<p>Paper IV stated the Flat 𝔅<sub>OC</sub> Theorem (Theorem 8.1) and identified its five equivalent conditions. Here we provide the complete formal proof.</p>
+<div class="f-flat-box">
+<h4>Theorem 7.1 --- The Flat 𝔅<sub>OC</sub> Theorem (Complete Statement and Proof)</h4>
+<p>The following five conditions are equivalent:</p>
+<p class="li">• <strong>(Flatness)</strong> The curvature form vanishes globally: Ω<sub>OC</sub> = 0 on 𝔅<sub>OC</sub>.</p>
+<p class="li">• <strong>(Cocycle)</strong> The organic cocycle condition Axiom C<sub>OC</sub> holds globally: φ<sub>SC→MC</sub> · φ<sub>MC→FC</sub> = φ<sub>SC→FC</sub> for all M ∈ SC.</p>
+<p class="li">• <strong>(Hammett)</strong> The Hammett equation is exact everywhere: log(k/k₀) = ρσ holds as an equality (not approximation) for all reactions in the series.</p>
+<p class="li">• <strong>(BEP)</strong> The Bell--Evans--Polanyi principle is exact everywhere: ΔG‡ = ΔG‡₀ + αΔG holds as an equality for all structural variations along the reaction coordinate.</p>
+<p class="li">• <strong>(Code)</strong> The organic genetic code μ = φ<sub>SC→MC</sub> ∘ φ<sub>MC→FC</sub> is well-defined and canonical: it is a coalgebra morphism SC → FC unique up to the wobble symmetry W<sub>OC</sub>.</p>
+</div>
+<div class="f-proof">
+<p><strong>Proof of Theorem 7.1.</strong> We prove the cycle of implications (1) ⟹ (2) ⟹ (3) ⟹ (4) ⟹ (5) ⟹ (1).</p>
+<p><strong>(1) ⟹ (2):</strong> Ω<sub>OC</sub> = 0 implies (by the flat bundle theorem for coalgebraic bundles, the organic analog of the IC-O Flat Bundle Theorem from RNA World Paper VI) that the parallel transport around any loop is trivial. For a loop that traverses SC → MC → FC → SC, trivial holonomy means the composite φ<sub>SC→MC</sub> · φ<sub>MC→FC</sub> returns to the identity in G<sub>OC</sub>. Since φ<sub>SC→FC</sub> is the direct SC → FC transition function (the reference section), and the loop holonomy is φ<sub>SC→MC</sub> · φ<sub>MC→FC</sub> · φ<sub>SC→FC</sub>⁻¹, setting this to identity yields Axiom C<sub>OC</sub>. ∎(1⟹2)</p>
+<p><strong>(2) ⟹ (3):</strong> Axiom C<sub>OC</sub> gives φ<sub>SC→FC</sub> = φ<sub>SC→MC</sub> · φ<sub>MC→FC</sub>. The Hammett equation is the linearization of this equality in the FC e-coordinate (e = log k, the second coordinate of the 7-dimensional FC-vector). Explicitly: the e-component of φ<sub>SC→FC</sub>(M) is log(k_M/k₀), and the e-component of (φ<sub>SC→MC</sub> · φ<sub>MC→FC</sub>)(M) is ρ · σ_M (from the definition of ρ as the FC e-coordinate response and σ as the SC e-coordinate). Setting these equal gives log(k/k₀) = ρσ exactly --- not as a first-order approximation but as an algebraic identity whenever Axiom C<sub>OC</sub> holds. ∎(2⟹3)</p>
+<p><strong>(3) ⟹ (4):</strong> The Hammett equation is exact ↔ log k is a linear function of σ with slope ρ. The BEP principle ΔG‡ = ΔG‡₀ + αΔG is the thermodynamic direction of the same linearity: it asserts that activation free energy is a linear function of reaction free energy. These are the two projections of Axiom C<sub>OC</sub> onto the two independent coordinates of the 𝔅<sub>OC</sub> metric (kinetic direction: log k = ρσ; thermodynamic direction: ΔG‡ = f(ΔG°)). The exactness of one implies the exactness of the other because both arise from the same flat metric on the MC total space: the metric is flat ↔ all linear free energy relationships hold ↔ both Hammett and BEP are exact. ∎(3⟹4)</p>
+<p><strong>(4) ⟹ (5):</strong> If BEP is exact globally, the Leffler--Hammond parameter α is constant along the entire reaction series. A constant α means the transition state moves in a geometrically regular way --- it is at a fixed fractional position in the 𝔅<sub>OC</sub> fiber regardless of structural variation. This regularity is equivalent to the map μ = φ<sub>SC→MC</sub> ∘ φ<sub>MC→FC</sub>: SC → FC being a well-defined coalgebra morphism: it commutes with Δ (the retrosynthetic/curly-arrow structure is preserved) and with ε. The non-uniqueness is exactly W<sub>OC</sub> (conformational wobble): two different SC-paths to the same MC-mechanism give the same FC-output whenever they lie in the same W<sub>OC</sub>-orbit. ∎(4⟹5)</p>
+<p><strong>(5) ⟹ (1):</strong> If μ: SC → FC is a well-defined coalgebra morphism (up to W<sub>OC</sub>), then the transition functions φ<sub>αβ</sub> are globally consistent --- there is a global section of 𝔅<sub>OC</sub> (given by μ itself). A principal bundle with a global section has trivial holonomy (the section provides a parallel-transport path for every loop), which means Hol(𝔅<sub>OC</sub>) = {e}. By the Ambrose--Singer theorem, Hol = {e} iff Ω<sub>OC</sub> = 0 everywhere. ∎(5⟹1)</p>
+<p>■ Theorem 7.1</p>
+</div>
+<div class="f-corollary">
+<p><span class="label">Corollary 7.2 --- The Five Scales are One Scale</span> When 𝔅<sub>OC</sub> is flat, the following scales are all equivalent (related by G<sub>OC</sub>-transformations): Hammett σ-scale, Taft σ*-scale (polar), Swain--Lupton F and R, and the Brønsted α/β-scale. They are different coordinate systems for the same flat FC-fiber. Their apparent differences arise from different G<sub>OC</sub>-frames, not from different physics.</p>
+</div>
+<div class="f-corollary">
+<p><span class="label">Corollary 7.3 --- Non-Flat Conditions are Holonomy Measurements</span> The following phenomena are <em>not</em> failures of LFER theory but rather <em>measurements of Hol(𝔅<sub>OC</sub>) ≠ e</em>: kinetic vs. thermodynamic control (a loop in SC with non-trivial TS holonomy), mechanism change at an intermediate σ-value (a discrete holonomy Hol = ρ₂/ρ₁), enzymatic rate acceleration (Hol encoding the enzyme's G<sub>OC</sub>-frame contribution), and solvent reorganization (Hol encoding G<sub>solv</sub> contribution to the total holonomy).</p>
+</div>
+<h2>8. The Organic Genetic Code --- Uniqueness Theorem</h2>
+<p>The term "organic genetic code" was introduced in Paper IV as the map μ: SC → FC that translates structural information into functional information. We now prove its existence and uniqueness rigorously.</p>
+<div class="f-theorem">
+<p><span class="label">Theorem 8.1 --- Existence of the Organic Genetic Code</span> There exists a coalgebra morphism μ: SC → FC satisfying:</p>
+<p class="li">1. μ(M) = FC-coordinate of M for every molecule M ∈ SC ∩ FC (where both coalgebras are defined)</p>
+<p class="li">2. μ commutes with Δ: (μ ⊗ μ) ∘ Δ<sub>SC</sub> = Δ<sub>FC</sub> ∘ μ (retrosynthetic decomposition in SC corresponds to curly-arrow decomposition in FC)</p>
+<p class="li">3. μ sends the coradical of SC to the coradical of FC: μ(C₀<sup>SC</sup>) ⊆ C₀<sup>FC</sup></p>
+<div class="f-proof">
+<p><em>Proof.</em> On the coradical C₀<sup>SC</sup> = {CH₄, H₂O, NH₃, CO₂, ...}, μ is defined explicitly by assigning each simple molecule its bare reactive site type (e.g., μ(H₂O) = ν<sub>LP</sub> = lone-pair nucleophile at oxygen, ε<sub>LU</sub> = electrophilic H --- the FC e-coordinate = 0.2, corresponding to weak nucleophile-electrophile pair). This assignment is unique up to W<sub>OC</sub> (e.g., the two lone pairs of H₂O are W<sub>OC</sub>-equivalent). Extend μ to all of SC by the coalgebra morphism condition: μ ∘ Δ<sub>SC</sub> = (μ ⊗ μ) ∘ Δ<sub>FC</sub>. This is well-defined because the retrosynthetic decomposition Δ<sub>SC</sub>(M) uniquely expresses M as a tensor product of simpler fragments (up to the SC-depth λ<sub>SC</sub>), and μ extends multiplicatively. Compatibility with Δ is verified inductively on λ<sub>SC</sub>. ∎</p>
+</div>
+</div>
+<div class="f-theorem">
+<p><span class="label">Theorem 8.2 --- Uniqueness of μ modulo W~OC~</span> If μ and μ' are two organic genetic codes (coalgebra morphisms SC → FC satisfying Theorem 8.1), then:</p>
+<div style="margin: 10px 0 8px 20px;">
+<p>μ' = w · μ for some w ∈ W<sub>OC</sub></p>
+</div>
+<p>That is, μ is unique up to the wobble symmetry group W<sub>OC</sub>.</p>
+<div class="f-proof">
+<p><em>Proof.</em> Two coalgebra morphisms μ, μ': SC → FC that agree on the coradical C₀<sup>SC</sup> and both commute with Δ must agree on all of SC that is reachable from C₀<sup>SC</sup> by Δ<sub>SC</sub> (which is all of SC, by the coradical filtration theorem for SC). Therefore μ and μ' can differ only within each coradical-filtration level, i.e., on molecules that share the same retrosynthetic depth λ<sub>SC</sub> and the same Δ<sub>SC</sub>-decomposition but differ in the SC-embedding (stereochemistry, conformation). These differences are precisely the W<sub>OC</sub>-orbits: structural isomers that are FC-indistinguishable. Hence μ' = w · μ for the unique w ∈ W<sub>OC</sub> sending the SC-embedding of μ' to that of μ. ∎</p>
+</div>
+</div>
+<div class="f-finding">
+<p><span class="label">Finding 8.3 --- The Hammett σ-Scale IS the Canonical Organic Genetic Code</span> The Hammett substituent constant scale {σ<sub>p</sub>, σ<sub>m</sub>, σ<sub>o</sub>, ...} is the <em>canonical representative</em> of the organic genetic code μ in the W<sub>OC</sub>-orbit:</p>
+<div style="margin:10px 0 6px 24px;">
+<p>μ<sub>canonical</sub>(M) = σ-value of M's substituent</p>
+</div>
+<p>specifically: the e-component of μ(M) is σ<sub>X</sub>(M) for the substituent X on M. The other 6 components of the FC-coordinate (r, s, c, k, λ, σ-steric) are encoded in the extended σ-scales (σ*, σ⁺, σ⁻, σ<sub>R</sub>, Swain--Lupton F&amp;R, A-values). The experimental determination of the Hammett σ-table was therefore, unknowingly, an empirical construction of the canonical organic genetic code μ<sub>canonical</sub>.</p>
+</div>
+<blockquote><p><strong>Ver2 注記（Lean 検査）</strong> — §8.1 の有機コドン表の e 値（e≈1.0, −0.4, 0.5, −0.7, 0, 0）は Paper III（OC-03）Theorem 6.1 の値域 e ∈ {−1,0,+1} を 3 件で外れ、§7 (2)⟹(3) の「e = log k」も Paper III の座標（e は 2 番目、log k は k）と一致しない（lean/Bundle.lean の codon_e_out_of_domain・e_is_not_logk）。Finding 8.3 の「e 成分 = σ_X」は印字 e≈ と σ の差が最大 0.22（e_minus_sigma）。Definition 5.3 の ρ[A,A] は A=ρdσ を入れると係数が ρ³ になり、A∧A の ρ² と合わない（curvature_coeff_mismatch、解釈依存）。詳細は Ver2 節 §Ver2-2。</p></blockquote>
+<h3>8.1 Structure of the Code: The Organic Codon Table</h3>
+<p>Just as the RNA genetic code is a map {64 codons → 20 amino acids + 3 stops}, the organic genetic code is a map:</p>
+<pre class="codeblock"><code>μ: SC-codons → FC-amino acids "SC-codon" = structural type (functional group class + substitution pattern) "FC-amino acid" = reactive function (7-dimensional coordinate position) "Stop codon" = SC-structural prohibition (Pauli-OC forbidden structures from Paper I) Examples: μ(Ar-NO₂) = (r≈0, e≈1.0, s=0, c=0, k↓, λ=2, σ=+0.78) <span class="imath">EWG electrophile</span> μ(Ar-OH) = (r≈0, e≈−0.4, s=0, c=0, k↑, λ=1, σ=−0.37) <span class="imath">EDG nucleophile</span> μ(R-CHO) = (r=0, e≈0.5, s=0, c=0, k_mid, λ=2, σ=+0.44) <span class="imath">electrophilic carbonyl</span> μ(R-NH₂) = (r=0, e≈−0.7, s=0, c=0, k↑, λ=1, σ=−0.66) <span class="imath">amine nucleophile</span> μ(R-OOH) = (r≈0.5, e≈0, s=0, c=0, k_rad, λ=2, σ=+0.1) <span class="imath">peroxidic radical</span> μ(benzene) = (r=0, e=0, s=1, c=1, k_π, λ=1, σ=0) <span class="imath">aromatic --- symmetric code</span> "stop": Bredt-violating bridgehead alkene → SC-prohibited ⟹ no μ defined</code></pre>
+<div class="f-remark">
+<p><span class="label">Remark 8.4 --- Degeneracy and Wobble in the Organic Code</span> The RNA genetic code has degeneracy: multiple codons encode the same amino acid (e.g., Leu has 6 codons). The organic genetic code has an analogous degeneracy: multiple functional groups can encode the same FC-coordinate. For example, both -COOH and -SO₃H are strong EWG with similar σ-values (e-coordinate ≈ +0.45) --- they are "synonymous codons" in the organic language. The wobble symmetry W<sub>OC</sub> is the organic analog of Crick's wobble base-pairing: slight SC-variation (e.g., different substituent ortho/para) that still reads as the same FC-function.</p>
+</div>
+<h2>9. The Milnor--Moore Theorem and Its Organic Consequences</h2>
+<p>The Milnor--Moore theorem, applied systematically across the series, has generated each "bridge necessity" result. We now collect all organic Milnor--Moore applications in one place.</p>
+<div class="f-theorem">
+<p><span class="label">Theorem 9.1 --- Milnor--Moore Organic Compendium</span> In each organic coalgebra, the presence of two distinct group-like elements forces a bridge (primitive) element by Milnor--Moore:</p>
+<p>  Coalgebra   Two Group-Like Elements                               Forced Bridge / Primitive                             Chemical Realization<br/>  ----------- ----------------------------------------------------- ----------------------------------------------------- -----------------------------------------------------------------------------------------------------------------<br/>  SC          Molecule M and autocatalytic homomer M<sub>auto</sub>          P(SC) primitive element (new bond type)               Novel bond formation is necessary for self-replication<br/>  SC⁺         Ring R₁ and ring R₂ (both group-like)                 Mechanical bond primitive τ<sub>n</sub>                        Template synthesis (Sauvage method) is algebraically necessary for catenanes<br/>  FC          Autocatalytic functional groups f₁ and f₂             Tandem FC primitive (new EEE)                         Tandem / cascade catalysis is algebraically necessary; not a synthetic trick<br/>  MC          Catalytic cycles (MC group-like elements) C₁ and C₂   MC bridge element (TS linking both cycles)            Dual catalysis (cooperative catalysis) is algebraically necessary when two independent catalytic cycles coexist<br/>  𝔅<sub>OC</sub>       Two fiber types F₁, F₂ (distinct FC-coordinates)      Organic genetic code μ (bridge in the bundle sense)   The existence of μ is itself the Milnor--Moore consequence for the full bundle</p>
+</div>
+<div class="f-finding">
+<p><span class="label">Finding 9.2 --- Cooperative Catalysis as Bundle Milnor--Moore</span> In 𝔅<sub>OC</sub>, if two independently functioning catalysts are both present (each constitutes a group-like element in MC), then Milnor--Moore forces a <em>cooperative primitive</em>: an MC-element that is primitive with respect to both catalytic cycles simultaneously. This cooperative primitive is, physically, the dual-activation transition state of cooperatively catalyzed reactions (e.g., NHC + Lewis acid dual catalysis, or Pd/photoredox dual catalysis). Their discovery was experimentally serendipitous; it is algebraically inevitable.</p>
+</div>
+<h2>10. Pauli Prohibitions in the Full Bundle</h2>
+<p>Paper I established Pauli-like prohibitions at three levels in SC. Paper II extended one to SC⁺ (the SC⁺ Pauli principle: <span class="imath">κ~K~, κ~K~</span> = 0, no self-knotting primitive). Papers III and IV revealed that P(FC) is a <em>Leibniz</em> algebra precisely because the radical generator violates the Lie-algebra axiom <span class="imath">x,x</span> = 0. We now view all these from the bundle perspective.</p>
+<div class="f-theorem">
+<p><span class="label">Theorem 10.1 --- Pauli Prohibitions as Bundle Selection Rules</span> The Pauli-OC prohibitions at each level are precisely the conditions for the corresponding coalgebra to admit a well-defined place in 𝔅<sub>OC</sub>:</p>
+<p>  Level        Prohibition                                      Algebraic Statement                                                                         Bundle Interpretation<br/>  ------------ ------------------------------------------------ ------------------------------------------------------------------------------------------- -----------------------------------------------------------------------------------------------------<br/>  SC Level 0   Valence/DBE parity violation                     ε<sub>SC</sub>(M) ≠ 0 required for M ∈ SC                                                            Only molecules with well-defined SC-point (non-zero counit) are admitted to 𝔅<sub>OC</sub><br/>  SC Level 1   Bredt's rule (bridgehead alkene)                <span class="imath">κ~bridge~, p~π~</span><sub>Lie</sub> = 0 fails → no SC-point                                            No fiber FC(M) is defined over the Bredt-violating SC-point → hole in base space B<sub>OC</sub><br/>  SC Level 2   Antiaromaticity prohibition (4n-π Hückel)        Jacobi identity failure → non-Lie primitive → SC rejects 4n-π as stable coradical element   4n-π structures are not in the flat locus; they are high-holonomy points of 𝔅<sub>OC</sub><br/>  SC Level 3   Antipode prohibition (self-referential routes)   S(M) ≠ M (antipode non-involutive) → no viable retrosynthesis                               Synthetic routes forming closed loops in SC violate the flat bundle condition<br/>  FC Level     Complementarity law: <span class="imath">ν~LP~, ν~LP~</span> = 0        Two identical L-type generators have zero bracket → FC-forbidden reactions                  No FC-fiber is defined for nucleophile--nucleophile "reactions" --- no fiber over that SC-SC pair<br/>  SC⁺ Level    <span class="imath">κ~K~, κ~K~</span> = 0 (knot self-interaction)       Knot primitive cannot interact with itself in SC⁺                                           In 𝔅<sub>OC</sub>⁺, knot fibers are non-interacting (no mechanical self-entanglement primitive)</p>
+</div>
+<div class="f-corollary">
+<p><span class="label">Corollary 10.2 --- The Bundle Defines What Is \"Chemically Possible\"</span> A molecular structure M is "chemically possible" in the sense of 𝔅<sub>OC</sub> if and only if:</p>
+<p class="li">1. M is a well-defined point of B<sub>OC</sub> = SC (passes SC Pauli prohibitions)</p>
+<p class="li">2. The fiber FC(M) is non-empty (M has at least one valid FC-coordinate)</p>
+<p class="li">3. There exists at least one MC-mechanism whose π<sub>OC</sub>-image contains M</p>
+<p>Structures failing condition (1) are predicted non-existent by SC. Structures satisfying (1) but failing (2) are predicted inert (no reactivity) --- the noble gas analogs in organic chemistry. Structures satisfying (1)--(2) but failing (3) are predicted isolable but inaccessible synthetically under standard conditions.</p>
+</div>
+<h2>11. The Extension 𝔅<sub>OC</sub>⁺: Topological Organic Bundle</h2>
+<p>Paper II established SC⁺, the topological extension of SC by mechanical bonds and knots. The full organic series therefore has an extension 𝔅<sub>OC</sub>⁺ obtained by replacing SC with SC⁺ as the base space.</p>
+<div class="f-definition">
+<p><span class="label">Definition 11.1 --- The Topological Organic Fiber Bundle 𝔅~OC~⁺</span> Replace the base space B<sub>OC</sub> = SC with B<sub>OC</sub>⁺ = SC⁺ (the coalgebra of embedded molecular graphs up to ambient isotopy). Then:</p>
+<div style="margin: 12px 0 8px 20px;">
+<p>𝔅<sub>OC</sub>⁺ = (SC⁺, FC, MC⁺, π<sub>OC</sub>⁺, G<sub>OC</sub>⁺)</p>
+</div>
+<p>where MC⁺ = MC ⊗<sub>SC</sub> SC⁺ is the fiber product (mechanisms on topologically embedded molecules) and G<sub>OC</sub>⁺ = G<sub>OC</sub> × π₁(S³ \ K) incorporates the knot group factor.</p>
+</div>
+<div class="f-finding">
+<p><span class="label">Finding 11.2 --- New Holonomy in 𝔅~OC~⁺</span> The transition from 𝔅<sub>OC</sub> to 𝔅<sub>OC</sub>⁺ introduces new holonomy contributions from the topological component of G<sub>OC</sub>⁺:</p>
+<p class="li">• <strong>Catenane holonomy:</strong> the linking number Lk(R₁, R₂) is a G<sub>OC</sub>⁺-valued holonomy around the base loop that exchanges the two rings</p>
+<p class="li">• <strong>Rotaxane holonomy:</strong> the mechanical bond's topology contributes a ℤ-factor to Hol(𝔅<sub>OC</sub>⁺) via the winding number of the wheel around the axle</p>
+<p class="li">• <strong>Knot holonomy:</strong> for knotted molecules, Hol contains elements from π₁(S³ \ K), which for K = trefoil gives Hol ⊇ ⟨x, y | x² = y³⟩ (the trefoil knot group --- non-abelian, infinite)</p>
+<p>These topological holonomy contributions are physically observable as the altered reactivity of mechanically-bonded molecules: rotaxane-encapsulated radicals have different radical stabilization (topological shielding = non-trivial Hol in 𝔅<sub>OC</sub>⁺).</p>
+</div>
+<div class="f-finding">
+<p><span class="label">Finding 11.3 --- The Borromean Rings Demand SC⁺⁺</span> The Borromean rings (three mutually unlinked but pairwise-linked rings Lk(Rᵢ, Rⱼ) = 0 for each pair yet all three inseparable) cannot be captured in SC⁺ (which detects pairwise linking numbers only). The Massey triple product ⟨<span class="imath">R₁</span>, <span class="imath">R₂</span>, <span class="imath">R₃</span>⟩ ≠ 0 is the required invariant. In 𝔅<sub>OC</sub>⁺ terms: the Borromean structure creates a holonomy that is invisible to A<sub>OC</sub>⁺ (the SC⁺-level connection form) but visible to the higher connection form A<sub>OC</sub>⁺⁺ on SC⁺⁺. This motivates the open problem of constructing 𝔅<sub>OC</sub>⁺⁺.</p>
+</div>
+<h2>12. The Complete Correspondence: 𝔅<sub>OC</sub> and IC-O</h2>
+<p>We can now present the promised complete correspondence table, showing that every structural element of the IC-O RNA World framework (RNA World Papers IV--VI) has an exact analog in 𝔅<sub>OC</sub>.</p>
+<p>  IC-O Framework (RNA World Papers IV--VI)                           𝔅<sub>OC</sub> (Organic Chemistry)                                        Mathematical Role<br/>  ------------------------------------------------------------------ ---------------------------------------------------------------- -------------------------------------------------------------------<br/>  VC: nucleic acid sequence coalgebra                                SC: molecular structural coalgebra                               Base space B; structural/sequence information<br/>  EC-O: enzyme catalysis coalgebra                                   FC: functional Leibniz coalgebra                                 Typical fiber F; reactive/catalytic function<br/>  IC-O: ribosome bridge coalgebra (RNA World Paper VI)               MC: mechanistic bridge coalgebra                                 Total space E; mechanism / transition state<br/>  Codon (nucleotide triplet in VC)                                   Functional group class (substituent type in SC)                  SC-point = codon; determines fiber FC(M)<br/>  Amino acid (EC-O element)                                          Reactive function type (FC-coordinate point)                     Fiber element = "amino acid"<br/>  Ribosome (IC-O bridge element)                                     Transition state (MC bridge element)                             Bridge element: image under both φ<sub>→B</sub> and φ<sub>→F</sub><br/>  RNA genetic code: codon → amino acid                               Organic genetic code μ: SC → FC                                  Section of the bundle; structure-to-function map<br/>  tRNA anticodon wobble (W)                                          Conformational wobble W<sub>OC</sub>                                      Non-uniqueness kernel of the genetic code map<br/>  Primitive elements P(VC): 4 nucleobases (Lie algebra)              P(SC): fundamental bond types (Lie algebra)                      Primitive generators of base-space coalgebra<br/>  P(EC-O): EC-O enzyme primitive types                               P(FC): 7 curly-arrow types (Leibniz algebra)                     Primitive generators of fiber coalgebra; Leibniz, not Lie, for FC<br/>  Coradical C₀(VC): mononucleotides                                  C₀(SC): simple molecules (CH₄, H₂O, ...)                         Coradical = depth-0 generators<br/>  Flat IC-O Theorem: 5 equiv. conditions (RNA World Paper VI)        Flat 𝔅<sub>OC</sub> Theorem: 5 equiv. conditions                          Flatness = cocycle = Hammett = BEP = canonical code<br/>  Holonomy Hol(IC-O): evolutionary drift                             Holonomy Hol(𝔅<sub>OC</sub>): LFER deviation                              Non-flat perturbations; physically observable deviations<br/>  Structure group G<sub>ICO</sub> = Aut<sub>coal</sub>(Bridge<sub>sub</sub>)                    G<sub>OC</sub> = Aut<sub>Leib-coal</sub>(FC)                                       Symmetry group of the fiber; encodes code degeneracy<br/>  Milnor--Moore: tRNA necessity                                      Milnor--Moore: template synthesis / tandem catalysis necessity   Bridge forced by two group-like elements coexisting<br/>  RNA World phase transition: Hol = 0 at Tc (RNA World Paper VIII)   Organic "phase transition": flat locus in 𝔅<sub>OC</sub>                Special parameter value where holonomy vanishes globally<br/>  Multicellular extension (RNA World Paper VI — §21 (not in the current version))                  𝔅<sub>OC</sub>⁺: topological extension (SC⁺ base)                         Higher-order bundle incorporating non-scalar invariants<br/>  Massey products (ternary RNA interactions)                         Massey products (Borromean rings in SC⁺⁺)                        Beyond-Lie-algebra three-body interactions</p>
+<div class="f-highlight-box">
+<p>The correspondence is not by analogy --- it is by <em>identical mathematical structure</em>. The RNA World and organic chemistry are both realizations of the same abstract coalgebraic fiber bundle theory, differing only in which molecules fill the roles of base, fiber, and bridge.</p>
+</div>
+<h2>13. Synthesis: The Complete Picture</h2>
+<p>We now assemble the complete picture of organic chemistry as reconstructed through the coalgebraic fiber bundle framework. The five papers of this series have established:</p>
+<div class="f-bundle-box">
+<h4>The Organic Chemistry Reconstruction --- Complete Summary</h4>
+<p><strong>Paper I (SC):</strong> Molecular structure is a coassociative coalgebra over k<span class="imath">M_fin</span>. Δ<sub>SC</sub> = retrosynthetic disconnection. IUPAC classification = section of filtration tree. P(SC) = fundamental bond types = Lie algebra. Pauli-OC prohibitions = excluded SC-points.</p>
+<p><strong>Paper II (SC⁺):</strong> Topological extension by mechanical bonds (τ<sub>n</sub>) and knots (κ<sub>K</sub>). Structure group π₁(S³ \ K) = knot group. SC⁺ Flatness Theorem. Template synthesis = Milnor--Moore necessity.</p>
+<p><strong>Paper III (FC):</strong> Reactive function is a Leibniz-algebra coalgebra. P(FC) = 7 curly-arrow types. Leibniz identity encodes ionic/radical bifurcation. 7-dimensional FC-coordinate. Woodward--Hoffmann = Leibniz bracket zero/nonzero. Tandem catalysis = Milnor--Moore necessity.</p>
+<p><strong>Paper IV (MC):</strong> Reaction mechanism is a geometrically decorated bridge coalgebra. P(MC) = P(FC) × (Θ × X). TS = bridge element. Baldwin's rules = coassociativity. Hammett equation = linear cocycle condition. BEP = flat bundle metric.</p>
+<p><strong>Paper V (𝔅<sub>OC</sub>):</strong> The complete organic fiber bundle. G<sub>OC</sub> = Aut<sub>Leib-coal</sub>(FC), non-abelian. Flat 𝔅<sub>OC</sub> Theorem: 5 equiv. conditions proved. Organic genetic code μ unique up to W<sub>OC</sub>. Hammett σ-scale = canonical μ. Hol(𝔅<sub>OC</sub>) = LFER deviation = Marcus correction = enzymatic rate enhancement.</p>
+</div>
+<div class="f-diagram-wide">
+<p>╔══════════════════════════════════════════════════════════════════════╗ ║ 𝔅<sub>OC</sub>: THE ORGANIC FIBER BUNDLE ║ ╠══════════════════════════════════════════════════════════════════════╣ ║ ║ ║ E = MC (mechanistic coalgebra, total space) ║ ║ │ ║ ║ │ π<sub>OC</sub> ║ ║ ↓ ║ ║ B = SC (structural coalgebra, base) ║ ║ ║ ║ F = FC (functional Leibniz coalgebra, typical fiber) ║ ║ ║ ║ G<sub>OC</sub> = Aut<sub>Leib-coal</sub>(FC) <span class="imath">non-abelian structure group</span> ║ ║ W<sub>OC</sub> ⊂ G<sub>OC</sub> <span class="imath">wobble symmetry subgroup</span> ║ ║ ║ ║ μ: SC → FC <span class="imath">organic genetic code, unique/W~OC~</span> ║ ║ A<sub>OC</sub> = ρ·dσ <span class="imath">connection form = Hammett form</span> ║ ║ Ω<sub>OC</sub> = dA<sub>OC</sub> + A<sub>OC</sub>∧A<sub>OC</sub> <span class="imath">curvature = LFER deviation</span> ║ ║ Hol(𝔅<sub>OC</sub>) ⊆ G<sub>OC</sub> <span class="imath">holonomy group</span> ║ ║ ║ ║ FLAT 𝔅<sub>OC</sub> ↔ Cocycle ↔ Hammett exact ↔ BEP exact ↔ μ canonical ║ ╚══════════════════════════════════════════════════════════════════════╝</p>
+</div>
+<h2>14. Open Problems</h2>
+<div class="f-open-problem">
+<p><strong>Q25 --- Explicit Computation of G<sub>OC</sub>.</strong> What is the full group-theoretic structure of G<sub>OC</sub> = Aut<sub>Leib-coal</sub>(FC)? Is it a Lie group, an algebraic group, or a discrete group? Its Lie algebra g<sub>OC</sub> = Der<sub>Leib</sub>(P(FC)) (Leibniz derivations of the primitive space) is computable from the 7 generators; its global topology is unknown.</p>
+</div>
+<div class="f-open-problem">
+<p><strong>Q26 --- The Organic "Genetic Code" Theorem: Full Characterization of Degeneracy.</strong> In the RNA genetic code, degeneracy follows a precise pattern (Wobble rules, synonymous codon families). What is the precise characterization of the W<sub>OC</sub>-orbits in the organic code? Which pairs of functional groups are always "synonymous" (same FC-coordinate) and which are distinguished by the full 7-dimensional coordinate vs. only some components?</p>
+</div>
+<div class="f-open-problem">
+<p><strong>Q27 --- Marcus Equation as One-Loop Curvature: Full Derivation.</strong> Finding 6.3 asserts that the Marcus quadratic correction ΔG°²/4λ is the first-order holonomy contribution from Ω<sub>OC</sub>. Carry out the full derivation: identify the loop γ in SC corresponding to an electron-transfer reaction, compute ∮<sub>γ</sub> A<sub>OC</sub> using A<sub>OC</sub> = ρ · dσ in the Marcus (inner-sphere electron transfer) limit, and recover the Marcus equation.</p>
+</div>
+<div class="f-open-problem">
+<p><strong>Q28 --- Enzymatic Catalysis as Maximal Holonomy.</strong> Finding 11.2 and Theorem 6.2 assert that enzymatic catalysis realizes Hol(𝔅<sub>OC</sub>) = G<sub>OC</sub> (maximal holonomy). Formalize: for a given enzyme, compute its G<sub>OC</sub>-element (which subgroup of G<sub>OC</sub> does the enzyme's active site contribution generate?), and identify what structural features of the active site correspond to which G<sub>OC</sub> generators.</p>
+</div>
+<div class="f-open-problem">
+<p><strong>Q29 --- SC⁺⁺ and 𝔅<sub>OC</sub>⁺⁺: Massey Product Extension.</strong> Finding 11.3 motivates SC⁺⁺ (Massey triple product extension for Borromean rings). Construct SC⁺⁺ as a coalgebra with a higher-bracket structure (L<sub>∞</sub>-algebra?), assemble 𝔅<sub>OC</sub>⁺⁺, and identify its new holonomy contributions. Are there known mechanically-interlocked molecules whose synthesis requires Borromean-like topology? (Olympiadane is a candidate.)</p>
+</div>
+<div class="f-open-problem">
+<p><strong>Q30 --- The Organic Phase Transition Theorem.</strong> The RNA World Phase Transition Flatness Theorem (RNA World Paper VI, Theorem 21.1) asserts: at a critical RNA concentration <span class="imath">RNA</span>_c, the IC-O bundle undergoes a phase transition to a flat phase (Hol → 0). The organic analog would be: at what limit (large-molecule limit? dilute solution limit? crystal phase?) does Hol(𝔅<sub>OC</sub>) → e? The natural candidate is the gas-phase limit with isolated molecules: in vacuum, all steric and solvent contributions to G<sub>OC</sub> vanish, and 𝔅<sub>OC</sub>|<sub>vacuum</sub> is maximally flat (all molecules have their "intrinsic" FC-coordinates, unperturbed by environment). Formalize this as an Organic Phase Transition Flatness Theorem.</p>
+</div>
+<div class="f-open-problem">
+<p><strong>Q31 --- Quantum Chemistry as the SC⁺⁺⁺ Layer.</strong> SC classifies connectivity; SC⁺ classifies topology; SC⁺⁺ will classify higher linking invariants. Does quantum chemistry (orbital symmetry, spin states, electronic configuration) constitute yet another layer SC<sup>QM</sup>? The primitive elements would be molecular orbital types (HOMO, LUMO, SOMO), and the structure group would be the orbital symmetry group (Woodward--Hoffmann in its native habitat). This suggests 𝔅<sub>OC</sub><sup>QM</sup> as the quantum-mechanical extension, in which Woodward--Hoffmann becomes the flatness theorem.</p>
+</div>
+<h2>15. Conclusion</h2>
+<p>Five papers ago, we posed the question: can IUPAC organic chemistry --- structural naming, functional group classification, reaction taxonomy, mechanistic description --- be reconstructed from zero using the coalgebraic fiber bundle framework developed for the RNA World?</p>
+<p>The answer is yes, and the reconstruction is tighter than expected. Not only does the mathematical structure of the organic bundle 𝔅<sub>OC</sub> reproduce the known classification in every detail, it <em>predicts</em> features that are observed empirically but whose necessity was never previously understood:</p>
+<p class="li">• The Hammett equation is not an approximation --- it is the exact linearization of Axiom C<sub>OC</sub>.</p>
+<p class="li">• Template synthesis for catenanes is not a clever trick --- it is forced by Milnor--Moore applied to SC⁺.</p>
+<p class="li">• Tandem catalysis is not a synthetic convenience --- it is forced by Milnor--Moore applied to FC.</p>
+<p class="li">• Dual catalysis is not serendipitous --- it is forced by Milnor--Moore in 𝔅<sub>OC</sub> itself.</p>
+<p class="li">• The distinction between ionic and radical chemistry is not a historical accident --- it is the Leibniz vs. Lie bifurcation in P(FC).</p>
+<p class="li">• The Marcus equation's quadratic correction is not an ad hoc fit --- it is the one-loop holonomy of A<sub>OC</sub>.</p>
+<p class="li">• The Hammett σ-scale, compiled empirically over decades, is the canonical organic genetic code --- the organic chemistry's answer to the RNA codon table.</p>
+<p>The identification of this deep structural unity does not diminish organic chemistry. It deepens it: it reveals that the discipline has been, all along, doing differential geometry on a coalgebraic fiber bundle --- measuring connections, computing holonomy, and constructing sections of a bundle whose geometry encodes everything we know about how molecules are, how they react, and why.</p>
+<div class="bundle-box" style="text-align:center;">
+<h4 id="the-organic-chemistry-reconstruction-complete" style="font-size:1.2em; color:#ffdd88; letter-spacing:0.05em;">The Organic Chemistry Reconstruction --- Complete</h4>
+<p>SC (structure) · SC⁺ (topology) · FC (function) · MC (mechanism) · 𝔅<sub>OC</sub> (unity)</p>
+<p>Papers I · II · III · IV · V  |  Zero-Based Reconstruction Series  |  April 2026</p>
+<p>Next direction: 𝔅<sub>OC</sub>⁺⁺ (Massey / Borromean extension)  |  𝔅<sub>OC</sub><sup>QM</sup> (quantum-orbital layer)  |  Organic Phase Transition Flatness Theorem</p>
+</div>
+<h2>Appendix A: Mathematical Prerequisites Summary</h2>
+<p>  Concept                   Definition (brief)                                                             Where First Used<br/>  ------------------------- ------------------------------------------------------------------------------ --------------------------------<br/>  Coalgebra                 (C, Δ, ε): Δ: C→C⊗C coassociative; ε: C→k counit                               SC (Paper I)<br/>  Coradical C₀              Sum of all simple subcoalgebras (irreducible elements)                         SC (Paper I)<br/>  Primitive element         p ∈ C with Δ(p) = p⊗1 + 1⊗p                                                    SC (Paper I)<br/>  Group-like element        g ∈ C with Δ(g) = g⊗g, ε(g)=1                                                  SC (Paper I)<br/>  Hopf algebra              Bialgebra + antipode S: S\<em>id = id\</em>S = η∘ε                                    SC (Paper I)<br/>  Milnor--Moore theorem     Connected cocommutative Hopf algebra ≅ U(P(H)) where P(H)=primitive elements   SC, FC, MC<br/>  Lie algebra               <span class="imath">x,y</span> = −<span class="imath">y,x</span>; Jacobi identity; <span class="imath">x,x</span>=0                                 P(SC) (Paper I)<br/>  Leibniz (Loday) algebra   <span class="imath">x,[y,z]</span> = <span class="imath">[x,y],z</span> + <span class="imath">y,[x,z]</span>; <span class="imath">x,x</span> may ≠ 0                 P(FC) (Paper III)<br/>  Fiber bundle              (E, B, F, π, G): E=total, B=base, F=fiber, G=structure group, π: E→B           𝔅<sub>OC</sub> (Paper V)<br/>  Connection form           g-valued 1-form A on base; encodes parallel transport                          A<sub>OC</sub> (Paper V)<br/>  Curvature form            Ω = dA + A∧A; measures failure of parallel transport                           Ω<sub>OC</sub> (Paper V)<br/>  Holonomy                  Hol<sub>γ</sub> = P exp(∮ A) ∈ G; accumulated curvature around loop γ                   Hol(𝔅<sub>OC</sub>) (Paper V)<br/>  Cocycle condition         φ<sub>αβ</sub>·φ<sub>βγ</sub> = φ<sub>αγ</sub> on triple overlaps                                         Axiom C<sub>OC</sub> (Papers IV, V)<br/>  Knot group                π₁(S³ \ K) = fundamental group of complement; complete invariant              G<sub>SC⁺</sub> (Paper II)<br/>  Massey product            Higher cohomology operation; ⟨a,b,c⟩ defined when a∪b=b∪c=0                    Borromean rings (Papers II, V)</p>
+<h2>Appendix B: Notation Summary</h2>
+<pre class="codeblock"><code>Coalgebras: SC = structural coalgebra (Paper I) SC⁺ = topological extension (Paper II) FC = functional Leibniz coalgebra (Paper III) MC = mechanistic bridge coalgebra (Paper IV) Bundle components: 𝔅_OC = organic fiber bundle (Paper V) B_OC = SC (base space) F_OC = FC (typical fiber) E_OC = MC (total space) π_OC = projection MC → SC G_OC = Aut_{Leib-coal}(FC) (structure group) W_OC = wobble symmetry subgroup ⊆ G_OC Morphisms (transition functions): φ_{SC→FC} : structural recognition (functional group assignment) φ_{SC→MC} : mechanistic lifting (structural formula → mechanism space) φ_{MC→FC} : functional projection (mechanism → reactive function) φ_{MC→SC} = π_OC : structural projection Connection and curvature: A_OC = ρ · dσ (Hammett connection form) Ω_OC = dA_OC + A_OC ∧ A_OC (curvature = LFER deviation) Hol(𝔅_OC) ⊆ G_OC (holonomy group) Primitive generators: P(SC) = {σ_CC, π_CC, σ_CO, ...} (Lie algebra of bond types) P(FC) = {ν_LP, ε_LU, ν_π, ε_π, ρ_rad, α_CH, ET} (Leibniz algebra, 7 generators) P(MC) = P(FC) × (Θ × X) (geometrically decorated) P(SC⁺) = P(SC) ∪ {τ_n, κ_K} (mechanical bond + knot primitives) The organic genetic code: μ : SC → FC (unique up to W_OC) μ_canonical = Hammett σ-scale</code></pre>
+<h2><span class="sec-num">Ver2</span> Ver2 の位置づけ（2026-12-20）</h2>
+<p><strong>Ver2 は本論文の定義・定理・証明・命名を変更しない。</strong> 追加するのは、Ver2 の重み層との関係、検証範囲、Lean が検出した不一致、現在の系列位置、限界の注記である。</p>
+<h3>Ver2-1 重み層との関係</h3>
+<p class="li">• 本論文は 𝔅<sub>OC</sub> の束・G<sub>OC</sub>・接続・曲率・ホロノミー・Flat 𝔅<sub>OC</sub> Theorem・有機遺伝暗号を扱う。Ver2 の重み層（節ごとに分布から計算する w-v0 と L1 距離）は同じ台の上の見え方だけを変え、<strong>束の写像 π・切断 μ・接続 A<sub>OC</sub>・ホロノミーの構成には重みを入れない</strong>。固定重みの最適性・r=0.83/r=0.87・「重みで一致が上がる」の一般化は撤回済み（VER2_JUDGEMENT.md）。</p>
+<h3>Ver2-2 検証範囲（Lean との関係）</h3>
+<p class="li">• 追加した lean/Bundle.lean が検証するのは、印字された表の行数と算術、および前論文（OC-03）の座標定義との突合だけである：P(FC) の 7 生成元、Paper III の座標 (r, e, s, c, k, λ, σ)、§8.1 の有機コドン表の e 値と σ 値、Finding 6.3 の Marcus 恒等式（marcus_samples）、各種表の行数。</p>
+<p class="li">• <strong>Lean が検出した不一致</strong>:</p>
+<p class="li">1. <strong>e 座標の意味の食い違い（OC-03 との突合）</strong>: 本論文 §7 (2)⟹(3) は「FC e-coordinate (e = log k, the second coordinate of the 7-dimensional FC-vector)」と書くが、Paper III（OC-03）Theorem 6.1 の座標は (r, e, s, c, k, λ, σ) で、2 番目は e（離散極性）、log k は k の成分（5 番目相当）。e_is_not_logk。</p>
+<p class="li">2. <strong>e の値域違反（OC-03 との突合）</strong>: OC-03 Theorem 6.1 は e ∈ {−1, 0, +1} と宣言するが、本論文 §8.1 の有機コドン表は e≈1.0, −0.4, 0.5, −0.7, 0, 0 を印字し、6 件中 3 件（−0.4, 0.5, −0.7）が値域外（codon_e_out_of_domain）。Theorem 8.1 の証明は H₂O の e を 0.2 とする（water_e_02_out_of_domain）。</p>
+<p class="li">3. <strong>Finding 8.3 の「e 成分 = σ<sub>X</sub>(M)」</strong>: 印字された e≈ と σ の差は ×100 で [22, −3, 6, −4, −10, 0]。近似表記（e≈）としては整合的だが、等号としては厳密に一致しない（e_minus_sigma、e_sigma_not_exact）。</p>
+<p class="li">4. <strong>曲率の係数表記</strong>: Definition 5.3 の座標式「Ω<sub>OC</sub> = dρ ∧ dσ + ρ[A<sub>OC</sub>, A<sub>OC</sub>]<sub>Leib</sub>」は、A<sub>OC</sub> = ρ dσ を代入すると A<sub>OC</sub> ∧ A<sub>OC</sub> の係数は ρ² になる一方、印字は ρ[A,A] で ρ が二重になり ρ³ になる（ρ = 2 で 4 ≠ 8、curvature_coeff_mismatch）。A のどの部分を括弧に入れるかの解釈によるため未決。</p>
+<p class="li">• <strong>Lean で証明していないもの</strong>: 束の定義（Definition 2.1）、G<sub>OC</sub> と非可換性（Theorem 3.2）、Axiom C<sub>OC</sub>、Flat 𝔅<sub>OC</sub> Theorem の証明（Theorem 7.1）、有機遺伝暗号の存在・一意性（Theorems 8.1, 8.2）、ホロノミー分類（Theorem 6.2）、Milnor--Moore（Theorem 9.1）、Pauli 禁止の束規則（Theorem 10.1）、𝔅<sub>OC</sub>⁺ 拡張（Definition 11.1）、化学的主張。</p>
+<h3>Ver2-3 未証明・推定の状態</h3>
+<p class="li">• Theorem 7.1 の (2)⟹(3) は「Hammett 式を Axiom C<sub>OC</sub> の e 成分の線形化」と述べるが、Paper III の e は離散値 {−1, 0, +1} であり、本論文が使う e（log k や σ）とは別物。この成分同定が上記 1・2 の食い違いの根にある。</p>
+<p class="li">• Theorem 7.1 の (3)⟹(4) は Hammett と BEP の双方から「同じ平坦計量」を導くが、計量の定義と両者の関係の導出は本論文に無く、Proof はスケッチである。(1)⟹(2) は IC-O Flat Bundle Theorem（RNA World Paper VI）を引用する。</p>
+<p class="li">• Q25--Q31 はすべて open のまま（G<sub>OC</sub> の群構造、W<sub>OC</sub> 軌道、Marcus の完全導出、酵素の最大ホロノミー、SC⁺⁺ の Massey 積、有機相転移、量子化学層）。</p>
+<p class="li">• 版表記の整理（Ver2）: 現行の読みでは有機シリーズは <strong>OC-01〜05（本編5本）＋ OC-06（ι、橋渡し、Paper VI）の6本構成</strong>（OC-06 本文が「Paper VI · Bridge Paper」と自己規定）。ヘッダの「O-V of O-V」は本編5本の最終巻、Series Position の「Paper V (final) of the five-paper series」は本編5本の意。ナビの「Paper V of VI --- Assembly」「Series continues: Paper VI」は OC-06 を含む6本構成と一致する。§12 の対応表にある「§21 (not in the current version)」は RNA World Paper VI（現行 RW-06 coIC-O）に対応節がない旧草稿の節番号で、現行 RW-06 に §21 は無い（表記は歴史的注記として残す）。</p>
+<h3>Ver2-4 現在の系列位置</h3>
+<p class="li">• 本論文は <strong>OC-05</strong>（O-V of O-V）。有機化学再構成シリーズは O-I=SC、O-II=SC⁺、O-III=FC、O-IV=MC、O-V=𝔅<sub>OC</sub>。RNA World 系列 RW-01〜09 とは別シリーズで、本文は両者を前提・対応づけとして参照する。現行の全体像は ~/papers/vc-ver2-xc/COVERAGE_64.md と LEAN_COVERAGE.md を参照。</p>
+<p class="li">• 旧版 BOC_OrganicFiberBundle_Paper4.md は本 Ver2 の対象外（異版として ~/papers/vc-ver2-archive/variants/ にアーカイブ済み、2026-12-20）。</p>
+<h3>Ver2-5 限界と再現</h3>
+<p class="li">• 本論文は化学の実験データを含まない数学的再構成である。Hammett σ 値・BEP・Marcus 式・Baldwin 則などは引用文献の値と定性的対応で、本論文は再計算していない。</p>
+<p class="li">• 原本: originals/BOC_OrganicFiberBundle_Paper5_v2.md（sha256 e9ab71b04c50af45e38d27494ab29aed490943c5bcc144b382dcf47a118ac5d4、変更なし）。</p>
+<p class="li">• 生成: python3 tools/build_oc05_ver2.py、検査: bash verify.sh（原本 SHA・再生成バイト一致・必須マーカー・Lean コンパイル/公理検査）。</p>
+<p class="li">• 関連: Ver2 I〜VI、VER2_JUDGEMENT.md、~/papers/vc-ver2-xc/LEAN_COVERAGE.md。</p>
+<h2>16. Data Availability</h2>
+<div class="f-admin-section">
+<h3>Data Availability Statement</h3>
+<p>This paper presents mathematical reconstruction results derived from first principles. No primary experimental data were generated or analyzed. All definitions, theorems, proofs, and findings are self-contained and reproducible from the stated axioms and the preceding papers of this series (Papers I--IV). The complete series is available in the RNA-World-Coordinates repository at <a href="https://github.com/pommephile/rna-world-coordinates">https://github.com/pommephile/rna-world-coordinates</a>.</p>
+</div>
+<h2>17. Author Contributions</h2>
+<div class="f-admin-section">
+<h3>Author Contributions Statement</h3>
+<p>Conceptualization: S.H. Mathematical formalization: S.H. Writing (original draft): S.H. Writing (review and editing): S.H. All authors have read and agreed to the final manuscript.</p>
+</div>
+<h2>18. Competing Interests</h2>
+<div class="f-admin-section">
+<h3>Competing Interests Statement</h3>
+<p>The author declares no competing interests.</p>
+</div>
+<h2>19. Acknowledgments</h2>
+<div class="f-admin-section">
+<h3>Acknowledgments</h3>
+<p>This series owes its origin to the RNA World coalgebraic framework developed in Papers I--IX of the companion series. The organic reconstruction was made possible by the structural parallels identified between IUPAC organic chemistry and the VC--EC-O--IC-O triangle. The author thanks the broader mathematical chemistry community whose empirical compilations --- in particular the Hammett σ-scale --- provided the canonical realization of the organic genetic code.</p>
+</div>
+<h2>Series Position</h2>
+<div class="f-admin-section">
+<h3>Series Position Statement</h3>
+<p>This manuscript is Paper V (final) of the five-paper series <em>Organic Chemistry Coalgebraic Reconstruction</em> (I=SC · II=SC⁺ · III=FC · IV=MC · V=𝔅<sub>OC</sub>). It is the organic analog of RNA World Paper VI (coIC-O/Bundle-C) in the nine-paper RNA World series (I=VC · II=EC-O · III=IC-O · IV=coVC/Bundle-A · V=coEC-O/Bundle-B · VI=coIC-O/Bundle-C · VII=Hopf · VIII=Phase Transition · IX=Life Indicator).</p>
+</div>
+<hr/>
+<div class="f-nav-footer">
+<p>← <a href="MC_MechanisticCoalgebra_Paper4_Ver2.html">Paper IV: MC</a> <span style="color:#777; font-size:0.9em;">Paper V of VI --- Assembly</span> <span style="color:#aaa; font-size:0.9em;">Series continues: Paper VI</span></p>
+</div>
+<div style="font-size:0.88em; color:#777; text-align:center; line-height:2.0; margin-top:32px;">
+<p><em>End of the Organic Chemistry Coalgebraic Reconstruction Series</em><br/><br/>SC (Paper I) · SC⁺ (Paper II) · FC (Paper III) · MC (Paper IV) · 𝔅<sub>OC</sub> (Paper V)<br/><br/>Zero-Based Reconstruction of IUPAC Organic Chemistry · April 2026<br/><br/><br/><br/><strong>Next:</strong> 𝔅<sub>OC</sub>⁺⁺ --- The Massey Extension: Borromean Chemistry and Higher Linking · <span class="imath">Planned</span><br/><br/><strong>Next:</strong> 𝔅<sub>OC</sub><sup>QM</sup> --- The Quantum Orbital Layer: Woodward--Hoffmann as Flatness Theorem · <span class="imath">Planned</span></p>
+</div>
+</div><section class="figures" id="figures">
+<h2>Figures</h2>
+<figure class="fig" id="fig-FIG-OC05-1">
+<a href="../figures/FIG-OC05-1_organic-fiber-bundle.svg"><img src="../figures/FIG-OC05-1_organic-fiber-bundle.png" alt="Schematic organic bundle with structural base SC, functional fibre FC, mechanism total space MC, projection, section, connection, and structure group." width="2240" height="1260"></a>
+<figcaption>
+<span class="figen">Schematic organic bundle with structural base SC, functional fibre FC, mechanism total space MC, projection, section, connection, and structure group.</span>
+<span class="figja" lang="ja">𝔅_OC：底 SC・ファイバー FC・切断 μ（有機遺伝暗号）・接続 A_OC の束。重み層は束の外にある。</span>
+<span class="fignote">NOTE: The discrete marks and path illustrate the model; they are not measured functions or a claim of flatness.</span>
+<span class="figid">FIG-OC05-1 · <a href="../figures/FIG-OC05-1_organic-fiber-bundle.png">PNG</a> · <a href="../figures/FIG-OC05-1_organic-fiber-bundle.svg">SVG</a> · <a href="../figures/index.html">figure index</a></span>
+</figcaption></figure>
+<figure class="fig" id="fig-FIG-OC05-2">
+<a href="../figures/FIG-OC05-2_boc-structure-group.svg"><img src="../figures/FIG-OC05-2_boc-structure-group.png" alt="Four named subgroup types of G_OC and comparison of wobble symmetry with IC-O." width="2240" height="1260"></a>
+<figcaption>
+<span class="figen">Four named subgroup types of G_OC and comparison of wobble symmetry with IC-O.</span>
+<span class="figja" lang="ja">𝔅_OC の構造群 G_OC の分解と IC-O 構造群との比較。</span>
+<span class="fignote">NOTE: The non-commutativity claim belongs to the proposed bundle model; symbol icons do not verify automorphism laws.</span>
+<span class="figid">FIG-OC05-2 · <a href="../figures/FIG-OC05-2_boc-structure-group.png">PNG</a> · <a href="../figures/FIG-OC05-2_boc-structure-group.svg">SVG</a> · <a href="../figures/index.html">figure index</a></span>
+</figcaption></figure>
+<figure class="fig" id="fig-FIG-OC05-3">
+<a href="../figures/FIG-OC05-3_boc-connection-curvature-holonomy.svg"><img src="../figures/FIG-OC05-3_boc-connection-curvature-holonomy.png" alt="Two schematic transport loops show unchanged and changed returned fibre directions." width="2240" height="1260"></a>
+<figcaption>
+<span class="figen">Two schematic transport loops show unchanged and changed returned fibre directions.</span>
+<span class="figja" lang="ja">𝔅_OC の接続 A_OC・曲率 Ω_OC・ホロノミー。重み層は束の外。</span>
+<span class="fignote">NOTE: Not a measured curvature or actual computed holonomy. The simple angle orientation is an analogy for a group element.</span>
+<span class="figid">FIG-OC05-3 · <a href="../figures/FIG-OC05-3_boc-connection-curvature-holonomy.png">PNG</a> · <a href="../figures/FIG-OC05-3_boc-connection-curvature-holonomy.svg">SVG</a> · <a href="../figures/index.html">figure index</a></span>
+</figcaption></figure>
+<figure class="fig" id="fig-FIG-OC05-4">
+<a href="../figures/FIG-OC05-4_organic-genetic-code.svg"><img src="../figures/FIG-OC05-4_organic-genetic-code.png" alt="Structural variants in the same wobble orbit map to a shared functional description, with the Hammett scale highlighted." width="2240" height="1260"></a>
+<figcaption>
+<span class="figen">Structural variants in the same wobble orbit map to a shared functional description, with the Hammett scale highlighted.</span>
+<span class="figja" lang="ja">有機遺伝暗号 μ: SC → FC。Hammett σ スケールが正準代表になる。</span>
+<span class="fignote">NOTE: Structure icons are symbolic, not specific substituents with verified equal constants.</span>
+<span class="figid">FIG-OC05-4 · <a href="../figures/FIG-OC05-4_organic-genetic-code.png">PNG</a> · <a href="../figures/FIG-OC05-4_organic-genetic-code.svg">SVG</a> · <a href="../figures/index.html">figure index</a></span>
+</figcaption></figure>
+</section>
+</body></html>

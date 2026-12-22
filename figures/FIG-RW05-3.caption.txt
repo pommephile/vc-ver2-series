@@ -1,0 +1,3 @@
+JA: σ_selfref による次数付けと、自己活性化キナーゼの skew-primitive 性。
+EN: Self-reference grading and the proposed skew-primitive equation for auto-activation.
+NOTE: The general Hopf axiom is distinguished from the model-specific biological interpretation.

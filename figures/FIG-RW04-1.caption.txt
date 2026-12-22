@@ -1,0 +1,2 @@
+JA: coVC の3つの余積：対角 Δ_diag、次元分解 Δ_dim、区間分割 Δ_inc。
+EN: Three illustrative coproduct types: diagonal, dimensional, and interval.

@@ -1,0 +1,3 @@
+JA: FC の余根基 C0 とそのフィルトレーション。
+EN: The FC coradical and progressively more complex reaction descriptions.
+NOTE: The source uses both 'bare site' level zero and event counts; icons show qualitative progression, not a reconciled numeric depth scale.

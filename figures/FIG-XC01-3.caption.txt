@@ -1,0 +1,3 @@
+JA: BEC の構造の要点。Ver2 注記は印字算術と定理数のみ確認している。
+EN: The six theorem headings in the historical BEC manuscript with scope of Ver2 checking.
+NOTE: Several results have strong assumptions; this is a navigation aid, not a verified theorem atlas.

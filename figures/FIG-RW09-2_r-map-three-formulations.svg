@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2240" height="1260" viewBox="0 0 2240 1260">
+<rect x="0" y="0" width="2240" height="1260" rx="0" fill="#FFFFFF" stroke="none" stroke-width="2"/>
+<text x="80" y="88.68" fill="#172A30" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="52" font-weight="700" text-anchor="start">R preserves structure on the bridge restriction</text>
+<text x="82" y="140.2" fill="#51656A" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="30" font-weight="400" text-anchor="start">Theorem 1 relates geometric consistency, agreement of embeddings and catalytic-bracket preservation, on Bridge_sub.</text>
+<line x1="82" y1="166" x2="2158" y2="166" stroke="#9CAEB1" stroke-width="2" stroke-linecap="round"/>
+<rect x="50" y="280" width="630" height="685" rx="16" fill="#FFFFFF" stroke="#9CAEB1" stroke-width="2"/>
+<text x="365" y="346.92" fill="#006B65" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="38" font-weight="700" text-anchor="middle">(i) Geometry</text>
+<line x1="190" y1="575" x2="365" y2="430" stroke="#006B65" stroke-width="4" stroke-linecap="round"/>
+<polygon points="365,430 351.0084882321857,433.4892977017035 358.9709511842697,443.09916678180485" fill="#006B65"/>
+<line x1="365" y1="430" x2="540" y2="575" stroke="#006B65" stroke-width="4" stroke-linecap="round"/>
+<polygon points="540,575 533.9709511842697,561.9008332181951 526.0084882321856,571.5107022982965" fill="#006B65"/>
+<line x1="190" y1="575" x2="540" y2="575" stroke="#E07028" stroke-width="4" stroke-linecap="round"/>
+<polygon points="540,575 527.0,568.76 527.0,581.24" fill="#E07028"/>
+<text x="365" y="686.4" fill="#172A30" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="35" font-weight="700" text-anchor="middle">gαβ · gβγ = gαγ</text>
+<text x="365" y="796.04" fill="#51656A" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="31" font-weight="400" text-anchor="middle">Transition functions agree.</text>
+<rect x="805" y="280" width="630" height="685" rx="16" fill="#FFFFFF" stroke="#9CAEB1" stroke-width="2"/>
+<text x="1120" y="346.92" fill="#006B65" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="38" font-weight="700" text-anchor="middle">(ii) Algebra</text>
+<circle cx="1120" cy="445" r="40" fill="#078F84" stroke="none" stroke-width="2"/>
+<line x1="1110" y1="495" x2="955" y2="600" stroke="#172A30" stroke-width="3" stroke-linecap="round"/>
+<polygon points="955,600 969.2626354022061,597.8751867414435 962.2632505504905,587.5427614841492" fill="#172A30"/>
+<line x1="1130" y1="495" x2="1285" y2="600" stroke="#172A30" stroke-width="3" stroke-linecap="round"/>
+<polygon points="1285,600 1277.7367494495095,587.5427614841492 1270.7373645977939,597.8751867414435" fill="#172A30"/>
+<line x1="955" y1="630" x2="1120" y2="750" stroke="#E07028" stroke-width="3" stroke-linecap="round"/>
+<polygon points="1120,750 1113.156622297551,737.3072547641725 1105.8162395105662,747.4002810962763" fill="#E07028"/>
+<line x1="1285" y1="630" x2="1120" y2="750" stroke="#E07028" stroke-width="3" stroke-linecap="round"/>
+<polygon points="1120,750 1134.1837604894338,747.4002810962763 1126.843377702449,737.3072547641725" fill="#E07028"/>
+<text x="1120" y="849.88" fill="#172A30" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="32" font-weight="700" text-anchor="middle">embeddings agree</text>
+<rect x="1560" y="280" width="630" height="685" rx="16" fill="#FFFFFF" stroke="#9CAEB1" stroke-width="2"/>
+<text x="1875" y="346.92" fill="#006B65" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="38" font-weight="700" text-anchor="middle">(iii) Leibniz</text>
+<polyline points="1660.0,532.75 1686.0,532.75 1708.75,510.0 1708.75,467.75 1725.0,451.5 1741.9,467.75 1741.9,513.25 1762.05,532.75 1790.0,532.75" fill="none" stroke="#078F84" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+<line x1="1708.75" y1="502.2" x2="1741.9" y2="502.2" stroke="#9CAEB1" stroke-width="3" stroke-linecap="round"/>
+<line x1="1708.75" y1="491.8" x2="1741.9" y2="491.8" stroke="#9CAEB1" stroke-width="3" stroke-linecap="round"/>
+<line x1="1708.75" y1="481.4" x2="1741.9" y2="481.4" stroke="#9CAEB1" stroke-width="3" stroke-linecap="round"/>
+<polygon points="1973.0,546.0 1958.6,501.2 1993.0,454.8 2037.0,462.8 2071.4,450.0 2089.0,496.4 2055.4,514.8 2077.0,551.6 2021.0,565.2 1994.6,534.0" fill="#326083"/>
+<polyline points="1973.0,546.0 1958.6,501.2 1993.0,454.8 2037.0,462.8 2071.4,450.0 2089.0,496.4 2055.4,514.8 2077.0,551.6 2021.0,565.2 1994.6,534.0 1973.0,546.0" fill="none" stroke="#172A30" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<line x1="1820" y1="510" x2="1925" y2="510" stroke="#006B65" stroke-width="4" stroke-linecap="round"/>
+<polygon points="1925,510 1909.0,502.32 1909.0,517.68" fill="#006B65"/>
+<text x="1875" y="696.08" fill="#172A30" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="37" font-weight="700" text-anchor="middle">R(β_cat) = β_cat</text>
+<text x="1875" y="785.88" fill="#51656A" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="32" font-weight="700" text-anchor="middle">R on Bridge_sub</text>
+<text x="743" y="655.32" fill="#006B65" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="48" font-weight="700" text-anchor="middle">⇔</text>
+<text x="1498" y="655.32" fill="#006B65" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="48" font-weight="700" text-anchor="middle">⇔</text>
+<rect x="82" y="1142" width="2076" height="72" rx="12" fill="#EAF5F3" stroke="none" stroke-width="2"/>
+<text x="1120" y="1185.36" fill="#006B65" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="29" font-weight="700" text-anchor="middle">The full RC-O → EC-O coradical morphism remains unproved (Q2); β_info annihilation is a separate result.</text>
+</svg>

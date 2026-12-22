@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>From coordinates to conclusions — Ver2 Research Series</title>
+<link rel="alternate" hreflang="ja" href="OVERVIEW_INTERMEDIATE_JA.html">
+<style>
+:root { color-scheme: light; --paper:#f9f7f0; --panel:#fffdf9; --ink:#232820; --muted:#4c5249; --rule:#d5d6c9; --accent:#31593f; --wash:#e9eee3; }
+body[data-level="history"] { --paper:#fbf7ef; --panel:#fffdf8; --ink:#29261f; --muted:#565244; --rule:#dcd1ba; --accent:#725121; --wash:#f3ead6; }
+body[data-level="intermediate"] { --paper:#f2f6f8; --panel:#fcfeff; --ink:#1b2930; --muted:#42525a; --rule:#c6d6dd; --accent:#18556b; --wash:#e5eff4; }
+body[data-level="advanced"] { --paper:#faf5f0; --panel:#fffdfa; --ink:#2d2420; --muted:#5b4d45; --rule:#ddcec2; --accent:#85462b; --wash:#f3e7dc; }
+* { box-sizing:border-box; }
+body { margin:0; background:var(--paper); color:var(--ink); font:1.09rem/1.72 Georgia, "Hiragino Mincho ProN", "Yu Mincho", serif; overflow-wrap:break-word; }
+:lang(ja) body { line-height:1.95; }
+header.site, main { width:min(calc(100% - 2.25rem), 46rem); margin-inline:auto; }
+header.site { border-bottom:1px solid var(--rule); padding-block:.8rem; }
+header.site nav, .levels, .toc ul { display:flex; flex-wrap:wrap; gap:.25rem 1.1rem; align-items:baseline; margin:0; padding:0; list-style:none; }
+header.site nav, .toc, .kicker, .facts dt, small { font-family:system-ui, "Hiragino Sans", sans-serif; }
+header.site nav { font-size:.86rem; }
+header.site strong { flex:1 0 100%; font-size:.95rem; }
+@media(min-width:42rem) { header.site strong { flex:1 0 auto; } }
+main { padding-block:clamp(2rem, 6vw, 3.6rem) 4rem; }
+a { color:var(--accent); text-underline-offset:.17em; }
+a:focus-visible, summary:focus-visible { outline:2px solid var(--accent); outline-offset:3px; }
+.kicker { color:var(--accent); font-size:.84rem; font-weight:700; margin:0 0 .6rem; }
+h1 { font-size:clamp(2.1rem, 5.7vw, 3.25rem); letter-spacing:-.025em; line-height:1.21; margin:0 0 .6rem; text-wrap:balance; }
+.lead { margin:.9rem 0 1.4rem; font-size:1.19rem; color:var(--muted); }
+.toc { font-size:.84rem; border-block:1px solid var(--rule); padding:.55rem 0; }
+section { margin:2.25rem 0 0; scroll-margin-top:1rem; }
+h2 { font-size:clamp(1.34rem, 3.4vw, 1.78rem); margin:0 0 .55rem; line-height:1.38; text-wrap:balance; }
+p { margin:.65rem 0 .95rem; }
+ul, ol { padding-inline-start:1.3rem; }
+li { margin-block:.22rem; }
+dl.facts { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,2fr); gap:.55rem .8rem; margin:1rem 0; padding:1rem; background:var(--panel); border:1px solid var(--rule); }
+.facts dt { color:var(--accent); font-size:.9rem; font-weight:700; line-height:1.6; }
+.facts dd { margin:0; line-height:1.65; }
+@media(max-width:29rem) { dl.facts { grid-template-columns:1fr; gap:.16rem; } .facts dd + dt { margin-top:.55rem; } }
+figure, .equation, details { margin:1rem 0; padding:.85rem 1rem; background:var(--panel); border:1px solid var(--rule); }
+figcaption, summary { font-weight:700; color:var(--accent); }
+summary { cursor:pointer; }
+.cuts { display:flex; flex-wrap:wrap; gap:.35rem .65rem; list-style:none; padding:0; margin:.5rem 0 0; }
+.cuts li { background:var(--wash); padding:.1rem .45rem; margin:0; }
+.equation { margin-block:1rem; font-family:"Cambria Math","STIX Two Math",serif; line-height:1.65; }
+.equation span { display:inline-block; }
+code { font-size:.86em; overflow-wrap:anywhere; }
+footer { margin-top:3rem; border-top:1px solid var(--rule); padding-top:1rem; }
+footer h2 { font-size:1.12rem; }
+@media print { body { background:#fff; } header.site nav { display:none; } figure, .equation, dl { break-inside:avoid; } }
+</style>
+<style id="figcss">
+.figures{margin:2.2em 0 2.6em;padding:0}
+.figures h2{font-size:1.25em;margin:0 0 .8em}
+figure.fig{margin:0 0 1.6em;padding:0}
+figure.fig img{display:block;width:100%;height:auto;border:1px solid rgba(0,0,0,.12);background:#fff}
+figure.fig figcaption{margin-top:.55em;font-size:.88em;line-height:1.65}
+.figen{display:block;font-weight:600}
+.figja{display:block;opacity:.8}
+.fignote{display:block;font-size:.88em;opacity:.65;margin-top:.25em}
+.figid{display:block;font-size:.8em;opacity:.55;margin-top:.25em}
+</style>
+</head>
+<body data-level="intermediate">
+<header class="site"><nav aria-label="Series navigation">
+<strong>Ver2 Research Series</strong>
+<ul class="levels"><li><a href="OVERVIEW_HISTORY_EN.html">Ver1 to Ver2</a></li>
+<li><a href="OVERVIEW_BEGINNER_EN.html">Beginner</a></li>
+<li><a href="OVERVIEW_INTERMEDIATE_EN.html" aria-current="page">Intermediate</a></li>
+<li><a href="OVERVIEW_ADVANCED_EN.html">Advanced</a></li></ul>
+<a lang="ja" hreflang="ja" href="OVERVIEW_INTERMEDIATE_JA.html">日本語版</a>
+</nav></header>
+<main>
+<article>
+<header>
+<p class="kicker">Intermediate overview</p>
+<h1>From coordinates to conclusions</h1>
+<p class="lead">The Ver2 Research Series uses several mathematical descriptions of molecules, reactions, cells, and traits. Read each description by identifying its objects, its operations, the assumptions behind its conclusions, and any weights used for comparison.</p>
+<nav class="toc" aria-label="Contents"><ul><li><a href="#coordinates">A coordinate system specifies what a comparison can see</a></li><li><a href="#coalgebra">Give decomposition a linear rule</a></li><li><a href="#claims">Read the assumptions alongside the result</a></li><li><a href="#distance">Separate the geometric comparison from the model</a></li><li><a href="#evidence">Match the claim to the evidence</a></li></ul></nav>
+</header>
+<section id="coordinates">
+<h2>A coordinate system specifies what a comparison can see</h2>
+<p>VC assigns seven coordinates to nucleic acid entities; EC-O assigns seven to enzymes. In IC-O, the information-side and catalysis-side descriptions can be paired when they agree on a shared role. This is a fiber product: a pair must satisfy a compatibility condition to belong to the space. The organic series records structure (SC and SC⁺), function (FC), and mechanism (MC). Those descriptions lead to a separate question, developed in OC-05: how can information about structure be mapped to information about function?</p>
+</section>
+<section id="coalgebra">
+<h2>Give decomposition a linear rule</h2>
+<p>Let <i>C</i> be the vector space over a field <i>k</i> with finite words as a basis, including the empty word <i>e</i>. Define Δ by summing over the ordered cuts of a word. Set ε(<i>e</i>) = 1 and ε(<i>w</i>) = 0 for each nonempty basis word. Extend both maps linearly.</p>
+<div class="equation">
+<div><span>Δ: C → C ⊗ C</span> <span>ε: C → k</span></div>
+<div><span>Δ(cat) = e ⊗ cat</span> + <span>c ⊗ at</span> + <span>ca ⊗ t</span> + <span>cat ⊗ e</span></div>
+<div><span>(Δ ⊗ id)Δ</span> = <span>(id ⊗ Δ)Δ</span></div>
+</div>
+<p>Both iterated maps enumerate all ordered triples whose concatenation is the original word, so coassociativity holds. Applying ε to either factor leaves the original word after identifying <i>k</i> ⊗ <i>C</i> or <i>C</i> ⊗ <i>k</i> with <i>C</i>. This is the counit law. With the diagonal rule Δ(<i>w</i>) = <i>w</i> ⊗ <i>w</i> and ε(<i>w</i>) = 1 on every basis word, every basis word is group-like. With the cut rule, only <i>e</i> is group-like among the basis words. Even with the same basis, the choice of coproduct affects the mathematical classification.</p>
+<p>The coVC paper (RW-04 §2) puts diagonal, coordinate-splitting, and interval rules side by side. Follow the domains and codomains as you read: an operation that records two features and a coproduct on a specified vector space make different mathematical commitments. <a href="https://www.math.purdue.edu/~otsymbal/MATH%20667%20%28Spring%202018%29/MATH667_LectureNotes/01.%20Lecture%201.pdf#page=1">Coalgebra definitions and laws</a>.</p>
+</section>
+<section id="claims">
+<h2>Read the assumptions alongside the result</h2>
+<dl class="facts">
+<dt>RNA World (RW-07–09)</dt><dd>RW-07’s coradical exclusion argument uses divisions among components and properties of maps in the model. In RW-08, the uniqueness of a critical time (Q1) assumes connectedness of H<sub>RNA</sub>. The conditional result about completion and freezing (Q3b) assumes a metabolic closure number of 64; its value remains uncalculated. Q4’s partial uniqueness concerns the structure of codon families. RW-09 develops a life indicator in terms of algebraic invariants.</dd>
+<dt>Organic chemistry (OC-01–06)</dt><dd>OC-05 proposes a map from structure to function. Its Ver2 notes identify a disagreement with OC-03 over the meaning and allowed values of the <i>e</i> coordinate. The disagreement matters when you read the proposed map as a map into FC.</dd>
+<dt>Empirical work and spin-offs</dt><dd>ICOB (IF-01) reports comparisons drawn from an empirical analysis. Its source data and analysis code are unavailable in this corpus. SP-01 and SP-02 develop models and hypotheses about specialized ribosomes and evolutionary history.</dd>
+</dl>
+</section>
+<section id="distance">
+<h2>Separate the geometric comparison from the model</h2>
+<p>For discrete coordinates, the weighted L1 comparison with w-v0 weights adds the weight of each axis on which the values differ. Distinct points can have distance zero if their positive-weight coordinates agree. On a designated population, dropping a zero-weight axis preserves distinctions if its value is determined by the retained coordinates.</p>
+<div class="equation"><span>d<sub>w</sub>(x,y)</span> = <span>∑<sub>i</sub> w<sub>i</sub> · 1[x<sub>i</sub> ≠ y<sub>i</sub>]</span></div>
+<p>In BEC (XC-01), distinguish the base, the candidate fibers, and the admissibility condition before adding distances. A sum of fixed weighted comparisons on base and fiber coordinates then has a precise interpretation. In M-FES (XC-02), λ belongs to a trait-evolution model, while w-v0 supplies weights for coordinate comparisons. The cellular extensions MC-O, pMC-O, and UC-O and the M-FES–UC-O bridge bring their own choices of observed coordinates. When comparing across those descriptions, first specify how the observations are represented.</p>
+</section>
+<section id="evidence">
+<h2>Match the claim to the evidence</h2>
+<p>A Lean result can certify the stated finite calculation or the abstract implication encoded in its theorem. A paper’s coalgebra, chemical interpretation, and historical hypothesis can each require additional arguments or evidence. The Ver2 decision records withdraw the unconditional optimality of a fixed weight vector and the general claim that weighting improves agreement with a reference classification. Two older correlations are withdrawn because their inputs are missing.</p>
+<p>The <a href="SYNTHESIS.html#sec-7" hreflang="ja">series map</a> identifies the 23 canonical groups drawn from the original corpus, alongside the cellular extensions. Use the paper IDs there to find the original definitions and the Ver2 notes on what was checked.</p>
+</section>
+
+<section class="figures" id="figures">
+<h2>Figures</h2>
+<figure class="fig" id="fig-FIG-OVI-1">
+<a href="../figures/FIG-OVI-1_from-coordinates-to-conclusions.svg"><img src="../figures/FIG-OVI-1_from-coordinates-to-conclusions.png" alt="Object, record, chosen coproduct, assumptions, and a conditional consequence." width="2240" height="1260"></a>
+<figcaption>
+<span class="figen">Object, record, chosen coproduct, assumptions, and a conditional consequence.</span>
+<span class="figja" lang="ja">中級：座標から結論まで。仮定と結論をセットで読む。</span>
+<span class="figid">FIG-OVI-1 · <a href="../figures/FIG-OVI-1_from-coordinates-to-conclusions.png">PNG</a> · <a href="../figures/FIG-OVI-1_from-coordinates-to-conclusions.svg">SVG</a> · <a href="../figures/index.html">figure index</a></span>
+</figcaption></figure>
+<figure class="fig" id="fig-FIG-OVI-2">
+<a href="../figures/FIG-OVI-2_weighted-l1-population.svg"><img src="../figures/FIG-OVI-2_weighted-l1-population.png" alt="A zero-weight coordinate can give zero distance between distinct full-space points; injectivity may survive on a restricted population." width="2240" height="1260"></a>
+<figcaption>
+<span class="figen">A zero-weight coordinate can give zero distance between distinct full-space points; injectivity may survive on a restricted population.</span>
+<span class="figja" lang="ja">中級：重み付き L1 距離。母集団の内外で零距離の扱いが変わる。</span>
+<span class="fignote">NOTE: Illustrative two-coordinate categorical example; the population condition is conditional, not generally guaranteed.</span>
+<span class="figid">FIG-OVI-2 · <a href="../figures/FIG-OVI-2_weighted-l1-population.png">PNG</a> · <a href="../figures/FIG-OVI-2_weighted-l1-population.svg">SVG</a> · <a href="../figures/index.html">figure index</a></span>
+</figcaption></figure>
+</section>
+<footer>
+<h2>Sources and related reading</h2>
+<ul>
+<li><a href="SYNTHESIS.html#sec-5" hreflang="ja">Detailed paper index (Japanese)</a></li>
+<li><a href="OVERVIEW_INTERMEDIATE_JA.html" hreflang="ja">Japanese translation</a></li>
+</ul>
+</footer>
+</article>
+</main>
+</body>
+</html>

@@ -1,0 +1,2 @@
+JA: M-FES モデル体系：M-FES1、M-FES2、M-FES_λ、tM-FES_λ。
+EN: Four M-FES approaches select high or low phylogenetic signal, weight by static λ, or let λ evolve in pseudotime.

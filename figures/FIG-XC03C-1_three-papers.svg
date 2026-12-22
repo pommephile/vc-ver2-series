@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2240" height="1260" viewBox="0 0 2240 1260">
+<rect x="0" y="0" width="2240" height="1260" rx="0" fill="#FFFFFF" stroke="none" stroke-width="2"/>
+<text x="80" y="88.68" fill="#172A30" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="52" font-weight="700" text-anchor="start">The three papers at a glance</text>
+<text x="82" y="140.2" fill="#51656A" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="30" font-weight="400" text-anchor="start">Nucleic acids carry information; enzymes catalyse reactions; IC-O relates both molecular spaces.</text>
+<line x1="82" y1="166" x2="2158" y2="166" stroke="#9CAEB1" stroke-width="2" stroke-linecap="round"/>
+<rect x="95" y="250" width="630" height="740" rx="15" fill="#FFFFFF" stroke="#9CAEB1" stroke-width="2"/>
+<text x="410" y="320.24" fill="#006B65" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="36" font-weight="700" text-anchor="middle">VC: coordinate system</text>
+<polyline points="238.0,628.2 306.8,628.2 367.0,568.0 367.0,456.2 410.0,413.2 454.72,456.2 454.72,576.6 508.03999999999996,628.2 582.0,628.2" fill="none" stroke="#078F84" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+<line x1="367.0" y1="547.36" x2="454.72" y2="547.36" stroke="#9CAEB1" stroke-width="3" stroke-linecap="round"/>
+<line x1="367.0" y1="519.84" x2="454.72" y2="519.84" stroke="#9CAEB1" stroke-width="3" stroke-linecap="round"/>
+<line x1="367.0" y1="492.32" x2="454.72" y2="492.32" stroke="#9CAEB1" stroke-width="3" stroke-linecap="round"/>
+<rect x="252.7" y="720.8" width="37.400000000000006" height="48.400000000000006" rx="4" fill="#078F84" stroke="none" stroke-width="2"/>
+<rect x="298.90000000000003" y="720.8" width="37.400000000000006" height="48.400000000000006" rx="4" fill="#078F84" stroke="none" stroke-width="2"/>
+<rect x="345.1" y="720.8" width="37.400000000000006" height="48.400000000000006" rx="4" fill="#078F84" stroke="none" stroke-width="2"/>
+<rect x="391.3" y="720.8" width="37.400000000000006" height="48.400000000000006" rx="4" fill="#078F84" stroke="none" stroke-width="2"/>
+<rect x="437.5" y="720.8" width="37.400000000000006" height="48.400000000000006" rx="4" fill="#078F84" stroke="none" stroke-width="2"/>
+<rect x="483.7" y="720.8" width="37.400000000000006" height="48.400000000000006" rx="4" fill="#078F84" stroke="none" stroke-width="2"/>
+<rect x="529.9" y="720.8" width="37.400000000000006" height="48.400000000000006" rx="4" fill="#E07028" stroke="none" stroke-width="2"/>
+<text x="410" y="871.04" fill="#172A30" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="31" font-weight="700" text-anchor="middle">nucleic acid coordinates</text>
+<rect x="805" y="250" width="630" height="740" rx="15" fill="#FFFFFF" stroke="#9CAEB1" stroke-width="2"/>
+<text x="1120" y="320.24" fill="#006B65" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="36" font-weight="700" text-anchor="middle">IC-O: information-catalysis</text>
+<text x="1120" y="366.32" fill="#006B65" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="36" font-weight="700" text-anchor="middle">bridge</text>
+<rect x="965.2" y="557.68" width="309.6" height="129.0" rx="60" fill="#326083" stroke="none" stroke-width="2"/>
+<rect x="927.36" y="426.96000000000004" width="385.28" height="130.72" rx="65" fill="#078F84" stroke="none" stroke-width="2"/>
+<polyline points="910.16,559.4 918.588,562.303935249059 927.016,565.1244961657953 935.444,567.7807021624757 943.872,570.1962914142 952.3,572.3019103976438 960.728,574.0371050868687 969.156,575.3520566373561 977.584,576.2090117253729 986.012,576.5833664764638 994.4399999999999,576.464372862609 1002.8679999999999,575.8554472868119 1011.2959999999999,574.7740724954017 1019.7239999999999,573.2512956342313 1028.152,571.3308368599802 1036.58,569.0678340990567 1045.008,566.5272599930845 1053.436,563.7820564817541 1061.864,560.9110405806728 1070.292,557.9966414810277 1078.72,555.1225339407645 1087.148,552.3712359145347 1095.576,549.8217393964031 1104.004,547.5472424957376 1112.432,545.613047860221 1120.86,544.07468778396 1129.288,542.9763298303577 1137.716,542.3495087456045 1146.144,542.2122210705818 1154.572,542.5684084456019 1163.0,543.4078444427221 1171.4279999999999,544.7064281747721 1179.856,546.426876251339 1188.2839999999999,548.5197932150943 1196.712,550.9250897253694 1205.1399999999999,553.573707771781 1213.568,556.3896033856253 1221.996,559.2919299237924 1230.424,562.1973592413519 1238.8519999999999,565.022474110065 1247.28,567.6861631945495 1255.7079999999999,570.1119498243955 1264.136,572.2301877012959 1272.5639999999999,573.9800605006634 1280.992,575.3113279575526 1289.42,576.1857683053464 1297.848,576.5782756536235 1306.2759999999998,576.4775807986008 1314.704,575.8865747710988 1323.132,574.8222258327061 1331.56,573.3150923032491" fill="none" stroke="#E07028" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="962.6999999999999" y="720.8" width="37.400000000000006" height="48.400000000000006" rx="4" fill="#078F84" stroke="none" stroke-width="2"/>
+<rect x="1008.8999999999999" y="720.8" width="37.400000000000006" height="48.400000000000006" rx="4" fill="#078F84" stroke="none" stroke-width="2"/>
+<rect x="1055.1" y="720.8" width="37.400000000000006" height="48.400000000000006" rx="4" fill="#078F84" stroke="none" stroke-width="2"/>
+<rect x="1101.3" y="720.8" width="37.400000000000006" height="48.400000000000006" rx="4" fill="#078F84" stroke="none" stroke-width="2"/>
+<rect x="1147.5" y="720.8" width="37.400000000000006" height="48.400000000000006" rx="4" fill="#078F84" stroke="none" stroke-width="2"/>
+<rect x="1193.7" y="720.8" width="37.400000000000006" height="48.400000000000006" rx="4" fill="#078F84" stroke="none" stroke-width="2"/>
+<rect x="1239.8999999999999" y="720.8" width="37.400000000000006" height="48.400000000000006" rx="4" fill="#E07028" stroke="none" stroke-width="2"/>
+<text x="1120" y="871.04" fill="#172A30" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="31" font-weight="700" text-anchor="middle">joint space</text>
+<rect x="1515" y="250" width="630" height="740" rx="15" fill="#FFFFFF" stroke="#9CAEB1" stroke-width="2"/>
+<text x="1830" y="320.24" fill="#006B65" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="36" font-weight="700" text-anchor="middle">EC-O: enzyme coordinates</text>
+<polygon points="1718.2,645.4 1687.24,549.08 1761.2,449.32 1855.8,466.52 1929.76,439.0 1967.6,538.76 1895.36,578.32 1941.8,657.44 1821.4,686.68 1764.64,619.6" fill="#326083"/>
+<polyline points="1718.2,645.4 1687.24,549.08 1761.2,449.32 1855.8,466.52 1929.76,439.0 1967.6,538.76 1895.36,578.32 1941.8,657.44 1821.4,686.68 1764.64,619.6 1718.2,645.4" fill="none" stroke="#172A30" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="1672.7" y="720.8" width="37.400000000000006" height="48.400000000000006" rx="4" fill="#078F84" stroke="none" stroke-width="2"/>
+<rect x="1718.8999999999999" y="720.8" width="37.400000000000006" height="48.400000000000006" rx="4" fill="#078F84" stroke="none" stroke-width="2"/>
+<rect x="1765.1" y="720.8" width="37.400000000000006" height="48.400000000000006" rx="4" fill="#078F84" stroke="none" stroke-width="2"/>
+<rect x="1811.3" y="720.8" width="37.400000000000006" height="48.400000000000006" rx="4" fill="#078F84" stroke="none" stroke-width="2"/>
+<rect x="1857.5" y="720.8" width="37.400000000000006" height="48.400000000000006" rx="4" fill="#078F84" stroke="none" stroke-width="2"/>
+<rect x="1903.7" y="720.8" width="37.400000000000006" height="48.400000000000006" rx="4" fill="#078F84" stroke="none" stroke-width="2"/>
+<rect x="1949.8999999999999" y="720.8" width="37.400000000000006" height="48.400000000000006" rx="4" fill="#E07028" stroke="none" stroke-width="2"/>
+<text x="1830" y="871.04" fill="#172A30" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="31" font-weight="700" text-anchor="middle">protein enzyme coordinates</text>
+<line x1="730" y1="590" x2="805" y2="590" stroke="#E07028" stroke-width="4" stroke-linecap="round"/>
+<polygon points="805,590 789.0,582.32 789.0,597.68" fill="#E07028"/>
+<line x1="1510" y1="590" x2="1435" y2="590" stroke="#E07028" stroke-width="4" stroke-linecap="round"/>
+<polygon points="1435,590 1451.0,597.68 1451.0,582.32" fill="#E07028"/>
+<rect x="82" y="1142" width="2076" height="72" rx="12" fill="#EAF5F3" stroke="none" stroke-width="2"/>
+<text x="1120" y="1185.36" fill="#006B65" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="29" font-weight="700" text-anchor="middle">One molecular axis, three papers. This is a reading of the historical news-style article, not a claim of empirical validation.</text>
+</svg>

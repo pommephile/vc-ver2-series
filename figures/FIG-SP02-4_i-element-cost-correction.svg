@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2240" height="1260" viewBox="0 0 2240 1260">
+<rect x="0" y="0" width="2240" height="1260" rx="0" fill="#FFFFFF" stroke="none" stroke-width="2"/>
+<text x="80" y="88.68" fill="#172A30" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="52" font-weight="700" text-anchor="start">I-element insertion and the corrected DNA maintenance cost</text>
+<text x="82" y="140.2" fill="#51656A" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="30" font-weight="400" text-anchor="start">S-VC distinguishes insertion-mediated genome growth from the v3 cost correction: crowding and terminal maintenance remove the earlier advantage.</text>
+<line x1="82" y1="166" x2="2158" y2="166" stroke="#9CAEB1" stroke-width="2" stroke-linecap="round"/>
+<text x="95" y="263.56" fill="#006B65" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="34" font-weight="700" text-anchor="start">I-element · compound RNA / protein entity</text>
+<polyline points="175.0,463.25 213.0,463.25 246.25,430.0 246.25,368.25 270.0,344.5 294.7,368.25 294.7,434.75 324.15,463.25 365.0,463.25" fill="none" stroke="#078F84" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+<line x1="246.25" y1="418.6" x2="294.7" y2="418.6" stroke="#9CAEB1" stroke-width="3" stroke-linecap="round"/>
+<line x1="246.25" y1="403.4" x2="294.7" y2="403.4" stroke="#9CAEB1" stroke-width="3" stroke-linecap="round"/>
+<line x1="246.25" y1="388.2" x2="294.7" y2="388.2" stroke="#9CAEB1" stroke-width="3" stroke-linecap="round"/>
+<polygon points="478.25,472.75 461.15,419.55 502.0,364.45 554.25,373.95 595.1,358.75 616.0,413.85 576.1,435.7 601.75,479.4 535.25,495.55 503.9,458.5" fill="#326083"/>
+<polyline points="478.25,472.75 461.15,419.55 502.0,364.45 554.25,373.95 595.1,358.75 616.0,413.85 576.1,435.7 601.75,479.4 535.25,495.55 503.9,458.5 478.25,472.75" fill="none" stroke="#172A30" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="405" y="448.0" fill="#172A30" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="50" font-weight="700" text-anchor="middle">⊗</text>
+<text x="270" y="590.2" fill="#172A30" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="30" font-weight="700" text-anchor="middle">C₂ · intron RNA</text>
+<text x="540" y="590.2" fill="#172A30" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="30" font-weight="700" text-anchor="middle">C₁ · RT</text>
+<line x1="405" y1="615" x2="405" y2="717" stroke="#006B65" stroke-width="4" stroke-linecap="round"/>
+<polygon points="405,717 412.68,701.0 397.32,701.0" fill="#006B65"/>
+<line x1="130" y1="800" x2="216" y2="824" stroke="#172A30" stroke-width="5" stroke-linecap="round"/>
+<line x1="216" y1="824" x2="302" y2="800" stroke="#172A30" stroke-width="5" stroke-linecap="round"/>
+<line x1="302" y1="800" x2="388" y2="824" stroke="#172A30" stroke-width="5" stroke-linecap="round"/>
+<line x1="388" y1="824" x2="474" y2="800" stroke="#172A30" stroke-width="5" stroke-linecap="round"/>
+<line x1="474" y1="800" x2="560" y2="824" stroke="#172A30" stroke-width="5" stroke-linecap="round"/>
+<line x1="560" y1="824" x2="646" y2="800" stroke="#172A30" stroke-width="5" stroke-linecap="round"/>
+<circle cx="130" cy="800" r="18" fill="#078F84" stroke="#172A30" stroke-width="1.5"/>
+<circle cx="216" cy="824" r="18" fill="#078F84" stroke="#172A30" stroke-width="1.5"/>
+<circle cx="302" cy="800" r="18" fill="#E07028" stroke="#172A30" stroke-width="1.5"/>
+<circle cx="388" cy="824" r="18" fill="#E07028" stroke="#172A30" stroke-width="1.5"/>
+<circle cx="474" cy="800" r="18" fill="#078F84" stroke="#172A30" stroke-width="1.5"/>
+<circle cx="560" cy="824" r="18" fill="#078F84" stroke="#172A30" stroke-width="1.5"/>
+<circle cx="646" cy="800" r="18" fill="#078F84" stroke="#172A30" stroke-width="1.5"/>
+<text x="405" y="946.88" fill="#172A30" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="32" font-weight="700" text-anchor="middle">insertion into host genome</text>
+<line x1="850" y1="205" x2="850" y2="1100" stroke="#9CAEB1" stroke-width="2" stroke-linecap="round"/>
+<text x="910" y="263.56" fill="#006B65" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="34" font-weight="700" text-anchor="start">Q_C · correction to the v3 assumption</text>
+<rect x="960" y="320" width="1150" height="240" rx="13" fill="#F3F6F6" stroke="#9CAEB1" stroke-width="2"/>
+<text x="1535.0" y="368.88" fill="#172A30" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="32" font-weight="700" text-anchor="middle">Earlier assumption</text>
+<polyline points="1090.0,447.0 1094.0,451.0520026731056 1098.0,454.98766906855167 1102.0,458.69400301740797 1106.0,462.0645926709768 1110.0,465.002665671131 1114.0,467.4238675630726 1118.0,469.2586836800319 1122.0,470.45443496563666 1126.0,470.976790432275 1130.0,470.81075283154746 1134.0,469.96108923741195 1138.0,468.45219417963034 1142.0,466.3273892570669 1146.0,463.6476793395073 1150.0,460.49000106845114 1154.0,456.94501394383883 1158.0,453.11449741640115 1162.0,449.10842871721786 1166.0,445.0418253223642 1170.0,441.03144270804347 1174.0,437.19242220632765 1178.0,433.6349852042835 1182.0,430.4612685987036 1186.0,427.76239236309897 1190.0,425.6158434194792 1194.0,424.08325092608055 1198.0,423.20861685433186 1202.0,423.0170526566259 1206.0,423.5140582961887 1210.0,424.68536433868195 1214.0,426.4973416392169 1218.0,428.89796686233353 1222.0,431.818316114085 1226.0,435.174543802841 1230.0,438.870289914113 1234.0,442.7994465845934 1238.0,446.8492045448266 1242.0,450.9032919646772 1246.0,454.84531271171863 1250.0,458.5620881784412 1254.0,461.9469067317147 1258.0,464.9025874901804 1262.0,467.344270466042 1266.0,469.201852964027 1270.0,470.42200228652996 1274.0,470.9696869585444 1278.0,470.82918250967555 1282.0,470.004522936417 1286.0,468.51938488284566 1290.0,466.41640786499875" fill="none" stroke="#078F84" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="1090.0" cy="447" r="7.0" fill="#078F84" stroke="none" stroke-width="2"/>
+<circle cx="1290.0" cy="466.41640786499875" r="7.0" fill="#078F84" stroke="none" stroke-width="2"/>
+<polyline points="1290.0,415.0 1295.9222222222224,410.2055555555555 1301.6888888888889,405.82222222222225 1307.3000000000002,401.85 1312.7555555555557,398.28888888888895 1318.0555555555559,395.1388888888889 1323.2000000000003,392.4000000000001 1328.1888888888886,390.0722222222222 1333.0222222222224,388.1555555555556 1337.6999999999998,386.65 1342.2222222222226,385.5555555555556 1346.5888888888887,384.8722222222222 1350.8,384.6 1354.8555555555556,384.7388888888889 1358.7555555555555,385.2888888888889 1362.5,386.25 1366.0888888888887,387.6222222222222 1369.5222222222221,389.40555555555557 1372.8,391.6 1375.9222222222222,394.2055555555555 1378.888888888889,397.22222222222223 1381.6999999999998,400.65 1384.3555555555556,404.48888888888894 1386.8555555555556,408.73888888888894 1389.2,413.40000000000003 1391.388888888889,418.4722222222223 1393.4222222222222,423.9555555555555 1395.3,429.84999999999997 1397.0222222222224,436.15555555555557 1398.5888888888887,442.8722222222222 1400.0,450.0" fill="none" stroke="#006B65" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<line x1="1398.5888888888887" y1="442.8722222222222" x2="1400.0" y2="450.0" stroke="#006B65" stroke-width="4" stroke-linecap="round"/>
+<polygon points="1400.0,450.0 1403.8731983829073,434.9614916202888 1390.6890811369983,437.5715974507341" fill="#006B65"/>
+<text x="1510" y="432.88" fill="#51656A" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="32" font-weight="400" text-anchor="start">free end rotation reduces supercoiling</text>
+<text x="1510" y="473.84" fill="#51656A" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="32" font-weight="400" text-anchor="start">cost</text>
+<rect x="960" y="630" width="1150" height="375" rx="13" fill="#EAF5F3" stroke="#006B65" stroke-width="2"/>
+<text x="1535.0" y="678.88" fill="#172A30" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="32" font-weight="700" text-anchor="middle">Corrected model</text>
+<polyline points="1090.0,815.0 1094.0,819.0520026731056 1098.0,822.9876690685517 1102.0,826.694003017408 1106.0,830.0645926709768 1110.0,833.002665671131 1114.0,835.4238675630726 1118.0,837.2586836800318 1122.0,838.4544349656367 1126.0,838.976790432275 1130.0,838.8107528315475 1134.0,837.9610892374119 1138.0,836.4521941796303 1142.0,834.3273892570669 1146.0,831.6476793395074 1150.0,828.4900010684511 1154.0,824.9450139438388 1158.0,821.1144974164012 1162.0,817.1084287172179 1166.0,813.0418253223643 1170.0,809.0314427080435 1174.0,805.1924222063276 1178.0,801.6349852042835 1182.0,798.4612685987037 1186.0,795.762392363099 1190.0,793.6158434194791 1194.0,792.0832509260806 1198.0,791.2086168543318 1202.0,791.0170526566259 1206.0,791.5140582961886 1210.0,792.685364338682 1214.0,794.4973416392169 1218.0,796.8979668623335 1222.0,799.8183161140851 1226.0,803.1745438028411 1230.0,806.870289914113 1234.0,810.7994465845934 1238.0,814.8492045448266 1242.0,818.9032919646772 1246.0,822.8453127117186 1250.0,826.5620881784412 1254.0,829.9469067317146 1258.0,832.9025874901804 1262.0,835.344270466042 1266.0,837.201852964027 1270.0,838.42200228653 1274.0,838.9696869585445 1278.0,838.8291825096755 1282.0,838.0045229364171 1286.0,836.5193848828457 1290.0,834.4164078649987" fill="none" stroke="#078F84" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="1090.0" cy="815" r="7.0" fill="#078F84" stroke="none" stroke-width="2"/>
+<circle cx="1290.0" cy="834.4164078649987" r="7.0" fill="#078F84" stroke="none" stroke-width="2"/>
+<circle cx="1050" cy="770" r="22" fill="#9CAEB1" stroke="none" stroke-width="2"/>
+<circle cx="1100" cy="868" r="22" fill="#9CAEB1" stroke="none" stroke-width="2"/>
+<circle cx="1300" cy="755" r="22" fill="#9CAEB1" stroke="none" stroke-width="2"/>
+<circle cx="1360" cy="864" r="22" fill="#9CAEB1" stroke="none" stroke-width="2"/>
+<text x="1190" y="950.2" fill="#172A30" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="30" font-weight="700" text-anchor="middle">crowding</text>
+<line x1="1422" y1="818" x2="1458" y2="818" stroke="#E07028" stroke-width="5" stroke-linecap="round"/>
+<line x1="1440" y1="800" x2="1440" y2="836" stroke="#E07028" stroke-width="5" stroke-linecap="round"/>
+<rect x="1530" y="765" width="510" height="108" rx="10" fill="#FBE9DA" stroke="#E07028" stroke-width="2"/>
+<text x="1785" y="825.88" fill="#172A30" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="32" font-weight="700" text-anchor="middle">terminal protection cost</text>
+<rect x="82" y="1142" width="2076" height="72" rx="12" fill="#EAF5F3" stroke="none" stroke-width="2"/>
+<text x="1120" y="1185.36" fill="#006B65" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="29" font-weight="700" text-anchor="middle">The paper’s correction is conditional on its cost assumptions; no numerical ratios or new estimates are introduced here.</text>
+</svg>

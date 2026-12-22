@@ -1,0 +1,525 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RNA World Framework Overview</title><style>
+:root{--fg:#1c1c1c;--mut:#666;--line:#dedede;--bg:#fff;--acc:#8a5a2b;--soft:#faf8f3}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);overflow-wrap:anywhere;word-break:break-word;
+     font:16px/1.8 -apple-system,BlinkMacSystemFont,"Hiragino Sans","Noto Sans JP",sans-serif}
+.wrap{max-width:900px;margin:0 auto;padding:44px 24px 96px}
+h1{font-size:30px;line-height:1.45;margin:0 0 10px;letter-spacing:.01em}
+h2{font-size:22px;margin:2.2em 0 .7em;padding-bottom:.25em;border-bottom:1px solid #e8e8e8}
+h3{font-size:18px;margin:1.8em 0 .5em}
+h4{font-size:16px;margin:1.4em 0 .4em}
+p{margin:.9em 0}
+a{color:#2b6cb0;text-decoration:none} a:hover{text-decoration:underline}
+code{font-family:"SF Mono",Menlo,Consolas,monospace;font-size:.86em;background:#f4f4f4;padding:.1em .35em;border-radius:4px}
+pre{white-space:pre-wrap;overflow-wrap:anywhere}
+.tablewrap{overflow-x:auto;margin:1em 0}
+table{border-collapse:collapse;width:100%;font-size:14px;line-height:1.6}
+th,td{border:1px solid #e2e2e2;padding:7px 9px;text-align:left;vertical-align:top}
+th{background:#fafafa;font-weight:600}
+blockquote{margin:1em 0;padding:.3em 1em;border-left:3px solid #d8d8d8;color:#444;background:#fcfcfc}
+blockquote p{margin:.4em 0}
+hr{border:0;border-top:1px solid #e5e5e5;margin:2em 0}
+ul,ol{padding-left:1.4em}
+.li{margin:.3em 0}
+.imath{font-family:"Cambria Math","STIX Two Math","Hiragino Mincho ProN",serif;font-style:normal}
+sub,sup{font-size:.78em}
+.mathblock{background:#fbfaf7;border-left:3px solid #cdbb96;padding:10px 14px;margin:.9em 0;
+  font-family:"Cambria Math","STIX Two Math","Hiragino Mincho ProN",serif;font-size:15.5px;line-height:1.9;white-space:pre-wrap}
+.codeblock{background:#f7f7f7;border:1px solid #eee;padding:10px 12px;margin:.9em 0;overflow-x:auto;
+  font-family:"SF Mono",Menlo,Consolas,monospace;font-size:13px;line-height:1.6;white-space:pre-wrap}
+.f-thm,.f-theorem,.f-definition,.f-defn,.f-finding,.f-corollary,.f-remark,.f-open-problem,.f-proof,.f-formula{
+  border-left:3px solid #bfa77a;background:#fbf8f2;padding:8px 14px;margin:.9em 0}
+.f-remark{background:#fafafa;border-left-color:#c9c9c9}
+.f-finding{border-left-color:#c28a3d;background:#fdf6ea}
+.f-proof{background:#fafafa;border-left-color:#c9c9c9}
+.f-abstract,.f-abstract-box{background:#f8f8f8;border-left:3px solid #aaa;padding:10px 14px;margin:1em 0}
+.f-flabel,.f-finding-label,.f-thm-label,.f-env-label,.f-box-label,.f-result-label,.f-d-label,.f-f-label,
+.f-abstract-label,.f-new-label,.f-article-label,.f-ax-label,.f-series-label,.f-label,.f-paper-number{
+  font-size:13.5px;color:#666;font-weight:600}
+.f-finding-title,.f-thm-title,.f-box-hdr,.f-cell-title,.f-diagram-title{font-weight:700}
+.f-paper-title-block,.f-paper-head{text-align:center;margin:1.6em 0 1.2em}
+.f-paper-subtitle{font-style:italic;color:#444;margin:.6em 0 1em}
+.f-paper-meta,.f-byline,.f-meta,.f-footer{color:#666;font-size:14px}
+.f-series-header{color:#666;font-size:13.5px;border-top:1px solid #eee;border-bottom:1px solid #eee;padding:8px 0}
+.f-pull-quote{font-style:italic;border-left:3px solid #d8c9a8;padding:6px 14px;margin:1em 0;color:#333}
+.f-new-content{border-top:2px dashed #e2d6bd;margin-top:1.4em;padding-top:.6em}
+.f-correction{background:#fff8e1;border:1px solid #f1d48a;padding:8px 12px;margin:.9em 0}
+.f-footer,.f-references,.f-ref-group{font-size:14px}
+.f-keywords{font-size:14.5px;background:#fafafa;padding:8px 12px;border:1px solid #eee}
+.f-tbl-wrap{margin:1em 0}
+.f-page{display:block}
+.f-highlight-box,.f-info-box,.f-central-box{border:1px solid #e5dcc6;background:#fcfaf4;padding:10px 14px;margin:1em 0}
+.f-mb{margin:1em 0}
+.small{font-size:13px;color:#666}
+.hl{background:#fff3b0;padding:0 .2em}
+.secnum{font-weight:600;margin-right:.35em}
+.jname,.journal-name{font-style:italic}
+.badge{display:inline-block;font-size:11px;padding:1px 7px;border:1px solid var(--line);border-radius:10px;color:var(--mut)}
+.note{font-size:13.5px;color:#666;line-height:1.7;max-width:820px}
+</style><style id="figcss">
+.figures{margin:2.2em 0 2.6em;padding:0}
+.figures h2{font-size:1.25em;margin:0 0 .8em}
+figure.fig{margin:0 0 1.6em;padding:0}
+figure.fig img{display:block;width:100%;height:auto;border:1px solid rgba(0,0,0,.12);background:#fff}
+figure.fig figcaption{margin-top:.55em;font-size:.88em;line-height:1.65}
+.figen{display:block;font-weight:600}
+.figja{display:block;opacity:.8}
+.fignote{display:block;font-size:.88em;opacity:.65;margin-top:.25em}
+.figid{display:block;font-size:.8em;opacity:.55;margin-top:.25em}
+</style>
+</head><body><div class="wrap">
+<blockquote><p><strong>Ver2 総説・コラム版（2026-12-18）</strong> — 原本は変更していません（originals/RNAWorld_Framework_Overview.md、sha256 b32fd17258628bb1fa71f42f3bf240aa03365b2c4d912ef03fabd0b9d61a8c32）。<br/>位置づけ: XC-03「シリーズ解説・概観（4本）」の Ver2 再整備版。位置: 旧版（当時の引き継ぎ・概観文書。論文番号は当時の計画番号）。Ver2 本体6本と拡張（UC-O Ver2 / MC-O・pMC-O Ver2 / M-FES–UC-O 橋渡し Ver2）とは別の読み物で、証明・数値の正本は Ver2 本体と記録類。<br/><br/><strong>主な訂正</strong><br/>- 重み付き距離の旧相関 <strong>r=0.83</strong>（および r=0.87）は撤回。入力消失のため再現できず、旧評価ペアも未同定（VER2_JUDGEMENT.md）。固定重み (3.0, 2.0, 2.5, 2.0, 1.0, 1.5, 2.5) は Ver1 の手設定の重みであり、最適性は主張しない。現在の重みは節ごとに分布から計算する <strong>w-v0</strong>（Ver2 I/II）。<br/>- 重みの層は枠組み・座標・定理・対応表・命名を変更しない。「重みで分類の一致が上がる」という一般化も撤回。<br/>- 空の RC-O 座標は<strong>禁止ではなく空白（未観測の候補）</strong>。消失リボザイム予言は検証待ちの仮説であり、禁止則の化学的根拠は未確立（R-1 の枠組み）。<br/>- 旧文書内の「論文番号」は当時の計画番号で、現行索引の ID（RW / OC / SP / XC / CL）と一致しない箇所がある。現行の正本は ~/papers/vc-corpus/index.html・~/papers/vc-ver2/papers/VER2_INDEX.md・~/papers/vc-ver2-xc/VER2_XC_INDEX.md。<br/><br/>関連する拡張: ~/Downloads/ver2-extension/（UC-O Ver2 / MC-O・pMC-O Ver2 / M-FES–UC-O 橋渡し Ver2 / CONSISTENCY.md）。<br/><strong>旧番号の扱い:</strong> 本文の「論文1〜11」は当時の計画番号であり、現行索引の ID とは一致しない箇所がある（例: 論文7〜9 はそれぞれ RW-07 H_RNA・RW-08 Phase・RW-09 Life に対応するが、論文9〜11 のファイバー束 Part A/B/C は現行索引に独立項目がない）。</p></blockquote>
+<blockquote><p>superseded — 旧版。現行版: XC-03 解説（RNAWorldTrilogy_CoalgebraicCompanion_Complete.md）。本文は当時のまま保存。</p></blockquote>
+<div class="f-doc-header">
+<h1>RNA World Mathematical Framework</h1>
+<p>分子進化の数理：分類・分解・統合・整合性<br/><br/><em>A Unified Mathematical Framework for Molecular Evolution</em></p>
+<p>全11論文・4章構成 ／ 引き継ぎ・概要文書 ／ March 2026<br/><br/>※ このファイルは次セッションへの文脈引き継ぎ用です。各論文の要点・数学的結果・未解決問題・接続関係を収録しています。</p>
+</div>
+<div class="f-flow-box">
+<div class="f-flow-title">
+<p>■ 全体構成と問いの層</p>
+</div>
+<p>第I部 「何が存在するか」 → 論文 1, 2, 3 （代数・分類座標系） ↓ 矢印を反転する 第II-A章 「どう分解されるか」 → 論文 4, 5, 6 （余代数・コンパニオン） ↓ 全体を統合する 第II-B章 「何が数学的に強制されるか」 → 論文 7, 8 （Hopf代数・統合・相転移） ↓ 大域的整合性を問う 第III部 「整合しているか・細胞へ拡張できるか」 → 論文 9, 10, 11 （ファイバー束・幾何）</p>
+</div>
+<div class="part-header part-I">
+<p>第I部　「何が存在するか」--- 分類と代数</p>
+</div>
+<p><em>What exists? Classification through orthogonal coordinate systems.</em><br/><br/>3つの座標系を構築し、RNAが情報と触媒の両極を占める唯一の生体高分子であることを形式化する。</p>
+<div class="paper paper-I">
+<div class="f-paper-head">
+<p><span class="paper-num">1</span></p>
+<div class="f-paper-title-block">
+<div class="f-paper-short">
+<p>VC --- Paper I of the RNA World Trilogy</p>
+</div>
+<div class="f-paper-title">
+<p>核酸エンティティの7次元座標系</p>
+</div>
+</div>
+</div>
+<div class="f-paper-body">
+<p class="li">• 7次元直交座標 <strong>VC = (v₁,...,v₆, k)</strong>、190,512点</p>
+<p class="li">• v₁：核酸化学 / v₂：鎖構造 / v₃：トポロジー / v₄：パッケージング / v₅：エンベロープ / v₆：複製自律性</p>
+<p class="li">• <strong>Digit 7 (k)：RNAのみが全機能軸を占める</strong>（k=0〜7）</p>
+<p class="li">• 真核細胞核のコード化：VC 1.1.3.<strong>5</strong>.2.3.0（w=5 = エンド型タンパク質）</p>
+<p class="li">• 重み付きユークリッド距離 d_VC: 旧稿の r=0.83 は撤回（入力消失で再現不能、旧評価ペア未同定。Ver2 判定表）。現在の重みは節ごとの分布から計算する w-v0。固定重みは Ver1 の手設定例。</p>
+<p class="li">• 完全性・非冗長性・拡張可能性の形式的証明</p>
+<div class="f-results">
+<div class="f-result-label">
+<p>中心的観察</p>
+</div>
+<p>RNAのみがkの全カテゴリーに分布する。これはRNAがかつてすべての生物学的機能を担っていた証拠（RNAワールドの化石的痕跡）。</p>
+</div>
+<div class="f-connections">
+<p>→ k=6（リボザイム）がIC-O（論文3）のファイバー積の接続次元。Digit 4のw=5区別がcoVC（論文4）で余加群反転として再導出される。</p>
+</div>
+</div>
+</div>
+<div class="paper paper-I">
+<div class="f-paper-head">
+<p><span class="paper-num">2</span></p>
+<div class="f-paper-title-block">
+<div class="f-paper-short">
+<p>EC-O --- Paper II of the RNA World Trilogy</p>
+</div>
+<div class="f-paper-title">
+<p>酵素機能の7次元座標系</p>
+</div>
+</div>
+</div>
+<div class="f-paper-body">
+<p class="li">• 7次元直交系 <strong>EC-O = (r, s, c, l, e, g, σ)</strong>、46,656点</p>
+<p class="li">• r：反応型 / s：基質 / c：補因子 / l：局在 / e：エネルギー / g：制御 / σ：自己言及性</p>
+<p class="li">• <strong>σ次元</strong>：σ=0（トランス型）/ σ=1（シス型・イントロン）/ σ=2（自己活性化キナーゼ）</p>
+<p class="li">• 既存EC番号への単射的写像（7,000件以上、情報損失なし）</p>
+<p class="li">• O(1)検索複雑度 vs EC系の O(log n)</p>
+<p class="li">• <strong>リボソーム・パラドックスの明示</strong>：EC-Oを生成する機械がEC-Oで分類できない</p>
+<div class="f-results">
+<div class="f-result-label">
+<p>主要結果</p>
+</div>
+<p>σ次元の3値が、後の余代数解析（論文5）でHopf代数の3種の元（群様・原始的・歪原始的）に正確に対応することが示される。</p>
+</div>
+<div class="f-connections">
+<p>→ σ構造がcoEC-O（論文5）のHopf代数の骨格。リボソーム・パラドックスが論文3・6で解消される。r, l, e, σ の4次元がBridge_sub（論文3→9）となる。</p>
+</div>
+</div>
+</div>
+<div class="paper paper-I">
+<div class="f-paper-head">
+<p><span class="paper-num">3</span></p>
+<div class="f-paper-title-block">
+<div class="f-paper-short">
+<p>IC-O --- Paper III of the RNA World Trilogy</p>
+</div>
+<div class="f-paper-title">
+<p>生体触媒橋渡しフレームワーク</p>
+</div>
+</div>
+</div>
+<div class="f-paper-body">
+<p class="li">• <strong>情報-触媒の二元性</strong>：RNAは同一分子がVC記述とRC-O記述を持つ</p>
+<p class="li">• <strong>RC-O</strong>：リボザイム専用7次元系 (k, r, s, m, l, e, σ)、共有次元 (r,l,e,σ) をEC-Oと共有</p>
+<p class="li">• <strong>ファイバー積</strong>：VC ×_role RC-O（直積より真に小さい；k不一致対を除外）</p>
+<p class="li">• <strong>対角写像</strong>：Δ: M_ribozyme → VC ×_role RC-O, m ↦ (vc(m), rco(m))</p>
+<p class="li">• <strong>IC-O = EC-O ⊕ (VC ×_role RC-O) ⊕ Ω^bridge</strong></p>
+<p class="li">• Ω^bridge = RC-O ⊗ VC ⊗ R（遺伝暗号解読演算子を含む橋渡し空間）</p>
+<p class="li">• リボソームの Ω^bridge への定位・リボソーム・パラドックスの解消</p>
+<p class="li">• 空のRC-O座標 = RNAワールド仮説の検証可能な座標的予言</p>
+<div class="f-results">
+<div class="f-result-label">
+<p>主要結果</p>
+</div>
+<p class="li">• 完全性定理（全既知生体触媒は IC-O 座標を持つ）</p>
+<p class="li">• 包摂定理（EC-O が IC-O に単射的に包摂される）</p>
+<p class="li">• RC-O の r×s 空間における既知リボザイムの偏在：r=0,4,5 行が空。空は禁止ではなく空白（未観測の候補）で、RNAワールド予言は検証待ちの仮説。</p>
+</div>
+<div class="f-connections">
+<p>→ 対角写像ΔがcoIC-O（論文6）で余積と同定される。IC-O = EC-O ⊕ C₂ ⊕ C₀ の構造が論文7のH_RNAの基礎。ファイバー束定式化（論文9〜11）の出発点。</p>
+</div>
+</div>
+</div>
+<div class="part-header part-IIA">
+<p>第II-A章　「どう分解されるか」--- 余代数コンパニオン</p>
+</div>
+<p><em>How does it decompose? Reversing the arrows of the Trilogy.</em><br/><br/>三部作の各座標系に矢印を反転した余代数構造を付与する。経験的観察が形式的定理として再浮上する。</p>
+<div class="paper paper-IIA">
+<div class="f-paper-head">
+<p><span class="paper-num">4</span></p>
+<div class="f-paper-title-block">
+<div class="f-paper-short">
+<p>coVC --- Coalgebraic Companion to VC</p>
+</div>
+<div class="f-paper-title">
+<p>VC空間の余代数的読み直し</p>
+</div>
+</div>
+</div>
+<div class="f-paper-body">
+<p class="li">• 余代数とは：積 μ: A⊗A→A の矢印を反転した余積 Δ: C→C⊗C</p>
+<p class="li">• 3種の余積：Δ_diag（自己複製）/ Δ_dim（次元分解）/ Δ_inc（進化経路）</p>
+<p class="li">• <strong>発見1</strong>：逆転写酵素化学の数学的必然性（ミルナー＝ムーア定理）</p>
+<p class="li">• <strong>発見2</strong>：外/内タンパク質トポロジー = 余加群配向の反転（カプシドとヒストン系は圏論的双対）</p>
+<p class="li">• <strong>発見3</strong>：複製自律性階層 = 余代数フィルトレーション定理</p>
+<p class="li">• <strong>発見4</strong>：RNAワールド = VC余代数のコラジカル C₀</p>
+<div class="f-results">
+<div class="f-result-label">
+<p>ミルナー＝ムーア定理の適用（発見1）</p>
+</div>
+<p>DNA と RNA が異なる群様元（Δ(g)=g⊗g）として共存するならば、歪原始的橋渡し元が数学的必然として存在しなければならない。 その実現が DNA-RT / RNA-RT（逆転写酵素）。進化が「数学が許した唯一の経路」を辿った。</p>
+</div>
+<div class="f-connections">
+<p>→ ミルナー＝ムーア定理はcoEC-O（論文5）・coIC-O（論文6）・論文10・11でも繰り返し適用される中心的定理。</p>
+</div>
+</div>
+</div>
+<div class="paper paper-IIA">
+<div class="f-paper-head">
+<p><span class="paper-num">5</span></p>
+<div class="f-paper-title-block">
+<div class="f-paper-short">
+<p>coEC-O --- Coalgebraic Companion to EC-O</p>
+</div>
+<div class="f-paper-title">
+<p>EC-O空間のHopf代数構造</p>
+</div>
+</div>
+</div>
+<div class="f-paper-body">
+<p class="li">• σ次元がHopf代数を誘導：σ=1（群様元）/ σ=0（原始的元）/ σ=2（歪原始的元）</p>
+<p class="li">• <strong>発見1</strong>：イントロン = 唯一の群様タンパク質（自己切除 = Δ(g)=g⊗g）</p>
+<p class="li">• <strong>発見2</strong>：ATP結合律 = Z/3次数付け代数の定理（代謝共役は設計原理でなく数学的必然）</p>
+<p class="li">• <strong>発見3</strong>：<strong>リボソーム = 余代数射 R: VC → EC-O</strong>（元ではなく射・写像そのもの）</p>
+<p class="li">• <strong>発見4</strong>：EC-Oのコラジカル = 補因子非依存・単機能の原始的酵素（進化的基底状態）</p>
+<p class="li">• 定理6.1（リボソームの一意性）：普遍性・近単射性・余単位整合性を満たす余代数射は R のみ</p>
+<div class="f-results">
+<div class="f-result-label">
+<p>リボソーム・パラドックスの解消（発見3）</p>
+</div>
+<p>リボソームはEC-Oの「元」ではなく「射」R: VC→EC-O である。 「リボソームのEC番号は何か」という問いはカテゴリーエラー。 リボソームは2つの空間を接続する矢印であり、どちらの空間の元でもない。</p>
+</div>
+<div class="f-connections">
+<p>→ R: VC→EC-O が論文7のH_RNAにおける中心的射、論文9のg_αγ、論文11の細胞版定理の原型となる。</p>
+</div>
+</div>
+</div>
+<div class="paper paper-IIA">
+<div class="f-paper-head">
+<p><span class="paper-num">6</span></p>
+<div class="f-paper-title-block">
+<div class="f-paper-short">
+<p>coIC-O --- Coalgebraic Companion to IC-O</p>
+</div>
+<div class="f-paper-title">
+<p>IC-O空間の余代数的コンパニオン</p>
+</div>
+</div>
+</div>
+<div class="f-paper-body">
+<p class="li">• <strong>対角写像定理</strong>：論文3のΔは余積分解である（記号の一致は必然；コテンソル積を生物的第一原理から独立再導出）</p>
+<p class="li">• <strong>発見1</strong>：RNAワールド統一状態 = プッシュアウト VC ⊕ₖ RC-O（余極限）</p>
+<p class="li">• 正準射 f: VC ⊕ₖ RC-O → VC ×_role RC-O（プッシュアウト→ファイバー積）が進化的委譲を数学的にコード化</p>
+<p class="li">• <strong>発見2</strong>：共有次元(r,l,e,σ) = <strong>Bridge_sub</strong> 部分余代数（両空間の翻訳機）</p>
+<p class="li">• <strong>発見3</strong>：遺伝暗号 R が Bridge_sub 交換条件を満たすことが遺伝暗号の近普遍性の代数的説明</p>
+<p class="li">• <strong>発見4</strong>：IC-O直和 = 次数付き余代数（進化的委譲の方向性をコード化）</p>
+<p class="li">• <strong>発見5</strong>：空のRC-O座標 = 欠損した歪原始的元（Milnor-Mooreにより存在が保証；SELEX標的）</p>
+<p class="li">• <strong>定理6.1</strong>：リボソームはIC-Oのコラジカル（最も既約な元）</p>
+<div class="f-results">
+<div class="f-result-label">
+<p>コラジカルの連鎖</p>
+</div>
+<p>VC のコラジカル = RNAワールドリボザイム<br/><br/>EC-O のコラジカル = 最原始的酵素<br/><br/>IC-O のコラジカル = リボソーム<br/><br/>→ 生命の進化史はH_RNAのコラジカルフィルトレーションを下から上へ辿ること</p>
+</div>
+<div class="f-connections">
+<p>→ プッシュアウト→ファイバー積の遷移が論文7の不可逆性定理・論文11の相転移平坦化定理に接続。Bridge_subが論文9〜11のファイバー束の「典型ファイバー」となる。</p>
+</div>
+</div>
+</div>
+<div class="part-header part-IIB">
+<p>第II-B章　「何が数学的に強制されるか」--- 統合と相転移</p>
+</div>
+<p><em>What does the whole structure imply? Synthesis and the phase transition.</em><br/><br/>論文1〜6を単一のHopf代数に統合し、構造的直交性から生物学的事実を定理として導く。</p>
+<div class="paper paper-IIB">
+<div class="f-paper-head">
+<p><span class="paper-num">7</span></p>
+<div class="f-paper-title-block">
+<div class="f-paper-short">
+<p>H_RNA --- Paper VII</p>
+</div>
+<div class="f-paper-title">
+<p>RNAワールドHopf代数</p>
+</div>
+</div>
+</div>
+<div class="f-paper-body">
+<p class="li">• <strong>H_RNA = C₁ ⊕ C₂ ⊕ C₀</strong>（C₁=EC-O / C₂=VC×_roleRC-O / C₀=Ω^bridge）</p>
+<p class="li">• 対合S（反射像）= 進化的時間反転写像：S(DNA)=RNA, S(タンパク)=リボザイム, S(リボソーム)=プッシュアウト</p>
+<p class="li">• <strong>コラジカル排除定理 T1--T3</strong>（C₀∩C₂=∅ という一事実から同時証明）</p>
+<p class="li">• <strong>生命度 λ ∈ {0,...,7}</strong>：R: VC→EC-O への自律的関与度</p>
+<p class="li">• <strong>IC-O(t)</strong>：時間フィルタリング付き余代数（相転移を形式化）</p>
+<p class="li">• IC-O(t) の層：F₀（コラジカル/リボザイム）→F₁（proto-PTC）→F₂→F₃（現代リボソーム）</p>
+<p class="li">• 不可逆性定理：t &gt; t* で正準射 f が同型 → RNAワールドへの回帰不可能</p>
+<p class="li">• 相転移問題 <strong>Q1--Q4</strong> の提示</p>
+<div class="f-results">
+<div class="f-result-label">
+<p>コラジカル排除定理 T1--T3</p>
+</div>
+<p>T1（ウイルス定理）：いかなるVC実体もリボソームを含めない<br/><br/>T2（非自己複製定理）：リボソームは自己複製できない<br/><br/>T3（共通原因）：T1とT2は C₀∩C₂=∅ という同一の代数的事実の2つの側面</p>
+</div>
+<div class="results" style="margin-top:8px;">
+<div class="f-result-label">
+<p>生命度スケール</p>
+</div>
+<p>λ=0（無機物）/ λ=1（ウイロイド）/ λ=2（ウイルス）/ λ=3（絶対細胞内寄生体）<br/><br/>λ=4（ミトコンドリア現在形）/ λ=5（栄養要求性細菌）/ λ=6（自由生活細胞）/ λ=7（RNAワールド統一状態）</p>
+</div>
+<div class="f-open-q">
+<div class="f-q-label">
+<p>相転移問題 Q1--Q4</p>
+</div>
+<p>Q1：t\<em>は一意か（翻訳は一度だけ起源したか）<br/><br/>Q2：proto-PTC 状態（t &lt; t\</em>）の正確な余代数的特徴づけは？<br/><br/>Q3：t_freeze（遺伝暗号の凍結）= t* か？<br/><br/>Q4：リボソームはIC-Oの余代数的制約を満たす唯一の解か？</p>
+</div>
+</div>
+</div>
+<div class="paper paper-IIB">
+<div class="f-paper-head">
+<p><span class="paper-num">8</span></p>
+<div class="f-paper-title-block">
+<div class="f-paper-short">
+<p>Paper VIII --- Phase Transition Problem</p>
+</div>
+<div class="f-paper-title">
+<p>相転移問題：Q1・Q3・Q4の部分解決</p>
+</div>
+</div>
+</div>
+<div class="f-paper-body">
+<p class="li">• <strong>Q1解決</strong>：H_RNA の連結性 → t* は一意（翻訳の単系統起源が代数的に強制）</p>
+<p class="li">• 系：H_RNA が非連結ならばミルナー＝ムーア定理の適用（論文4）が成立しない → 連結性は枠組みの自己整合性条件</p>
+<p class="li">• <strong>Q3改訂</strong>：t\<em> と t_full を分離（t\</em> = 最初の部分翻訳 ≤ t_full = 64コドン完成）</p>
+<p class="li">• 部分暗号不安定性補題：Z/3次数付き H_EC-O（論文5発見2）より、部分的遺伝暗号は代謝的に不安定 → t_full への選択圧</p>
+<p class="li">• 条件付き定理：t_freeze = t_full</p>
+<p class="li">• <strong>Q4部分解決</strong>：ウォブル対称群 W ≤ G のコセット R·W が平坦バンドル解の全体 → 遺伝暗号はW を除いて一意</p>
+<p class="li">• Q2の定式化：proto-PTC を歪原始的元として特徴づけるには構造生化学データが必要</p>
+<div class="f-results">
+<div class="f-result-label">
+<p>定理（Q1解決）</p>
+</div>
+<p>H_RNAが連結（C₀が1次元）ならば t* は一意であり、有限の実数として存在する。すなわちリボソームは正確に一度だけ生じた。</p>
+</div>
+<div class="f-connections">
+<p>→ Q3 の「t_freeze = バンドルの平坦化時刻」という幾何的再定式化が論文11の相転移平坦化定理で与えられる。</p>
+</div>
+</div>
+</div>
+<div class="part-header part-III">
+<p>第III部　「大域的に整合しているか」--- ファイバー束と幾何</p>
+</div>
+<p><em>Is it globally consistent? And how does it scale up to cells?</em><br/><br/>IC-Oをファイバー束として再定式化し、論文1〜8の全結果を単一の幾何学的条件として統一する。さらに多細胞生物への架け橋を構築する。</p>
+<div class="paper paper-III">
+<div class="f-paper-head">
+<p><span class="paper-num">9</span></p>
+<div class="f-paper-title-block">
+<div class="f-paper-short">
+<p>IC-O FBR Part A</p>
+</div>
+<div class="f-paper-title">
+<p>IC-Oファイバー束：3チャートと遷移関数</p>
+</div>
+</div>
+</div>
+<div class="f-paper-body">
+<p class="li">• ファイバー束定式化が加える視点：「大域的整合性」（代数・余代数が答えられなかった問い）</p>
+<p class="li">• <strong>3つの座標チャート</strong>：Uα = EC-O / Uβ = VC×_roleRC-O / Uγ = Ω^bridge</p>
+<p class="li">• チャートの重複：Bridge_sub（Uα∩Uβ）/ PTC境界（Uβ∩Uγ）/ 翻訳インターフェース（Uα∩Uγ）</p>
+<p class="li">• 3重重複：アミノアシルtRNA合成酵素（AARS）= Uα∩Uβ∩Uγ の占有者</p>
+<p class="li">• <strong>構造群 G = Aut_coal(Bridge_sub)</strong>（ウォブル対称群 W ≤ G）</p>
+<p class="li">• 典型ファイバー F = Bridge_sub（(r,l,e,σ) 共有次元空間）</p>
+<p class="li">• <strong>3つの遷移関数</strong>：g_αβ = id_G（Bridge_sub上）/ g_βγ = φ_βγ（σの橋渡し的拡張）/ g_αγ = R_Bridge（Rの制限）</p>
+<p class="li">• <strong>公理C（コサイクル条件）：g_αβ · g_βγ = g_αγ</strong> ↔ φ_βγ = R_Bridge</p>
+<div class="f-results">
+<div class="f-result-label">
+<p>定理5.1 --- 代数的整合性と幾何学的整合性の等価性</p>
+</div>
+<p>以下は等価：<br/><br/>(i) 公理C：g_αβ · g_βγ = g_αγ<br/><br/>(ii) Bridge_sub 交換条件（coIC-O 発見3）<br/><br/>(iii) R_Bridge: VC → Bridge_sub が余代数射<br/><br/>→ コサイクル条件 = 遺伝暗号の自己整合性の幾何学的表現</p>
+</div>
+<div class="results" style="margin-top:8px;">
+<div class="f-result-label">
+<p>定理6.3 --- コサイクル条件 → コラジカル排除</p>
+</div>
+<p>公理Cが成立するならば C₀ ∩ C₂ = ∅（論文7 T1）が導かれる。<br/><br/>→ コラジカル排除定理は「バンドルが整合している」という幾何的公理の帰結として再導出できる。</p>
+</div>
+<div class="f-connections">
+<p>→ M-FES論文（脊椎動物表現型進化のファイバー束）との対応：M-FESで実証されたホロノミー=0°が、IC-Oでは公理Cとして要請される。</p>
+</div>
+</div>
+</div>
+<div class="paper paper-III">
+<div class="f-paper-head">
+<p><span class="paper-num">10</span></p>
+<div class="f-paper-title-block">
+<div class="f-paper-short">
+<p>IC-O FBR Part B</p>
+</div>
+<div class="f-paper-title">
+<p>IC-Oファイバー束：ホロノミーと翻訳普遍性</p>
+</div>
+</div>
+</div>
+<div class="f-paper-body">
+<p class="li">• <strong>ホロノミー</strong>：Hol(𝔅_IC-O) = g_αβ · g_βγ · g_γα = φ_βγ · R_Bridge⁻¹ ∈ G</p>
+<p class="li">• Hol≠e の生物学的意味：3チャート間で座標が一周して戻らない＝翻訳の不整合</p>
+<p class="li">• <strong>平坦IC-O定理（定理9.1）</strong>：5つの等価条件</p>
+<p class="li">• 系9.2：平坦バンドルを実現する遺伝暗号の集合 = R·W（ウォブル対称群のコセット）</p>
+<p class="li">• 系9.3：平坦性 → コラジカル排除定理 T1--T3</p>
+<p class="li">• 系9.4：生命度λ = IC-Oバンドルのサブバンドルの平坦性レベル</p>
+<p class="li">• <strong>論文1〜8の全結果 = 「Hol=e」という単一条件の諸側面</strong>（完全対応表）</p>
+<p class="li">• 定理11.1：対角写像 = バンドルの局所切断</p>
+<p class="li">• 定理12.1：ミルナー＝ムーア定理 = 局所サブバンドルの平坦性必要条件</p>
+<div class="f-results">
+<div class="f-result-label">
+<p>平坦IC-O定理（定理9.1）--- 5つの等価条件</p>
+</div>
+<p>以下はすべて等価：<br/><br/>(i) 𝔅_IC-O が平坦：Hol = e_G<br/><br/>(ii) 公理C成立：g_αβ · g_βγ = g_αγ<br/><br/>(iii) R_Bridge が余代数射（coIC-O 発見3）<br/><br/>(iv) 遺伝暗号射 R が Bridge_sub 交換条件を満たす<br/><br/>(v) コドン構造がコードするタンパク質の機能クラスを反映する</p>
+</div>
+<div class="results" style="margin-top:8px;">
+<div class="f-result-label">
+<p>新規知見（論文10）</p>
+</div>
+<p>発見13.1：AARS構造的制約（平坦性から予言）<br/><br/>発見13.2：ホロノミー = 遺伝暗号の「古さ」の測定量<br/><br/>発見13.3：スプライソソーム・RNase P も橋渡しチャートの占有者</p>
+</div>
+</div>
+</div>
+<div class="paper paper-III">
+<div class="f-paper-head">
+<p><span class="paper-num">11</span></p>
+<div class="f-paper-title-block">
+<div class="f-paper-short">
+<p>IC-O FBR Part C</p>
+</div>
+<div class="f-paper-title">
+<p>IC-O(t)・相転移の幾何・多細胞への架け橋</p>
+</div>
+</div>
+</div>
+<div class="f-paper-body">
+<p class="li">• <strong>時間依存ファイバー束 𝔅_IC-O(t)</strong>：各時刻tでの3チャート構造の定義</p>
+<p class="li">• t &lt; t*：チャートUαが空→3チャート構造未定義（プレバンドル状態 = RNAワールド統一状態）</p>
+<p class="li">• t* ≤ t &lt; t_full：バンドル定義済みだが非平坦（Hol≠e）/ 部分暗号期</p>
+<p class="li">• t = t_full：<strong>IC-Oバンドルが初めて平坦化</strong>（遺伝暗号完成）</p>
+<p class="li">• t &gt; t_full：平坦性維持（ホロノミーはトポロジカル不変量 → 不可逆）</p>
+<p class="li">• <strong>相転移平坦化定理（定理16.1）</strong>：t_freeze = t_full = IC-Oバンドル平坦化時刻</p>
+<p class="li">• Q1--Q4のファイバー束言語による再記述（Q3a/Q3bの強弱の区別が明確化）</p>
+<p class="li">• <strong>細胞ファイバー束 𝔅_cell</strong>：幹細胞(S)・前駆細胞(P)・分化細胞(D)の3チャート</p>
+<p class="li">• <strong>発生的コサイクル条件（公理C_cell）：g_SP · g_PD = g_SD</strong></p>
+<p class="li">• 発生的ホロノミー：Hol_cell = e（正常発生）/ ≠e（エピジェネティック不整合・腫瘍化）</p>
+<p class="li">• <strong>定理19.2：シグナル細胞型の数学的必然性</strong>（細胞版ミルナー＝ムーア定理）</p>
+<p class="li">• 発見19.3：コサイクル条件 = 発生的ロバストネスの形式的定義</p>
+<p class="li">• 新オープン問題 Q5--Q8</p>
+<div class="f-results">
+<div class="f-result-label">
+<p>相転移平坦化定理（定理16.1）</p>
+</div>
+<p>IC-O(t)バンドルは t_full において初めて平坦化し、t &gt; t_full で平坦性を維持する。<br/><br/>この平坦化が「遺伝暗号の凍結」であり「RNAワールド相転移の完了」である。<br/><br/>不可逆性（論文7定理10.2）= ホロノミーのトポロジカル不変性として再証明。</p>
+</div>
+<div class="results" style="margin-top:8px;">
+<div class="f-result-label">
+<p>定理19.2（細胞版ミルナー＝ムーア）</p>
+</div>
+<p>連結な多細胞生物において2種の自己更新型細胞タイプ（群様元）が共存するならば、<br/><br/>両者をつなぐ橋渡し細胞タイプ（歪原始的元）の存在は数学的必然である。<br/><br/>細胞間シグナリングは生物学的設計原理ではなく、ファイバー束構造の代数的強制である。</p>
+</div>
+<div class="f-open-q">
+<div class="f-q-label">
+<p>新オープン問題 Q5--Q8（多細胞への展開）</p>
+</div>
+<p>Q5：細胞版相転移 t_cell* は一意か（多細胞化は一度だけ起源したか）<br/><br/>Q6：多細胞発生においてバンドルはいつ平坦化するか（器官形成完成？）<br/><br/>Q7：細胞タイプ数 = 細胞Hopf代数のコラジカルフィルトレーション深さか<br/><br/>Q8：n種の自己更新細胞タイプが共存するとき必要な橋渡し細胞タイプ数は？（ヒトの〜200細胞タイプと整合するか）</p>
+</div>
+</div>
+</div>
+<h2 id="横断的主要概念と論文間の対応" style="margin-top:48px; border-bottom:2px solid #0f1e3c; padding-bottom:6px;">横断的：主要概念と論文間の対応</h2>
+<p>  概念                               定義された場所                      接続先・応用先<br/>  ---------------------------------- ----------------------------------- ----------------------------------------------------------------------------------------------------------<br/>  <strong>ファイバー積 VC ×_role RC-O</strong>        論文3（IC-O）                       論文6（余代数的コテンソル積）/ 論文9（チャートβ）<br/>  <strong>対角写像 Δ: M_rib → VC×_roleRC-O</strong>   論文3（IC-O）                       論文6（余積と同定）/ 論文10（局所切断と再解釈）<br/>  <strong>Bridge_sub = (r,l,e,σ)</strong>         論文3（共有次元）/ 論文6（発見2）   論文9（典型ファイバー）/ 論文10（遷移関数の域）/ 論文11（発生版）<br/>  <strong>R: VC → EC-O（リボソーム射）</strong>   論文5（発見3）                      論文7（H_RNAの中心射）/ 論文9（g_αγ = R_Bridge）/ 論文10（Hol=e条件）<br/>  <strong>プッシュアウト VC ⊕ₖ RC-O</strong>      論文6（発見1）                      論文7（λ=7の状態）/ 論文11（t&lt;t*のプレバンドル状態）<br/>  <strong>ミルナー＝ムーア定理</strong>           論文4（発見1・RT化学）              論文5（イントロン・自己活性化キナーゼ）/ 論文6（欠損リボザイム）/ 論文10（定理12.1）/ 論文11（定理19.2）<br/>  <strong>コラジカル排除 C₀∩C₂=∅</strong>         論文7（定理T1--T3）                 論文9（定理6.3：公理Cから導出）/ 論文10（系9.3：平坦性から導出）<br/>  <strong>生命度 λ ∈ {0,...,7}</strong>          論文7（定義4.1）                    論文10（系9.4：サブバンドル平坦性レベル）/ 論文11（細胞版への拡張予定）<br/>  <strong>H_RNAの連結性</strong>                  論文8（Q1解決の前提）               論文7全体（ミルナー＝ムーア適用の前提）/ 自己整合性条件<br/>  <strong>ウォブル対称群 W ≤ G</strong>           論文8（Q4部分解決）                 論文9（G = Aut_coal(Bridge_sub) の部分群）/ 論文10（系9.2：平坦コセット R·W）<br/>  <strong>公理C（コサイクル条件）</strong>        論文9（新規公理）                   論文10（平坦IC-O定理の5条件のひとつ）/ 論文11（公理C_cell：発生版）<br/>  <strong>ホロノミー Hol ∈ G</strong>             論文10（定義8.1）                   論文11（時間依存版Hol(t)・発生版Hol_cell）/ M-FES対応（0°実証済み）<br/>  <strong>細胞ファイバー束 𝔅_cell</strong>        論文11（新規導入）                  次セッション以降（多細胞論文 Q5--Q8）</p>
+<h2 id="関連論文m-fes脊椎動物表現型進化のファイバー束" style="border-bottom:2px solid #0f1e3c; padding-bottom:6px;">関連論文：M-FES（脊椎動物表現型進化のファイバー束）</h2>
+<p><strong>M-FES（Manifold-Fiber Evolutionary Space）</strong>は、脊椎動物の表現型進化を ファイバー束として定式化した別論文（同時期に執筆）。IC-Oファイバー束との対応関係が多数存在する。</p>
+<p>  M-FES の概念                         IC-O ファイバー束の対応概念<br/>  ------------------------------------ --------------------------------------<br/>  表現型多様体 M（基底空間）           構造クラス空間 K = {0,...,9,∞}<br/>  系統樹空間 F（ファイバー）           Bridge_sub（典型ファイバー）<br/>  構造群 G = SO(2)                     G = Aut_coal(Bridge_sub) ≥ W<br/>  次元別系統的シグナル λ_j ∈ <span class="imath">0,1</span>   生命度 λ ∈ {0,...,7}（離散）<br/>  ホロノミー = 0.00°（実証）           ホロノミー = e（公理Cとして要請）<br/>  tM-FES_λ(t)：時間依存λ減衰           IC-O(t)：時間フィルタリング<br/>  Branch 2（収束進化クレード）         歪原始的元（異なる群様元間の橋渡し）</p>
+<div class="f-next-session">
+<h3>🔁 次セッションへの引き継ぎ事項</h3>
+<p><strong>▶ 完了済みのファイル（Claude フォルダ内）</strong></p>
+<p class="li">• ICO_FiberBundle_PartA.html --- 論文9：3チャート・遷移関数・公理C</p>
+<p class="li">• ICO_FiberBundle_PartB.html --- 論文10：ホロノミー・平坦IC-O定理・対応表</p>
+<p class="li">• ICO_FiberBundle_PartC.html --- 論文11：IC-O(t)・相転移・多細胞への架け橋</p>
+<p class="li">• RNAWorld_Framework_Overview.html --- このファイル（引き継ぎ文書）</p>
+<p>元のファイル（論文1〜8）はアップロードされたファイルとして存在する：</p>
+<p class="li">• Paper_I_VC.docx / Paper_II_ECO.docx / Paper_III_ICO.docx</p>
+<p class="li">• coVC_CoalgebraicCompanion_Paper.html / coECO_CoalgebraicCompanion_Paper.html / coICO_CoalgebraicCompanion_Paper.html</p>
+<p class="li">• PaperVII_HRNA_RNAWorldHopfAlgebra.html / PaperVIII_PhaseTransitionProblem.html</p>
+<p class="li">• RNAWorldFramework_ReviewPaper.html（7本のレビュー論文）</p>
+<p class="li">• MFES_paper_draft.docx（M-FES論文）</p>
+<p><strong>▶ 次に進むべき方向</strong></p>
+<p class="li">• <strong>多細胞論文（論文12〜）</strong>：Q5--Q8 を正式に展開。𝔅_cell の完全定式化・細胞版相転移定理・細胞タイプ数とH_cellのコラジカルフィルトレーション深さの関係</p>
+<p class="li">• <strong>整理・書き直し</strong>：この引き継ぎ文書をベースに、11本を「第I部・第II部・第III部」の構成に整理した統合ドキュメントの作成</p>
+<p class="li">• <strong>未解決Q2</strong>：proto-PTC 状態の余代数的特徴づけ（生化学データとの接合が必要）</p>
+<p class="li">• <strong>Q3の決定的解決</strong>：t_freeze = t_full の条件（代謝閉包に全64コドンが必要か）の検証</p>
+<p><strong>▶ 数学的枠組みの3層まとめ</strong></p>
+<p>  問い               言語                 中心条件                   論文<br/>  ------------------ -------------------- -------------------------- ---------------<br/>  何が存在するか     代数・座標系         直交性・完全性・非冗長性   1, 2, 3<br/>  どう分解されるか   余代数・Hopf代数     C₀∩C₂=∅、連結性            4, 5, 6, 7, 8<br/>  大域的に整合か     ファイバー束・幾何   Hol=e（公理C）             9, 10, 11</p>
+</div>
+<p>RNA World Mathematical Framework · Overview &amp; Handoff Document · March 2026<br/><br/>11 papers · 4 chapters (Part I / Part II-A / Part II-B / Part III)</p>
+</div><section class="figures" id="figures">
+<h2>Figures</h2>
+<figure class="fig" id="fig-FIG-XC03D-1">
+<a href="../figures/FIG-XC03D-1_framework-map.svg"><img src="../figures/FIG-XC03D-1_framework-map.png" alt="Three classification spaces, three companion analyses, H_RNA and phase-transition questions." width="2240" height="1260"></a>
+<figcaption>
+<span class="figen">Three classification spaces, three companion analyses, H_RNA and phase-transition questions.</span>
+<span class="figja" lang="ja">概観マップ：VC・EC-O・IC-O・H_RNA・相転移の関係。</span>
+<span class="figid">FIG-XC03D-1 · <a href="../figures/FIG-XC03D-1_framework-map.png">PNG</a> · <a href="../figures/FIG-XC03D-1_framework-map.svg">SVG</a> · <a href="../figures/index.html">figure index</a></span>
+</figcaption></figure>
+<figure class="fig" id="fig-FIG-XC03D-2">
+<a href="../figures/FIG-XC03D-2_related-mfes-bundle.svg"><img src="../figures/FIG-XC03D-2_related-mfes-bundle.png" alt="Parallel schematic fibre structures for RNA World BEC and M-FES." width="2240" height="1260"></a>
+<figcaption>
+<span class="figen">Parallel schematic fibre structures for RNA World BEC and M-FES.</span>
+<span class="figja" lang="ja">概観の関連: M-FES（脊椎動物の表現型進化のファイバー束）。</span>
+<span class="figid">FIG-XC03D-2 · <a href="../figures/FIG-XC03D-2_related-mfes-bundle.png">PNG</a> · <a href="../figures/FIG-XC03D-2_related-mfes-bundle.svg">SVG</a> · <a href="../figures/index.html">figure index</a></span>
+</figcaption></figure>
+</section>
+</body></html>

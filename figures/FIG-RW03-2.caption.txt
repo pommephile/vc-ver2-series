@@ -1,0 +1,3 @@
+JA: EC-O の次元延長では情報-触媒の双対を表せない。VC と RC-O の役割集合上のファイバー積が IC-O。
+EN: The difference between arbitrary coordinate combinations and compatible fibre-product pairs.
+NOTE: Colours and the 3 × 3 matrix illustrate role matching, not actual RC-O populations.

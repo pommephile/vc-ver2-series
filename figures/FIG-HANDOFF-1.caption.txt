@@ -1,0 +1,3 @@
+JA: 引き継ぎドキュメント：論文・知見・未解決問題 Q1〜Q4 のチェックポイント。
+EN: Historical paper sequence alongside Ver2's current Q1–Q4 qualifications.
+NOTE: Historical status of Q3a is superseded by current Ver2 synthesis; n_mc unknown.

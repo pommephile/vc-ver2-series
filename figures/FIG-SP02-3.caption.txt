@@ -1,0 +1,3 @@
+JA: 核小体の C_n 分類と T1'（C0∩C2=∅）の物理実装としての核膜。
+EN: The nuclear membrane/NPC and proposed phase-boundary exclusion illustrate S-VC’s T1′ interpretation.
+NOTE: Biological compartments and assembly drawn schematically; nuclear export is simplified to an assembly/exit path.

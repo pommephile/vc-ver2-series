@@ -1,0 +1,241 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ICOB: Information–Complexity–Order Bound (旧 IC-O Bound)</title><style>
+:root{--fg:#1c1c1c;--mut:#666;--line:#dedede;--bg:#fff;--acc:#8a5a2b;--soft:#faf8f3}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);overflow-wrap:anywhere;word-break:break-word;
+     font:16px/1.8 -apple-system,BlinkMacSystemFont,"Hiragino Sans","Noto Sans JP",sans-serif}
+.wrap{max-width:900px;margin:0 auto;padding:44px 24px 96px}
+h1{font-size:30px;line-height:1.45;margin:0 0 10px;letter-spacing:.01em}
+h2{font-size:22px;margin:2.2em 0 .7em;padding-bottom:.25em;border-bottom:1px solid #e8e8e8}
+h3{font-size:18px;margin:1.8em 0 .5em}
+h4{font-size:16px;margin:1.4em 0 .4em}
+p{margin:.9em 0}
+a{color:#2b6cb0;text-decoration:none} a:hover{text-decoration:underline}
+code{font-family:"SF Mono",Menlo,Consolas,monospace;font-size:.86em;background:#f4f4f4;padding:.1em .35em;border-radius:4px}
+pre{white-space:pre-wrap;overflow-wrap:anywhere}
+.tablewrap{overflow-x:auto;margin:1em 0}
+table{border-collapse:collapse;width:100%;font-size:14px;line-height:1.6}
+th,td{border:1px solid #e2e2e2;padding:7px 9px;text-align:left;vertical-align:top}
+th{background:#fafafa;font-weight:600}
+blockquote{margin:1em 0;padding:.3em 1em;border-left:3px solid #d8d8d8;color:#444;background:#fcfcfc}
+blockquote p{margin:.4em 0}
+hr{border:0;border-top:1px solid #e5e5e5;margin:2em 0}
+ul,ol{padding-left:1.4em}
+.li{margin:.3em 0}
+.imath{font-family:"Cambria Math","STIX Two Math","Hiragino Mincho ProN",serif;font-style:normal}
+sub,sup{font-size:.78em}
+.mathblock{background:#fbfaf7;border-left:3px solid #cdbb96;padding:10px 14px;margin:.9em 0;
+  font-family:"Cambria Math","STIX Two Math","Hiragino Mincho ProN",serif;font-size:15.5px;line-height:1.9;white-space:pre-wrap}
+.codeblock{background:#f7f7f7;border:1px solid #eee;padding:10px 12px;margin:.9em 0;overflow-x:auto;
+  font-family:"SF Mono",Menlo,Consolas,monospace;font-size:13px;line-height:1.6;white-space:pre-wrap}
+.f-thm,.f-theorem,.f-definition,.f-defn,.f-finding,.f-corollary,.f-remark,.f-open-problem,.f-proof,.f-formula{
+  border-left:3px solid #bfa77a;background:#fbf8f2;padding:8px 14px;margin:.9em 0}
+.f-remark{background:#fafafa;border-left-color:#c9c9c9}
+.f-finding{border-left-color:#c28a3d;background:#fdf6ea}
+.f-proof{background:#fafafa;border-left-color:#c9c9c9}
+.f-abstract,.f-abstract-box{background:#f8f8f8;border-left:3px solid #aaa;padding:10px 14px;margin:1em 0}
+.f-flabel,.f-finding-label,.f-thm-label,.f-env-label,.f-box-label,.f-result-label,.f-d-label,.f-f-label,
+.f-abstract-label,.f-new-label,.f-article-label,.f-ax-label,.f-series-label,.f-label,.f-paper-number{
+  font-size:13.5px;color:#666;font-weight:600}
+.f-finding-title,.f-thm-title,.f-box-hdr,.f-cell-title,.f-diagram-title{font-weight:700}
+.f-paper-title-block,.f-paper-head{text-align:center;margin:1.6em 0 1.2em}
+.f-paper-subtitle{font-style:italic;color:#444;margin:.6em 0 1em}
+.f-paper-meta,.f-byline,.f-meta,.f-footer{color:#666;font-size:14px}
+.f-series-header{color:#666;font-size:13.5px;border-top:1px solid #eee;border-bottom:1px solid #eee;padding:8px 0}
+.f-pull-quote{font-style:italic;border-left:3px solid #d8c9a8;padding:6px 14px;margin:1em 0;color:#333}
+.f-new-content{border-top:2px dashed #e2d6bd;margin-top:1.4em;padding-top:.6em}
+.f-correction{background:#fff8e1;border:1px solid #f1d48a;padding:8px 12px;margin:.9em 0}
+.f-footer,.f-references,.f-ref-group{font-size:14px}
+.f-keywords{font-size:14.5px;background:#fafafa;padding:8px 12px;border:1px solid #eee}
+.f-tbl-wrap{margin:1em 0}
+.f-page{display:block}
+.f-highlight-box,.f-info-box,.f-central-box{border:1px solid #e5dcc6;background:#fcfaf4;padding:10px 14px;margin:1em 0}
+.f-mb{margin:1em 0}
+.small{font-size:13px;color:#666}
+.hl{background:#fff3b0;padding:0 .2em}
+.secnum{font-weight:600;margin-right:.35em}
+.jname,.journal-name{font-style:italic}
+.badge{display:inline-block;font-size:11px;padding:1px 7px;border:1px solid var(--line);border-radius:10px;color:var(--mut)}
+.note{font-size:13.5px;color:#666;line-height:1.7;max-width:820px}
+</style><style id="figcss">
+.figures{margin:2.2em 0 2.6em;padding:0}
+.figures h2{font-size:1.25em;margin:0 0 .8em}
+figure.fig{margin:0 0 1.6em;padding:0}
+figure.fig img{display:block;width:100%;height:auto;border:1px solid rgba(0,0,0,.12);background:#fff}
+figure.fig figcaption{margin-top:.55em;font-size:.88em;line-height:1.65}
+.figen{display:block;font-weight:600}
+.figja{display:block;opacity:.8}
+.fignote{display:block;font-size:.88em;opacity:.65;margin-top:.25em}
+.figid{display:block;font-size:.8em;opacity:.55;margin-top:.25em}
+</style>
+</head><body><div class="wrap">
+<blockquote><p><strong>Ver2 注記（2026-12-20）</strong> — 原本 IC_O_Bound_paper_v2.md（sha256 d08fcd03a86f7f36…）の複製に Ver2 の節を追加した。原本の定義・統計値・表・結論・題名は Ver1 のまま（originals/ に無変更で保存）。Ver2 版の表紙1行のみ ICOB に改称し、本文の IC-O Bound 表記は原文のまま。Ver2 の重み層（w-v0・L1）は同じ台の上の見え方で、σ<sub>bound</sub>・δ・CSIC・SDC・C(δ) の定義や統計には入れない。固定重みの最適性・r=0.83/r=0.87 の一般化は撤回既定。Lean は印字算術・表・区間・符号のみ検証し、本論文の数学的構成全体を証明しない。<br/><strong>IF-01</strong> · ICOB · Information Bound · ≤2026-04 · renamed ICOB (2026-12-20)</p></blockquote>
+<p><strong>The Information-Complexity-Order Bound (ICOB): A Hierarchical Framework<br/><br/>for Functional Invariants from Atoms to Cells</strong></p>
+<p><span class="imath">Author</span>, <span class="imath">Affiliation</span></p>
+<h1>Abstract</h1>
+<p>We propose the Information-Complexity-Order (IC-O) Bound, E<span class="imath">δ(x)\|σ_bound(x)</span> = δ̄_max · d_Δ(σ_bound), which predicts that mean functional invariant δ is proportional to the degree of self-referentiality σ_bound. We test this Bound across four biological hierarchy levels, L_1 (atoms, n=18), L_2 (molecules, n=18), L_3 (enzymes, n=20), and L_4 (cells, n=16), using statistically appropriate methods for each measurement scale: Pearson r for continuous σ_bound (L_1/L_2) and Spearman ρ for ordinal three-level σ_bound (L_3/L_4). We find that the Bound direction depends on functional complexity: simple δ metrics yield a constraint-type Bound (negative correlation with σ_bound, Pearson r ≤ −0.800 for L_1/L_2), while functionally complex δ metrics yield a stable-type Bound (positive Spearman ρ ≥ +0.789 for L_3/L_4). Within L_3, the same σ_bound predicts opposite Bound directions for δ_cat (catalytic speed, ρ = −0.370; ANOVA: F = 3.952, p = 0.039, η² = 0.317) versus δ_hill (cooperativity, ρ = +0.789, p &lt; 0.001), demonstrating that functional complexity, not layer identity, determines Bound direction (Δρ = +1.159). A conformational state information cost (CSIC) analysis reveals an exponential cost jump at L_2→L_3 (exp(n_res/N_coop) ≈ 400× increase in state-space bits per σ_bound), interpreted as a phase transition boundary. The Symmetry Determination Coefficient (SDC = η², a statistical variance-partitioning index) quantifies how much of δ variance is explained by symmetry group G. An operational complexity score C(δ), defined using three measurable criteria (functional state count, regulatory loop count, input integration), achieves r = +0.927 (p = 0.002, n = 8) in predicting Bound direction, outperforming the original subjective scores (r = +0.741, p = 0.071). These results support the IC-O framework as a quantitative tool for characterising hierarchical biological organisation.</p>
+<h1>1. Introduction</h1>
+<p>Living systems exhibit remarkable functional stability across widely varying environmental conditions. From atoms to cells, biological entities maintain characteristic functional outputs---whether electron binding energies, catalytic efficiencies, or cellular proliferation rates---within defined bounds. Understanding the principles that constrain and stabilise these functional invariants across hierarchical scales is a fundamental challenge in theoretical biology.</p>
+<p>Here we develop the Information-Complexity-Order (IC-O) Bound, a theoretical framework that relates a system's degree of self-referential organisation (σ_bound) to its functional invariant (δ). The central hypothesis is that systems with higher σ_bound exhibit either systematically lower or higher mean δ, depending on the functional complexity of δ. We term these constraint-type and stable-type Bounds, respectively. Critically, Bound direction is determined not by layer but by the functional complexity of the δ metric being measured.</p>
+<p>We test this framework across four levels of biological organisation using appropriate statistical methods. At L_1 (atoms) and L_2 (molecules), σ_bound is measured as a continuous variable; at L_3 (enzymes) and L_4 (cells), σ_bound takes three ordinal levels. This distinction mandates Pearson correlation for L_1/L_2 and Spearman rank correlation for L_3/L_4, with 95% bootstrap confidence intervals throughout.</p>
+<h1>2. Theoretical Framework</h1>
+<h2>2.1 The IC-O Bound</h2>
+<p>Let x be a biological entity at hierarchical layer L_n. Define:</p>
+<blockquote><p>σ_bound(x) := 1 − d(self_desc(x), ext_desc(x)) / d_max <span class="imath">self-referentiality</span><br/><br/>δ(x) := exp(−E(x)/E_ref(n)) <span class="imath">functional invariant</span></p></blockquote>
+<p>where d(·,·) is an appropriate distance metric on descriptions, E(x) is the characteristic energy cost or functional parameter, and E_ref(n) is the layer-specific reference energy.</p>
+<p>The IC-O Bound states: E<span class="imath">δ(x)\|σ_bound(x)</span> = δ̄_max · d_Δ(σ_bound), where d_Δ is a monotone function of σ_bound. For constraint-type Bounds (simple δ metrics), d_Δ is decreasing; for stable-type Bounds (complex δ metrics), d_Δ is increasing.</p>
+<h2>2.2 Layer-Specific Implementations</h2>
+<p>L_1 (atoms): σ_bound = fraction of valence shell filled; δ_IE = exp(−IE/⟨IE⟩), the normalised first ionisation energy. Higher σ_bound (complete shell, noble gas) → higher IE → lower δ_IE. Predicted: constraint type (r &lt; 0). ✓</p>
+<p>L_2 (molecules): σ_bound = ring density (aromatic rings per atom); δ_HL = exp(−ΔE_HL/⟨ΔE_HL⟩), normalised HOMO-LUMO gap. Higher ring density → smaller ΔE_HL → lower δ_HL. Predicted: constraint type. ✓</p>
+<p>L_3 (enzymes): σ_bound ∈ {0, 0.5, 1.0} = non-allosteric / partially allosteric / fully allosteric. Two δ metrics are evaluated: δ_cat = exp(−E_act/⟨E_act⟩) <span class="imath">catalytic speed</span> and δ_hill = (n_H − 1)/(n_H_max − 1) <span class="imath">cooperativity</span>. These yield opposite Bound directions at the same σ_bound values, constituting the main experimental signature of the framework.</p>
+<p>L_4 (cells): σ_bound ∈ {0, 0.5, 1.0} = uninduced / partially differentiating / terminally differentiated. Three complex δ metrics are evaluated: δ_adapt (phenotypic adaptation), δ_fid (replication fidelity), δ_coop (multicellular cooperation). All are predicted to yield stable-type Bounds.</p>
+<h2>2.3 Conformational State Information Cost (CSIC)</h2>
+<p>To quantify the state-space complexity required to maintain σ_bound at each layer, we introduce the Conformational State Information Cost (CSIC). CSIC measures the log2 number of functional states that must be maintained per σ_bound unit, in units of bits/σ_bound. This is a purely information-theoretic complexity measure; it is not a thermodynamic energy. The Landauer minimum (kT ln 2 ≈ 1.72 kJ/mol per bit at 300 K) provides a formal lower bound, but actual energetic costs of maintaining these states are orders of magnitude larger (20--400 kJ/mol for allosteric transitions).</p>
+<p>The CSIC framework predicts an exponential jump at L_2→L_3: unlike L_2 covalent ring systems where functional states scale linearly with ring count, allosteric enzymes must maintain exp(n_res/N_coop) cooperative conformational states, where n_res is the number of allosteric residues and N_coop is the cooperative unit size. For a typical allosteric enzyme with n_res/N_coop ≈ 6, this gives ≈ 400× more states than a non-cooperative L_2 equivalent.</p>
+<h2>2.4 Symmetry Determination Coefficient (SDC)</h2>
+<p>For each δ metric and a designated symmetry group G (e.g., ring symmetry group at L_2, σ-group at L_3), we define the Symmetry Determination Coefficient SDC(δ, G) = η², the intraclass variance ratio from one-way ANOVA:</p>
+<blockquote><p>SDC = η² = SS_between / SS_total</p></blockquote>
+<p>SDC measures the statistical fraction of δ variance attributable to G-classification. It is a purely empirical variance-partitioning index, not a direct application of Noether's theorem. We use the term SDC to avoid conflation with the conserved quantities of classical mechanics.</p>
+<h1>3. Statistical Methods</h1>
+<h2>3.1 Choice of Correlation Statistic</h2>
+<p>The choice of correlation statistic was determined by the measurement scale of σ_bound. At L_1 and L_2, σ_bound is a continuous variable with clearly defined interval properties (shell-filling fraction and ring density, respectively), justifying Pearson product-moment correlation r. At L_3 and L_4, σ_bound takes three ordered levels {0, 0.5, 1.0} that constitute a three-level ordinal scale. Application of Pearson r to ordinal data assumes interval properties that are not warranted, and may distort the apparent strength of association. We therefore use Spearman ρ (rank correlation) as the primary statistic for all L_3 and L_4 analyses.</p>
+<h2>3.2 Bootstrap Confidence Intervals</h2>
+<p>All reported correlations include 95% bootstrap confidence intervals based on 5,000 resamples with replacement (seed = 42). The bootstrap CI for Spearman ρ was obtained by ranking the resampled data within each bootstrap replicate. A correlation is considered statistically supported when (i) the point estimate exceeds ±0.35, (ii) the corresponding p-value is &lt; 0.05, and (iii) the 95% CI does not include zero. Cases meeting criteria (i)--(ii) but not (iii) are discussed as directionally consistent but not fully confirmed.</p>
+<h2>3.3 One-Way ANOVA for Group Comparisons</h2>
+<p>For L_3 analyses where σ_bound is strictly ordinal, we supplement Spearman ρ with one-way ANOVA to test for significant differences among the three σ-groups. We report the F-statistic, p-value, SDC (η²) as a measure of effect size (η² &lt; 0.06 = small, 0.06--0.14 = medium, &gt; 0.14 = large; Cohen 1988), and Cohen's d for the extremal comparison (σ_bound=0 vs σ_bound=1).</p>
+<h2>3.4 Operational Complexity Score C(δ)</h2>
+<p>The functional complexity of a δ metric is quantified using an operational definition based on three measurable criteria:</p>
+<blockquote><p>Criterion 1 --- Functional state count: |Ω_func| = number of distinct functional states between which δ transitions. Determined from the biochemical mechanism of δ.<br/><br/>Criterion 2 --- Regulatory loop count: n_loop = number of established regulatory feedback pathways that modulate δ. Determined from pathway databases.<br/><br/>Criterion 3 --- Input integration degree: n_inputs = number of distinct input categories (substrates, allosteric ligands, temperature, etc.) that affect δ.<br/><br/>C_raw(δ) = log2(|Ω_func|) + n_loop/3 + log2(n_inputs + 1)<br/><br/>C(δ) = 1 + 3 · (C_raw − C_min) / (C_max − C_min) <span class="imath">normalised to 1--4</span></p></blockquote>
+<p>All three criteria are independently measurable from the published literature; no subjective judgment is required. The formula was specified before examining the correlation with r_obs.</p>
+<blockquote><p><strong>Ver2 注記（Lean 検査）</strong> — §4.4 の「32-fold」は直後の 2<sup>5/2</sup>1 = <strong>16</strong> と合わない（csic_factor_conflict）。§4.2 の η²(δ_cat)=0.317 と §4.5 の SDC(δ_cat)=0.225 が同じ G で不一致（sdc_eta_conflict）。§5.3 の「three to four orders」は実際 12–35 倍（landauer_ratio）、allosteric エネルギーは 20–400 と 20–60 が混在（allosteric_energy_conflict）。§4.6 の p=0.071 は両側 t 検定の p≈0.035 と合わない（pvalue_r741_conflict）。詳細は lean/ICOBound.lean と Ver2 節 §Ver2-3。</p></blockquote>
+<h1>4. Results</h1>
+<h2>4.1 IC-O Bound at L_1 and L_2: Constraint Type</h2>
+<p>At L_1 (atoms, n = 18), Pearson correlation between σ_bound (shell filling) and δ_IE (normalised ionisation energy) yields r = −0.800 (p = 0.0001, 95% CI: <span class="imath">−0.960, −0.490</span>). Noble-gas atoms with complete electron shells (high σ_bound) exhibit the highest ionisation energies and therefore the lowest δ_IE. This is the constraint-type Bound: complete self-referential structure limits functional variability.</p>
+<p>At L_2 (molecules, n = 18), Pearson r = −0.869 (p &lt; 0.001, 95% CI: <span class="imath">−0.965, −0.686</span>) for σ_bound (ring density) versus δ_HL (normalised HOMO-LUMO gap). Highly aromatic molecules (high ring density) have reduced HOMO-LUMO gaps, reflecting decreased electronic stability margin. Both L_1 and L_2 thus exhibit strong, significant constraint-type Bounds, consistent with the prediction that simple structural metrics yield negative σ_bound--δ correlations.</p>
+<h2>4.2 Within-L₃ δ Divergence: The Key Experimental Signature</h2>
+<p>The most discriminating test of the IC-O framework is provided by L_3 (enzymes, n = 20). The same σ_bound variable (allostery degree, {0, 0.5, 1.0}) is tested against two δ metrics that differ in functional complexity. This within-layer comparison controls for any layer-level confounds and directly isolates the role of δ complexity in determining Bound direction.</p>
+<p>For δ_cat (catalytic speed, operationally defined by E_act; C(δ) = 1.21), Spearman ρ = −0.370 (95% CI: <span class="imath">−0.761, +0.149</span>; n.s. at the 5% level). However, one-way ANOVA reveals statistically significant differences among σ-groups (F = 3.952, p = 0.039, η² = 0.317 <span class="imath">large effect</span>, Cohen's d(σ_bound=0 vs σ_bound=1) = −1.039). The mean δ_cat decreases from σ_bound=0.5 (partial allostery, mean δ = 0.412) to σ_bound=1.0 (full allostery, mean δ = 0.309), consistent with the constraint-type prediction. The non-monotone pattern---where σ_bound=0.5 slightly exceeds σ_bound=0 (mean δ = 0.396)---suggests an intermediate optimum: partially allosteric enzymes may benefit from cooperative enhancement before conformational gating overhead dominates at full allostery. We classify δ_cat as constraint-type on the basis of the ANOVA evidence and report the non-significant Spearman ρ as a limitation.</p>
+<p>For δ_hill (cooperativity, Hill coefficient; C(δ) = 2.42), Spearman ρ = +0.789 (p &lt; 0.001, 95% CI: <span class="imath">+0.447, +0.978</span>). ANOVA: F = 12.270, p = 0.0005, η² = 0.591 <span class="imath">large</span>, Cohen's d(σ_bound=0 vs σ_bound=1) = +2.678. The mean δ_hill increases monotonically with σ_bound (σ_bound=0: 0.000; σ_bound=0.5: 0.369; σ_bound=1.0: 0.634). This is a strong, unambiguous stable-type Bound.</p>
+<p>The divergence between the two δ metrics at the same σ_bound is quantified as Δρ = ρ_hill − ρ_cat = +0.789 − (−0.370) = +1.159. This large within-layer divergence is the central experimental signature of the IC-O framework: Bound direction is determined by δ complexity, not layer identity.</p>
+<h2>4.3 IC-O Bound at L_4: Stable Type for Complex Metrics</h2>
+<p>At L_4 (cells, n = 16), three complex δ metrics are tested against the checkpoint-use σ_bound variable {0, 0.5, 1.0}. All three yield very strong stable-type Bounds: δ_adapt (ρ = +0.941, 95% CI: <span class="imath">+0.865, +0.957</span>), δ_fid (ρ = +0.940, 95% CI: <span class="imath">+0.861, +0.955</span>), and δ_coop (ρ = +0.939, 95% CI: <span class="imath">+0.861, +0.951</span>), all p &lt; 0.001. The remarkable consistency among three independent δ metrics (all ρ ≥ 0.939) provides strong support for the stable-type IC-O Bound at the cellular level.</p>
+<p>In contrast, the simple L_4 metric δ_growth (division speed, C(δ) = 1.55) yields Spearman ρ = −0.381 (n.s.), directionally consistent with constraint-type but not reaching significance. This pattern---simple metric tending constraint, complex metrics strongly stable---is consistent across both L_3 and L_4.</p>
+<h2>4.4 CSIC Phase Transition at L₂→L₃</h2>
+<p>The CSIC analysis reveals a qualitative transition in state-space complexity between L_2 and L_3. L_2 molecules require approximately 1.0 bits/σ_bound of functional conformational state information; L_3 allosteric enzymes require approximately 5.0 bits/σ_bound, a 32-fold increase in number of maintained states (2\<sup>5 / 2\</sup>1 = 16, scaled by cooperativity exponent ≈ 400× for typical parameters). L_4 cellular systems require approximately 10.0 bits/σ_bound.</p>
+<p>The cost-benefit ratio c_n/b_n crosses 1.0 at L_3 (c_n/b_n = 2.00 vs L_2: 0.40), marking the phase transition boundary. Below this boundary (L_1, L_2), constraint-type Bounds are expected; above (L_3 complex metrics, L_4), stable-type Bounds emerge. IMPORTANT CAVEAT: CSIC is a state-space information measure, not a thermodynamic energy. The Landauer minimum (kT ln2 ≈ 1.72 kJ/mol/bit at 300 K) sets a theoretical lower bound that is 10--100× below actual allosteric transition energies (20--60 kJ/mol). CSIC quantifies the combinatorial origin of the transition cost, not its magnitude.</p>
+<h2>4.5 SDC Spectrum</h2>
+<p>The Symmetry Determination Coefficient (SDC = η²) measures the fraction of δ variance explained by the relevant symmetry group G. At L_2 (G = ring symmetry group), SDC(δ_HL, G_ring) = 0.643, indicating that 64.3% of δ_HL variance is attributable to ring-symmetry classification. At L_3 (G = σ-group), SDC drops to 0.225 for δ_cat (G explains only 22.5% of catalytic speed variance) but recovers to 0.591 for δ_hill (cooperativity). This recovery pattern---in which more functionally complex δ metrics show higher SDC---parallels the Bound-direction recovery.</p>
+<h2>4.6 Unified Principle: Operational Complexity Score</h2>
+<p>To test whether Bound direction is systematically determined by δ complexity, we compute the operational C(δ) score (Section 3.4) for eight δ metrics spanning L_2--L_4 and correlate with observed Spearman ρ / Pearson r. The eight metrics, their C(δ) values, and observed correlations are listed in Table 2.</p>
+<p>The Pearson correlation between C(δ) and observed r/ρ is r = +0.927 (p = 0.002, n = 8), indicating that 86% of the variance in Bound direction is explained by operational complexity. This result is markedly stronger than the original subjective complexity scores (r = +0.741, p = 0.071), demonstrating that the operational definition removes subjectivity while improving predictive validity.</p>
+<p>The improvement is partly attributable to correcting a sign error in the original analysis: δ_HL (L_2) was incorrectly coded as r_obs = +0.748 in the earlier draft; the correct Pearson r = −0.869 reflects the constraint-type nature of the HOMO-LUMO gap metric. The operational score correctly assigns δ_HL a low complexity (C = 1.00), which matches its negative r_obs.</p>
+<h1>5. Discussion</h1>
+<h2>5.1 Constraint vs Stable Type: Complexity as the Organising Principle</h2>
+<p>The central finding of this study is that Bound direction is determined by the functional complexity of δ, not by hierarchical layer per se. Simple metrics (δ_IE, δ_HL, δ_cat, δ_growth) consistently yield constraint-type or non-significant Bounds, while complex metrics (δ_hill, δ_adapt, δ_fid, δ_coop) consistently yield strong stable-type Bounds. The unified principle, r(C(δ), r_obs) = +0.927 (p = 0.002), quantifies this relationship.</p>
+<p>We interpret this in terms of information integration. Simple metrics measure single-pathway responses to one input; complex metrics integrate signals across multiple regulatory loops and functional states. High σ_bound enhances multi-pathway integration, benefiting complex metrics (stable type), but imposes conformational overhead on single-pathway metrics (constraint type). This interpretation is consistent with the CSIC framework: the phase transition at L_2→L_3 marks the point at which cooperative state-space expansion provides net functional benefit.</p>
+<h2>5.2 Limitations and Honest Assessment</h2>
+<p>Several limitations deserve explicit acknowledgement. First, the sample sizes are modest (n = 16--20 for ordinal σ_bound layers). While the very strong L_4 results (ρ ≥ 0.939) are robust, the marginal L_3 δ_cat result (Spearman ρ n.s.; ANOVA p = 0.039) rests on a sample of n = 20 enzymes and should be replicated with larger datasets.</p>
+<p>Second, the unified principle (n = 8) is underpowered for the Pearson correlation used. The r = +0.927 result is encouraging, but eight data points allow detection of only very strong effects. Future work should extend the analysis to additional δ metrics and layers.</p>
+<p>Third, the L_3 δ_cat result presents a non-monotone pattern that the Spearman test fails to detect as significant. The ANOVA evidence (p = 0.039, η² = 0.317) suggests real group differences, but the non-monotone shape is not predicted by the simplest form of the IC-O Bound. A generalised model accommodating intermediate optima may be needed.</p>
+<p>Fourth, the σ_bound operationalisations at each layer (shell filling, ring density, allostery degree, checkpoint use) are heterogeneous and not formally derived from a common definition of self-referentiality. Future work should formalise the mapping between the general σ_bound definition and each layer's observable.</p>
+<h2>5.3 Clarification on CSIC and SDC Nomenclature</h2>
+<p>We use the term Conformational State Information Cost (CSIC) rather than 'Landauer information cost' to avoid the following potential conflation: the Landauer limit (kT ln2 per bit erased) is a thermodynamic lower bound applicable to logically irreversible computation. The CSIC framework uses bit-counting as a measure of state-space complexity, not as a claim that biological systems operate at thermodynamic information limits. The actual energies involved in allosteric transitions (20--60 kJ/mol) exceed the Landauer minimum by three to four orders of magnitude. CSIC quantifies the growth in functional state complexity that accompanies increasing σ_bound; it shares the combinatorial origin of the Landauer formalism but makes no claim about thermodynamic efficiency.</p>
+<p>We use the term Symmetry Determination Coefficient (SDC = η²) rather than 'Noether weight' because η² is a standard statistical effect-size measure (ANOVA variance ratio) with no formal connection to Noether's theorem. Noether's theorem establishes conserved quantities for continuous symmetries in physics; our SDC measures the fraction of empirical variance explained by symmetry-group classification in a biological dataset. The distinction is important for accurate communication with both statistical and physics audiences.</p>
+<h1>6. Conclusion</h1>
+<p>We have presented the IC-O Bound framework and tested its predictions across four hierarchical levels of biological organisation. Using statistically appropriate methods (Pearson r for continuous σ_bound; Spearman ρ and ANOVA for ordinal σ_bound), we find consistent support for the central prediction: functional complexity of δ determines Bound direction. Simple metrics yield constraint-type Bounds (r ≤ −0.800); complex metrics yield stable-type Bounds (ρ ≥ +0.789). The within-L_3 divergence (Δρ = +1.159) constitutes particularly strong evidence because it controls for layer-level confounds by design.</p>
+<p>The operational complexity score (r = +0.927, p = 0.002) demonstrates that Bound direction can be predicted from first-principles characterisation of δ complexity without subjective scoring. The CSIC framework identifies L_2→L_3 as a phase transition boundary in biological information organisation. Taken together, these results support the IC-O Bound as a quantitative, falsifiable framework for hierarchical biological organisation.</p>
+<h1>Tables</h1>
+<p>Table 1. IC-O Bound statistics across all tested metrics (primary statistic chosen by σ_bound scale).</p>
+<p>  ----------------------------------------------------------------------------------------------------------------------<br/>  <strong>Layer/Metric</strong>                  <strong>n</strong>     <strong>σ_bound type</strong>   <strong>Primary stat</strong>   <strong>r / ρ</strong>    <strong>p</strong>      <strong>95% Boot CI</strong><br/>  ------------------------------- ---------- ------------ ------------------ ----------- ---------- --------------------<br/>  <strong>L₁ δ_IE (atoms)</strong>                 18      Continuous      Pearson r        −0.800      \<em>\</em>*    <span class="imath">−0.960, −0.490</span></p>
+<p>  <strong>L₂ δ_HL (molecules)</strong>             18      Continuous      Pearson r        −0.869      \<em>\</em>*    <span class="imath">−0.965, −0.686</span></p>
+<p>  <strong>L₃ δ_cat (speed)</strong>                20      Ordinal-3       Spearman ρ       −0.370       n.s.     <span class="imath">−0.761, +0.149</span></p>
+<p>  <strong>ANOVA (δ_cat)</strong>                  ---         ---           F=3.952        η²=0.317    p=0.039    d(σ_bound0 vs σ_bound1)=−1.04</p>
+<p>  <strong>L₃ δ_hill (cooperativity)</strong>       20      Ordinal-3       Spearman ρ       +0.789      \<em>\</em>*    <span class="imath">+0.447, +0.978</span></p>
+<p>  <strong>L₄ δ_adapt (adaptation)</strong>         16      Ordinal-3       Spearman ρ       +0.941      \<em>\</em>*    <span class="imath">+0.865, +0.957</span></p>
+<p>  <strong>L₄ δ_fid (fidelity)</strong>             16      Ordinal-3       Spearman ρ       +0.940      \<em>\</em>*    <span class="imath">+0.861, +0.955</span></p>
+<p>  <strong>L₄ δ_coop (cooperation)</strong>         16      Ordinal-3       Spearman ρ       +0.939      \<em>\</em>*    <span class="imath">+0.861, +0.951</span><br/>  ----------------------------------------------------------------------------------------------------------------------</p>
+<p><em>\</em>\<em>\</em> p &lt; 0.001; \<em>\</em> p &lt; 0.01; \<em> p &lt; 0.05; n.s. not significant. Boot CI = 95% bootstrap CI (5000 resamples).</em></p>
+<p>Table 2. Operational complexity scores C(δ) and their correlation with observed r/ρ.</p>
+<p>  ----------------------------------------------------------------------------------------------------------------------------<br/>  <strong>δ metric</strong>                      <strong>|Ω_func|</strong>   <strong>n_loop</strong>   <strong>n_inputs</strong>   <strong>C_raw</strong>   <strong>C(δ)</strong>   <strong>r_obs (corrected)</strong><br/>  -------------------------------- ---------------- ------------ -------------- ----------- ---------- -----------------------<br/>  <strong>δ_HL (L₂, HOMO-LUMO)</strong>                2              0             1           2.00        1.00            −0.869</p>
+<p>  <strong>δ_cat (L₃, speed)</strong>                   3              0             1           2.58        1.21            −0.370</p>
+<p>  <strong>δ_spec (L₃, specificity)</strong>            4              1             2           3.92        1.70            −0.368</p>
+<p>  <strong>δ_growth(L₄, division)</strong>              3              1             2           3.50        1.55            −0.381</p>
+<p>  <strong>δ_hill (L₃, cooperativity)</strong>          8              4             2           5.92        2.42            +0.789</p>
+<p>  <strong>δ_adapt (L₄, adaptation)</strong>            16             6             4           8.32        3.30            +0.941</p>
+<p>  <strong>δ_coop (L₄, cooperation)</strong>            12             5             4           7.57        3.03            +0.939</p>
+<p>  <strong>δ_fid (L₄, fidelity)</strong>                32             8             5           10.25       4.00            +0.940<br/>  ----------------------------------------------------------------------------------------------------------------------------</p>
+<p><em>Operational score: C_raw = log₂|Ω_func| + n_loop/3 + log₂(n_inputs+1); C(δ) normalised to <span class="imath">1,4</span>. Unified principle: Pearson r(C(δ), r_obs) = +0.927, p = 0.002 (n=8). Note: r_obs for δ_HL corrected from +0.748 (earlier draft) to −0.869 (Pearson r, n=18).</em></p>
+<h1>Figures</h1>
+<p><em>[図版 image1.png：画像ファイルは本パッケージに含まれないため、ここでは参照のみ（Ver2 注記）]</em></p>
+<p><em>Figure 1. IC-O Bound across all tested layers (L₁--L₄). Red background panels: constraint-type (r &lt; 0 or ANOVA constraint direction). Green background panels: stable-type (ρ &gt; 0). Annotations show primary statistic (Pearson r for L₁/L₂; Spearman ρ for L₃/L₄), significance, and 95% bootstrap CI. δ_cat panel additionally shows ANOVA statistics (p = 0.039, η² = 0.317).</em></p>
+<p><em>[図版 image2.png：画像ファイルは本パッケージに含まれないため、ここでは参照のみ（Ver2 注記）]</em></p>
+<p><em>Figure 2. Within-L₃ δ divergence. Left: scatter of σ_bound vs δ_cat (circles, red) and δ_hill (squares, orange) with regression lines. δ_cat: Spearman ρ = −0.370 (n.s.), ANOVA η² = 0.317, p = 0.039. δ_hill: Spearman ρ = +0.789\</em>\<em>\</em>. Δρ = +1.159. Right: group means (±SD) by σ_bound level with ANOVA and Cohen's d annotations.*</p>
+<p><em>[図版 image3.png：画像ファイルは本パッケージに含まれないため、ここでは参照のみ（Ver2 注記）]</em></p>
+<p><em>Figure 3. Left: SDC (η²) spectrum across layers and δ types. SDC measures the fraction of δ variance explained by symmetry-group classification; it is not a Noether conservation quantity. Right: CSIC (bits/σ_bound) and cost-benefit (c_n/b_n) ratio across layers. The phase transition at L₂→L₃ corresponds to c_n/b_n crossing 1.0. CSIC is a state-space information measure, not a direct thermodynamic energy.</em></p>
+<p><em>[図版 image4.png：画像ファイルは本パッケージに含まれないため、ここでは参照のみ（Ver2 注記）]</em></p>
+<p><em>Figure 4. Unified principle. Left: bar chart of all observed r/ρ values. Right: scatter of operational complexity score C(δ) vs observed r_obs for 8 metrics (L₂--L₄). Pearson r = +0.927, p = 0.002. The δ_HL r_obs is corrected to −0.869 from the original +0.748 (coding error in prior draft). The operational score correctly identifies δ_HL as a low-complexity constraint-type metric.</em></p>
+<h2><span class="sec-num">Ver2</span> Ver2 の位置づけ（2026-12-20）</h2>
+<p><strong>Ver2 は本論文の定義・統計値・表・結論を変更しない。</strong> 原本の題名はそのまま（originals/ に無変更で保存）。Ver2 版の表紙 1 行のみ、RW-03 の IC-O との名前衝突を避けるため <strong>ICOB</strong> に改称し、本文の「IC-O Bound」10 箇所は原文のまま残す（THEORY_GAPS H-2 の閉じ方「本文置換0件・表紙1行」）。追加するのは、Ver2 の重み層との関係、実証系としての扱いと改称の確定、検証範囲、Lean が検出した不一致、系列位置、限界の注記である。</p>
+<h3>Ver2-1 重み層との関係</h3>
+<p class="li">• 本論文は IC-O Bound（σ<sub>bound</sub>・δ・CSIC・SDC・操作複雑度 C(δ)）の実証論文である。Ver2 の重み層（節ごとに分布から計算する w-v0 と L1 距離）は同じ台の上の見え方だけを変え、<strong>σ<sub>bound</sub>・δ・CSIC・SDC・C(δ) の定義や本論文の相関・ANOVA には入れない</strong>。固定重みの最適性・r=0.83/r=0.87・「重みで一致が上がる」の一般化は撤回済み（VER2_JUDGEMENT.md）。</p>
+<h3>Ver2-2 実証系としての扱いと改称</h3>
+<p class="li">• COVERAGE 台帳では IF-01 は「実証系として別扱い」とされている（COVERAGE_64.md）。IC-O シリーズ本体（RW-01〜09・OC-01〜06）や横断枠組み（SP-01〜02・XC-01〜02）とは別の実証論文として扱い、本体系 15 本には数えない。</p>
+<p class="li">• <strong>改称の確定（2026-12-20）</strong>: IC-O は RW-03（Informational-Catalytic Orthogonal）と共有する語である（計数は 2026-12-20 実測: IF-01 原本の IC-O Bound は <strong>10 回</strong>、部分一致 IC-O は Abstract 以降 <strong>15 回</strong>・表紙行に 1 回。RW-03 正規原本 Paper_III_ICO_BioRxiv.md の IC-O は <strong>50 行・70 回</strong>の部分一致）。計数対象が IC-O Bound と IC-O の部分一致で異なるため、両者を同じ語の出現回数として比較しない。IC-O Bound は RW-03 の分類理論の定理ではなく統計的実証であるため、名前を共有したまま本体系に置くと「IC-O には Bound がある」と誤読される（THEORY_GAPS H-2）。閉じ方として「本文置換0件・表紙1行」を採り、Ver2 版の表紙のみ The Information-Complexity-Order (IC-O) Bound → The Information-Complexity-Order Bound (ICOB) に改称する。本文の「IC-O Bound」10 箇所と原本題名は変えない。ヘッダの rename は renamed ICOB (2026-12-20) に読み替える。</p>
+<p class="li">• 本論文の IC-O Bound（σ<sub>bound</sub> と δ の相関、C(δ) による Bound 方向の予測）は、IC-O シリーズの代数・余代数の枠組みの実証的解釈とは区別し、本論文の統計結果のまま記録する。</p>
+<h3>Ver2-3 検証範囲（Lean との関係）</h3>
+<p class="li">• 追加した lean/ICOBound.lean が検証するのは、印字された算術・表・区間・符号だけである：Δρ、r² の分散説明率、Table 2 の C<sub>raw</sub>→C(δ) の正規化、C の符号分割、95% CI の包含、群平均の単調性、CSIC の倍率、エネルギー値、Landauer 比、η² と SDC、p 値の t 検定比較。</p>
+<p class="li">• <strong>Lean が検出した不一致</strong>:</p>
+<p class="li">1. <strong>CSIC の倍率</strong>: §4.4 は「32-fold increase in number of maintained states」と書きながら直後に「(2<sup>5 / 2</sup>1 = 16, scaled by cooperativity exponent ≈ 400×)」と書く。2<sup>5/2</sup>1 = <strong>16</strong> で 32 ではない（csic_factor_conflict）。400× は exp(6) ≈ 403 と整合するが、「16 を協同性指数で割る」説明は数式と合わない。</p>
+<p class="li">2. <strong>allosteric エネルギー</strong>: §2.3 は「20--400 kJ/mol for allosteric transitions」、§4.4 と §5.3 は「20--60 kJ/mol」と書く（allosteric_energy_conflict）。</p>
+<p class="li">3. <strong>Landauer との桁</strong>: §5.3 は「actual energies (20--60 kJ/mol) exceed the Landauer minimum by three to four orders of magnitude」とするが、20–60 kJ/mol は <strong>11.6–34.9 倍（印字 1.72 で割った値。正確値 1.7288 では 11.6–34.7 倍、整数切捨ては 11–34）</strong> で約 1–1.5 桁、10³–10⁴ 倍ではない（landauer_ratio）。§4.4 の「10–100×」は 12–35× を包むが上限は大きい。Landauer 値は 8.314·300·ln2 = 1.7288 kJ/mol で、小数第2位の丸めは 1.73（印字 1.72 は切捨て側）。1.73 で割ると 11.6–34.7 倍、整数切捨ては 11–34（landauer_rounding）。</p>
+<p class="li">4. <strong>η² と SDC の不一致</strong>: §4.2 の ANOVA η²(δ<sub>cat</sub>) = <strong>0.317</strong> と §4.5 の SDC(δ<sub>cat</sub>, G = σ-group) = <strong>0.225</strong> は同じ G 分類・同じ δ 指標なのに一致しない（sdc_eta_conflict）。δ<sub>hill</sub> は両方 0.591 で一致する。</p>
+<p class="li">5. <strong>p 値の規約</strong>: §4.6 の「r = +0.741, p = 0.071」(n = 8) は、標準的な両側 Pearson t 検定では p ≈ <strong>0.035</strong>（&lt; 0.05、t² = 7.306159… ≈ 7.306 &gt; 臨界 5.988、pvalue_r741_conflict・pvalue_t2_value）で合わない。r = +0.927 でも p ≈ 0.0009 に対し印字は 0.002 と、約 2 倍の同じずれがある。p の算出規約が本文に無い。</p>
+<p class="li">6. <strong>図版の参照</strong>: Figure は media/image1.png〜image4.png を参照するが、画像は本コーパスに含まれない。Ver2 本文では壊れた画像リンクを外し、図版ファイル名の注記（4 箇所）に置き換えた。</p>
+<p class="li">• <strong>整合したもの</strong>: Δρ = 0.789 − (−0.370) = 1.159（delta_rho）、r = 0.927 → r² ≈ 86%（variance_explained）、Table 2 の C<sub>raw</sub>→C(δ) 正規化（C_min 2.00、C_max 10.25、丸めで最大 0.01 の差、table2_c_normalised・table2_c_within_one）、C の min 1.00・max 4.00（table2_min_max）、C ≤ 1.70 で r<sub>obs</sub> &lt; 0・C ≥ 2.42 で r<sub>obs</sub> &gt; 0 の符号分割（sign_split）、7 本の 95% CI が点推定を含む（cis_contain_point）、δ<sub>hill</sub> 平均 0 &lt; 0.369 &lt; 0.634（hill_means_monotone）、δ<sub>cat</sub> 平均 0.396, 0.412, 0.309 の非単調（cat_means_nonmonotone）。</p>
+<p class="li">• <strong>Lean で証明していないもの</strong>: IC-O Bound の理論（σ<sub>bound</sub> と δ の定義・d<sub>Δ</sub> の単調性）、CSIC と SDC の解釈、Pearson/Spearman/ANOVA/ブートストラップの手続き、データセット、生物学的結論。</p>
+<h3>Ver2-4 現在の系列位置</h3>
+<p class="li">• 本論文は <strong>IF-01</strong>（ICOB、Information Bound、≤2026-04、2026-12-20 に表紙1行のみ ICOB へ改称）。IC-O シリーズの実証系として別扱い。有機化学シリーズ OC-01〜06・RNA World 本体 RW-01〜09・横断枠組み SP-01〜02・XC-01〜02 とは別枠。現行の全体像は ~/papers/vc-ver2-xc/COVERAGE_64.md と LEAN_COVERAGE.md を参照。</p>
+<p class="li">• 異版 IC_O_Bound_paper_draft.md は本 Ver2 の対象外（~/papers/vc-ver2-archive/variants/ にアーカイブ済み、2026-12-20）。</p>
+<h3>Ver2-5 限界と再現</h3>
+<p class="li">• 本論文は N = 18 / 18 / 20 / 16（統一原理は n = 8）の実証データに基づく原稿である。本文自身が「marginal L_3 δ<sub>cat</sub>」「n = 8 は underpowered」「σ<sub>bound</sub> の操作化は層ごとに異質」と限界を述べている。数値は本文のもので、データ・解析コードは本コーパスに含まれず、再計算していない。</p>
+<p class="li">• 原本: originals/IC_O_Bound_paper_v2.md（sha256 d08fcd03a86f7f36fd66ea4102bdb53608ae91878840163e11aa3ea592731f75、変更なし）。</p>
+<p class="li">• 生成: python3 tools/build_if01_ver2.py、検査: bash verify.sh（原本 SHA・再生成バイト一致・必須マーカー・Lean コンパイル/公理検査）。</p>
+<p class="li">• 関連: Ver2 I〜VI、VER2_JUDGEMENT.md、~/papers/vc-ver2-xc/LEAN_COVERAGE.md。</p>
+<h1>References</h1>
+<p><span class="imath">1</span> Cohen, J. (1988). Statistical Power Analysis for the Behavioral Sciences (2nd ed.).</p>
+<p><span class="imath">2</span> Monod, J., Wyman, J., &amp; Changeux, J.P. (1965). On the nature of allosteric transitions. J Mol Biol 12, 88--118.</p>
+<p><span class="imath">3</span> Bennett, C.H. (1982). The thermodynamics of computation. Int J Theor Phys 21, 905--940.</p>
+<p><span class="imath">4</span> Noether, E. (1918). Invariante Variationsprobleme. Nachr Ges Wiss Göttingen 1918, 235--257.</p>
+<p><span class="imath">5</span> Hopfield, J.J. (1974). Kinetic proofreading. PNAS 71, 4135--4139.</p>
+<p><span class="imath">6</span> Spearman, C. (1904). The proof and measurement of association between two things. Am J Psychol 15, 72--101.</p>
+<p><span class="imath">7</span> Szilard, L. (1929). On the decrease of entropy in a thermodynamic system. Z Phys 53, 840--856.</p>
+<p><span class="imath">8</span> Bollobás, B. (2001). Random Graphs (2nd ed.). Cambridge University Press.</p>
+<p><span class="imath">9</span> Shannon, C.E. (1948). A mathematical theory of communication. Bell Syst Tech J 27, 379--423.</p>
+<p><span class="imath">10</span> Waddington, C.H. (1957). The Strategy of the Genes. Allen &amp; Unwin.</p>
+</div><section class="figures" id="figures">
+<h2>図</h2>
+<figure class="fig" id="fig-FIG-IF01-1">
+<a href="../figures/FIG-IF01-1_icob-bound.svg"><img src="../figures/FIG-IF01-1_icob-bound.png" alt="The ICOB model predicts opposite monotonic directions for constraint-type and stable-type metrics." width="2240" height="1260"></a>
+<figcaption>
+<span class="figen" lang="ja">ICOB：情報・複雑さ・秩序の関係を表す模式的図。数値は本文を参照。</span>
+<span class="fignote">NOTE: Illustrative normalized relationships with no numerical scales. Raw empirical data are outside the corpus.</span>
+<span class="figid">FIG-IF01-1 · <a href="../figures/FIG-IF01-1_icob-bound.png">PNG</a> · <a href="../figures/FIG-IF01-1_icob-bound.svg">SVG</a> · <a href="../figures/index.html">figure index</a></span>
+</figcaption></figure>
+<figure class="fig" id="fig-FIG-IF01-2">
+<a href="../figures/FIG-IF01-2_icob-four-layers.svg"><img src="../figures/FIG-IF01-2_icob-four-layers.png" alt="Four layer definitions and opposite proposed Bound directions, including the two L₃ metrics." width="2240" height="1260"></a>
+<figcaption>
+<span class="figen" lang="ja">IC-O Bound の4階層 L1〜L4：L1-L2 は制約型、L4 は安定型。</span>
+<span class="fignote">NOTE: The brief mislabels L₃ and L₄; source uses enzymes and cells respectively.</span>
+<span class="figid">FIG-IF01-2 · <a href="../figures/FIG-IF01-2_icob-four-layers.png">PNG</a> · <a href="../figures/FIG-IF01-2_icob-four-layers.svg">SVG</a> · <a href="../figures/index.html">figure index</a></span>
+</figcaption></figure>
+<figure class="fig" id="fig-FIG-IF01-3">
+<a href="../figures/FIG-IF01-3_icob-sdc-csic.svg"><img src="../figures/FIG-IF01-3_icob-sdc-csic.png" alt="Difference between variance explained by grouping and information required for functional states." width="2240" height="1260"></a>
+<figcaption>
+<span class="figen" lang="ja">ICOB の実証指標 SDC と CSIC。数値は本文、元データは本コーパスに含まれない。</span>
+<span class="fignote">NOTE: No invented numerical SDC/CSIC values; these are not Noether quantities or thermodynamic energy.</span>
+<span class="figid">FIG-IF01-3 · <a href="../figures/FIG-IF01-3_icob-sdc-csic.png">PNG</a> · <a href="../figures/FIG-IF01-3_icob-sdc-csic.svg">SVG</a> · <a href="../figures/index.html">figure index</a></span>
+</figcaption></figure>
+</section>
+</body></html>

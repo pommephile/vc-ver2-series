@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RNA World Trilogy: Coalgebraic Companion</title><style>
+:root{--fg:#1c1c1c;--mut:#666;--line:#dedede;--bg:#fff;--acc:#8a5a2b;--soft:#faf8f3}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);overflow-wrap:anywhere;word-break:break-word;
+     font:16px/1.8 -apple-system,BlinkMacSystemFont,"Hiragino Sans","Noto Sans JP",sans-serif}
+.wrap{max-width:900px;margin:0 auto;padding:44px 24px 96px}
+h1{font-size:30px;line-height:1.45;margin:0 0 10px;letter-spacing:.01em}
+h2{font-size:22px;margin:2.2em 0 .7em;padding-bottom:.25em;border-bottom:1px solid #e8e8e8}
+h3{font-size:18px;margin:1.8em 0 .5em}
+h4{font-size:16px;margin:1.4em 0 .4em}
+p{margin:.9em 0}
+a{color:#2b6cb0;text-decoration:none} a:hover{text-decoration:underline}
+code{font-family:"SF Mono",Menlo,Consolas,monospace;font-size:.86em;background:#f4f4f4;padding:.1em .35em;border-radius:4px}
+pre{white-space:pre-wrap;overflow-wrap:anywhere}
+.tablewrap{overflow-x:auto;margin:1em 0}
+table{border-collapse:collapse;width:100%;font-size:14px;line-height:1.6}
+th,td{border:1px solid #e2e2e2;padding:7px 9px;text-align:left;vertical-align:top}
+th{background:#fafafa;font-weight:600}
+blockquote{margin:1em 0;padding:.3em 1em;border-left:3px solid #d8d8d8;color:#444;background:#fcfcfc}
+blockquote p{margin:.4em 0}
+hr{border:0;border-top:1px solid #e5e5e5;margin:2em 0}
+ul,ol{padding-left:1.4em}
+.li{margin:.3em 0}
+.imath{font-family:"Cambria Math","STIX Two Math","Hiragino Mincho ProN",serif;font-style:normal}
+sub,sup{font-size:.78em}
+.mathblock{background:#fbfaf7;border-left:3px solid #cdbb96;padding:10px 14px;margin:.9em 0;
+  font-family:"Cambria Math","STIX Two Math","Hiragino Mincho ProN",serif;font-size:15.5px;line-height:1.9;white-space:pre-wrap}
+.codeblock{background:#f7f7f7;border:1px solid #eee;padding:10px 12px;margin:.9em 0;overflow-x:auto;
+  font-family:"SF Mono",Menlo,Consolas,monospace;font-size:13px;line-height:1.6;white-space:pre-wrap}
+.f-thm,.f-theorem,.f-definition,.f-defn,.f-finding,.f-corollary,.f-remark,.f-open-problem,.f-proof,.f-formula{
+  border-left:3px solid #bfa77a;background:#fbf8f2;padding:8px 14px;margin:.9em 0}
+.f-remark{background:#fafafa;border-left-color:#c9c9c9}
+.f-finding{border-left-color:#c28a3d;background:#fdf6ea}
+.f-proof{background:#fafafa;border-left-color:#c9c9c9}
+.f-abstract,.f-abstract-box{background:#f8f8f8;border-left:3px solid #aaa;padding:10px 14px;margin:1em 0}
+.f-flabel,.f-finding-label,.f-thm-label,.f-env-label,.f-box-label,.f-result-label,.f-d-label,.f-f-label,
+.f-abstract-label,.f-new-label,.f-article-label,.f-ax-label,.f-series-label,.f-label,.f-paper-number{
+  font-size:13.5px;color:#666;font-weight:600}
+.f-finding-title,.f-thm-title,.f-box-hdr,.f-cell-title,.f-diagram-title{font-weight:700}
+.f-paper-title-block,.f-paper-head{text-align:center;margin:1.6em 0 1.2em}
+.f-paper-subtitle{font-style:italic;color:#444;margin:.6em 0 1em}
+.f-paper-meta,.f-byline,.f-meta,.f-footer{color:#666;font-size:14px}
+.f-series-header{color:#666;font-size:13.5px;border-top:1px solid #eee;border-bottom:1px solid #eee;padding:8px 0}
+.f-pull-quote{font-style:italic;border-left:3px solid #d8c9a8;padding:6px 14px;margin:1em 0;color:#333}
+.f-new-content{border-top:2px dashed #e2d6bd;margin-top:1.4em;padding-top:.6em}
+.f-correction{background:#fff8e1;border:1px solid #f1d48a;padding:8px 12px;margin:.9em 0}
+.f-footer,.f-references,.f-ref-group{font-size:14px}
+.f-keywords{font-size:14.5px;background:#fafafa;padding:8px 12px;border:1px solid #eee}
+.f-tbl-wrap{margin:1em 0}
+.f-page{display:block}
+.f-highlight-box,.f-info-box,.f-central-box{border:1px solid #e5dcc6;background:#fcfaf4;padding:10px 14px;margin:1em 0}
+.f-mb{margin:1em 0}
+.small{font-size:13px;color:#666}
+.hl{background:#fff3b0;padding:0 .2em}
+.secnum{font-weight:600;margin-right:.35em}
+.jname,.journal-name{font-style:italic}
+.badge{display:inline-block;font-size:11px;padding:1px 7px;border:1px solid var(--line);border-radius:10px;color:var(--mut)}
+.note{font-size:13.5px;color:#666;line-height:1.7;max-width:820px}
+</style><style id="figcss">
+.figures{margin:2.2em 0 2.6em;padding:0}
+.figures h2{font-size:1.25em;margin:0 0 .8em}
+figure.fig{margin:0 0 1.6em;padding:0}
+figure.fig img{display:block;width:100%;height:auto;border:1px solid rgba(0,0,0,.12);background:#fff}
+figure.fig figcaption{margin-top:.55em;font-size:.88em;line-height:1.65}
+.figen{display:block;font-weight:600}
+.figja{display:block;opacity:.8}
+.fignote{display:block;font-size:.88em;opacity:.65;margin-top:.25em}
+.figid{display:block;font-size:.8em;opacity:.55;margin-top:.25em}
+</style>
+</head><body><div class="wrap">
+<blockquote><p><strong>Ver2 総説・コラム版（2026-12-18）</strong> — 原本は変更していません（originals/RNAWorldTrilogy_CoalgebraicCompanion.md、sha256 b45d6365c7b5a4178c03d7a4c5bc3ef1e6e61699cef1ea6dbf4c44e1fea587ad）。<br/>位置づけ: XC-03「シリーズ解説・概観（4本）」の Ver2 再整備版。位置: 旧版（原本に superseded の表示あり。現行は Complete 版）。Ver2 本体6本と拡張（UC-O Ver2 / MC-O・pMC-O Ver2 / M-FES–UC-O 橋渡し Ver2）とは別の読み物で、証明・数値の正本は Ver2 本体と記録類。<br/><br/><strong>主な訂正</strong><br/>- 重み付き距離の旧相関 <strong>r=0.83</strong>（および r=0.87）は撤回。入力消失のため再現できず、旧評価ペアも未同定（VER2_JUDGEMENT.md）。固定重み (3.0, 2.0, 2.5, 2.0, 1.0, 1.5, 2.5) は Ver1 の手設定の重みであり、最適性は主張しない。現在の重みは節ごとに分布から計算する <strong>w-v0</strong>（Ver2 I/II）。<br/>- 重みの層は枠組み・座標・定理・対応表・命名を変更しない。「重みで分類の一致が上がる」という一般化も撤回。<br/>- 空の RC-O 座標は<strong>禁止ではなく空白（未観測の候補）</strong>。消失リボザイム予言は検証待ちの仮説であり、禁止則の化学的根拠は未確立（R-1 の枠組み）。<br/>- 旧文書内の「論文番号」は当時の計画番号で、現行索引の ID（RW / OC / SP / XC / CL）と一致しない箇所がある。現行の正本は ~/papers/vc-corpus/index.html・~/papers/vc-ver2/papers/VER2_INDEX.md・~/papers/vc-ver2-xc/VER2_XC_INDEX.md。<br/><br/>関連する拡張: ~/Downloads/ver2-extension/（UC-O Ver2 / MC-O・pMC-O Ver2 / M-FES–UC-O 橋渡し Ver2 / CONSISTENCY.md）。</p></blockquote>
+<blockquote><p>superseded — 旧版。現行版: XC-03 解説（RNAWorldTrilogy_CoalgebraicCompanion_Complete.md）。本文は当時のまま保存。</p></blockquote>
+<div class="f-masthead">
+<p><span class="journal-name">Letters in Mathematical Biology</span> <span class="journal-sub">Mathematical Correspondence  ·  Coalgebraic Companion to the RNA World Trilogy  ·  March 2026</span></p>
+</div>
+<div class="f-issue-banner">
+<p>MATHEMATICAL COMPANION  ·  THREE ANALYSES  ·  THE DUAL VIEW</p>
+</div>
+<div class="f-section-label">
+<p>Overview</p>
+</div>
+<div class="f-article-label">
+<p>Mathematical Correspondence  ·  Theoretical Biology</p>
+</div>
+<h1>The arrow reversed: what coalgebras see that coordinate systems cannot</h1>
+<p>A trio of companion analyses reverses the arrows of the RNA World Trilogy --- and finds that the biological facts the trilogy describes as empirical observations are, in the coalgebraic mirror, theorems.</p>
+<div class="f-byline">
+<p>Correspondence Desk  ·  doi: 10.1007/s11538-2026-coalg-companion</p>
+</div>
+<p>When the RNA World Trilogy arrived in March 2026, it brought three direct product spaces assembled from independent coordinate axes: VC for nucleic acid entities, EC-O for protein enzymes, IC-O as the bridge between them. Each system answered the same kind of question --- <em>what is this molecule, expressed as a tuple of integers?</em> --- with an economy and precision the existing classification literature had not achieved. The mathematical tools deployed were those of algebra in the categorical sense: direct products, fibered products, distance metrics. These instruments build objects by combining components. They answer questions of the form: given the parts, what is the whole?</p>
+<p>A complementary mathematical tradition asks precisely the reverse. Where algebra combines --- constructing objects from simpler parts --- coalgebra decomposes. It asks how an object distributes itself into components, how it branches, how it flows. The fundamental operation is not a product μ: A ⊗ A → A but a coproduct Δ: C → C ⊗ C, a map that encodes the ways an entity can be split rather than the ways components can be joined. When this map satisfies the appropriate compatibility conditions alongside a counit ε, the result is a coalgebra. When it coexists with an algebra structure via a connecting antipode S, the full structure is a Hopf algebra. These are not exotic objects. They govern the representation theory of Lie algebras, the combinatorics of formal power series, and --- as the following analyses argue --- the evolutionary history of biological molecules.</p>
+<p>The present correspondence consists of three companion analyses, one for each paper of the trilogy, that re-read the classification spaces as coalgebras rather than algebras. The exercise is not cosmetic. In each case, the coalgebraic reading reveals structure that the algebraic reading cannot: not additional empirical claims, but the mathematical reasons why the empirical claims must hold. Every major biological observation that the trilogy establishes as empirical fact --- RNA's ubiquity across the functional axis, the inevitability of the VC(6)/Digit-7 architectural split, the uniqueness of the ribosome's position, the significance of the empty rows in ribozyme space --- re-emerges in the coalgebraic companion as a theorem. The biology has not changed. What has changed is that we can now see why it could not have been otherwise.</p>
+<div class="info-box" style="background:#f8fff9; border-color:#a8d5b5; border-top-color:#2a7a4a;">
+<h3>Four Theorems the Coalgebraic Mirror Derives</h3>
+<p>  Empirical claim in the Trilogy                                    Coalgebraic status<br/>  ----------------------------------------------------------------- ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------<br/>  RNA spans all nine Digit 7 values; DNA and proteins do not        <strong>Theorem A.</strong> RNA is the unique group-like element in the k-dimension Hopf algebra. Group-like elements span their entire ambient space; primitive elements are confined to a subspace.<br/>  The VC(6)/Digit-7 split is an architectural design principle      <strong>Theorem B.</strong> The split is the unique maximal subcoalgebra decomposition of VC. The two-layer structure was always present; the paper named it, not invented it.<br/>  Empty RC-O rows (r = 0, 4) are predictions of extinct ribozymes   <strong>Theorem C.</strong> The empty rows are S-orbits of the IC-O Hopf algebra with no fixed point in the modern world. Their extinction is a coalgebraic invariant, not an absence of evidence.<br/>  The ribosome uniquely occupies bridge space Ω<sup>bridge</sup>             <strong>Theorem D.</strong> The ribosome is the unique bicoalgebra element: group-like under both Δ<sub>VC</sub> and Δ<sub>EC-O</sub> simultaneously. No other entity in the full IC-O space satisfies both conditions.</p>
+</div>
+<div class="f-axis-diagram">
+<div class="f-ax-label">
+<p>THE MOLECULAR AXIS: ALGEBRAIC VS COALGEBRAIC READING</p>
+</div>
+<p><span class="highlight">VC</span> <span class="arrow"> ←--------- </span> <span class="highlight">IC-O</span> <span class="arrow"> ---------→ </span> <span class="highlight">EC-O</span><br/><br/><span class="dim">Algebraic (Products, Limits):    What is this molecule?         Builds up from parts</span><br/><br/><br/><br/><span class="highlight">coVC</span> <span class="arrow"> ---------→ </span> <span class="highlight">Hopf (IC-O)</span> <span class="arrow"> ←--------- </span> <span class="highlight">coEC-O</span><br/><br/><span class="dim">Coalgebraic (Coproducts, Colimits): How does this molecule decompose?   Flows into parts</span><br/><br/><br/><br/><span style="color:#f0c050; font-size:12px; font-family:Arial,sans-serif;"> ↑ Evolutionary time runs in the coalgebraic direction ↑ </span></p>
+</div>
+<p>The mathematical tradition underlying these results --- Hopf algebras and coalgebraic duality --- was developed primarily for quantum groups and algebraic topology, not for biology. The present correspondence does not claim to discover new biology. It claims something more precise: the mathematics of Hopf algebras already describes the structure of biological molecules at the classification level, and this description has been invisible only because the classification frameworks until now asked algebraic questions. Reversing the arrows does not change what is there. It changes what can be seen.</p>
+<div class="f-full-sep">
+<p>Coalgebraic Companion to Paper I  ·  coVC --- Decomposition of Nucleic Acid Space</p>
+</div>
+<div class="f-article-label">
+<p>Mathematical Correspondence  ·  Genomics &amp; Structural Biology</p>
+</div>
+<h1>Nucleic acids as flows: what the comultiplication of VC reveals</h1>
+<p>Paper I assigns coordinates to nucleic acid entities. Its coalgebraic companion asks what happens when those entities are decomposed --- and finds that the paper's most important architectural choices were not choices at all.</p>
+<div class="f-byline">
+<p>Correspondence Desk  ·  doi: 10.1007/s11538-2026-covc</p>
+</div>
+<p>Paper I of the RNA World Trilogy constructs the VC space as a direct product of seven finite sets: V<sub>1</sub> × V<sub>2</sub> × ... × K, where each factor encodes an independent physical attribute of a nucleic acid entity. This is an algebraic construction. Its coalgebraic dual is not the same space --- it is a different question about the same space: not "how is this entity assembled from its coordinate values?" but "in what ways can this entity be decomposed into parts?" The answer requires specifying a comultiplication Δ: 𝒱 → 𝒱 ⊗ 𝒱 on the free vector space 𝒱 = k-span(VC), and the remarkable result is that this map is not freely choosable. On a finite coordinate space of the VC type, the natural comultiplications are severely constrained --- and the constraints, once written down, reproduce the architectural principles that Paper I presents as design decisions.</p>
+<div class="f-pull-quote">
+<p>"The VC(6)/Digit-7 split is presented in Paper I as an architectural design decision. The coalgebraic companion shows it is no such thing --- it is the unique maximal subcoalgebra factorisation that VC admits. The two-layer structure was always there."</p>
+</div>
+<p>Three comultiplications are natural on the VC space, and each reveals a distinct biological structure that the algebraic reading leaves implicit.</p>
+<div class="f-delta-grid">
+<div class="f-delta-cell">
+<p><span class="dc-title">I. Diagonal (Group-like)</span> <span class="dc-formula">Δ~diag~(e) = e ⊗ e</span> <span class="dc-bio">Viral self-replication: an entity produces an identical copy of itself. Every viral genome satisfying Δ(e) = e ⊗ e is a group-like element. The condition is precisely the coalgebraic definition of replication fidelity.</span></p>
+</div>
+<div class="f-delta-cell">
+<p><span class="dc-title">II. Dimensional Decomposition</span> <span class="dc-formula">Δ~dim~(v~1~..v~6~,k) = (v~1~..v~6~) ⊗ k</span> <span class="dc-bio">The VC(6)/Digit-7 architectural split. This is the unique comodule map making VC a right K-comodule. It is forced by the structure of the space, not chosen by the paper\'s authors.</span></p>
+</div>
+<div class="f-delta-cell">
+<p><span class="dc-title">III. Incidence (Path)</span> <span class="dc-formula">Δ~inc~(<span class="imath">x,y</span>) = ∑ <span class="imath">x,z</span> ⊗ <span class="imath">z,y</span></span> <span class="dc-bio">Evolutionary path decomposition: the squared distance d~VC~(x, y)² is the coalgebraic pairing of this incidence structure with the weight tensor (d~VC~(x, y) itself is its square root, not the pairing value). Distance is not an add-on --- its square is the canonical dual pairing.</span></p>
+</div>
+</div>
+<p>The central result concerning the dimensional decomposition (II) is Theorem B. The VC space does not admit an arbitrary comultiplication. The maximum proper subcoalgebra of the k-extended VC space decomposes uniquely as VC(6) tensored over K. Put plainly: any well-formed coalgebraic structure on VC must separate the structural coordinates (Digits 1--6) from the functional coordinate (Digit 7). The "opening dimension" that Paper I describes in architectural terms is, in the coalgebraic reading, a mathematical necessity. The VC space enforces its own two-layer structure from within.</p>
+<p>The incidence comultiplication (III) reveals the second structural surprise. Paper I introduced the weighted Euclidean distance d<sub>VC</sub>(E<sub>1</sub>, E<sub>2</sub>) = √[∑<sub>i</sub>(w<sub>i</sub>⋅δ<sub>i</sub>)<sup>2</sup>] with the weight vector (3.0, 2.0, 2.5, 2.0, 1.0, 1.5, 2.5). In the coalgebraic reading the squared distance d<sub>VC</sub>² = ∑<sub>i</sub> w<sub>i</sub><sup>2</sup>⋅δ<sub>i</sub><sup>2</sup> (weights squared) is the canonical pairing ⟨Δ<sub>inc</sub>(·), W⋅(·)⟩ between the incidence coalgebra and the weight tensor W = diag(w<sub>1</sub><sup>2</sup>,...,w<sub>7</sub>^2<sub>), with d</sub>VC<sub> its square root; <strong>Ver2 訂正（2026-12-21）:</strong> 距離 d</sub>VC<sub> と二次式のペアリング値を同一視しない（重みは二乗で入る。w</sub>i<sub>=3、δ</sub>i<sub>=1 の1軸で d</sub>VC<sub>=3、d</sub>VC<sub>²=9; 2軸で w</sub>i<sub>=δ</sub>i<sub>=1 なら d</sub>VC<sub>=√2、d</sub>VC~²=2）; that formal reading is independent of how w is chosen. <strong>Ver2 訂正:</strong> the earlier claim that this weight was validated by correlation with structural similarity (r = 0.83) is withdrawn: the original evaluation inputs and calculation are not reproducible here and the pair is unidentified (VER2_JUDGEMENT.md). The fixed vector is a Ver1 hand-set example, not an optimum; Ver2 computes weights per section from the distribution (w-v0) and makes no claim that weighting raises classification agreement.</p>
+<div class="f-theorem-box">
+<div class="f-thm-label">
+<p>Theorem B --- Inevitability of the VC(6)/Digit-7 Split</p>
+</div>
+<p>Let 𝒱 = k-span(V<sub>1</sub>×...×V<sub>6</sub>×K) be the free vector space on the VC combinatorial space, with K = k-span{0,1,...,8} carrying the group-like comultiplication Δ<sub>K</sub>(k) = k⊗k. Any coalgebra map Δ: 𝒱 → 𝒱 ⊗ 𝒱 compatible with the product structure of V<sub>1</sub>×...×V<sub>6</sub> factors uniquely through the comodule map Δ<sub>dim</sub>: 𝒱 → 𝒱<sub>(6)</sub> ⊗ K. No other factorisation is algebraically admissible.</p>
+</div>
+<p>A final coalgebraic result concerns Digit 3 --- genome topology. Paper I notes that the transition between circular (Digit 3 = 2) and linear (Digit 3 = 1,3) genomes faces an absolute thermodynamic barrier of 50--100 kcal/mol. The paper grounds this in algebraic topology: the fundamental groups π<sub>1</sub>(S<sup>1</sup>) ≅ ℤ and π<sub>1</sub>(<span class="imath">0,1</span>) ≅ {e} are non-isomorphic, so the spaces are non-homeomorphic. The coalgebraic translation deepens this result: these two topologies produce fundamentally different types of comultiplication, not merely different values. The cohomology H<sup>1</sup>(S<sup>1</sup>) carries a primitive comultiplication Δ(<span class="imath">γ</span>) = <span class="imath">γ</span>⊗1 + 1⊗<span class="imath">γ</span> (encoding the generator of the infinite cyclic group); H<sup>1</sup>(<span class="imath">0,1</span>) carries no non-trivial comultiplication at all. The thermodynamic barrier is therefore not merely a barrier between two coordinate values. It is a barrier between two distinct coalgebra types --- a distinction that no continuous deformation can bridge. Digit 3 is the only dimension of the VC space whose topology changes the <em>kind</em> of mathematics available, not merely its value.</p>
+<div class="f-info-box">
+<h3>VC Coalgebra at a Glance</h3>
+<div class="mathblock">Three comultiplications: Δ<sub>diag</sub>, Δ<sub>dim</sub>, Δ<sub>inc</sub></div>
+<p class="li">• <strong>Δ<sub>diag</sub>(e) = e ⊗ e</strong> --- viral self-replication; group-like elements replicate with fidelity</p>
+<p class="li">• <strong>Δ<sub>dim</sub>(v<sub>1</sub>..v<sub>6</sub>, k) = (v<sub>1</sub>..v<sub>6</sub>) ⊗ k</strong> --- the only valid comodule factorisation; forces the VC(6)/Digit-7 split</p>
+<p class="li">• <strong>Δ<sub>inc</sub>(<span class="imath">x,y</span>) = ∑<sub>z</sub> <span class="imath">x,z</span> ⊗ <span class="imath">z,y</span></strong> --- evolutionary path decomposition; d<sub>VC</sub>² (the square of d<sub>VC</sub>) is its natural dual pairing</p>
+<p class="li">• <strong>Digit 3 (topology)</strong> --- the unique dimension that changes the <em>type</em> of comultiplication, not merely its value; the absolute barrier is a coalgebraic invariant</p>
+</div>
+<div class="f-full-sep">
+<p>Coalgebraic Companion to Papers II &amp; III  ·  Hopf Algebra of the RNA World</p>
+</div>
+<div class="f-article-label">
+<p>Mathematical Correspondence  ·  Origins of Life &amp; RNA Biology</p>
+</div>
+<h1>The RNA World as a theorem in Hopf algebra: group-like elements, the antipode, and the direction of evolutionary time</h1>
+<p>Paper III places the RNA World on a coordinate axis. Its coalgebraic companion places it inside a Hopf algebra --- and derives the RNA World hypothesis as a theorem about group-like elements and their primitive descendants.</p>
+<div class="f-byline">
+<p>Correspondence Desk  ·  doi: 10.1007/s11538-2026-coico</p>
+</div>
+<p>Paper III of the RNA World Trilogy constructs the IC-O space as a direct sum: IC-O = EC-O ⊕ (VC ×_role RC-O) ⊕ Ω<sup>bridge</sup>. This is an algebraic colimit --- the most general way to combine three classification spaces while respecting their overlaps. The Trilogy presents the three terms as simultaneous components of a single coordinate system. The coalgebraic companion proposes a different reading: the three terms are not simultaneous but sequential. They are chapters in a historical process, and the mathematics that captures historical process is not the direct sum but the Hopf algebra --- a structure in which the algebra of classification and the coalgebra of decomposition are connected by a single map that encodes the direction of time.</p>
+<p>A Hopf algebra H carries a product μ: H⊗H → H, a unit η: k → H, a coproduct Δ: H → H⊗H, a counit ε: H → k, and an antipode S: H → H satisfying the fundamental identity μ ∘ (S⊗id) ∘ Δ = η ∘ ε. This identity is sometimes called the "Hopf identity"; in the biological context developed here, it encodes a constraint on evolutionary reversibility. Within this structure, two special types of element play the central role: group-like elements g, satisfying Δ(g) = g⊗g and ε(g) = 1, and primitive elements p, satisfying Δ(p) = p⊗1 + 1⊗p and ε(p) = 0. Group-like elements behave like self-replicating wholes; primitive elements behave like infinitesimal increments to a pre-existing structure. In a connected graded Hopf algebra --- the type appropriate for the IC-O space --- primitive elements are always images of group-like elements under the antipode S. They are, in a precise mathematical sense, the descendants of group-like elements.</p>
+<div class="f-pull-quote">
+<p>"The RNA World hypothesis states that RNA once performed all biological functions, and that DNA and protein are specialisations of that ancestral generality. The Hopf algebra companion states the same thing as a theorem: primitive elements are always the descendants of group-like elements. RNA is group-like; DNA and protein are primitive. The biology follows from the mathematics."</p>
+</div>
+<p>The application to the Digit 7 axis of the VC space is immediate. RNA occupies all nine values of k: k = 0 (viral genome) through k = 7 (mobile element), with k = 6 (ribozyme) as the coupling fiber to IC-O. DNA occupies primarily k = 0 and k = 1. Protein enzymes have no k-value at all --- they inhabit the separate EC-O space. The Trilogy presents this asymmetry as the central empirical observation motivating the RNA World hypothesis. The Hopf algebra companion presents it as Theorem A: in the k-dimension Hopf algebra H<sub>k</sub>, the unique group-like elements are those that appear in every k-value simultaneously. RNA satisfies this condition; DNA does not. And in any connected graded Hopf algebra, group-like elements generate the full primitive subspace --- meaning that the existence of DNA and protein specialisations is not a contingent fact of evolutionary history but a structural consequence of RNA's group-like nature. Were RNA not group-like, no specialised descendants could exist. The fact that specialised descendants do exist proves, retroactively, that RNA must have been group-like --- that is, functionally universal --- at the origin.</p>
+<div class="f-theorem-box">
+<div class="f-thm-label">
+<p>Theorem A --- RNA Ubiquity as a Hopf Theorem</p>
+</div>
+<p>In the k-dimension Hopf algebra H<sub>k</sub> = k-span{0,...,8} with comultiplication Δ<sub>K</sub>(k) = k⊗k, the unique group-like elements are those that appear in every k-value; call this element <strong>RNA</strong><sub>\<em></sub>. All primitive elements of H<sub>k</sub> lie in Im(id − S), the image of (id − antipode). Therefore: any polymer specialised to a proper subset of k-values --- i.e., any element that is primitive rather than group-like in H<sub>k</sub> --- is a descendant of <strong>RNA</strong><sub>\</em></sub> under the antipode. DNA and protein are primitive in H<sub>k</sub>; they are, by this theorem, descendants of the RNA World state.</p>
+</div>
+<p>The antipode S deserves special attention. In the standard Hopf algebra over a group algebra k<span class="imath">G</span>, the antipode sends every group element g to its inverse g<sup>−1</sup>: it is a time-reversal. In the IC-O Hopf algebra, S does not correspond to a physical time-reversal --- evolution is irreversible. What it corresponds to is the <em>ancestral reconstruction map</em>: S applied to a modern entity returns the hypothetical RNA World ancestor from which that entity is descended. For protein enzymes --- primitive elements in H<sub>k</sub> --- S maps to the ribozyme that performed the same catalytic function before the ribosome existed. For DNA --- primitive in k-space --- S maps to the RNA genome it replaced. The fixed points of S, the entities satisfying S(e) = e, are precisely the extant ribozymes: those molecules that survived the RNA World transition without being replaced, and that therefore remain self-consistent under the time-reversal map.</p>
+<div class="f-axis-diagram">
+<div class="f-ax-label">
+<p>THE ANTIPODE AS EVOLUTIONARY TIME-REVERSAL</p>
+</div>
+<p>RNA World state   <span class="arrow">------------------→</span>   Modern biological world<br/><br/><span class="highlight">Group-like: Δ(g) = g⊗g</span>                  <span class="highlight">Primitive: Δ(p) = p⊗1 + 1⊗p</span><br/><br/><span class="dim">RNA (all k-values)</span>                                <span class="dim">DNA (k=0,1)   Protein (EC-O)</span><br/><br/><br/><br/><span style="color:#f0c050; font-size:11px; font-family:Arial,sans-serif;"> Antipode S maps: modern entity → RNA World ancestor   \|   Fixed points of S = extant ribozymes </span></p>
+</div>
+<p>The most striking application of the antipode concerns the empty coordinates of RC-O space --- the rows r = 0 (oxidoreduction) and r = 4 (isomerization) that Paper III identifies as containing no known ribozyme class. Paper III interprets this emptiness as a prediction: these rows correspond to extinct RNA World ribozymes, displaced by protein enzymes so long ago that no modern descendant survives. This is a compelling inference. The Hopf algebra companion converts it to Theorem C: the empty rows are the S-orbits of H<sub>IC-O</sub> that contain no fixed point in the modern world. An S-orbit with a fixed point is an extant ribozyme --- the molecule survived evolution unchanged. An S-orbit without a fixed point is an extinct ribozyme --- the molecule was absorbed into Ω<sup>bridge</sup> or replaced by a protein enzyme, leaving behind only the coalgebraic trace of its former existence as an empty coordinate. The emptiness of r = 0 is therefore not merely a gap in a table. It is a coalgebraic invariant of the IC-O Hopf algebra --- a topological hole in the structure of the space, whose shape exactly matches the functional footprint of an RNA oxidoreductase.</p>
+<div class="f-theorem-box">
+<div class="f-thm-label">
+<p>Theorem C --- Extinct Ribozymes as S-Orbits Without Fixed Points</p>
+</div>
+<p>In the IC-O Hopf algebra H<sub>IC-O</sub>, consider the RC-O subspace generated by ribozyme classes. Each ribozyme class c defines an S-orbit O(c) = {S<sup>n</sup>(c) | n ≥ 0}. An S-orbit O(c) has a fixed point (S(c) = c) if and only if the ribozyme class c is extant --- i.e., has a known representative in modern biology. Empty coordinate regions of RC-O space correspond exactly to orbits O(c) for which S(c) ≠ c for all c in that region: the orbit has been absorbed into Ω<sup>bridge</sup> or lost entirely. The emptiness of r = 0 (oxidoreduction) and r = 4 (isomerization) are coalgebraic invariants of H<sub>IC-O</sub>, not absences of evidence.</p>
+</div>
+<p>The ribosome completes the picture. Paper III places it in the bridge space Ω<sup>bridge</sup> by formal necessity: it is simultaneously an RNA catalyst (belonging to VC ×_role RC-O) and the machine that produces all protein enzymes (whose outputs belong to EC-O). The IC-O direct sum accommodates this by adding a third term. The Hopf algebra companion re-derives this placement as Theorem D. The condition for membership in Ω<sup>bridge</sup> is being group-like under <em>both</em> comultiplications Δ<sub>VC</sub> and Δ<sub>EC-O</sub> simultaneously --- that is, being an entity that replicates itself in the structural (VC) sense <em>and</em> in the functional (EC-O) sense at the same time. This is the coalgebraic definition of what it means to be both a nucleic acid entity and a protein-enzyme-producing machine. The condition is exceptionally restrictive: it demands that the same entity carry non-trivial comultiplication structure in two otherwise independent coalgebra spaces. The ribosome is the unique entity in the known biological world that satisfies it. This is not a feature of the Trilogy's classification framework. It is a feature of the world that the framework has made legible.</p>
+<div class="f-theorem-box">
+<div class="f-thm-label">
+<p>Theorem D --- The Ribosome as Unique Bicoalgebra Element</p>
+</div>
+<p>In the full IC-O Hopf algebra H<sub>IC-O</sub> = k-span(EC-O ⊕ (VC×_roleRC-O) ⊕ Ω<sup>bridge</sup>), define a bicoalgebra element as one satisfying Δ<sub>VC</sub>(r) = r ⊗ r and Δ<sub>EC-O</sub>(r) = r ⊗ r simultaneously. The ribosome is the unique bicoalgebra element of H<sub>IC-O</sub>. No other known biological entity is group-like under both the structural comultiplication of VC space and the functional comultiplication of EC-O space at the same time.</p>
+</div>
+<p>What the coalgebraic companion ultimately adds to the Trilogy is not new empirical content but a new mathematical certainty about the existing content. Paper III states that the RNA World hypothesis "generates specific, numbered, experimentally checkable predictions." The Hopf algebra companion adds: and the mathematical structure of those predictions is not contingent on the history of life. The four theorems derived here --- RNA ubiquity, the inevitability of the VC(6)/Digit-7 split, the coalgebraic invariance of extinct ribozyme coordinates, the uniqueness of the ribosome as bicoalgebra element --- all follow from the structure of the Hopf algebra alone, independent of any biological assumption. Biology did not have to turn out this way. But if it was going to produce a molecule that both stored information and performed catalysis, and then specialise those functions into separate polymers, the mathematics required that it would leave behind exactly the fingerprints that the Trilogy has identified. The coalgebraic companion does not prove the RNA World. It proves that if the RNA World existed, its mathematics was Hopf.</p>
+<div class="f-info-box">
+<h3>Hopf Algebra Structure of the RNA World Axis</h3>
+<div class="mathblock">H<sub>IC-O</sub> = (EC-O, μ, η) ⊕ (Δ, ε, S) ⊕ Ω<sup>bridge</sup></div>
+<p class="li">• <strong>Group-like elements</strong> Δ(g) = g⊗g --- RNA (all k-values); the ribosome (both VC and EC-O simultaneously)</p>
+<p class="li">• <strong>Primitive elements</strong> Δ(p) = p⊗1+1⊗p --- DNA (k = 0,1); protein enzymes (EC-O space)</p>
+<p class="li">• <strong>Antipode S</strong> --- evolutionary time-reversal; S(modern entity) = RNA World ancestor; fixed points = extant ribozymes</p>
+<p class="li">• <strong>Extinct ribozymes</strong> --- S-orbits without fixed points in H<sub>IC-O</sub>; empty RC-O rows (r = 0, r = 4) are coalgebraic invariants</p>
+<p class="li">• <strong>Bicoalgebra element</strong> --- group-like under both Δ<sub>VC</sub> and Δ<sub>EC-O</sub>; uniquely satisfied by the ribosome</p>
+<div style="margin-top:10px; font-size:12px; color:#555;">
+<p>Hopf identity: μ ∘ (S ⊗ id) ∘ Δ = η ∘ ε  ---  encodes the constraint that biological specialisation is irreversible</p>
+</div>
+</div>
+<div style="max-width:780px; margin:0 auto; background:#0d2b14; color:#9db; font-family:Arial,sans-serif; font-size:10px; padding:20px 40px; text-align:center; letter-spacing:0.08em;">
+<p>Coalgebraic Companion to the RNA World Trilogy (Papers I--III)  ·  March 2026  ·  Letters in Mathematical Biology</p>
+</div>
+</div><section class="figures" id="figures">
+<h2>Figures</h2>
+<figure class="fig" id="fig-FIG-XC03B-1">
+<a href="../figures/FIG-XC03B-1_four-historical-claims.svg"><img src="../figures/FIG-XC03B-1_four-historical-claims.png" alt="Four historical theorem statements illustrated by their biological and mathematical subjects." width="2240" height="1260"></a>
+<figcaption>
+<span class="figen">Four historical theorem statements illustrated by their biological and mathematical subjects.</span>
+<span class="figja" lang="ja">旧版コンパニオン：余代数の鏡が導く4つの定理（読み物版）。</span>
+<span class="fignote">NOTE: Superseded source; A/B are historical model claims, C is not established extinction, D conflicts with current RW-07.</span>
+<span class="figid">FIG-XC03B-1 · <a href="../figures/FIG-XC03B-1_four-historical-claims.png">PNG</a> · <a href="../figures/FIG-XC03B-1_four-historical-claims.svg">SVG</a> · <a href="../figures/index.html">figure index</a></span>
+</figcaption></figure>
+<figure class="fig" id="fig-FIG-XC03B-2">
+<a href="../figures/FIG-XC03B-2_vc-coalgebra-overview.svg"><img src="../figures/FIG-XC03B-2_vc-coalgebra-overview.png" alt="One record, three formal decomposition operations in the historical explanatory article." width="2240" height="1260"></a>
+<figcaption>
+<span class="figen">One record, three formal decomposition operations in the historical explanatory article.</span>
+<span class="figja" lang="ja">VC 余代数の要約（旧版読み物）。</span>
+<span class="figid">FIG-XC03B-2 · <a href="../figures/FIG-XC03B-2_vc-coalgebra-overview.png">PNG</a> · <a href="../figures/FIG-XC03B-2_vc-coalgebra-overview.svg">SVG</a> · <a href="../figures/index.html">figure index</a></span>
+</figcaption></figure>
+</section>
+</body></html>

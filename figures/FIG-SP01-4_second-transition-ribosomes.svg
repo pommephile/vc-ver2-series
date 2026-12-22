@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2240" height="1260" viewBox="0 0 2240 1260">
+<rect x="0" y="0" width="2240" height="1260" rx="0" fill="#FFFFFF" stroke="none" stroke-width="2"/>
+<text x="80" y="88.68" fill="#172A30" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="52" font-weight="700" text-anchor="start">Early code establishment, later linear-lineage expansion</text>
+<text x="82" y="140.2" fill="#51656A" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="30" font-weight="400" text-anchor="start">S-EU’s timeline distinguishes the first code transition from the proposed second lineage transition; specialised ribosomes are a later extension.</text>
+<line x1="82" y1="166" x2="2158" y2="166" stroke="#9CAEB1" stroke-width="2" stroke-linecap="round"/>
+<line x1="150" y1="780" x2="2080" y2="780" stroke="#006B65" stroke-width="4" stroke-linecap="round"/>
+<polygon points="2080,780 2064.0,772.32 2064.0,787.68" fill="#006B65"/>
+<circle cx="400" cy="780" r="15" fill="#006B65" stroke="none" stroke-width="2"/>
+<line x1="400" y1="758" x2="400" y2="802" stroke="#006B65" stroke-width="4" stroke-linecap="round"/>
+<text x="400" y="878.6" fill="#006B65" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="40" font-weight="700" text-anchor="middle">t*</text>
+<text x="400" y="934.04" fill="#172A30" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="31" font-weight="700" text-anchor="middle">R_abstract</text>
+<circle cx="1260" cy="780" r="15" fill="#006B65" stroke="none" stroke-width="2"/>
+<line x1="1260" y1="758" x2="1260" y2="802" stroke="#006B65" stroke-width="4" stroke-linecap="round"/>
+<text x="1260" y="878.6" fill="#006B65" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="40" font-weight="700" text-anchor="middle">t*_lin</text>
+<text x="1260" y="934.04" fill="#172A30" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="31" font-weight="700" text-anchor="middle">VC_lin expands</text>
+<circle cx="1880" cy="780" r="15" fill="#006B65" stroke="none" stroke-width="2"/>
+<line x1="1880" y1="758" x2="1880" y2="802" stroke="#006B65" stroke-width="4" stroke-linecap="round"/>
+<text x="1880" y="878.6" fill="#006B65" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="40" font-weight="700" text-anchor="middle">later</text>
+<text x="1880" y="934.04" fill="#172A30" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="31" font-weight="700" text-anchor="middle">R_α variants</text>
+<rect x="318" y="400" width="24" height="24" rx="3" fill="#078F84" stroke="#9CAEB1" stroke-width="1"/>
+<rect x="347" y="400" width="24" height="24" rx="3" fill="#078F84" stroke="#9CAEB1" stroke-width="1"/>
+<rect x="376" y="400" width="24" height="24" rx="3" fill="#078F84" stroke="#9CAEB1" stroke-width="1"/>
+<rect x="405" y="400" width="24" height="24" rx="3" fill="#078F84" stroke="#9CAEB1" stroke-width="1"/>
+<rect x="434" y="400" width="24" height="24" rx="3" fill="#078F84" stroke="#9CAEB1" stroke-width="1"/>
+<rect x="463" y="400" width="24" height="24" rx="3" fill="#078F84" stroke="#9CAEB1" stroke-width="1"/>
+<rect x="318" y="429" width="24" height="24" rx="3" fill="#078F84" stroke="#9CAEB1" stroke-width="1"/>
+<rect x="347" y="429" width="24" height="24" rx="3" fill="#078F84" stroke="#9CAEB1" stroke-width="1"/>
+<rect x="376" y="429" width="24" height="24" rx="3" fill="#078F84" stroke="#9CAEB1" stroke-width="1"/>
+<rect x="405" y="429" width="24" height="24" rx="3" fill="#078F84" stroke="#9CAEB1" stroke-width="1"/>
+<rect x="434" y="429" width="24" height="24" rx="3" fill="#078F84" stroke="#9CAEB1" stroke-width="1"/>
+<rect x="463" y="429" width="24" height="24" rx="3" fill="#078F84" stroke="#9CAEB1" stroke-width="1"/>
+<rect x="318" y="458" width="24" height="24" rx="3" fill="#078F84" stroke="#9CAEB1" stroke-width="1"/>
+<rect x="347" y="458" width="24" height="24" rx="3" fill="#078F84" stroke="#9CAEB1" stroke-width="1"/>
+<rect x="376" y="458" width="24" height="24" rx="3" fill="#078F84" stroke="#9CAEB1" stroke-width="1"/>
+<rect x="405" y="458" width="24" height="24" rx="3" fill="#078F84" stroke="#9CAEB1" stroke-width="1"/>
+<rect x="434" y="458" width="24" height="24" rx="3" fill="#078F84" stroke="#9CAEB1" stroke-width="1"/>
+<rect x="463" y="458" width="24" height="24" rx="3" fill="#078F84" stroke="#9CAEB1" stroke-width="1"/>
+<rect x="318" y="487" width="24" height="24" rx="3" fill="#078F84" stroke="#9CAEB1" stroke-width="1"/>
+<rect x="347" y="487" width="24" height="24" rx="3" fill="#078F84" stroke="#9CAEB1" stroke-width="1"/>
+<rect x="376" y="487" width="24" height="24" rx="3" fill="#078F84" stroke="#9CAEB1" stroke-width="1"/>
+<rect x="405" y="487" width="24" height="24" rx="3" fill="#078F84" stroke="#9CAEB1" stroke-width="1"/>
+<rect x="434" y="487" width="24" height="24" rx="3" fill="#078F84" stroke="#9CAEB1" stroke-width="1"/>
+<rect x="463" y="487" width="24" height="24" rx="3" fill="#078F84" stroke="#9CAEB1" stroke-width="1"/>
+<polyline points="1135.0,515.0 1140.0,520.0650033413821 1145.0,524.9845863356896 1150.0,529.61750377176 1155.0,533.830740838721 1160.0,537.5033320889138 1165.0,540.5298344538407 1170.0,542.8233546000398 1175.0,544.3180437070458 1180.0,544.9709880403437 1185.0,544.7634410394344 1190.0,543.7013615467649 1195.0,541.8152427245379 1200.0,539.1592365713336 1205.0,535.8095991743842 1210.0,531.8625013355639 1215.0,527.4312674297985 1220.0,522.6431217705015 1225.0,517.6355358965222 1230.0,512.5522816529552 1235.0,507.5393033850543 1240.0,502.74052775790955 1245.0,498.29373150535434 1250.0,494.32658574837956 1255.0,490.9529904538737 1260.0,488.269804274349 1265.0,486.3540636576007 1270.0,485.2607710679148 1275.0,485.0213158207823 1280.0,485.6425728702358 1285.0,487.1067054233525 1290.0,489.3716770490212 1295.0,492.3724585779169 1300.0,496.0228951426063 1305.0,500.2181797535513 1310.0,504.8378623926413 1315.0,509.74930823074175 1320.0,514.8115056810333 1325.0,519.8791149558465 1330.0,524.8066408896483 1335.0,529.4526102230515 1340.0,533.6836334146434 1345.0,537.3782343627255 1350.0,540.4303380825525 1355.0,542.7523162050337 1360.0,544.2775028581624 1365.0,544.9621086981805 1370.0,544.7864781370944 1375.0,543.7556536705213 1380.0,541.8992311035571 1385.0,539.2705098312484" fill="none" stroke="#E07028" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="1135.0" cy="515" r="8.75" fill="#E07028" stroke="none" stroke-width="2"/>
+<circle cx="1385.0" cy="539.2705098312484" r="8.75" fill="#E07028" stroke="none" stroke-width="2"/>
+<rect x="1592.4" y="511.16" width="115.2" height="48.0" rx="22" fill="#326083" stroke="none" stroke-width="2"/>
+<rect x="1578.32" y="462.52" width="143.36" height="48.64" rx="24" fill="#078F84" stroke="none" stroke-width="2"/>
+<polyline points="1571.92,511.8 1575.056,512.8805340461615 1578.192,513.9300450849471 1581.328,514.9184008046421 1584.4640000000002,515.8172247122604 1587.6000000000001,516.6007108456349 1590.736,517.246364683486 1593.872,517.7356489813418 1597.008,518.0545159908364 1600.144,518.19381078194 1603.28,518.1495340884127 1606.4160000000002,517.9229571299766 1609.5520000000001,517.5205851145681 1612.688,516.9539704685512 1615.824,516.2393811572019 1618.96,515.3973336182537 1622.096,514.452003718357 1625.232,513.4305326443737 1628.3680000000002,512.3622476579247 1631.5040000000001,511.2778200859638 1634.64,510.20838472214496 1637.776,509.1846459216874 1640.912,508.2359960544756 1644.048,507.389671626321 1647.1840000000002,506.6699712968264 1650.3200000000002,506.0975582451945 1653.4560000000001,505.6888669136215 1656.592,505.45563116115517 1659.728,505.40454737510026 1662.864,505.537082212317 1666.0,505.8494304903152 1669.136,506.33262443712454 1672.2720000000002,506.97279116328895 1675.4080000000001,507.751550963756 1678.544,508.646545014091 1681.68,509.63207731043013 1684.816,510.67985242255827 1687.952,511.75978787862044 1691.0880000000002,512.8408778572473 1694.2240000000002,513.8920833897917 1697.3600000000001,514.883223514251 1700.496,515.7858417951239 1703.632,516.5740233307148 1706.768,517.2251387909446 1709.904,517.7204941237405 1713.04,518.045867276408 1716.1760000000002,518.1919165222786 1719.3120000000001,518.1544486692468 1722.448,517.9345394497112 1725.584,517.5385026354255 1728.72,516.9777087639997" fill="none" stroke="#E07028" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="1650" cy="430" r="12" fill="#078F84" stroke="none" stroke-width="2"/>
+<rect x="1817.4" y="511.16" width="115.2" height="48.0" rx="22" fill="#326083" stroke="none" stroke-width="2"/>
+<rect x="1803.32" y="462.52" width="143.36" height="48.64" rx="24" fill="#078F84" stroke="none" stroke-width="2"/>
+<polyline points="1796.92,511.8 1800.056,512.8805340461615 1803.192,513.9300450849471 1806.328,514.9184008046421 1809.4640000000002,515.8172247122604 1812.6000000000001,516.6007108456349 1815.736,517.246364683486 1818.872,517.7356489813418 1822.008,518.0545159908364 1825.144,518.19381078194 1828.28,518.1495340884127 1831.4160000000002,517.9229571299766 1834.5520000000001,517.5205851145681 1837.688,516.9539704685512 1840.824,516.2393811572019 1843.96,515.3973336182537 1847.096,514.452003718357 1850.232,513.4305326443737 1853.3680000000002,512.3622476579247 1856.5040000000001,511.2778200859638 1859.64,510.20838472214496 1862.776,509.1846459216874 1865.912,508.2359960544756 1869.048,507.389671626321 1872.1840000000002,506.6699712968264 1875.3200000000002,506.0975582451945 1878.4560000000001,505.6888669136215 1881.592,505.45563116115517 1884.728,505.40454737510026 1887.864,505.537082212317 1891.0,505.8494304903152 1894.136,506.33262443712454 1897.2720000000002,506.97279116328895 1900.4080000000001,507.751550963756 1903.544,508.646545014091 1906.68,509.63207731043013 1909.816,510.67985242255827 1912.952,511.75978787862044 1916.0880000000002,512.8408778572473 1919.2240000000002,513.8920833897917 1922.3600000000001,514.883223514251 1925.496,515.7858417951239 1928.632,516.5740233307148 1931.768,517.2251387909446 1934.904,517.7204941237405 1938.04,518.045867276408 1941.1760000000002,518.1919165222786 1944.3120000000001,518.1544486692468 1947.448,517.9345394497112 1950.584,517.5385026354255 1953.72,516.9777087639997" fill="none" stroke="#E07028" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="1875" cy="430" r="12" fill="#E07028" stroke="none" stroke-width="2"/>
+<rect x="2042.4" y="511.16" width="115.2" height="48.0" rx="22" fill="#326083" stroke="none" stroke-width="2"/>
+<rect x="2028.32" y="462.52" width="143.36" height="48.64" rx="24" fill="#078F84" stroke="none" stroke-width="2"/>
+<polyline points="2021.92,511.8 2025.056,512.8805340461615 2028.192,513.9300450849471 2031.328,514.9184008046421 2034.4640000000002,515.8172247122604 2037.6000000000001,516.6007108456349 2040.736,517.246364683486 2043.872,517.7356489813418 2047.008,518.0545159908364 2050.1440000000002,518.19381078194 2053.28,518.1495340884127 2056.416,517.9229571299766 2059.552,517.5205851145681 2062.688,516.9539704685512 2065.824,516.2393811572019 2068.96,515.3973336182537 2072.096,514.452003718357 2075.232,513.4305326443737 2078.368,512.3622476579247 2081.504,511.2778200859638 2084.64,510.20838472214496 2087.7760000000003,509.1846459216874 2090.9120000000003,508.2359960544756 2094.0480000000002,507.389671626321 2097.184,506.6699712968264 2100.32,506.0975582451945 2103.456,505.6888669136215 2106.592,505.45563116115517 2109.728,505.40454737510026 2112.864,505.537082212317 2116.0,505.8494304903152 2119.136,506.33262443712454 2122.272,506.97279116328895 2125.408,507.751550963756 2128.544,508.646545014091 2131.6800000000003,509.63207731043013 2134.8160000000003,510.67985242255827 2137.952,511.75978787862044 2141.088,512.8408778572473 2144.224,513.8920833897917 2147.36,514.883223514251 2150.496,515.7858417951239 2153.632,516.5740233307148 2156.768,517.2251387909446 2159.904,517.7204941237405 2163.04,518.045867276408 2166.176,518.1919165222786 2169.312,518.1544486692468 2172.4480000000003,517.9345394497112 2175.5840000000003,517.5385026354255 2178.7200000000003,516.9777087639997" fill="none" stroke="#E07028" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="2100" cy="430" r="12" fill="#326083" stroke="none" stroke-width="2"/>
+<line x1="550.0" y1="780.0" x2="565.0" y2="780.0" stroke="#E07028" stroke-width="5" stroke-linecap="round"/>
+<line x1="580.0" y1="780.0" x2="595.0" y2="780.0" stroke="#E07028" stroke-width="5" stroke-linecap="round"/>
+<line x1="610.0" y1="780.0" x2="625.0" y2="780.0" stroke="#E07028" stroke-width="5" stroke-linecap="round"/>
+<line x1="640.0" y1="780.0" x2="655.0" y2="780.0" stroke="#E07028" stroke-width="5" stroke-linecap="round"/>
+<line x1="670.0" y1="780.0" x2="685.0" y2="780.0" stroke="#E07028" stroke-width="5" stroke-linecap="round"/>
+<line x1="700.0" y1="780.0" x2="715.0" y2="780.0" stroke="#E07028" stroke-width="5" stroke-linecap="round"/>
+<line x1="730.0" y1="780.0" x2="745.0" y2="780.0" stroke="#E07028" stroke-width="5" stroke-linecap="round"/>
+<line x1="760.0" y1="780.0" x2="775.0" y2="780.0" stroke="#E07028" stroke-width="5" stroke-linecap="round"/>
+<line x1="790.0" y1="780.0" x2="805.0" y2="780.0" stroke="#E07028" stroke-width="5" stroke-linecap="round"/>
+<line x1="820.0" y1="780.0" x2="835.0" y2="780.0" stroke="#E07028" stroke-width="5" stroke-linecap="round"/>
+<line x1="850.0" y1="780.0" x2="865.0" y2="780.0" stroke="#E07028" stroke-width="5" stroke-linecap="round"/>
+<line x1="880.0" y1="780.0" x2="895.0" y2="780.0" stroke="#E07028" stroke-width="5" stroke-linecap="round"/>
+<line x1="910.0" y1="780.0" x2="925.0" y2="780.0" stroke="#E07028" stroke-width="5" stroke-linecap="round"/>
+<line x1="940.0" y1="780.0" x2="955.0" y2="780.0" stroke="#E07028" stroke-width="5" stroke-linecap="round"/>
+<line x1="970.0" y1="780.0" x2="985.0" y2="780.0" stroke="#E07028" stroke-width="5" stroke-linecap="round"/>
+<line x1="1000.0" y1="780.0" x2="1015.0" y2="780.0" stroke="#E07028" stroke-width="5" stroke-linecap="round"/>
+<line x1="1030.0" y1="780.0" x2="1045.0" y2="780.0" stroke="#E07028" stroke-width="5" stroke-linecap="round"/>
+<line x1="1060.0" y1="780.0" x2="1075.0" y2="780.0" stroke="#E07028" stroke-width="5" stroke-linecap="round"/>
+<line x1="1090.0" y1="780.0" x2="1100.0" y2="780.0" stroke="#E07028" stroke-width="5" stroke-linecap="round"/>
+<text x="825" y="701.88" fill="#E07028" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="32" font-weight="700" text-anchor="middle">Ghost Life hypothesis</text>
+<text x="1260" y="370.24" fill="#E07028" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="36" font-weight="700" text-anchor="middle">GOE + endosymbiosis</text>
+<rect x="82" y="1142" width="2076" height="72" rx="12" fill="#EAF5F3" stroke="none" stroke-width="2"/>
+<text x="1120" y="1185.36" fill="#006B65" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="29" font-weight="700" text-anchor="middle">The text calls the second transition t*_lin; the brief uses t*_life. Specialisation is downstream, not dated by this schematic.</text>
+</svg>

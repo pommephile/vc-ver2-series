@@ -1,0 +1,3 @@
+JA: ι：構造と機能をつなぐ情報プリミティブ（橋渡し論文）。
+EN: ι is proposed as a mechanistic information primitive bridging structural and functional descriptions.
+NOTE: Symbolic sequences illustrate preservation only. The paper's conditions and biological uniqueness claim remain model-level.

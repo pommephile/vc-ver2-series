@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2240" height="1260" viewBox="0 0 2240 1260">
+<rect x="0" y="0" width="2240" height="1260" rx="0" fill="#FFFFFF" stroke="none" stroke-width="2"/>
+<text x="80" y="88.68" fill="#172A30" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="52" font-weight="700" text-anchor="start">tM-FES_λ changes trait importance with pseudotime</text>
+<text x="82" y="140.2" fill="#51656A" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="30" font-weight="400" text-anchor="start">The time-varying model evaluates each trait signal at the pair’s mean diffusion pseudotime, then uses it in the distance.</text>
+<line x1="82" y1="166" x2="2158" y2="166" stroke="#9CAEB1" stroke-width="2" stroke-linecap="round"/>
+<text x="430" y="282.4" fill="#006B65" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="35" font-weight="700" text-anchor="middle">t₁</text>
+<text x="240" y="414.2" fill="#172A30" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="30" font-weight="700" text-anchor="middle">λ1</text>
+<rect x="300" y="382" width="390" height="44" rx="8" fill="#F3F6F6" stroke="#9CAEB1" stroke-width="2"/>
+<rect x="300" y="382" width="331.5" height="44" rx="8" fill="#078F84" stroke="none" stroke-width="2"/>
+<text x="240" y="569.2" fill="#172A30" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="30" font-weight="700" text-anchor="middle">λ2</text>
+<rect x="300" y="537" width="390" height="44" rx="8" fill="#F3F6F6" stroke="#9CAEB1" stroke-width="2"/>
+<rect x="300" y="537" width="124.8" height="44" rx="8" fill="#E07028" stroke="none" stroke-width="2"/>
+<text x="240" y="724.2" fill="#172A30" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="30" font-weight="700" text-anchor="middle">λ3</text>
+<rect x="300" y="692" width="390" height="44" rx="8" fill="#F3F6F6" stroke="#9CAEB1" stroke-width="2"/>
+<rect x="300" y="692" width="214.50000000000003" height="44" rx="8" fill="#326083" stroke="none" stroke-width="2"/>
+<text x="1120" y="282.4" fill="#006B65" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="35" font-weight="700" text-anchor="middle">t₂</text>
+<text x="930" y="414.2" fill="#172A30" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="30" font-weight="700" text-anchor="middle">λ1</text>
+<rect x="990" y="382" width="390" height="44" rx="8" fill="#F3F6F6" stroke="#9CAEB1" stroke-width="2"/>
+<rect x="990" y="382" width="249.6" height="44" rx="8" fill="#078F84" stroke="none" stroke-width="2"/>
+<text x="930" y="569.2" fill="#172A30" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="30" font-weight="700" text-anchor="middle">λ2</text>
+<rect x="990" y="537" width="390" height="44" rx="8" fill="#F3F6F6" stroke="#9CAEB1" stroke-width="2"/>
+<rect x="990" y="537" width="187.2" height="44" rx="8" fill="#E07028" stroke="none" stroke-width="2"/>
+<text x="930" y="724.2" fill="#172A30" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="30" font-weight="700" text-anchor="middle">λ3</text>
+<rect x="990" y="692" width="390" height="44" rx="8" fill="#F3F6F6" stroke="#9CAEB1" stroke-width="2"/>
+<rect x="990" y="692" width="171.6" height="44" rx="8" fill="#326083" stroke="none" stroke-width="2"/>
+<text x="1810" y="282.4" fill="#006B65" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="35" font-weight="700" text-anchor="middle">t₃</text>
+<text x="1620" y="414.2" fill="#172A30" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="30" font-weight="700" text-anchor="middle">λ1</text>
+<rect x="1680" y="382" width="390" height="44" rx="8" fill="#F3F6F6" stroke="#9CAEB1" stroke-width="2"/>
+<rect x="1680" y="382" width="171.6" height="44" rx="8" fill="#078F84" stroke="none" stroke-width="2"/>
+<text x="1620" y="569.2" fill="#172A30" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="30" font-weight="700" text-anchor="middle">λ2</text>
+<rect x="1680" y="537" width="390" height="44" rx="8" fill="#F3F6F6" stroke="#9CAEB1" stroke-width="2"/>
+<rect x="1680" y="537" width="253.5" height="44" rx="8" fill="#E07028" stroke="none" stroke-width="2"/>
+<text x="1620" y="724.2" fill="#172A30" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="30" font-weight="700" text-anchor="middle">λ3</text>
+<rect x="1680" y="692" width="390" height="44" rx="8" fill="#F3F6F6" stroke="#9CAEB1" stroke-width="2"/>
+<rect x="1680" y="692" width="136.5" height="44" rx="8" fill="#326083" stroke="none" stroke-width="2"/>
+<line x1="280" y1="880" x2="1960" y2="880" stroke="#006B65" stroke-width="4" stroke-linecap="round"/>
+<polygon points="1960,880 1944.0,872.32 1944.0,887.68" fill="#006B65"/>
+<text x="1120" y="945.72" fill="#006B65" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="33" font-weight="700" text-anchor="middle">diffusion pseudotime t</text>
+<text x="1120" y="1052.76" fill="#172A30" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="39" font-weight="700" text-anchor="middle">λ_j(t) = λ_j∞ + (λ_j0 − λ_j∞) exp(−μ_j t)</text>
+<rect x="82" y="1142" width="2076" height="72" rx="12" fill="#EAF5F3" stroke="none" stroke-width="2"/>
+<text x="1120" y="1185.36" fill="#006B65" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="29" font-weight="700" text-anchor="middle">Bars are schematic trajectories, not fitted signals. The weight is OU-derived λ_j(t), not Ver2’s separate w-v0 layer.</text>
+</svg>

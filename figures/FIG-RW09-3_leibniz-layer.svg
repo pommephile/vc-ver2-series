@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2240" height="1260" viewBox="0 0 2240 1260">
+<rect x="0" y="0" width="2240" height="1260" rx="0" fill="#FFFFFF" stroke="none" stroke-width="2"/>
+<text x="80" y="88.68" fill="#172A30" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="52" font-weight="700" text-anchor="start">The fibre product selects a common Leibniz layer</text>
+<text x="82" y="140.2" fill="#51656A" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="30" font-weight="400" text-anchor="start">VC and RC-O pairs meet only where the role agrees and the catalytic bracket is defined on both sides.</text>
+<line x1="82" y1="166" x2="2158" y2="166" stroke="#9CAEB1" stroke-width="2" stroke-linecap="round"/>
+<text x="105" y="263.56" fill="#006B65" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="34" font-weight="700" text-anchor="start">VC · information and catalytic brackets</text>
+<text x="1520" y="263.56" fill="#006B65" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="34" font-weight="700" text-anchor="start">RC-O · catalytic bracket</text>
+<polyline points="235.0,444.5 263.0,444.5 287.5,420.0 287.5,374.5 305.0,357.0 323.2,374.5 323.2,423.5 344.9,444.5 375.0,444.5" fill="none" stroke="#326083" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+<line x1="287.5" y1="411.6" x2="323.2" y2="411.6" stroke="#9CAEB1" stroke-width="3" stroke-linecap="round"/>
+<line x1="287.5" y1="400.4" x2="323.2" y2="400.4" stroke="#9CAEB1" stroke-width="3" stroke-linecap="round"/>
+<line x1="287.5" y1="389.2" x2="323.2" y2="389.2" stroke="#9CAEB1" stroke-width="3" stroke-linecap="round"/>
+<polyline points="1865.0,444.5 1893.0,444.5 1917.5,420.0 1917.5,374.5 1935.0,357.0 1953.2,374.5 1953.2,423.5 1974.9,444.5 2005.0,444.5" fill="none" stroke="#326083" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+<line x1="1917.5" y1="411.6" x2="1953.2" y2="411.6" stroke="#9CAEB1" stroke-width="3" stroke-linecap="round"/>
+<line x1="1917.5" y1="400.4" x2="1953.2" y2="400.4" stroke="#9CAEB1" stroke-width="3" stroke-linecap="round"/>
+<line x1="1917.5" y1="389.2" x2="1953.2" y2="389.2" stroke="#9CAEB1" stroke-width="3" stroke-linecap="round"/>
+<circle cx="1935" cy="361" r="15" fill="#E07028" stroke="none" stroke-width="2"/>
+<text x="500" y="428.2" fill="#326083" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="30" font-weight="700" text-anchor="middle">role A</text>
+<text x="1740" y="428.2" fill="#326083" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="30" font-weight="700" text-anchor="middle">role A</text>
+<line x1="585" y1="420" x2="880" y2="420" stroke="#326083" stroke-width="4" stroke-linecap="round"/>
+<line x1="1360" y1="420" x2="1655" y2="420" stroke="#326083" stroke-width="4" stroke-linecap="round"/>
+<rect x="880" y="359" width="480" height="122" rx="12" fill="#EAF5F3" stroke="#326083" stroke-width="3"/>
+<text x="1120" y="426.04" fill="#172A30" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="31" font-weight="700" text-anchor="middle">same role + β_cat</text>
+<polyline points="235.0,664.5 263.0,664.5 287.5,640.0 287.5,594.5 305.0,577.0 323.2,594.5 323.2,643.5 344.9,664.5 375.0,664.5" fill="none" stroke="#078F84" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+<line x1="287.5" y1="631.6" x2="323.2" y2="631.6" stroke="#9CAEB1" stroke-width="3" stroke-linecap="round"/>
+<line x1="287.5" y1="620.4" x2="323.2" y2="620.4" stroke="#9CAEB1" stroke-width="3" stroke-linecap="round"/>
+<line x1="287.5" y1="609.2" x2="323.2" y2="609.2" stroke="#9CAEB1" stroke-width="3" stroke-linecap="round"/>
+<polyline points="1865.0,664.5 1893.0,664.5 1917.5,640.0 1917.5,594.5 1935.0,577.0 1953.2,594.5 1953.2,643.5 1974.9,664.5 2005.0,664.5" fill="none" stroke="#078F84" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+<line x1="1917.5" y1="631.6" x2="1953.2" y2="631.6" stroke="#9CAEB1" stroke-width="3" stroke-linecap="round"/>
+<line x1="1917.5" y1="620.4" x2="1953.2" y2="620.4" stroke="#9CAEB1" stroke-width="3" stroke-linecap="round"/>
+<line x1="1917.5" y1="609.2" x2="1953.2" y2="609.2" stroke="#9CAEB1" stroke-width="3" stroke-linecap="round"/>
+<circle cx="1935" cy="581" r="15" fill="#E07028" stroke="none" stroke-width="2"/>
+<text x="500" y="648.2" fill="#078F84" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="30" font-weight="700" text-anchor="middle">role B</text>
+<text x="1740" y="648.2" fill="#078F84" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="30" font-weight="700" text-anchor="middle">role B</text>
+<line x1="585" y1="640" x2="880" y2="640" stroke="#078F84" stroke-width="4" stroke-linecap="round"/>
+<line x1="1360" y1="640" x2="1655" y2="640" stroke="#078F84" stroke-width="4" stroke-linecap="round"/>
+<rect x="880" y="579" width="480" height="122" rx="12" fill="#EAF5F3" stroke="#078F84" stroke-width="3"/>
+<text x="1120" y="646.04" fill="#172A30" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="31" font-weight="700" text-anchor="middle">same role + β_cat</text>
+<polyline points="235.0,884.5 263.0,884.5 287.5,860.0 287.5,814.5 305.0,797.0 323.2,814.5 323.2,863.5 344.9,884.5 375.0,884.5" fill="none" stroke="#E07028" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+<line x1="287.5" y1="851.6" x2="323.2" y2="851.6" stroke="#9CAEB1" stroke-width="3" stroke-linecap="round"/>
+<line x1="287.5" y1="840.4" x2="323.2" y2="840.4" stroke="#9CAEB1" stroke-width="3" stroke-linecap="round"/>
+<line x1="287.5" y1="829.2" x2="323.2" y2="829.2" stroke="#9CAEB1" stroke-width="3" stroke-linecap="round"/>
+<polyline points="1865.0,884.5 1893.0,884.5 1917.5,860.0 1917.5,814.5 1935.0,797.0 1953.2,814.5 1953.2,863.5 1974.9,884.5 2005.0,884.5" fill="none" stroke="#E07028" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+<line x1="1917.5" y1="851.6" x2="1953.2" y2="851.6" stroke="#9CAEB1" stroke-width="3" stroke-linecap="round"/>
+<line x1="1917.5" y1="840.4" x2="1953.2" y2="840.4" stroke="#9CAEB1" stroke-width="3" stroke-linecap="round"/>
+<line x1="1917.5" y1="829.2" x2="1953.2" y2="829.2" stroke="#9CAEB1" stroke-width="3" stroke-linecap="round"/>
+<circle cx="1935" cy="801" r="15" fill="#E07028" stroke="none" stroke-width="2"/>
+<text x="500" y="868.2" fill="#E07028" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="30" font-weight="700" text-anchor="middle">role C</text>
+<text x="1740" y="868.2" fill="#E07028" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="30" font-weight="700" text-anchor="middle">role C</text>
+<line x1="585" y1="860" x2="880" y2="860" stroke="#E07028" stroke-width="4" stroke-linecap="round"/>
+<line x1="1360" y1="860" x2="1655" y2="860" stroke="#E07028" stroke-width="4" stroke-linecap="round"/>
+<rect x="880" y="799" width="480" height="122" rx="12" fill="#EAF5F3" stroke="#E07028" stroke-width="3"/>
+<text x="1120" y="866.04" fill="#172A30" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="31" font-weight="700" text-anchor="middle">same role + β_cat</text>
+<text x="1120" y="1065.28" fill="#006B65" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="42" font-weight="700" text-anchor="middle">VC ×_k_role RC-O</text>
+<rect x="82" y="1142" width="2076" height="72" rx="12" fill="#EAF5F3" stroke="none" stroke-width="2"/>
+<text x="1120" y="1185.36" fill="#006B65" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="29" font-weight="700" text-anchor="middle">Theorem 5.1 identifies a common bracket layer; the role colours are symbolic, not actual classes.</text>
+</svg>

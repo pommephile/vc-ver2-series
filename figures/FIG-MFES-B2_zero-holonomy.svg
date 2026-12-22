@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2240" height="1260" viewBox="0 0 2240 1260">
+<rect x="0" y="0" width="2240" height="1260" rx="0" fill="#FFFFFF" stroke="none" stroke-width="2"/>
+<text x="80" y="88.68" fill="#172A30" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="52" font-weight="700" text-anchor="start">Flat fibre bundle: holonomy zero</text>
+<text x="82" y="140.2" fill="#51656A" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="30" font-weight="400" text-anchor="start">Carry the same directional marker around a closed loop. Zero holonomy means it returns without a net rotation.</text>
+<line x1="82" y1="166" x2="2158" y2="166" stroke="#9CAEB1" stroke-width="2" stroke-linecap="round"/>
+<text x="100" y="258.56" fill="#006B65" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="34" font-weight="700" text-anchor="start">parallel transport along the loop</text>
+<line x1="200" y1="330" x2="200" y2="980" stroke="#9CAEB1" stroke-width="1" stroke-linecap="round"/>
+<line x1="395" y1="330" x2="395" y2="980" stroke="#9CAEB1" stroke-width="1" stroke-linecap="round"/>
+<line x1="590" y1="330" x2="590" y2="980" stroke="#9CAEB1" stroke-width="1" stroke-linecap="round"/>
+<line x1="785" y1="330" x2="785" y2="980" stroke="#9CAEB1" stroke-width="1" stroke-linecap="round"/>
+<line x1="980" y1="330" x2="980" y2="980" stroke="#9CAEB1" stroke-width="1" stroke-linecap="round"/>
+<line x1="1175" y1="330" x2="1175" y2="980" stroke="#9CAEB1" stroke-width="1" stroke-linecap="round"/>
+<line x1="1370" y1="330" x2="1370" y2="980" stroke="#9CAEB1" stroke-width="1" stroke-linecap="round"/>
+<line x1="1565" y1="330" x2="1565" y2="980" stroke="#9CAEB1" stroke-width="1" stroke-linecap="round"/>
+<line x1="1760" y1="330" x2="1760" y2="980" stroke="#9CAEB1" stroke-width="1" stroke-linecap="round"/>
+<line x1="200" y1="330" x2="1765" y2="330" stroke="#9CAEB1" stroke-width="1" stroke-linecap="round"/>
+<line x1="200" y1="460" x2="1765" y2="460" stroke="#9CAEB1" stroke-width="1" stroke-linecap="round"/>
+<line x1="200" y1="590" x2="1765" y2="590" stroke="#9CAEB1" stroke-width="1" stroke-linecap="round"/>
+<line x1="200" y1="720" x2="1765" y2="720" stroke="#9CAEB1" stroke-width="1" stroke-linecap="round"/>
+<line x1="200" y1="850" x2="1765" y2="850" stroke="#9CAEB1" stroke-width="1" stroke-linecap="round"/>
+<line x1="200" y1="980" x2="1765" y2="980" stroke="#9CAEB1" stroke-width="1" stroke-linecap="round"/>
+<line x1="540" y1="790" x2="1410" y2="790" stroke="#006B65" stroke-width="6" stroke-linecap="round"/>
+<line x1="870.6" y1="790.0" x2="1079.4" y2="790.0" stroke="#006B65" stroke-width="6" stroke-linecap="round"/>
+<polygon points="1079.4,790.0 1055.4,778.48 1055.4,801.52" fill="#006B65"/>
+<line x1="1410" y1="790" x2="1410" y2="460" stroke="#006B65" stroke-width="6" stroke-linecap="round"/>
+<line x1="1410.0" y1="664.6" x2="1410.0" y2="585.4" stroke="#006B65" stroke-width="6" stroke-linecap="round"/>
+<polygon points="1410.0,585.4 1398.48,609.4 1421.52,609.4" fill="#006B65"/>
+<line x1="1410" y1="460" x2="540" y2="460" stroke="#006B65" stroke-width="6" stroke-linecap="round"/>
+<line x1="1079.4" y1="460.0" x2="870.6" y2="460.0" stroke="#006B65" stroke-width="6" stroke-linecap="round"/>
+<polygon points="870.6,460.0 894.6,471.52 894.6,448.48" fill="#006B65"/>
+<line x1="540" y1="460" x2="540" y2="790" stroke="#006B65" stroke-width="6" stroke-linecap="round"/>
+<line x1="540.0" y1="585.4" x2="540.0" y2="664.6" stroke="#006B65" stroke-width="6" stroke-linecap="round"/>
+<polygon points="540.0,664.6 551.52,640.6 528.48,640.6" fill="#006B65"/>
+<circle cx="540" cy="790" r="32" fill="#FFFFFF" stroke="#006B65" stroke-width="3"/>
+<line x1="525" y1="807" x2="555" y2="773" stroke="#E07028" stroke-width="5" stroke-linecap="round"/>
+<polygon points="555,773 539.6768428850686,779.4838920434512 550.4745080023259,789.0112436175017" fill="#E07028"/>
+<circle cx="1410" cy="790" r="32" fill="#FFFFFF" stroke="#006B65" stroke-width="3"/>
+<line x1="1395" y1="807" x2="1425" y2="773" stroke="#E07028" stroke-width="5" stroke-linecap="round"/>
+<polygon points="1425,773 1409.6768428850687,779.4838920434512 1420.4745080023258,789.0112436175017" fill="#E07028"/>
+<circle cx="1410" cy="460" r="32" fill="#FFFFFF" stroke="#006B65" stroke-width="3"/>
+<line x1="1395" y1="477" x2="1425" y2="443" stroke="#E07028" stroke-width="5" stroke-linecap="round"/>
+<polygon points="1425,443 1409.6768428850687,449.4838920434511 1420.4745080023258,459.0112436175017" fill="#E07028"/>
+<circle cx="540" cy="460" r="32" fill="#FFFFFF" stroke="#006B65" stroke-width="3"/>
+<line x1="525" y1="477" x2="555" y2="443" stroke="#E07028" stroke-width="5" stroke-linecap="round"/>
+<polygon points="555,443 539.6768428850686,449.4838920434511 550.4745080023259,459.0112436175017" fill="#E07028"/>
+<text x="975" y="611.08" fill="#006B65" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="37" font-weight="700" text-anchor="middle">closed path</text>
+<text x="975" y="661.88" fill="#172A30" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="32" font-weight="700" text-anchor="middle">marker unchanged</text>
+<circle cx="1980" cy="630" r="89" fill="#EAF5F3" stroke="#006B65" stroke-width="3"/>
+<line x1="1935" y1="680" x2="2025" y2="580" stroke="#E07028" stroke-width="8" stroke-linecap="round"/>
+<polygon points="2025,580 2002.433589719936,589.2882036515047 2018.1319620886763,603.4167387833708" fill="#E07028"/>
+<text x="1980" y="805.36" fill="#006B65" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="54" font-weight="700" text-anchor="middle">0°</text>
+<text x="1120" y="1056.88" fill="#172A30" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="32" font-weight="700" text-anchor="middle">fibre bundle flatness · holonomy = 0 degrees</text>
+<rect x="82" y="1142" width="2076" height="72" rx="12" fill="#EAF5F3" stroke="none" stroke-width="2"/>
+<text x="1120" y="1185.36" fill="#006B65" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="29" font-weight="700" text-anchor="middle">The historical summary reports 0.00° on a computed connection. This cartoon illustrates the concept, not independently verified flatness.</text>
+</svg>

@@ -1,0 +1,3 @@
+JA: SC⁺ の新しい原始元 τ（機械的結合）と κ（結び目）。
+EN: Interlocked rings and a trefoil knot, with the paper’s primitive coproduct equations.
+NOTE: The two symbols are formal proposed charges; actual spatial embeddings are idealised diagrams.

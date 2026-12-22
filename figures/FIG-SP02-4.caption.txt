@@ -1,0 +1,3 @@
+JA: I 要素（II 型イントロン）と Q_C の DNA 維持コスト計算の v3 修正。
+EN: I-element composition and insertion contrasted with the crowding and end-maintenance corrections to Q_C.
+NOTE: The group-II intron and reverse transcriptase are schematic; cost comparison is qualitative per brief.

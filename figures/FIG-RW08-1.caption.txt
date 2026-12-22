@@ -1,0 +1,3 @@
+JA: 相転移問題 Q1〜Q4 の状態：Q1 は連結性の仮定下、Q3b は n_mc=64 の条件付き、Q2 未解決、Q3a 経験的、Q4 は部分解。
+EN: Separate status of Q1, Q2, Q3a, Q3b and Q4.
+NOTE: Statuses reflect the Ver2 brief; no uncomputed value is treated as independently verified.

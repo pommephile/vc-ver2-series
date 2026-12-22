@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2240" height="1260" viewBox="0 0 2240 1260">
+<rect x="0" y="0" width="2240" height="1260" rx="0" fill="#FFFFFF" stroke="none" stroke-width="2"/>
+<text x="80" y="88.68" fill="#172A30" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="52" font-weight="700" text-anchor="start">Two ways to decompose an EC-O description</text>
+<text x="82" y="140.2" fill="#51656A" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="30" font-weight="400" text-anchor="start">Δ_fd separates coordinate groups. Δ_multi separates different catalytic activities of one multifunctional enzyme.</text>
+<line x1="82" y1="166" x2="2158" y2="166" stroke="#9CAEB1" stroke-width="2" stroke-linecap="round"/>
+<line x1="1120" y1="205" x2="1120" y2="1100" stroke="#9CAEB1" stroke-width="2" stroke-linecap="round"/>
+<text x="96" y="263.56" fill="#006B65" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="34" font-weight="700" text-anchor="start">Δ_fd · external attributes / self-reference</text>
+<rect x="105" y="360" width="128" height="115" rx="8" fill="#EAF5F3" stroke="#9CAEB1" stroke-width="1.7"/>
+<text x="169.0" y="414.08" fill="#172A30" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="37" font-weight="700" text-anchor="middle">r</text>
+<rect x="243" y="360" width="128" height="115" rx="8" fill="#EAF5F3" stroke="#9CAEB1" stroke-width="1.7"/>
+<text x="307.0" y="414.08" fill="#172A30" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="37" font-weight="700" text-anchor="middle">s</text>
+<rect x="381" y="360" width="128" height="115" rx="8" fill="#EAF5F3" stroke="#9CAEB1" stroke-width="1.7"/>
+<text x="445.0" y="414.08" fill="#172A30" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="37" font-weight="700" text-anchor="middle">c</text>
+<rect x="519" y="360" width="128" height="115" rx="8" fill="#EAF5F3" stroke="#9CAEB1" stroke-width="1.7"/>
+<text x="583.0" y="414.08" fill="#172A30" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="37" font-weight="700" text-anchor="middle">l</text>
+<rect x="657" y="360" width="128" height="115" rx="8" fill="#EAF5F3" stroke="#9CAEB1" stroke-width="1.7"/>
+<text x="721.0" y="414.08" fill="#172A30" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="37" font-weight="700" text-anchor="middle">e</text>
+<rect x="795" y="360" width="128" height="115" rx="8" fill="#EAF5F3" stroke="#9CAEB1" stroke-width="1.7"/>
+<text x="859.0" y="414.08" fill="#172A30" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="37" font-weight="700" text-anchor="middle">g</text>
+<rect x="933" y="360" width="128" height="115" rx="8" fill="#FBE9DA" stroke="#9CAEB1" stroke-width="1.7"/>
+<text x="997.0" y="414.08" fill="#172A30" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="37" font-weight="700" text-anchor="middle">σ</text>
+<line x1="560" y1="500" x2="560" y2="630" stroke="#006B65" stroke-width="4" stroke-linecap="round"/>
+<polygon points="560,630 567.68,614.0 552.32,614.0" fill="#006B65"/>
+<rect x="100" y="680" width="116" height="110" rx="8" fill="#EAF5F3" stroke="#9CAEB1" stroke-width="1.7"/>
+<text x="158.0" y="734.08" fill="#172A30" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="37" font-weight="700" text-anchor="middle">r</text>
+<rect x="226" y="680" width="116" height="110" rx="8" fill="#EAF5F3" stroke="#9CAEB1" stroke-width="1.7"/>
+<text x="284.0" y="734.08" fill="#172A30" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="37" font-weight="700" text-anchor="middle">s</text>
+<rect x="352" y="680" width="116" height="110" rx="8" fill="#EAF5F3" stroke="#9CAEB1" stroke-width="1.7"/>
+<text x="410.0" y="734.08" fill="#172A30" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="37" font-weight="700" text-anchor="middle">c</text>
+<rect x="478" y="680" width="116" height="110" rx="8" fill="#EAF5F3" stroke="#9CAEB1" stroke-width="1.7"/>
+<text x="536.0" y="734.08" fill="#172A30" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="37" font-weight="700" text-anchor="middle">l</text>
+<rect x="604" y="680" width="116" height="110" rx="8" fill="#EAF5F3" stroke="#9CAEB1" stroke-width="1.7"/>
+<text x="662.0" y="734.08" fill="#172A30" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="37" font-weight="700" text-anchor="middle">e</text>
+<rect x="730" y="680" width="116" height="110" rx="8" fill="#EAF5F3" stroke="#9CAEB1" stroke-width="1.7"/>
+<text x="788.0" y="734.08" fill="#172A30" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="37" font-weight="700" text-anchor="middle">g</text>
+<text x="895" y="756.0" fill="#172A30" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="50" font-weight="700" text-anchor="middle">⊗</text>
+<rect x="950" y="680" width="120" height="110" rx="8" fill="#FBE9DA" stroke="#9CAEB1" stroke-width="1.7"/>
+<text x="1010.0" y="734.08" fill="#172A30" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="37" font-weight="700" text-anchor="middle">σ</text>
+<text x="565" y="916.04" fill="#172A30" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="31" font-weight="700" text-anchor="middle">one tuple → two coordinate factors</text>
+<text x="1170" y="263.56" fill="#006B65" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="34" font-weight="700" text-anchor="start">Δ_multi · catalytic activities</text>
+<polygon points="1579.25,491.75 1551.35,404.95 1618.0,315.05 1703.25,330.55 1769.9,305.75 1804.0,395.65 1738.9,431.3 1780.75,502.6 1672.25,528.95 1621.1,468.5" fill="#078F84"/>
+<polyline points="1579.25,491.75 1551.35,404.95 1618.0,315.05 1703.25,330.55 1769.9,305.75 1804.0,395.65 1738.9,431.3 1780.75,502.6 1672.25,528.95 1621.1,468.5 1579.25,491.75" fill="none" stroke="#172A30" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="1610" cy="360" r="25" fill="#326083" stroke="none" stroke-width="2"/>
+<circle cx="1735" cy="465" r="25" fill="#E07028" stroke="none" stroke-width="2"/>
+<text x="1680" y="579.04" fill="#172A30" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="31" font-weight="700" text-anchor="middle">bifunctional enzyme</text>
+<line x1="1680" y1="598" x2="1680" y2="678" stroke="#006B65" stroke-width="4" stroke-linecap="round"/>
+<polygon points="1680,678 1687.68,662.0 1672.32,662.0" fill="#006B65"/>
+<polygon points="1391.75,847.25 1372.85,788.45 1418.0,727.55 1475.75,738.05 1520.9,721.25 1544.0,782.15 1499.9,806.3 1528.25,854.6 1454.75,872.45 1420.1,831.5" fill="#326083"/>
+<polyline points="1391.75,847.25 1372.85,788.45 1418.0,727.55 1475.75,738.05 1520.9,721.25 1544.0,782.15 1499.9,806.3 1528.25,854.6 1454.75,872.45 1420.1,831.5 1391.75,847.25" fill="none" stroke="#172A30" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="1680" y="818.0" fill="#172A30" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="50" font-weight="700" text-anchor="middle">⊗</text>
+<polygon points="1831.75,847.25 1812.85,788.45 1858.0,727.55 1915.75,738.05 1960.9,721.25 1984.0,782.15 1939.9,806.3 1968.25,854.6 1894.75,872.45 1860.1,831.5" fill="#E07028"/>
+<polyline points="1831.75,847.25 1812.85,788.45 1858.0,727.55 1915.75,738.05 1960.9,721.25 1984.0,782.15 1939.9,806.3 1968.25,854.6 1894.75,872.45 1860.1,831.5 1831.75,847.25" fill="none" stroke="#172A30" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="1460" y="950.2" fill="#172A30" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="30" font-weight="700" text-anchor="middle">activity 1</text>
+<text x="1900" y="950.2" fill="#172A30" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="30" font-weight="700" text-anchor="middle">activity 2</text>
+<rect x="82" y="1142" width="2076" height="72" rx="12" fill="#EAF5F3" stroke="none" stroke-width="2"/>
+<text x="1120" y="1185.36" fill="#006B65" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="29" font-weight="700" text-anchor="middle">The factors are descriptions or activities, not necessarily physically separated protein fragments.</text>
+</svg>

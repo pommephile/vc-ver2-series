@@ -1,0 +1,3 @@
+JA: IC-O の対角写像 Δ は余結合律と余単位律を満たし、余代数になる。
+EN: The formal basis-diagonal coproduct illustrated by both coassociativity paths and the counit.
+NOTE: The paper additionally identifies biological coordinate maps with the coproduct; that identification needs its own definitions and compatibility proof.

@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2240" height="1260" viewBox="0 0 2240 1260">
+<rect x="0" y="0" width="2240" height="1260" rx="0" fill="#FFFFFF" stroke="none" stroke-width="2"/>
+<text x="80" y="88.68" fill="#172A30" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="52" font-weight="700" text-anchor="start">Model family: M-FES1, M-FES2, M-FES_lambda, tM-FES_lambda</text>
+<text x="82" y="140.2" fill="#51656A" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="30" font-weight="400" text-anchor="start">The same trait differences are selected or weighted differently, by each dimension&#x27;s estimated phylogenetic signal.</text>
+<line x1="82" y1="166" x2="2158" y2="166" stroke="#9CAEB1" stroke-width="2" stroke-linecap="round"/>
+<text x="365" y="271.4" fill="#006B65" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="35" font-weight="700" text-anchor="middle">M-FES1</text>
+<rect x="213" y="405" width="302" height="45" rx="8" fill="#F3F6F6" stroke="#9CAEB1" stroke-width="2"/>
+<rect x="213" y="405" width="302" height="45" rx="8" fill="#078F84" stroke="none" stroke-width="2"/>
+<rect x="213" y="525" width="302" height="45" rx="8" fill="#F3F6F6" stroke="#9CAEB1" stroke-width="2"/>
+<rect x="213" y="525" width="302" height="45" rx="8" fill="#326083" stroke="none" stroke-width="2"/>
+<rect x="213" y="645" width="302" height="45" rx="8" fill="#F3F6F6" stroke="#9CAEB1" stroke-width="2"/>
+<rect x="213" y="765" width="302" height="45" rx="8" fill="#F3F6F6" stroke="#9CAEB1" stroke-width="2"/>
+<text x="365" y="961.36" fill="#172A30" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="29" font-weight="700" text-anchor="middle">high λ traits</text>
+<line x1="617" y1="205" x2="617" y2="1100" stroke="#9CAEB1" stroke-width="2" stroke-linecap="round"/>
+<text x="870" y="271.4" fill="#006B65" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="35" font-weight="700" text-anchor="middle">M-FES2</text>
+<rect x="718" y="405" width="302" height="45" rx="8" fill="#F3F6F6" stroke="#9CAEB1" stroke-width="2"/>
+<rect x="718" y="525" width="302" height="45" rx="8" fill="#F3F6F6" stroke="#9CAEB1" stroke-width="2"/>
+<rect x="718" y="645" width="302" height="45" rx="8" fill="#F3F6F6" stroke="#9CAEB1" stroke-width="2"/>
+<rect x="718" y="645" width="302" height="45" rx="8" fill="#E07028" stroke="none" stroke-width="2"/>
+<rect x="718" y="765" width="302" height="45" rx="8" fill="#F3F6F6" stroke="#9CAEB1" stroke-width="2"/>
+<rect x="718" y="765" width="302" height="45" rx="8" fill="#E9B62E" stroke="none" stroke-width="2"/>
+<text x="870" y="961.36" fill="#172A30" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="29" font-weight="700" text-anchor="middle">low λ traits</text>
+<line x1="1122" y1="205" x2="1122" y2="1100" stroke="#9CAEB1" stroke-width="2" stroke-linecap="round"/>
+<text x="1375" y="271.4" fill="#006B65" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="35" font-weight="700" text-anchor="middle">M-FES_lambda</text>
+<rect x="1223" y="405" width="302" height="45" rx="8" fill="#F3F6F6" stroke="#9CAEB1" stroke-width="2"/>
+<rect x="1223" y="405" width="271.8" height="45" rx="8" fill="#078F84" stroke="none" stroke-width="2"/>
+<rect x="1223" y="525" width="302" height="45" rx="8" fill="#F3F6F6" stroke="#9CAEB1" stroke-width="2"/>
+<rect x="1223" y="525" width="205.36" height="45" rx="8" fill="#326083" stroke="none" stroke-width="2"/>
+<rect x="1223" y="645" width="302" height="45" rx="8" fill="#F3F6F6" stroke="#9CAEB1" stroke-width="2"/>
+<rect x="1223" y="645" width="105.69999999999999" height="45" rx="8" fill="#E07028" stroke="none" stroke-width="2"/>
+<rect x="1223" y="765" width="302" height="45" rx="8" fill="#F3F6F6" stroke="#9CAEB1" stroke-width="2"/>
+<rect x="1223" y="765" width="54.36" height="45" rx="8" fill="#E9B62E" stroke="none" stroke-width="2"/>
+<text x="1375" y="961.36" fill="#172A30" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="29" font-weight="700" text-anchor="middle">lambda per trait dimension</text>
+<line x1="1627" y1="205" x2="1627" y2="1100" stroke="#9CAEB1" stroke-width="2" stroke-linecap="round"/>
+<text x="1880" y="271.4" fill="#006B65" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="35" font-weight="700" text-anchor="middle">tM-FES_lambda</text>
+<rect x="1728" y="405" width="302" height="45" rx="8" fill="#F3F6F6" stroke="#9CAEB1" stroke-width="2"/>
+<rect x="1728" y="405" width="241.60000000000002" height="45" rx="8" fill="#078F84" stroke="none" stroke-width="2"/>
+<rect x="1728" y="458" width="151.0" height="21" rx="4" fill="#078F84" stroke="none" stroke-width="2"/>
+<rect x="1728" y="525" width="302" height="45" rx="8" fill="#F3F6F6" stroke="#9CAEB1" stroke-width="2"/>
+<rect x="1728" y="525" width="187.24" height="45" rx="8" fill="#326083" stroke="none" stroke-width="2"/>
+<rect x="1728" y="578" width="166.10000000000002" height="21" rx="4" fill="#326083" stroke="none" stroke-width="2"/>
+<rect x="1728" y="645" width="302" height="45" rx="8" fill="#F3F6F6" stroke="#9CAEB1" stroke-width="2"/>
+<rect x="1728" y="645" width="90.6" height="45" rx="8" fill="#E07028" stroke="none" stroke-width="2"/>
+<rect x="1728" y="698" width="217.44" height="21" rx="4" fill="#E07028" stroke="none" stroke-width="2"/>
+<rect x="1728" y="765" width="302" height="45" rx="8" fill="#F3F6F6" stroke="#9CAEB1" stroke-width="2"/>
+<rect x="1728" y="765" width="54.36" height="45" rx="8" fill="#E9B62E" stroke="none" stroke-width="2"/>
+<rect x="1728" y="818" width="120.80000000000001" height="21" rx="4" fill="#E9B62E" stroke="none" stroke-width="2"/>
+<text x="1880" y="353.84" fill="#51656A" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="26" font-weight="700" text-anchor="middle">top: t₁ · bottom: t₂</text>
+<text x="1880" y="961.36" fill="#172A30" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="29" font-weight="700" text-anchor="middle">weights change with t</text>
+<rect x="82" y="1142" width="2076" height="72" rx="12" fill="#EAF5F3" stroke="none" stroke-width="2"/>
+<text x="1120" y="1185.36" fill="#006B65" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="29" font-weight="700" text-anchor="middle">Bar lengths are symbolic, not estimates. Historical M-FES λ is not the separate Ver2 w-v0 weighting layer.</text>
+</svg>

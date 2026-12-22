@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2240" height="1260" viewBox="0 0 2240 1260">
+<rect x="0" y="0" width="2240" height="1260" rx="0" fill="#FFFFFF" stroke="none" stroke-width="2"/>
+<text x="80" y="88.68" fill="#172A30" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="52" font-weight="700" text-anchor="start">Framework map: main concepts and papers</text>
+<text x="82" y="140.2" fill="#51656A" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="30" font-weight="400" text-anchor="start">The overview connects classification (I–III), coalgebraic analyses (IV–VI), and their synthesis and transition problem.</text>
+<line x1="82" y1="166" x2="2158" y2="166" stroke="#9CAEB1" stroke-width="2" stroke-linecap="round"/>
+<rect x="110" y="230" width="500" height="250" rx="14" fill="#FFFFFF" stroke="#9CAEB1" stroke-width="2"/>
+<polyline points="272.0,369.8 307.2,369.8 338.0,339.0 338.0,281.8 360.0,259.8 382.88,281.8 382.88,343.4 410.16,369.8 448.0,369.8" fill="none" stroke="#078F84" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+<line x1="338.0" y1="328.44" x2="382.88" y2="328.44" stroke="#9CAEB1" stroke-width="3" stroke-linecap="round"/>
+<line x1="338.0" y1="314.36" x2="382.88" y2="314.36" stroke="#9CAEB1" stroke-width="3" stroke-linecap="round"/>
+<line x1="338.0" y1="300.28" x2="382.88" y2="300.28" stroke="#9CAEB1" stroke-width="3" stroke-linecap="round"/>
+<text x="360" y="445.4" fill="#172A30" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="35" font-weight="700" text-anchor="middle">VC</text>
+<line x1="360" y1="487" x2="360" y2="560" stroke="#006B65" stroke-width="4" stroke-linecap="round"/>
+<polygon points="360,560 367.68,544.0 352.32,544.0" fill="#006B65"/>
+<rect x="110" y="565" width="500" height="130" rx="12" fill="#EAF5F3" stroke="#006B65" stroke-width="2"/>
+<text x="360" y="631.08" fill="#006B65" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="37" font-weight="700" text-anchor="middle">coVC</text>
+<rect x="870" y="230" width="500" height="250" rx="14" fill="#FFFFFF" stroke="#9CAEB1" stroke-width="2"/>
+<rect x="1040.8" y="333.72" width="158.4" height="66.0" rx="31" fill="#326083" stroke="none" stroke-width="2"/>
+<rect x="1021.44" y="266.84000000000003" width="197.12" height="66.88" rx="33" fill="#078F84" stroke="none" stroke-width="2"/>
+<polyline points="1012.64,334.6 1016.952,336.0857343134721 1021.264,337.5288119918023 1025.576,338.88780110638294 1029.888,340.1236839793582 1034.2,341.20097741274805 1038.512,342.0887514397933 1042.824,342.76151734934507 1047.136,343.1999594874001 1051.448,343.3914898251675 1055.76,343.33060937156745 1060.072,343.0190660537177 1064.384,342.46580453253114 1068.696,341.6867093942579 1073.008,340.7041490911527 1077.32,339.54633372509875 1081.632,338.2465051127409 1085.944,336.8419823860138 1090.256,335.37309052964656 1094.568,333.88200261820026 1098.8799999999999,332.4115289929493 1103.192,331.00388814232014 1107.504,329.69949457490395 1111.816,328.53579848619137 1116.128,327.54621053313633 1120.44,326.7591425871424 1124.752,326.19719200622956 1129.064,325.87649284658835 1133.376,325.80625264076286 1137.6879999999999,325.98848804193585 1142.0,326.4179669241834 1146.312,327.0823586010462 1150.624,327.9625878495223 1154.936,329.0333825751645 1159.248,330.26399939437505 1163.56,331.61910630184144 1167.872,333.0597970810176 1172.184,334.54470833310313 1176.496,336.031207053715 1180.808,337.4766146609635 1185.12,338.8394323320951 1189.432,340.0805324682954 1193.744,341.1642820797328 1198.056,342.05956583754875 1202.368,342.74067942014324 1206.68,343.188067505061 1210.992,343.388885218133 1215.304,343.3373669202144 1219.616,343.0349917433529 1223.9279999999999,342.4904411237101 1228.24,341.71934955049954" fill="none" stroke="#E07028" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="1120" y="445.4" fill="#172A30" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="35" font-weight="700" text-anchor="middle">IC-O</text>
+<line x1="1120" y1="487" x2="1120" y2="560" stroke="#006B65" stroke-width="4" stroke-linecap="round"/>
+<polygon points="1120,560 1127.68,544.0 1112.32,544.0" fill="#006B65"/>
+<rect x="870" y="565" width="500" height="130" rx="12" fill="#EAF5F3" stroke="#006B65" stroke-width="2"/>
+<text x="1120" y="631.08" fill="#006B65" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="37" font-weight="700" text-anchor="middle">coIC-O</text>
+<rect x="1630" y="230" width="500" height="250" rx="14" fill="#FFFFFF" stroke="#9CAEB1" stroke-width="2"/>
+<polygon points="1822.8,378.6 1806.96,329.32 1844.8,278.28 1893.2,287.08 1931.04,273.0 1950.4,324.04 1913.44,344.28 1937.2,384.76 1875.6,399.72 1846.56,365.4" fill="#326083"/>
+<polyline points="1822.8,378.6 1806.96,329.32 1844.8,278.28 1893.2,287.08 1931.04,273.0 1950.4,324.04 1913.44,344.28 1937.2,384.76 1875.6,399.72 1846.56,365.4 1822.8,378.6" fill="none" stroke="#172A30" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="1880" y="445.4" fill="#172A30" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="35" font-weight="700" text-anchor="middle">EC-O</text>
+<line x1="1880" y1="487" x2="1880" y2="560" stroke="#006B65" stroke-width="4" stroke-linecap="round"/>
+<polygon points="1880,560 1887.68,544.0 1872.32,544.0" fill="#006B65"/>
+<rect x="1630" y="565" width="500" height="130" rx="12" fill="#EAF5F3" stroke="#006B65" stroke-width="2"/>
+<text x="1880" y="631.08" fill="#006B65" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="37" font-weight="700" text-anchor="middle">coEC-O</text>
+<line x1="860" y1="350" x2="620" y2="350" stroke="#006B65" stroke-width="4" stroke-linecap="round"/>
+<polygon points="620,350 636.0,357.68 636.0,342.32" fill="#006B65"/>
+<line x1="1380" y1="350" x2="1620" y2="350" stroke="#006B65" stroke-width="4" stroke-linecap="round"/>
+<polygon points="1620,350 1604.0,342.32 1604.0,357.68" fill="#006B65"/>
+<line x1="360" y1="704" x2="850" y2="814" stroke="#006B65" stroke-width="3" stroke-linecap="round"/>
+<polygon points="850,814 838.6824879787774,805.0640321369488 835.9488894667896,817.2409709630765" fill="#006B65"/>
+<line x1="1120" y1="704" x2="1120" y2="784" stroke="#006B65" stroke-width="4" stroke-linecap="round"/>
+<polygon points="1120,784 1127.68,768.0 1112.32,768.0" fill="#006B65"/>
+<line x1="1880" y1="704" x2="1390" y2="814" stroke="#006B65" stroke-width="3" stroke-linecap="round"/>
+<polygon points="1390,814 1404.0511105332105,817.2409709630765 1401.3175120212225,805.0640321369488" fill="#006B65"/>
+<rect x="840" y="790" width="560" height="125" rx="14" fill="#EAF5F3" stroke="#006B65" stroke-width="3"/>
+<text x="1120" y="857.92" fill="#172A30" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="38" font-weight="700" text-anchor="middle">H_RNA · Hopf synthesis</text>
+<line x1="1120" y1="923" x2="1120" y2="975" stroke="#006B65" stroke-width="4" stroke-linecap="round"/>
+<polygon points="1120,975 1127.68,959.0 1112.32,959.0" fill="#006B65"/>
+<rect x="825" y="982" width="590" height="100" rx="12" fill="#FFFFFF" stroke="#E07028" stroke-width="3"/>
+<text x="1120" y="1033.4" fill="#E07028" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="35" font-weight="700" text-anchor="middle">Phase Transition</text>
+<rect x="82" y="1142" width="2076" height="72" rx="12" fill="#EAF5F3" stroke="none" stroke-width="2"/>
+<text x="1120" y="1185.36" fill="#006B65" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="29" font-weight="700" text-anchor="middle">Framework overview: conceptual dependencies, not a claim that all biological hypotheses have been proved.</text>
+</svg>

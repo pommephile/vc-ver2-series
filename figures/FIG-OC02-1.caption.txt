@@ -1,0 +1,3 @@
+JA: SC⁺ は SC に機械的結合と結び目を加えた位相拡張。
+EN: An interlocked-ring schematic and a knot schematic illustrate topology beyond the covalent graph.
+NOTE: The loops are conceptual and not chemical structures.

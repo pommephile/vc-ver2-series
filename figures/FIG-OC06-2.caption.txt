@@ -1,0 +1,3 @@
+JA: FC の第8原始元 p₈ = PCET。8次元 FC 座標への拡張。
+EN: Sequential transfer versus concerted PCET, with the eighth functional coordinate p.
+NOTE: The coordinate names in Paper VI are not fully reconciled with Paper III; the figure shows only the labels.

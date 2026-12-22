@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2240" height="1260" viewBox="0 0 2240 1260">
+<rect x="0" y="0" width="2240" height="1260" rx="0" fill="#FFFFFF" stroke="none" stroke-width="2"/>
+<text x="80" y="88.68" fill="#172A30" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="52" font-weight="700" text-anchor="start">Connection, curvature, holonomy: transport around a loop</text>
+<text x="82" y="140.2" fill="#51656A" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="30" font-weight="400" text-anchor="start">A connection prescribes transport along a path. Curvature can change the returned fibre orientation relative to the initial one.</text>
+<line x1="82" y1="166" x2="2158" y2="166" stroke="#9CAEB1" stroke-width="2" stroke-linecap="round"/>
+<text x="110" y="263.56" fill="#006B65" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="34" font-weight="700" text-anchor="start">Flat example</text>
+<line x1="300" y1="840" x2="230" y2="590" stroke="#9CAEB1" stroke-width="4" stroke-linecap="round"/>
+<polygon points="230,590 227.3037007448003,605.2934093754927 240.2459371697589,601.6695831765044" fill="#9CAEB1"/>
+<line x1="230" y1="590" x2="495" y2="410" stroke="#9CAEB1" stroke-width="4" stroke-linecap="round"/>
+<polygon points="495,410 479.6431123230317,412.3074663327943 487.1948203212677,423.4252586635306" fill="#9CAEB1"/>
+<line x1="495" y1="410" x2="820" y2="520" stroke="#9CAEB1" stroke-width="4" stroke-linecap="round"/>
+<polygon points="820,520 808.8933827173929,509.14636224403574 804.5845701345739,521.8769448750916" fill="#9CAEB1"/>
+<line x1="820" y1="520" x2="880" y2="760" stroke="#9CAEB1" stroke-width="4" stroke-linecap="round"/>
+<polygon points="880,760 883.123858850468,744.7881655977212 870.0851436485148,748.0478443982095" fill="#9CAEB1"/>
+<line x1="880" y1="760" x2="300" y2="840" stroke="#9CAEB1" stroke-width="4" stroke-linecap="round"/>
+<polygon points="300,840 314.78689911816946,844.7440504285977 312.9504925006478,831.4301024515654" fill="#9CAEB1"/>
+<line x1="300" y1="840" x2="300" y2="735" stroke="#9CAEB1" stroke-width="3" stroke-linecap="round"/>
+<line x1="300" y1="735" x2="382.0" y2="735.0" stroke="#006B65" stroke-width="5" stroke-linecap="round"/>
+<polygon points="382.0,735.0 364.0,726.36 364.0,743.64" fill="#006B65"/>
+<line x1="230" y1="590" x2="230" y2="485" stroke="#9CAEB1" stroke-width="3" stroke-linecap="round"/>
+<line x1="230" y1="485" x2="312.0" y2="485.0" stroke="#006B65" stroke-width="5" stroke-linecap="round"/>
+<polygon points="312.0,485.0 294.0,476.36 294.0,493.64" fill="#006B65"/>
+<line x1="495" y1="410" x2="495" y2="305" stroke="#9CAEB1" stroke-width="3" stroke-linecap="round"/>
+<line x1="495" y1="305" x2="577.0" y2="305.0" stroke="#006B65" stroke-width="5" stroke-linecap="round"/>
+<polygon points="577.0,305.0 559.0,296.36 559.0,313.64" fill="#006B65"/>
+<line x1="820" y1="520" x2="820" y2="415" stroke="#9CAEB1" stroke-width="3" stroke-linecap="round"/>
+<line x1="820" y1="415" x2="902.0" y2="415.0" stroke="#006B65" stroke-width="5" stroke-linecap="round"/>
+<polygon points="902.0,415.0 884.0,406.36 884.0,423.64" fill="#006B65"/>
+<line x1="880" y1="760" x2="880" y2="655" stroke="#9CAEB1" stroke-width="3" stroke-linecap="round"/>
+<line x1="880" y1="655" x2="962.0" y2="655.0" stroke="#006B65" stroke-width="5" stroke-linecap="round"/>
+<polygon points="962.0,655.0 944.0,646.36 944.0,663.64" fill="#006B65"/>
+<circle cx="300" cy="735" r="14" fill="#FFFFFF" stroke="#006B65" stroke-width="4"/>
+<text x="570" y="943.56" fill="#006B65" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="34" font-weight="700" text-anchor="middle">return unchanged</text>
+<text x="1210" y="263.56" fill="#006B65" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="34" font-weight="700" text-anchor="start">Nontrivial return</text>
+<line x1="1400" y1="840" x2="1330" y2="590" stroke="#9CAEB1" stroke-width="4" stroke-linecap="round"/>
+<polygon points="1330,590 1327.3037007448004,605.2934093754927 1340.245937169759,601.6695831765044" fill="#9CAEB1"/>
+<line x1="1330" y1="590" x2="1595" y2="410" stroke="#9CAEB1" stroke-width="4" stroke-linecap="round"/>
+<polygon points="1595,410 1579.6431123230318,412.3074663327943 1587.1948203212678,423.4252586635306" fill="#9CAEB1"/>
+<line x1="1595" y1="410" x2="1920" y2="520" stroke="#9CAEB1" stroke-width="4" stroke-linecap="round"/>
+<polygon points="1920,520 1908.893382717393,509.14636224403574 1904.584570134574,521.8769448750916" fill="#9CAEB1"/>
+<line x1="1920" y1="520" x2="1980" y2="760" stroke="#9CAEB1" stroke-width="4" stroke-linecap="round"/>
+<polygon points="1980,760 1983.123858850468,744.7881655977212 1970.0851436485145,748.0478443982095" fill="#9CAEB1"/>
+<line x1="1980" y1="760" x2="1400" y2="840" stroke="#9CAEB1" stroke-width="4" stroke-linecap="round"/>
+<polygon points="1400,840 1414.7868991181695,844.7440504285977 1412.9504925006477,831.4301024515654" fill="#9CAEB1"/>
+<line x1="1400" y1="840" x2="1400" y2="735" stroke="#9CAEB1" stroke-width="3" stroke-linecap="round"/>
+<line x1="1400" y1="735" x2="1482.0" y2="735.0" stroke="#006B65" stroke-width="5" stroke-linecap="round"/>
+<polygon points="1482.0,735.0 1464.0,726.36 1464.0,743.64" fill="#006B65"/>
+<line x1="1330" y1="590" x2="1330" y2="485" stroke="#9CAEB1" stroke-width="3" stroke-linecap="round"/>
+<line x1="1330" y1="485" x2="1409.4508185802729" y2="505.2871246588709" stroke="#006B65" stroke-width="5" stroke-linecap="round"/>
+<polygon points="1409.4508185802729,505.2871246588709 1394.1479651974403,492.46245006870953 1389.8728247815222,509.20525671586944" fill="#006B65"/>
+<line x1="1595" y1="410" x2="1595" y2="305" stroke="#9CAEB1" stroke-width="3" stroke-linecap="round"/>
+<line x1="1595" y1="305" x2="1666.9617700750105" y2="344.31289416554466" stroke="#006B65" stroke-width="5" stroke-linecap="round"/>
+<polygon points="1666.9617700750105,344.31289416554466 1655.307520614524,328.1009211359362 1647.0230473074434,343.2655478054018" fill="#006B65"/>
+<line x1="1920" y1="520" x2="1920" y2="415" stroke="#9CAEB1" stroke-width="3" stroke-linecap="round"/>
+<line x1="1920" y1="415" x2="1979.9984872476534" y2="470.8943783219134" stroke="#006B65" stroke-width="5" stroke-linecap="round"/>
+<polygon points="1979.9984872476534,470.8943783219134 1972.7174464945263,452.3030888144236 1960.9387287213228,464.94667246856324" fill="#006B65"/>
+<line x1="1980" y1="760" x2="1980" y2="655" stroke="#9CAEB1" stroke-width="3" stroke-linecap="round"/>
+<line x1="1980" y1="655" x2="2024.3047890811874" y2="724.0006207542475" stroke="#006B65" stroke-width="5" stroke-linecap="round"/>
+<polygon points="2024.3047890811874,724.0006207542475 2021.849656884301,704.1859311050047 2007.3090382668206,713.5223549504061" fill="#006B65"/>
+<circle cx="1400" cy="735" r="14" fill="#FFFFFF" stroke="#006B65" stroke-width="4"/>
+<line x1="1400" y1="735" x2="1420" y2="650" stroke="#E07028" stroke-width="6" stroke-linecap="round"/>
+<polygon points="1420,650 1407.4669676585381,665.5426091866157 1424.2876163273422,669.5004088733931" fill="#E07028"/>
+<text x="1670" y="943.56" fill="#E07028" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="34" font-weight="700" text-anchor="middle">return differs</text>
+<line x1="1120" y1="205" x2="1120" y2="1100" stroke="#9CAEB1" stroke-width="2" stroke-linecap="round"/>
+<text x="1120" y="1068.24" fill="#172A30" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="36" font-weight="700" text-anchor="middle">A_OC = ρ dσ   ·   Ω_OC = dA_OC + A_OC ∧ A_OC</text>
+<rect x="82" y="1142" width="2076" height="72" rx="12" fill="#EAF5F3" stroke="none" stroke-width="2"/>
+<text x="1120" y="1185.36" fill="#006B65" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="29" font-weight="700" text-anchor="middle">Transport icons are conceptual; weights w-v0 affect comparisons outside the bundle, not its connection or curvature.</text>
+</svg>

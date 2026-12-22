@@ -1,0 +1,381 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>coIC-O: A Coalgebraic Companion to the IC-O Universal Biocatalyst Classification System</title><style>
+:root{--fg:#1c1c1c;--mut:#666;--line:#dedede;--bg:#fff;--acc:#8a5a2b;--soft:#faf8f3}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);overflow-wrap:anywhere;word-break:break-word;
+     font:16px/1.8 -apple-system,BlinkMacSystemFont,"Hiragino Sans","Noto Sans JP",sans-serif}
+.wrap{max-width:900px;margin:0 auto;padding:44px 24px 96px}
+h1{font-size:30px;line-height:1.45;margin:0 0 10px;letter-spacing:.01em}
+h2{font-size:22px;margin:2.2em 0 .7em;padding-bottom:.25em;border-bottom:1px solid #e8e8e8}
+h3{font-size:18px;margin:1.8em 0 .5em}
+h4{font-size:16px;margin:1.4em 0 .4em}
+p{margin:.9em 0}
+a{color:#2b6cb0;text-decoration:none} a:hover{text-decoration:underline}
+code{font-family:"SF Mono",Menlo,Consolas,monospace;font-size:.86em;background:#f4f4f4;padding:.1em .35em;border-radius:4px}
+pre{white-space:pre-wrap;overflow-wrap:anywhere}
+.tablewrap{overflow-x:auto;margin:1em 0}
+table{border-collapse:collapse;width:100%;font-size:14px;line-height:1.6}
+th,td{border:1px solid #e2e2e2;padding:7px 9px;text-align:left;vertical-align:top}
+th{background:#fafafa;font-weight:600}
+blockquote{margin:1em 0;padding:.3em 1em;border-left:3px solid #d8d8d8;color:#444;background:#fcfcfc}
+blockquote p{margin:.4em 0}
+hr{border:0;border-top:1px solid #e5e5e5;margin:2em 0}
+ul,ol{padding-left:1.4em}
+.li{margin:.3em 0}
+.imath{font-family:"Cambria Math","STIX Two Math","Hiragino Mincho ProN",serif;font-style:normal}
+sub,sup{font-size:.78em}
+.mathblock{background:#fbfaf7;border-left:3px solid #cdbb96;padding:10px 14px;margin:.9em 0;
+  font-family:"Cambria Math","STIX Two Math","Hiragino Mincho ProN",serif;font-size:15.5px;line-height:1.9;white-space:pre-wrap}
+.codeblock{background:#f7f7f7;border:1px solid #eee;padding:10px 12px;margin:.9em 0;overflow-x:auto;
+  font-family:"SF Mono",Menlo,Consolas,monospace;font-size:13px;line-height:1.6;white-space:pre-wrap}
+.f-thm,.f-theorem,.f-definition,.f-defn,.f-finding,.f-corollary,.f-remark,.f-open-problem,.f-proof,.f-formula{
+  border-left:3px solid #bfa77a;background:#fbf8f2;padding:8px 14px;margin:.9em 0}
+.f-remark{background:#fafafa;border-left-color:#c9c9c9}
+.f-finding{border-left-color:#c28a3d;background:#fdf6ea}
+.f-proof{background:#fafafa;border-left-color:#c9c9c9}
+.f-abstract,.f-abstract-box{background:#f8f8f8;border-left:3px solid #aaa;padding:10px 14px;margin:1em 0}
+.f-flabel,.f-finding-label,.f-thm-label,.f-env-label,.f-box-label,.f-result-label,.f-d-label,.f-f-label,
+.f-abstract-label,.f-new-label,.f-article-label,.f-ax-label,.f-series-label,.f-label,.f-paper-number{
+  font-size:13.5px;color:#666;font-weight:600}
+.f-finding-title,.f-thm-title,.f-box-hdr,.f-cell-title,.f-diagram-title{font-weight:700}
+.f-paper-title-block,.f-paper-head{text-align:center;margin:1.6em 0 1.2em}
+.f-paper-subtitle{font-style:italic;color:#444;margin:.6em 0 1em}
+.f-paper-meta,.f-byline,.f-meta,.f-footer{color:#666;font-size:14px}
+.f-series-header{color:#666;font-size:13.5px;border-top:1px solid #eee;border-bottom:1px solid #eee;padding:8px 0}
+.f-pull-quote{font-style:italic;border-left:3px solid #d8c9a8;padding:6px 14px;margin:1em 0;color:#333}
+.f-new-content{border-top:2px dashed #e2d6bd;margin-top:1.4em;padding-top:.6em}
+.f-correction{background:#fff8e1;border:1px solid #f1d48a;padding:8px 12px;margin:.9em 0}
+.f-footer,.f-references,.f-ref-group{font-size:14px}
+.f-keywords{font-size:14.5px;background:#fafafa;padding:8px 12px;border:1px solid #eee}
+.f-tbl-wrap{margin:1em 0}
+.f-page{display:block}
+.f-highlight-box,.f-info-box,.f-central-box{border:1px solid #e5dcc6;background:#fcfaf4;padding:10px 14px;margin:1em 0}
+.f-mb{margin:1em 0}
+.small{font-size:13px;color:#666}
+.hl{background:#fff3b0;padding:0 .2em}
+.secnum{font-weight:600;margin-right:.35em}
+.jname,.journal-name{font-style:italic}
+.badge{display:inline-block;font-size:11px;padding:1px 7px;border:1px solid var(--line);border-radius:10px;color:var(--mut)}
+.note{font-size:13.5px;color:#666;line-height:1.7;max-width:820px}
+</style><style id="figcss">
+.figures{margin:2.2em 0 2.6em;padding:0}
+.figures h2{font-size:1.25em;margin:0 0 .8em}
+figure.fig{margin:0 0 1.6em;padding:0}
+figure.fig img{display:block;width:100%;height:auto;border:1px solid rgba(0,0,0,.12);background:#fff}
+figure.fig figcaption{margin-top:.55em;font-size:.88em;line-height:1.65}
+.figen{display:block;font-weight:600}
+.figja{display:block;opacity:.8}
+.fignote{display:block;font-size:.88em;opacity:.65;margin-top:.25em}
+.figid{display:block;font-size:.8em;opacity:.55;margin-top:.25em}
+</style>
+</head><body><div class="wrap">
+<blockquote><p><strong>Ver2 注記（2026-12-17）</strong> — 原本 Paper_VI_coICO_BioRxiv.md（sha256 e994865c6e819a8f…）の複製に Ver2 の章を追加した。Δ・m・φ の余代数の構成は Ver1 のまま。固定 w・最適性・r は元から無い（0084 T-6-4）。<br/><strong>RW-06</strong> · coIC-O · RNA World Series · 2026-04 · current</p></blockquote>
+<div style="background:#fff8e1; border:1px solid #f9c74f; padding:10px 18px; margin-bottom:18px; font-family:Arial,sans-serif; font-size:12px; color:#555; text-align:center;">
+<p><strong>bioRxiv Preprint</strong> --- This article is a preprint and has not been peer-reviewed. It reports new research that has not yet been certified by peer review.</p>
+</div>
+<div class="f-page">
+<div class="f-paper-label">
+<p>Paper VI of the RNA World Series · Coalgebraic Companion to Paper III (IC-O)</p>
+</div>
+<h1 id="coic-o-a-coalgebraic-companion-to-the-ic-o-universal-biocatalyst-classification-system" class="paper-title">coIC-O: A Coalgebraic Companion to the IC-O Universal Biocatalyst Classification System</h1>
+<div class="f-paper-subtitle">
+<p>The Diagonal Map Was Always a Comultiplication --- Enriched with Thermodynamic RNA World Conditions, Ghost Life Quantification, and the Σ-Acquisition Event as the Canonical Morphism</p>
+</div>
+<div class="f-paper-meta">
+<p>Paper VI of the RNA World Series · Companion to Paper III (IC-O) · Coalgebraic Reinterpretation · Original: March 2026 · <strong>Revised April 2026 per H_RNA v4</strong></p>
+</div>
+<div class="f-revision-banner">
+<p><strong>⚠ Revision Notice (H_RNA v4 Integration)</strong><br/><br/>This revision incorporates four updates from the H_RNA v4 framework and the Revised RNA World Trilogy:</p>
+<p class="li">• <strong>Updated Finding 1 (§3):</strong> The RNA World pushout VC ⊕ₖ RC-O is now characterised with its specific thermal conditions: the LUCA-era RNA World operated at T &gt; 70°C where VC_circ was the <em>only</em> stable genome topology. The canonical morphism f (RNA World → modern world) passed through the Q_J thermal gate (~3.5 Gya, T &lt; T_diverge) as an intermediate step. The pushout encodes a high-temperature RNA World; the modern fibered product encodes a world that acquired linear genomes only after cooling.</p>
+<p class="li">• <strong>Updated Finding 4 (§6):</strong> The IC-O coradical (ribosome as Ω_bridge = C₀ in H_RNA v4) is connected to the Σ-acquisition event (ΔΦ\<em>(Σ) = 1.0). The non-emptiness of Ω_bridge is the event t₁\</em> (\<sub>2.0 Gya). Ghost Life (3.5--2.0 Gya, \</sub>1.8 Gyr) is the period during which IC-O consisted of VC ×_role RC-O alone --- and VC_lin_proto existed at low density, energetically disadvantaged (+32% cost vs. VC_circ, Q_C) but ecologically persistent in cold-temperature niches (Q_J).</p>
+<p class="li">• <strong>Updated Finding 5 (§7):</strong> Empty RC-O coordinates are now classified by their position in the Ghost Life timeline, not merely by their biological explanation category. The Q_J and Q_C corrections inform which ribozyme coordinates were occupied pre-Ghost-Life, during Ghost Life, and are now accessible only via SELEX.</p>
+<p class="li">• <strong>Correction (§8.1):</strong> The H_RNA unified algebra description is updated to reflect that DNA is a <em>primitive element</em> (not group-like) per coVC v4 revision, correcting the characterisation in the original coIC-O §8.1.</p>
+</div>
+<div class="f-trilogy-box">
+<p><strong>RNA World Trilogy --- Coalgebraic Mirror Series</strong></p>
+<div class="f-tbl">
+<div class="f-tbl-cell">
+<div class="f-cell-title">
+<p>coVC (Paper I Mirror)</p>
+</div>
+<p>Nucleic acid space reversed. RNA as unique group-like element (v4: DNA is primitive); VC_abstract as skew-primitive; Q_J thermal gate (T_diverge ≈ 50--60°C); Q_C: VC_lin_proto costs +32% more than VC_circ.</p>
+</div>
+<div class="f-tbl-cell">
+<div class="f-cell-title">
+<p>coEC-O (Paper II Mirror)</p>
+</div>
+<p>Enzyme space reversed. Inteins as group-like proteins; auto-kinases as skew-primitives; ribosome as coalgebra morphism R: VC → EC-O. C₀/C₁/C₂ decomposition; Q_G: ROS defence dominates ΔΦ*_photo.</p>
+</div>
+<div class="tbl-cell active">
+<div class="f-cell-title">
+<p>coIC-O (Paper III Mirror) ← You are here</p>
+</div>
+<p>Bridge space reversed. Diagonal map Δ IS the comultiplication. Fibered product dual = RNA World pushout at T &gt; 70°C. Ghost Life = 1.8 Gyr before Σ acquisition (ΔΦ*(Σ) = 1.0). Ribosome = IC-O coradical C₀.</p>
+</div>
+</div>
+</div>
+<div class="f-abstract">
+<div class="f-abstract-label">
+<p>Abstract (Revised)</p>
+</div>
+<p>We apply coalgebraic reinterpretation to IC-O (Paper III, RNA World Trilogy), the unified biocatalyst classification framework built on the fibered product VC ×_role RC-O. The central discovery --- that the diagonal map Δ: M_ribozyme → VC ×_role RC-O of Paper III is already a comultiplication in the technical sense --- is confirmed and enriched. The RNA World unified state (pushout VC ⊕ₖ RC-O) is now characterised with explicit thermal conditions: the LUCA-era RNA World operated at T &gt; 70°C, where VC_circ was the only thermodynamically stable genome topology (Q_J analysis, H_RNA v4 §2). The canonical morphism f transitioning RNA World to modern world passed through the Q_J thermodynamic gate (\<sub>3.5 Gya, ocean cooling to T &lt; T_diverge) before reaching the dominant Σ-acquisition event (\</sub>2.0 Gya). Five Findings are retained with updates; Finding 4 (IC-O coradical = ribosome as C₀) is enriched with the Ghost Life model quantification from H_RNA v4: the ~1.8 Gyr Ghost Life period during which IC-O consisted of VC ×_role RC-O alone corresponds to VC_lin_proto persisting at low density, energetically disadvantaged (+32% cost vs. VC_circ, Q_C correction) but ecologically persistent in cold-temperature niches. A correction is made to §8.1: the original description of DNA as group-like in the H_RNA Hopf algebra is revised to primitive, consistent with coVC v4.</p>
+</div>
+<h2>1. Introduction: When the Paper's Own Notation Is Coalgebraic</h2>
+<p>Paper III of the RNA World Trilogy introduces a formal object to describe ribozymes: the diagonal map</p>
+<div class="mathblock">Δ: M_ribozyme → VC ×_role RC-O, m ↦ (vc(m), rco(m))</div>
+<p>The choice of the symbol Δ for this map was apparently made for notational convenience. But Δ is precisely the symbol for comultiplication in coalgebra theory. This paper's central observation is that this notational coincidence is not coincidence: the diagonal map of Paper III is literally the comultiplication of the IC-O coalgebra, satisfying all required axioms.</p>
+<p>The present revision (H_RNA v4) enriches this finding in four directions: (i) the RNA World unified state (pushout) is assigned explicit thermal conditions based on LUCA-era temperature reconstruction; (ii) the canonical morphism f from RNA World to modern world is identified with a sequence of physical events, not just an abstract category-theoretic arrow; (iii) the Ghost Life period is quantitatively characterised using the H_RNA v4 Φ-staircase; and (iv) the H_RNA Hopf algebra description in §8.1 is corrected to reflect that DNA is primitive, not group-like.</p>
+<div class="f-pull-quote">
+<p>"The diagonal map was always a comultiplication. Biology found it first, encoded it in the ribosome, and Paper III formalised it. We only needed to recognise the notation --- and to read the thermal history of the RNA World in the structure of the pushout."</p>
+</div>
+<h3>1.1 Overview of the companion series</h3>
+<p>This is the third paper in the coalgebraic mirror series. coVC (v4 revised) established the coalgebraic structure of nucleic acid classification space, identifying RNA as the unique group-like element, DNA as primitive, and VC_abstract as a thermodynamically gated skew-primitive. coEC-O (v4 revised) established the Hopf algebra structure of enzyme classification space, identifying inteins as group-like protein elements, resolving the Ribosome Paradox, and deriving the Q_G finding on ROS-dominated plastid acquisition costs. coIC-O completes the trilogy by showing that IC-O is the universal coalgebraic object connecting these two structures, and by grounding the abstract morphism f in the physical and temporal record of life history.</p>
+<hr/>
+<h2>2. The Diagonal Map Is a Comultiplication: Formal Proof</h2>
+<h3>2.1 Recalling the axioms</h3>
+<div class="mathblock">(1) Coassociativity: (Δ ⊗ id) ∘ Δ = (id ⊗ Δ) ∘ Δ (2) Counitality: (ε ⊗ id) ∘ Δ = id = (id ⊗ ε) ∘ Δ</div>
+<h3>2.2 Verifying coassociativity for the diagonal map</h3>
+<p>Let m be a ribozyme with vc(m) its VC coordinate and rco(m) its RC-O coordinate. The diagonal map gives Δ(m) = (vc(m), rco(m)).</p>
+<div class="mathblock">(Δ_VC ⊗ id)(Δ(m)) = (Δ_VC(vc(m)), rco(m)) = ((vc_structural(m), vc_functional(m)), rco(m)) (id ⊗ Δ_RCO)(Δ(m)) = (vc(m), Δ_RCO(rco(m))) = (vc(m), (rco_reaction(m), rco_cofactor(m)))</div>
+<p>Coassociativity holds because both sides decompose m into its three fundamental descriptors in different orders but yield the same information. The order of decomposition does not matter --- an immediate consequence of the physical independence of the VC and RC-O coordinate systems.</p>
+<h3>2.3 Verifying counitality</h3>
+<p>Define ε(vc(m), rco(m)) = 1 (the trivial counit). Then (ε ⊗ id)(vc(m), rco(m)) = rco(m), and symmetrically for (id ⊗ ε). Forgetting one description (VC or RC-O) leaves the other unchanged.</p>
+<div class="f-thm">
+<div class="f-label">
+<p>Theorem 2.1 --- The Diagonal Map Theorem (Unchanged)</p>
+</div>
+<p>The diagonal map Δ: M_ribozyme → VC ×_role RC-O of Paper III (IC-O) is a comultiplication in the coalgebraic sense. The fibered product VC ×_role RC-O, with Δ as comultiplication, forms a coalgebra. The IC-O construction of Paper III is, without modification, an instance of the cotensor product construction in coalgebra theory.</p>
+</div>
+<hr/>
+<h2>3. Finding 1 --- The RNA World Unified State as a Coalgebraic Pushout</h2>
+<div class="f-finding">
+<div class="f-label">
+<p>Finding 1 (Revised)</p>
+</div>
+<div class="f-finding-title">
+<p>The categorical dual of the fibered product VC ×_role RC-O is the pushout VC ⊕ₖ RC-O --- the RNA World unified state --- now characterised with explicit LUCA-era thermal conditions</p>
+</div>
+<p>Paper III builds IC-O using a fibered product (pullback):</p>
+<div class="f-diagram">
+<p>VC ×_role RC-O ──→ RC-O │ │ ↓ ↓ VC ──→ {k_fold}</p>
+</div>
+<p>Reversing all arrows gives the dual construction --- the pushout:</p>
+<div class="f-diagram">
+<p>{k_fold} ──→ VC │ │ ↓ ↓ RC-O ──→ VC ⊕ₖ RC-O</p>
+</div>
+<p>The pushout VC ⊕ₖ RC-O is the space where information structure and catalytic function are not yet separated --- the RNA World unified state. The fibered product (Paper III's construction) describes the modern world: ribozymes that still retain both descriptions simultaneously. The pushout describes the pre-modern world: the RNA World in which every RNA molecule was simultaneously an information molecule and a potential catalyst.</p>
+<div class="f-new-content">
+<div class="f-new-label">
+<p>v4 Enrichment: Thermal Conditions of the RNA World Pushout</p>
+</div>
+<p>The H_RNA v4 Q_J analysis provides specific physical constraints on the RNA World unified state that were not available when the original coIC-O was written.</p>
+<p><strong>LUCA-era conditions (&gt; 70°C).</strong> rRNA-based reconstructions place the Last Universal Common Ancestor (LUCA) in a high-temperature environment (&gt; 70°C). At this temperature, the Q_J analysis establishes that DNA hairpin structures are completely melted (P(melted) ≈ 1.0 for any hairpin composition). This means:</p>
+<div class="mathblock">T &gt; 70°C: VC_abstract (the skew-primitive ancestor) → VC_circ only P(melted) ≈ 1.0 → cohesive ends circularise spontaneously No stable VC_lin_proto is possible Consequence for the pushout: RNA World unified state = VC ⊕ₖ RC-O at T &gt; 70°C This pushout is a VC_circ-dominated space: all genome topology in the RNA World was circular. The k_fold fiber coupling k_fold ∈ {0...8} is entirely RNA group-like in character (all ribozymes are RNA; no linear genomes).</div>
+<p><strong>The canonical morphism f and the Q_J thermal gate.</strong> The transition from the RNA World pushout to the modern fibered product is the canonical morphism:</p>
+<div class="mathblock">f: VC ⊕ₖ RC-O → VC ×_role RC-O This morphism was NOT a single instantaneous event. H_RNA v4 identifies a two-stage process: Stage 1 (\<sub>3.5 Gya, Q_J gate): Ocean cooling or deep-sea colonisation brings T below T_diverge ≈ 50--60°C. VC_abstract can now branch into VC_lin_proto (primitive topology). This is the first time the pushout state acquires a linear-genome component. At this stage, IC-O still consists predominantly of VC ×_role RC-O (ribozymes); EC-O is empty. Stage 2 (\</sub>2.0 Gya, Σ acquisition, ΔΦ*(Σ) = 1.0): VC_lin_proto acquires TR-TL decoupling (Σ), becoming VC_lin_full. This is the dominant barrier event --- 1.8 Gyr after Stage 1. After Stage 2: Ω_bridge = C₀ becomes non-empty; EC-O is populated; the modern world begins. The morphism f therefore decomposes as f = f₂ ∘ f₁, where: f₁: RNA World (VC_circ dominated) → Ghost Life (VC_lin_proto at low density) <span class="imath">Q_J stage</span> f₂: Ghost Life → Modern World (VC_lin_full; EC-O populated) <span class="imath">Σ stage</span> ΔΦ*(f₁) ≈ 0 <span class="imath">thermal re-equilibration; near-zero energy cost</span> ΔΦ*(f₂) = 1.0 <span class="imath">Σ acquisition; dominant barrier in all molecular evolution</span></div>
+<p>This decomposition of the canonical morphism f is one of the most important consequences of the H_RNA v4 integration. The original coIC-O treated f as a single abstract arrow; the v4 framework reveals that f has two qualitatively different components --- one driven by physical chemistry (temperature), the other by a singular biological innovation (nuclear compartmentalisation). The first component (f₁) is reversible in principle (temperature could go back up); the second (f₂) is irreversible once established (Σ creates a stable spatial separation that, once in place, is strongly selectively maintained).</p>
+</div>
+</div>
+<div class="f-corollary">
+<div class="f-label">
+<p>Corollary 3.1 (Revised) --- The RNA World Is Both a Mathematical State and a Physical State</p>
+</div>
+<p>The RNA World is the pushout VC ⊕ₖ RC-O in the category of biological classification spaces, operating at T &gt; T_diverge ≈ 50--60°C (VC_circ-dominated; no linear genomes possible). The modern world is the fibered product VC ×_role RC-O (linear genomes included; EC-O populated). The transition between them required crossing two distinct barriers: the Q_J thermal gate (essentially free, requiring only temperature change) and the Σ-acquisition barrier (ΔΦ\<em>(Σ) = 1.0, requiring a singular unlikely biochemical innovation). The RNA World hypothesis, reformulated coalgebraically and thermodynamically, is fully falsifiable: any evidence that VC_lin_proto existed before T_diverge was crossed would challenge the Q_J model; any evidence of Σ acquisition occurring more than once would challenge the unique-event interpretation of ΔΦ\</em>(Σ) = 1.0.</p>
+</div>
+<hr/>
+<h2>4. Finding 2 --- The Shared Sub-Dimensions as a Sub-Coalgebra Bridge</h2>
+<div class="f-finding">
+<div class="f-label">
+<p>Finding 2 (Unchanged in Structure)</p>
+</div>
+<div class="f-finding-title">
+<p>The dimensions shared between EC-O and RC-O --- reaction type r, localization l, bioenergetics e, and self-referentiality σ_selfref --- form a sub-coalgebra bridge enabling cross-space catalytic similarity</p>
+</div>
+<p>IC-O contains two functional coordinate systems: EC-O = (r, s, c, l, e, g, σ_selfref) for protein enzymes, and RC-O = (k_fold, r, s, m, l, e, σ_selfref) for ribozymes. Four dimensions are shared: r, l, e, σ_selfref.</p>
+<div class="mathblock">Bridge_sub = {(r, l, e, σ_selfref) : r ∈ reaction types, l ∈ localizations, e ∈ bioenergetic classes, σ_selfref ∈ {0,1,2}}</div>
+<p>Bridge_sub is a sub-coalgebra of both EC-O and RC-O simultaneously, functioning as a translator. Any coalgebra morphism between EC-O and RC-O must factor through Bridge_sub. The degree to which a protein enzyme and a ribozyme are "catalytically similar" is measured by their projections onto Bridge_sub.</p>
+<p><strong>Biological Application.</strong> RNase P (RC-O) and RNase A (EC-O) share the same Bridge_sub coordinates. Their similarity is formally sub-coalgebraic: they are elements of the same sub-coalgebra embedded differently in two full classification spaces.</p>
+<p><strong>Ghost Life implication.</strong> During the Ghost Life period (3.5--2.0 Gya), EC-O was empty (no protein enzymes existed yet, because Σ had not been acquired). The Bridge_sub sub-coalgebra existed as a sub-coalgebra of RC-O alone. Its realisation as a shared sub-coalgebra of <em>both</em> EC-O and RC-O is a post-Σ phenomenon --- it became a bridge only after f₂ was traversed and EC-O was populated. Before t₁*, Bridge_sub was an RC-O self-homomorphism, not a cross-space bridge.</p>
+</div>
+<hr/>
+<h2>5. Finding 3 --- The Genetic Code as a Sub-Coalgebra Commuting Morphism</h2>
+<div class="f-finding">
+<div class="f-label">
+<p>Finding 3 (Unchanged in Core Result)</p>
+</div>
+<div class="f-finding-title">
+<p>The genetic code operator R: VC → EC-O must commute with the IC-O sub-coalgebra structure, providing the first algebraic constraint on genetic code structure from classification geometry alone</p>
+</div>
+<p>The ribosomal morphism R: VC → EC-O must commute with the Bridge_sub sub-coalgebra:</p>
+<div class="mathblock">Δ_Bridge ∘ R_Bridge = (R_Bridge ⊗ R_Bridge) ∘ Δ_VC|_Bridge</div>
+<p>In concrete terms: the reaction type and self-referentiality of the translated enzyme must be computable as a function of the codon's structural class. The codons for intein-forming residues (cysteine, serine, threonine --- active sites of σ_selfref = 1 enzymes) must have VC coordinates adjacent to the k_fold = 6 (ribozyme) layer in the coradical filtration.</p>
+<p><strong>Near-Universality Explained.</strong> The genetic code is near-universal across all life. Five previously known explanations exist (frozen accident, stereochemical affinity, error minimisation, historical contingency, plus the IC-O coalgebraic constraint). The coalgebraic constraint adds a fifth structural explanation: the space of morphisms R: VC → EC-O satisfying the full Bridge_sub commutation condition is severely constrained.</p>
+<p><strong>Connection to the Q_J and DNA-primitive corrections.</strong> The morphism R maps VC elements (including DNA, now correctly identified as primitive) to EC-O elements. The primitivity of DNA ensures that R, when applied to DNA-encoding VC elements, maps to primitive EC-O elements (trans-acting enzymes, σ_selfref = 0) --- not to group-like elements (inteins). This provides a coalgebraic prediction: genes encoding inteins (σ_selfref = 1) should have VC k_role-coordinates that are closer to the RNA group-like region (k_role ≈ 6) than genes encoding standard σ_selfref = 0 enzymes. The intein evolutionary origin from the RNA World (group-like character in both spaces) is encoded in this coordinate proximity.</p>
+</div>
+<hr/>
+<h2>6. Finding 4 --- The IC-O Graded Coalgebra Encodes Evolutionary Direction</h2>
+<div class="f-finding">
+<div class="f-label">
+<p>Finding 4 (Enriched with Ghost Life Quantification)</p>
+</div>
+<div class="f-finding-title">
+<p>The IC-O direct sum decomposition is a graded coalgebra whose filtration depth encodes evolutionary delegation --- now quantified by the H_RNA v4 Φ-staircase and Ghost Life model</p>
+</div>
+<p>Paper III writes the unified IC-O space as:</p>
+<div class="mathblock">IC-O = EC-O ⊕ (VC ×_role RC-O) ⊕ Ω_bridge</div>
+<p>We assign filtration degrees:</p>
+<div class="mathblock">F₀ = Ω_bridge <span class="imath">degree 0: coradical --- RNA World boundary</span> F₁ = Ω_bridge ⊕ (VC ×_role RC-O) <span class="imath">degree 1: retained RNA duality</span> F₂ = IC-O <span class="imath">degree 2: fully delegated protein function included</span></div>
+<p>  Filtration layer        Biological content               Evolutionary status                               H_RNA v4 context<br/>  ----------------------- -------------------------------- ------------------------------------------------- -------------------------------------------------<br/>  F₀ = Ω_bridge           Ribosome, spliceosome, RNase P   Coradical: never delegated --- spans both poles   C₀ in H_RNA v4; established at t₁\<em> (\<sub>2.0 Gya)<br/>  F₁ \ F₀ = VC ×_role RC-O   All characterised ribozymes      Partially retained --- still RNA, still dual      Occupied from t\</em> (\</sub>3.8 Gya) through present<br/>  F₂ \ F₁ = EC-O         All protein enzymes              Fully delegated --- RNA World function replaced   C₁ in H_RNA v4; appears after t₁* (~2.0 Gya)</p>
+<div class="f-new-content">
+<div class="f-new-label">
+<p>v4 Enrichment: Ghost Life as the F₁-only Period; Quantification via Φ-Staircase</p>
+</div>
+<p><strong>The Ghost Life period as an F₁-only world.</strong> Before t₁\<em> (~2.0 Gya), EC-O was empty. The IC-O space during the Ghost Life period (3.5--2.0 Gya) consisted of F₁ alone --- the RNA World biocatalysis described by VC ×_role RC-O. No protein enzymes (F₂ \ F₁ elements) existed. The transition from the F₁-only world to the full IC-O = F₂ world is exactly the event f₂ (Σ acquisition), with ΔΦ\</em>(Σ) = 1.0 --- the dominant energetic barrier.</p>
+<p><strong>VC_lin_proto during Ghost Life.</strong> During Ghost Life, VC_lin_proto was present at low density within the F₁ world. Its persistence is explained by the Q_J and Q_C findings:</p>
+<div class="mathblock">Ghost Life period (3.5--2.0 Gya, \<sub>1.8 Gyr): VC_lin_proto present in: cold-temperature niches (T &lt; T_diverge ≈ 50°C; Q_J) VC_lin_proto energetics: +32% ATP cost premium vs. VC_circ (Q_C; L &gt; 2.2 kb) VC_lin_proto density: low (ecologically outcompeted by VC_circ in warm environments) VC_circ density: dominant (thermally favoured, energetically cheaper) Obstacle to escaping Ghost Life: ΔΦ*(Σ) = 1.0 (TR-TL decoupling; nuclear compartmentalisation) This is 250× the cost of the Q_J thermal-gate crossing (ΔΦ* ≈ 0) and 5--8× the cost of plastid acquisition (ΔΦ*_photo ≈ 0.13--0.19) Probability of Σ acquisition in any given Gyr: The singular occurrence of eukaryogenesis in 3.8 Gyr of life history constrains the probability to \</sub>1 per ~4 Gyr. The 1.8 Gyr wait after VC_lin_proto emergence is consistent with this low probability.</div>
+<p><strong>Ω_bridge = C₀ identification and t₁\<em>.</strong> The non-emptiness of Ω_bridge --- the event that created the bridge space as an occupied term in the IC-O direct sum --- corresponds precisely to t₁\</em> (Σ acquisition). Before t₁\<em>: Ω_bridge was empty; the ribosome did not exist in its modern nuclear-enclosed form; translation was primitive and error-prone. After t₁\</em>: Ω_bridge became occupied by the nuclear-enclosed ribosome (C₀), which produced protein enzymes (C₁ / EC-O) from nuclear-transcribed mRNAs (C₂ / VC). The IC-O direct sum structure is a coordinate-space record of this transition.</p>
+<p><strong>Why the ribosome is the IC-O coradical.</strong> The coradical F₀ = Ω_bridge contains the entities that can never be decomposed into VC-only or EC-O-only parts. The ribosome is the canonical example: its RNA core (23S/28S rRNA) is a C₂ element but its function (peptide synthesis) is the morphism R that maps C₂ → C₁. It cannot be placed in either F₁ or F₂ \ F₁ without losing essential information. The ribosome's position in the coradical is not a historical accident but a structural theorem: it is the morphism between two classification spaces, and morphisms are not elements of either space.</p>
+</div>
+</div>
+<div class="f-thm">
+<div class="f-label">
+<p>Theorem 6.1 --- Ribosome as IC-O Coradical (Enriched)</p>
+</div>
+<p>The ribosome is an element of the coradical F₀(IC-O) = Ω_bridge. This follows from three facts: (i) the ribosome is not an element of EC-O; (ii) the ribosome is not only an element of VC ×_role RC-O (it synthesizes EC-O elements, not just RC-O elements); (iii) the ribosome cannot be written as a tensor product of an EC-O element and a VC ×_role RC-O element. The only sub-coalgebra containing the ribosome is Ω_bridge. Its emergence at t₁* (~2.0 Gya) is the event that gave Ω_bridge its first non-trivial element and transformed IC-O from an F₁-only space into the full graded structure F₀ ⊂ F₁ ⊂ F₂.</p>
+</div>
+<hr/>
+<h2>7. Finding 5 --- Empty RC-O Coordinates as Missing Skew-Primitive Elements</h2>
+<div class="f-finding">
+<div class="f-label">
+<p>Finding 5 (Enriched with Ghost Life Timeline)</p>
+</div>
+<div class="f-finding-title">
+<p>Empty RC-O coordinates correspond to skew-primitive elements classified by their position in the Ghost Life timeline, not merely by biological category</p>
+</div>
+<p>Paper III identifies "empty RC-O coordinates" --- positions in the RC-O classification space where no known ribozyme has been found. The coalgebraic interpretation identifies these as predicted missing skew-primitive elements. The H_RNA v4 Ghost Life model now allows a temporal classification of these empty coordinates.</p>
+<div class="f-new-content">
+<div class="f-new-label">
+<p>v4 Update: Ghost Life Classification of Empty RC-O Coordinates</p>
+</div>
+<p><strong>Category A --- Pre-Ghost-Life RC-O (RNA World era, T &gt; 70°C, VC_circ dominated).</strong> These coordinates were occupied during the earliest RNA World phase. They were typically high-temperature, circular-RNA ribozymes occupying the r = 0 (oxidoreduction) and r = 4 (isomerisation) rows. Their displacement was not primarily a consequence of protein competition but of the transition through f₁ (the Q_J gate), which shifted the bioenergetic landscape of RNA chemistry as temperatures dropped. By the time protein enzymes appeared (after t₁*), these ribozymes had long been absent from the observable record. Their skew-primitive algebraic character (bridging high-T group-like RNA states to lower-T RNA states) makes them mathematically predicted but physically irretrievable from extant biology.</p>
+<p><strong>Category B --- Ghost Life RC-O (3.5--2.0 Gya; cold-temperature niches).</strong> These coordinates might have been transiently occupied by ribozymes in the low-temperature environments that also harboured VC_lin_proto. Their group-like algebraic character (small self-cleaving ribozymes in cold environments) suggests they may persist in cold-environment microbial communities. The discovery of ribozymes in cold deep-sea sediments (the Asgard archaea-dominated environments) would constitute direct evidence for this category.</p>
+<p><strong>Category C --- Post-Σ RC-O (occupied until EC-O displacement).</strong> These coordinates were occupied by ribozymes until after t₁*. The r = 1--3, s = 2--3 cluster (the occupied region of modern RC-O) represents ribozymes that survived the post-Σ displacement by protein enzymes because their specific function (RNA processing, splicing, nucleic acid ligation) was either: (a) preferentially retained in RNA form (splicing requires RNA substrates), or (b) not efficiently replaceable by protein enzymes for structural reasons (the PTC RNA geometry is irreplaceable). These are the "living fossils" of the RNA World --- survivors of the post-Σ displacement event that cleared r = 0 and r = 4.</p>
+</div>
+<p>By the Milnor-Moore theorem, for every pair of group-like ribozyme classes (g₁, g₂) with different functional signatures, there must exist at least one (g₁, g₂)-skew-primitive element. The Ghost Life classification adds precision: the missing skew-primitive predicted for each pair has a specific likely era of existence (pre-f₁, between f₁ and f₂, or post-f₂) that constrains SELEX design.</p>
+<div class="mathblock">SELEX target classification (Ghost Life-informed): Pre-f₁ targets (T &gt; 70°C, high-T RNA World): → RNA oxidoreductases, RNA isomerases (r = 0, r = 4 coordinates) → High-GC content; thermostable folds; optimal at 70--90°C → Predicted to be found in hydrothermal vent metagenomic libraries Between-f₁-and-f₂ targets (cold-niche, Ghost Life): → RNA ligation at low T; RNA folding catalysts; RC-O coordinates (r=5, s=3) → Optimal at 4--30°C; low-GC tolerance → Predicted in cold deep-sea metagenomes and polar environments Post-f₂ displaced targets: → RNA analogs of protein oxidoreductases/isomerases → Accessible by SELEX but absent from biology (displaced by protein EC-O) → Test the physical capability of RNA chemistry (Q_G' falsification target)</div>
+<p><strong>Proto-PTC prediction (unchanged and enriched).</strong> The proto-PTC ribozyme --- the evolutionary precursor of the ribosome's peptidyl transferase centre --- is the most important missing skew-primitive. It bridged the self-cleaving ribozyme world (group-like, r = 2, s = 3) and the amino acid chemistry world (unique RC-O coordinates, r = 1, s = 2). In the Ghost Life timeline, the proto-PTC was a pre-f₂ entity: it was present during Ghost Life as a primitive RC-O element in cold-niche environments alongside VC_lin_proto, and it became the first element of Ω_bridge when f₂ (Σ acquisition) was traversed. Its absence from the modern record is explained by evolutionary replacement --- the ribosome made it redundant.</p>
+</div>
+<hr/>
+<h2>8. The Complete IC-O Hopf Algebra: Synthesis</h2>
+<h3>8.1 All three papers as a single Hopf algebra (corrected)</h3>
+<div class="f-correction">
+<div class="f-correction-label">
+<p>⚠ Correction from Original coIC-O (March 2026)</p>
+</div>
+<p>The original §8.1 described the H_RNA Hopf algebra as having "DNA" as a group-like element alongside RNA. Per the coVC v4 revision, DNA is a <em>primitive element</em>, not group-like. The corrected H_RNA Hopf algebra summary is given below.</p>
+</div>
+<div class="mathblock">H_RNA = IC-O_coal = EC-O_coal ⊗_k (VC_coal ×_role RC-O_coal) ⊗ Ω_bridge_coal Group-like elements: RNA (VC --- unique group-like; all k_role-values) Inteins (EC-O --- σ_selfref=1; protein group-like elements) Ribosome-precursors (Ω_bridge --- coradical) Primitive elements: DNA (VC --- corrected from group-like to primitive) Trans-acting enzymes (EC-O --- σ_selfref=0) Extant ribozymes (RC-O --- most characterised ribozymes) Skew-primitive: DNA-RT/RNA-RT (VC --- bridge RNA group-like to DNA primitive) VC_abstract (VC Digit 3 --- skew-prim. between VC_circ and VC_lin_proto) Auto-kinases (EC-O --- σ_selfref=2) Missing ribozymes (RC-O --- Milnor-Moore predicted bridges) Coradical: RNA World ribozymes (VC --- naked circular RNA, k_fold=6) Cofactor-free enzymes (EC-O --- F₀(EC-O)) Ribosome / Ω_bridge (IC-O --- F₀(IC-O); established at t₁*) Morphisms: R: VC → EC-O (ribosome / genetic code; active after t₁*) R_Bridge: VC → Bridge_sub (sub-coalgebra commuting constraint) f₁: RNA World pushout → Ghost Life state (Q_J thermal gate) f₂: Ghost Life state → Modern world fibered product (Σ acquisition)</div>
+<h3>8.2 The antipode as evolutionary time-reversal (updated)</h3>
+<p>The antipode S: H_RNA → H_RNA is the time-reversal map of the RNA World. Applied to the evolutionary direction (RNA World → modern world), S reverses: protein enzymes (primitive C₁ elements) become their ribozyme RC-O precursors, DNA (primitive) becomes RNA (group-like) by reversing the Q_J thermal gate, and inteins (group-like) lose their self-splicing character. The Hopf identity m ∘ (S ⊗ id) ∘ Δ = η ∘ ε applied to the ribosome (the coradical element of IC-O) states that the ribosome is its own antipode up to the neutral element --- S(ribosome) · ribosome = neutral. Biologically: reversing evolution through the ribosome restores the pre-translation neutral state where information and catalysis were undifferentiated (the RNA World pushout at T &gt; 70°C).</p>
+<h3>8.3 Summary: the three papers and their coalgebraic mirror findings (updated)</h3>
+<p>  Paper              Algebraic construction           Coalgebraic mirror                                    Key new finding (v4)<br/>  ------------------ -------------------------------- ----------------------------------------------------- --------------------------------------------------------------------------------------------------------------------------<br/>  VC (Paper I)       Direct product V₁×...×V₆×K       Filtered coalgebra; RNA group-like, DNA primitive     DNA primitive (corrected); VC_abstract skew-prim; Q_J T_diverge; Q_C +32% cost<br/>  EC-O (Paper II)    Direct product (r,s,c,l,e,g,σ_selfref)   Hopf algebra with σ_selfref-generated structure               C₀/C₁/C₂ decomposition; Q_G: ROS = 99% of ΔΦ*_photo; DNA-bridge correction<br/>  IC-O (Paper III)   Fibered product VC ×_role RC-O       Cotensor product; diagonal map Δ = comultiplication   Pushout at T &gt;70°C; f = f₁∘f₂ (Q_J + Σ); Ghost Life = F₁-only period 1.8 Gyr; DNA primitive correction in H_RNA algebra</p>
+<hr/>
+<h2><span class="sec-num">Ver2</span>重み付きの見え方（Ver2、2026-12-17）</h2>
+<p><strong>Ver2 は Ver1 の余代数の構成（Δ・m・φ・ファイバー積 VC ×_role RC-O）を変えない。</strong> 追加するのは節ごとの重み層 w-v0 と重み付き L1 距離だけである。<strong>Ver1 の距離は L2（√Σ w² δ²）であったが、Ver2 の重み付きの見え方は L1 に変えた。</strong>coIC-O には Ver1 の固定 w・最適性・r の記述が無い（0084 T-6-4）ので、ここでは重み層の章と、φ の余代数側との関係の注記だけを置く。数は record/v2/ から写し、[PN-xxx] は record/v2/paper_numbers.tsv の行を指す。</p>
+<h3>Ver2-1 重み層（φ は変えない。Ver1 の完備性・非冗長性も変えない）</h3>
+<p class="li">• Ver1 の完備性・非冗長性・φ（VC ×_role RC-O）は Ver1 のまま。重みは VC 側と RC-O 側で別々に、節の件数表から w-v0 で計算する（data/domains_vc7.json・data/domains_rco7.json、n_min=8 と 5 の両方、5 は w-v0-n5 の札）。</p>
+<p class="li">• φ(k_fold)=6（k_fold≠8）、φ(8)=4 は Ver1 の宣言写像のまま。<strong>重みを掛けても φ の像（ファイバー積の点の組）は同じ</strong>（Lean lean/WT/PhiWeight.lean の phi_fiber_image_weight_independent）。両側の重み付き距離の和は擬距離（prodDist_symm・prodDist_self・prodDist_triangle・prodDist_zero_iff）。片側で w=0 の軸は φ でつながった相手の区別を失わない（phi_fiber_determined_axis_no_loss）。</p>
+<p class="li">• Δ（対角写像）は Ver1 のままコモジュールの公理を満たし、重みの層は Δ・m の構成に入らない。余代数の側から見ると、重み層は同じ台（fibered product）の上の距離（擬距離）を替えるだけで、余代数の射 φ・Δ を替えない。</p>
+<h3>Ver2-2 実測（要約）</h3>
+<p class="li">• VC7 全体節（n=35）: [PN-001]。s_table の章 9（n=27、章ごと（参考）、分類の節ではない）: [PN-002]。章 10（n=6、n_min=5、参考）: [PN-003]。</p>
+<p class="li">• RC-O7 全体節（n=6、n_min=5）: [PN-004]（n_min=8 は n&lt;8 により insufficient_root・全軸 w=0）。</p>
+<p class="li">• w=0 の型: VC7 [PN-007]、RC-O7 [PN-008]（Lean VC7Zero_n8/n5.lean・RCO7Zero_n8/n5.lean が decide で全件検査）。</p>
+<h3>Ver2-3 固定 w・最適性・r の扱い</h3>
+<p class="li">• coIC-O（本論文）には Ver1 の固定 w・最適性・r の記述が元から無い（0084 T-6-4）。したがってここで撤回する条項は無く、固定 w を新たに置くこともしない。</p>
+<p class="li">• 固定 w の扱いは IC-O（Ver2 III）・VC（Ver2 I）側の注記に従う: Ver1 の固定重みは「節に依らない手設定の重み」として残し、w-v0 の特殊例ではない。r=0.83 は再現不能（入力消失）で根拠に使わない。</p>
+<p class="li">• 余代数の側で最適性の主張（重みの最適性）は立てない。</p>
+<h3>Ver2-4 限界（Ver2）</h3>
+<p class="li">1. <strong>φ は変えない</strong>: 重みは φ の像も Δ・m も変えない。余代数の定理・コモジュールの公理は Ver1 のまま。</p>
+<p class="li">2. <strong>n が小さい</strong>: VC 35 行・RC-O 6 行で、n_min=8 では多くのノードが継承。数は参考値。</p>
+<p class="li">3. <strong>ばらつき≠系統</strong>: 重みは分布のばらつきで、分類の正しさではない。</p>
+<p class="li">4. <strong>母集団外で零類が広がる</strong>: w=0 の軸は母集団内では区別を失わない（φ 版 phi_fiber_determined_axis_no_loss）。</p>
+<p class="li">5. <strong>宣言表・並べ順</strong>: 宣言値と観測値は record/v2/domain_coverage.json に残し、正規化は宣言 |D_a|。並べ順で重みが変わる。</p>
+<p class="li">6. <strong>r=0.83 は再現不能（入力消失）</strong>: Ver1 の r の記述は coIC-O には無いが、IC-O/VC 側の注記と同じ扱いとする。</p>
+<h3>Ver2-5 再現</h3>
+<pre class="codeblock"><code>cd ~/papers/vc-ver2
+bash verify.sh</code></pre>
+<h2>9. Discussion: What Coalgebra Sees That Algebra Cannot</h2>
+<p>The three coalgebraic companion papers share a common theme: they find things that the algebraic formulation cannot see, not because the algebraic formulation is wrong, but because it is not asking the right questions. Algebra asks: what is this object? What category does it belong to? Coalgebra asks: how does this object decompose? What were its evolutionary predecessors?</p>
+<p>The deepest finding across all three papers is the identification of the coradical --- the simplest, most irreducible object in each classification space. In VC, the coradical is the RNA World ribozymes (coVC Finding 4). In EC-O, the coradical is the cofactor-independent, mono-functional, trans-acting enzymes (coEC-O Finding 5). In IC-O, the coradical is the ribosome and its functional peers in Ω_bridge (coIC-O Finding 4). Together, these three coradicals form a chain: the RNA World ribozymes (VC coradical) became the proto-PTC (missing IC-O skew-primitive, present during Ghost Life in cold environments) which became the ribosome (IC-O coradical, established at t₁* by Σ acquisition) which produced the first protein enzymes (EC-O coradical, cofactor-free peptide catalysts). The evolutionary history of life, from the RNA World to the modern protein-DNA world, is the coradical filtration of H_RNA traversed from bottom to top.</p>
+<p>The v4 revision adds a crucial physical dimension: the coradical filtration was not traversed at a uniform rate. The transition from the RNA World coradical (VC ribozymes) to the IC-O coradical (ribosome) required two steps differing by three orders of magnitude in difficulty. The Q_J step (RNA World → Ghost Life, f₁) was free --- driven by temperature change. The Σ step (Ghost Life → Modern World, f₂) cost ΔΦ\<em>(Σ) = 1.0 and required 1.8 Gyr of waiting. This asymmetry is now encoded in the coalgebraic structure: f₁ is a near-identity morphism (negligible ΔΦ\</em>), while f₂ is the dominant, irreversible morphism that defines the modern biosphere.</p>
+<div class="f-pull-quote">
+<p>"The evolutionary history of life is the coradical filtration of the RNA World Hopf algebra, traversed from bottom (RNA World ribozymes at T &gt; 70°C) to top (modern protein enzymes in nuclear cells). But the traversal was not uniform: the first step was free, and the last step cost everything."</p>
+</div>
+<hr/>
+<h2>10. Conclusion</h2>
+<p>We have applied coalgebraic reinterpretation to the IC-O unified biocatalyst classification system and obtained five findings, all confirmed and enriched by the H_RNA v4 framework. The central result --- the Diagonal Map Theorem --- establishes that Paper III's diagonal map Δ is already a comultiplication in the technical sense.</p>
+<p>Finding 1 (revised) identifies the RNA World unified state with the pushout VC ⊕ₖ RC-O, operating at T &gt; 70°C (VC_circ dominated, LUCA era), and decomposes the canonical morphism f into two physical events: f₁ (Q_J thermal gate, \<sub>3.5 Gya, near-zero cost) and f₂ (Σ acquisition, \</sub>2.0 Gya, ΔΦ*(Σ) = 1.0, dominant barrier). Finding 2 identifies the Bridge_sub sub-coalgebra as a post-Σ phenomenon --- a cross-space bridge that could only exist once EC-O was populated. Finding 3 derives the algebraic constraint on the genetic code, now enriched with the DNA-primitive prediction for intein codon structure. Finding 4 identifies the IC-O coradical as the ribosome (Ω_bridge = C₀), with the Ghost Life period quantified as the 1.8 Gyr F₁-only era during which VC_lin_proto existed at low density (+32% cost, Q_C) in cold-temperature niches (Q_J). Finding 5 classifies empty RC-O coordinates by their Ghost Life timeline position, providing era-specific SELEX targets.</p>
+<p>A correction is made to §8.1: the H_RNA Hopf algebra now correctly classifies DNA as a primitive element (not group-like), consistent with coVC v4 and coEC-O's own §1.1.</p>
+<p>Together with coVC and coEC-O, this paper completes a coalgebraic portrait of the RNA World that is now grounded in quantitative physical chemistry. The RNA World is not merely a historical hypothesis but the coradical of all modern biological classification --- and its transition to the modern world was a two-step process, the first step free, the second the most expensive single event in the history of life.</p>
+<hr/>
+<div class="f-footnote">
+<p><strong>Cross-references:</strong> Paper IV (coVC, v4 revised); Paper V (coEC-O, v4 revised); RNA World Trilogy Papers I--III (revised April 2026).</p>
+<p><strong>Key theorems used:</strong> Milnor-Moore theorem (1965); Tannaka-Krein duality; cotensor product of coalgebras (Takeuchi 1977); coradical filtration theorem (Radford 2011); universal properties of pullbacks and pushouts (Mac Lane).</p>
+<p><strong>New references for v4 additions:</strong> TheoreticalNotes_HRNA_v4.md --- §2 (Q_J DNA hairpin thermodynamics), §5 (Q_C macromolecular crowding), §7 (Φ-staircase revised); Santa Lucia (1998) PNAS 95:1460 (DNA nearest-neighbour parameters); Zaremba-Niedzwiedzka et al. (2017) Nature 541:353 (Asgard archaea, cold deep-sea sediments, 2--10°C).</p>
+<p><strong>Note on the DNA-primitive correction:</strong> The original coIC-O §8.1 described DNA as group-like in the H_RNA Hopf algebra. This error originated in coVC (March 2026) and is corrected in coVC v4. All three companion papers now consistently classify DNA as primitive, consistent with the 5'→3' directionality of DNA synthesis and with coEC-O's §1.1 (which correctly stated DNA is primitive even in the original version).</p>
+</div>
+<hr/>
+<h2>Software and Data Availability</h2>
+<p><strong>Ver2 注記:</strong> 以下の src/rna_coordinates/ は原稿執筆時のリポジトリ内パスで、本 Ver2 配布パッケージ（~/papers/）には含まれない。配布物からたどれるのは各パッケージの papers/・lean/・tools/・record/ である。</p>
+<p>The coalgebraic analyses described in this paper are implemented as open-source Python code in the <em>rna-world-coordinates</em> repository (<a href="https://github.com/pommephile/rna-world-coordinates">https://github.com/pommephile/rna-world-coordinates</a>; MIT License, 2026). Modules directly relevant to Paper VI:</p>
+<p class="li">• src/rna_coordinates/hopf/algebra.py --- Diagonal Map Theorem (Theorem 2.1); IC-O coradical and antipode</p>
+<p class="li">• src/rna_coordinates/ico/coordinate.py, ico/fibered_product.py --- IC-O coordinate and fibered product; f₁/f₂ morphism decomposition</p>
+<p class="li">• src/rna_coordinates/thermo/q_j.py --- Q_J gate (RNA World T &gt; 70°C; Finding 1)</p>
+<p class="li">• src/rna_coordinates/thermo/q_c.py --- Q_C (+32% ATP; Ghost Life cold-niche quantification; Finding 4)</p>
+<p>No data beyond the published literature was generated; all values are analytically derived.</p>
+<hr/>
+<h2 id="author-contributions" style="font-size:14px; color:#555; font-weight:700; border-bottom:1px solid #ccc; padding-bottom:4px; margin-top:32px;">Author Contributions</h2>
+<p><span class="imath">Withheld for review</span></p>
+<hr/>
+<h2 id="competing-interests" style="font-size:14px; color:#555; font-weight:700; border-bottom:1px solid #ccc; padding-bottom:4px; margin-top:32px;">Competing Interests</h2>
+<p>The authors declare no competing interests.</p>
+<hr/>
+<h2 id="funding" style="font-size:14px; color:#555; font-weight:700; border-bottom:1px solid #ccc; padding-bottom:4px; margin-top:32px;">Funding</h2>
+<p><span class="imath">Withheld for review</span></p>
+<hr/>
+<h2 id="acknowledgments" style="font-size:14px; color:#555; font-weight:700; border-bottom:1px solid #ccc; padding-bottom:4px; margin-top:32px;">Acknowledgments</h2>
+<p><span class="imath">Withheld for review</span></p>
+<div style="font-family:Arial,sans-serif;font-size:11px;color:#999;text-align:center;margin-top:40px;padding-top:16px;border-top:1px solid #eee;">
+<p>Paper VI (coIC-O) · RNA World Series (Papers I--VII) · Revised April 2026 · bioRxiv Preprint<br/><br/>Series: RW-01 VC · RW-02 EC-O · RW-03 IC-O · RW-04 coVC · RW-05 coEC-O · RW-06 coIC-O · RW-07 H_RNA · RW-08 Phase · RW-09 Life · IF-01 ICOB</p>
+</div>
+</div>
+</div><section class="figures" id="figures">
+<h2>Figures</h2>
+<figure class="fig" id="fig-FIG-RW06-1">
+<a href="../figures/FIG-RW06-1_coico-diagonal.svg"><img src="../figures/FIG-RW06-1_coico-diagonal.png" alt="The admissible matched pairs and the diagonal map on a pair." width="2240" height="1260"></a>
+<figcaption>
+<span class="figen">The admissible matched pairs and the diagonal map on a pair.</span>
+<span class="figja" lang="ja">coIC-O：ファイバー積 VC ×_role RC-O の上に Δ を置く。</span>
+<span class="fignote">NOTE: Schematic basis pairs and colours; not a claim that an arbitrary Cartesian product is a coalgebra.</span>
+<span class="figid">FIG-RW06-1 · <a href="../figures/FIG-RW06-1_coico-diagonal.png">PNG</a> · <a href="../figures/FIG-RW06-1_coico-diagonal.svg">SVG</a> · <a href="../figures/index.html">figure index</a></span>
+</figcaption></figure>
+<figure class="fig" id="fig-FIG-RW06-2">
+<a href="../figures/FIG-RW06-2_diagonal-axioms.svg"><img src="../figures/FIG-RW06-2_diagonal-axioms.png" alt="The formal basis-diagonal coproduct illustrated by both coassociativity paths and the counit." width="2240" height="1260"></a>
+<figcaption>
+<span class="figen">The formal basis-diagonal coproduct illustrated by both coassociativity paths and the counit.</span>
+<span class="figja" lang="ja">IC-O の対角写像 Δ は余結合律と余単位律を満たし、余代数になる。</span>
+<span class="fignote">NOTE: The paper additionally identifies biological coordinate maps with the coproduct; that identification needs its own definitions and compatibility proof.</span>
+<span class="figid">FIG-RW06-2 · <a href="../figures/FIG-RW06-2_diagonal-axioms.png">PNG</a> · <a href="../figures/FIG-RW06-2_diagonal-axioms.svg">SVG</a> · <a href="../figures/index.html">figure index</a></span>
+</figcaption></figure>
+<figure class="fig" id="fig-FIG-RW06-3">
+<a href="../figures/FIG-RW06-3_hopf-unification.svg"><img src="../figures/FIG-RW06-3_hopf-unification.png" alt="The proposed integrated framework and opposite arrows for the evolutionary interpretation and antipode." width="2240" height="1260"></a>
+<figcaption>
+<span class="figen">The proposed integrated framework and opposite arrows for the evolutionary interpretation and antipode.</span>
+<span class="figja" lang="ja">VC・IC-O・EC-O を1つの Hopf 代数として統合。対蹠写像は進化時間の反転。空の RC-O 座標は予言的空白。</span>
+<span class="fignote">NOTE: IC-O is not itself a time series. The antipode interpretation is the paper&#x27;s model, not physical time reversal.</span>
+<span class="figid">FIG-RW06-3 · <a href="../figures/FIG-RW06-3_hopf-unification.png">PNG</a> · <a href="../figures/FIG-RW06-3_hopf-unification.svg">SVG</a> · <a href="../figures/index.html">figure index</a></span>
+</figcaption></figure>
+</section>
+</body></html>

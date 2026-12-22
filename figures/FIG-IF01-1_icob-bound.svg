@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2240" height="1260" viewBox="0 0 2240 1260">
+<rect x="0" y="0" width="2240" height="1260" rx="0" fill="#FFFFFF" stroke="none" stroke-width="2"/>
+<text x="80" y="88.68" fill="#172A30" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="52" font-weight="700" text-anchor="start">ICOB: information, complexity and order</text>
+<text x="82" y="140.2" fill="#51656A" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="30" font-weight="400" text-anchor="start">The proposed bound links the degree of self-referential organisation to a functional invariant; the direction depends on the type of metric.</text>
+<line x1="82" y1="166" x2="2158" y2="166" stroke="#9CAEB1" stroke-width="2" stroke-linecap="round"/>
+<text x="200" y="253.56" fill="#006B65" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="34" font-weight="700" text-anchor="start">Constraint type</text>
+<line x1="200" y1="940" x2="950" y2="940" stroke="#172A30" stroke-width="4" stroke-linecap="round"/>
+<polygon points="950,940 935.0,932.8 935.0,947.2" fill="#172A30"/>
+<line x1="200" y1="940" x2="200" y2="350" stroke="#172A30" stroke-width="4" stroke-linecap="round"/>
+<polygon points="200,350 192.8,365.0 207.2,365.0" fill="#172A30"/>
+<text x="575.0" y="1011.2" fill="#172A30" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="30" font-weight="700" text-anchor="middle">self-referentiality σ_bound</text>
+<text x="220" y="331.2" fill="#172A30" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="30" font-weight="700" text-anchor="start">functional invariant δ</text>
+<polyline points="255,450.0 272,461.11111111111114 289,472.22222222222223 306,483.33333333333337 323,494.44444444444446 340,505.55555555555554 357,516.6666666666666 374,527.7777777777778 391,538.8888888888889 408,550.0 425,561.1111111111111 442,572.2222222222222 459,583.3333333333333 476,594.4444444444445 493,605.5555555555555 510,616.6666666666667 527,627.7777777777778 544,638.8888888888889 561,650.0 578,661.1111111111111 595,672.2222222222222 612,683.3333333333334 629,694.4444444444445 646,705.5555555555555 663,716.6666666666666 680,727.7777777777778 697,738.8888888888889 714,750.0 731,761.1111111111111 748,772.2222222222222 765,783.3333333333334 782,794.4444444444445 799,805.5555555555555 816,816.6666666666666 833,827.7777777777777 850,838.8888888888889 867,850.0" fill="none" stroke="#E07028" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="575.0" y="1064.04" fill="#E07028" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="31" font-weight="700" text-anchor="middle">simple metric decreases</text>
+<text x="1260" y="253.56" fill="#006B65" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="34" font-weight="700" text-anchor="start">Stable type</text>
+<line x1="1260" y1="940" x2="2010" y2="940" stroke="#172A30" stroke-width="4" stroke-linecap="round"/>
+<polygon points="2010,940 1995.0,932.8 1995.0,947.2" fill="#172A30"/>
+<line x1="1260" y1="940" x2="1260" y2="350" stroke="#172A30" stroke-width="4" stroke-linecap="round"/>
+<polygon points="1260,350 1252.8,365.0 1267.2,365.0" fill="#172A30"/>
+<text x="1635.0" y="1011.2" fill="#172A30" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="30" font-weight="700" text-anchor="middle">self-referentiality σ_bound</text>
+<text x="1280" y="331.2" fill="#172A30" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="30" font-weight="700" text-anchor="start">functional invariant δ</text>
+<polyline points="1315,850.0 1332,838.8888888888889 1349,827.7777777777778 1366,816.6666666666666 1383,805.5555555555555 1400,794.4444444444445 1417,783.3333333333334 1434,772.2222222222222 1451,761.1111111111111 1468,750.0 1485,738.8888888888889 1502,727.7777777777778 1519,716.6666666666667 1536,705.5555555555555 1553,694.4444444444445 1570,683.3333333333333 1587,672.2222222222222 1604,661.1111111111111 1621,650.0 1638,638.8888888888889 1655,627.7777777777778 1672,616.6666666666666 1689,605.5555555555555 1706,594.4444444444445 1723,583.3333333333334 1740,572.2222222222222 1757,561.1111111111111 1774,550.0 1791,538.8888888888889 1808,527.7777777777778 1825,516.6666666666666 1842,505.55555555555554 1859,494.44444444444446 1876,483.33333333333337 1893,472.22222222222223 1910,461.11111111111114 1927,450.0" fill="none" stroke="#078F84" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="1635.0" y="1064.04" fill="#078F84" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="31" font-weight="700" text-anchor="middle">complex metric increases</text>
+<line x1="1110" y1="205" x2="1110" y2="1100" stroke="#9CAEB1" stroke-width="2" stroke-linecap="round"/>
+<rect x="82" y="1142" width="2076" height="72" rx="12" fill="#EAF5F3" stroke="none" stroke-width="2"/>
+<text x="1120" y="1185.36" fill="#006B65" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="29" font-weight="700" text-anchor="middle">Proposed monotonic patterns, not data or fitted curves. Consult the paper for reported values and Ver2 verification limits.</text>
+</svg>

@@ -1,0 +1,297 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>M-FES 統合理論サマリー (别版)</title><style>
+:root{--fg:#1c1c1c;--mut:#666;--line:#dedede;--bg:#fff;--acc:#8a5a2b;--soft:#faf8f3}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);overflow-wrap:anywhere;word-break:break-word;
+     font:16px/1.8 -apple-system,BlinkMacSystemFont,"Hiragino Sans","Noto Sans JP",sans-serif}
+.wrap{max-width:900px;margin:0 auto;padding:44px 24px 96px}
+h1{font-size:30px;line-height:1.45;margin:0 0 10px;letter-spacing:.01em}
+h2{font-size:22px;margin:2.2em 0 .7em;padding-bottom:.25em;border-bottom:1px solid #e8e8e8}
+h3{font-size:18px;margin:1.8em 0 .5em}
+h4{font-size:16px;margin:1.4em 0 .4em}
+p{margin:.9em 0}
+a{color:#2b6cb0;text-decoration:none} a:hover{text-decoration:underline}
+code{font-family:"SF Mono",Menlo,Consolas,monospace;font-size:.86em;background:#f4f4f4;padding:.1em .35em;border-radius:4px}
+pre{white-space:pre-wrap;overflow-wrap:anywhere}
+.tablewrap{overflow-x:auto;margin:1em 0}
+table{border-collapse:collapse;width:100%;font-size:14px;line-height:1.6}
+th,td{border:1px solid #e2e2e2;padding:7px 9px;text-align:left;vertical-align:top}
+th{background:#fafafa;font-weight:600}
+blockquote{margin:1em 0;padding:.3em 1em;border-left:3px solid #d8d8d8;color:#444;background:#fcfcfc}
+blockquote p{margin:.4em 0}
+hr{border:0;border-top:1px solid #e5e5e5;margin:2em 0}
+ul,ol{padding-left:1.4em}
+.li{margin:.3em 0}
+.imath{font-family:"Cambria Math","STIX Two Math","Hiragino Mincho ProN",serif;font-style:normal}
+sub,sup{font-size:.78em}
+.mathblock{background:#fbfaf7;border-left:3px solid #cdbb96;padding:10px 14px;margin:.9em 0;
+  font-family:"Cambria Math","STIX Two Math","Hiragino Mincho ProN",serif;font-size:15.5px;line-height:1.9;white-space:pre-wrap}
+.codeblock{background:#f7f7f7;border:1px solid #eee;padding:10px 12px;margin:.9em 0;overflow-x:auto;
+  font-family:"SF Mono",Menlo,Consolas,monospace;font-size:13px;line-height:1.6;white-space:pre-wrap}
+.f-thm,.f-theorem,.f-definition,.f-defn,.f-finding,.f-corollary,.f-remark,.f-open-problem,.f-proof,.f-formula{
+  border-left:3px solid #bfa77a;background:#fbf8f2;padding:8px 14px;margin:.9em 0}
+.f-remark{background:#fafafa;border-left-color:#c9c9c9}
+.f-finding{border-left-color:#c28a3d;background:#fdf6ea}
+.f-proof{background:#fafafa;border-left-color:#c9c9c9}
+.f-abstract,.f-abstract-box{background:#f8f8f8;border-left:3px solid #aaa;padding:10px 14px;margin:1em 0}
+.f-flabel,.f-finding-label,.f-thm-label,.f-env-label,.f-box-label,.f-result-label,.f-d-label,.f-f-label,
+.f-abstract-label,.f-new-label,.f-article-label,.f-ax-label,.f-series-label,.f-label,.f-paper-number{
+  font-size:13.5px;color:#666;font-weight:600}
+.f-finding-title,.f-thm-title,.f-box-hdr,.f-cell-title,.f-diagram-title{font-weight:700}
+.f-paper-title-block,.f-paper-head{text-align:center;margin:1.6em 0 1.2em}
+.f-paper-subtitle{font-style:italic;color:#444;margin:.6em 0 1em}
+.f-paper-meta,.f-byline,.f-meta,.f-footer{color:#666;font-size:14px}
+.f-series-header{color:#666;font-size:13.5px;border-top:1px solid #eee;border-bottom:1px solid #eee;padding:8px 0}
+.f-pull-quote{font-style:italic;border-left:3px solid #d8c9a8;padding:6px 14px;margin:1em 0;color:#333}
+.f-new-content{border-top:2px dashed #e2d6bd;margin-top:1.4em;padding-top:.6em}
+.f-correction{background:#fff8e1;border:1px solid #f1d48a;padding:8px 12px;margin:.9em 0}
+.f-footer,.f-references,.f-ref-group{font-size:14px}
+.f-keywords{font-size:14.5px;background:#fafafa;padding:8px 12px;border:1px solid #eee}
+.f-tbl-wrap{margin:1em 0}
+.f-page{display:block}
+.f-highlight-box,.f-info-box,.f-central-box{border:1px solid #e5dcc6;background:#fcfaf4;padding:10px 14px;margin:1em 0}
+.f-mb{margin:1em 0}
+.small{font-size:13px;color:#666}
+.hl{background:#fff3b0;padding:0 .2em}
+.secnum{font-weight:600;margin-right:.35em}
+.jname,.journal-name{font-style:italic}
+.badge{display:inline-block;font-size:11px;padding:1px 7px;border:1px solid var(--line);border-radius:10px;color:var(--mut)}
+.note{font-size:13.5px;color:#666;line-height:1.7;max-width:820px}
+</style><style id="figcss">
+.figures{margin:2.2em 0 2.6em;padding:0}
+.figures h2{font-size:1.25em;margin:0 0 .8em}
+figure.fig{margin:0 0 1.6em;padding:0}
+figure.fig img{display:block;width:100%;height:auto;border:1px solid rgba(0,0,0,.12);background:#fff}
+figure.fig figcaption{margin-top:.55em;font-size:.88em;line-height:1.65}
+.figen{display:block;font-weight:600}
+.figja{display:block;opacity:.8}
+.fignote{display:block;font-size:.88em;opacity:.65;margin-top:.25em}
+.figid{display:block;font-size:.8em;opacity:.55;margin-top:.25em}
+</style>
+</head><body><div class="wrap">
+<blockquote><p><strong>Ver2 概説・引き継ぎ版（2026-12-18）</strong> — 原本は変更していません（originals/MFES_统合理論サマリー.md、sha256 ca9050a31c029a8f681c9790ce77ca951eca4c9ba305133f1854787a9472020d）。<br/>位置づけ: XC-03 周辺の概説・引き継ぎ文書の Ver2 再整備版。位置: 旧版（M-FES サマリーの別版。現行は XC-02 M-FES 原稿）。<br/>正本: Ver2 本体6本と ~/papers/vc-ver2/、拡張 ~/Downloads/ver2-extension/、索引 ~/papers/vc-ver2-xc/VER2_XC_INDEX.md。<br/><br/><strong>主な注記</strong><br/>- VC/EC-O の旧相関 <strong>r=0.83 / r=0.87</strong> は撤回（入力消失・再現不能）。本サマリー内の <strong>Mantel r ≈ 0.87</strong> は系統相関の別量。<br/>- 重みの層は枠組み・座標・定理・対応表・命名を変更しない。<br/>- 本文の数値（Mantel r・OU / Bayesian λ 推定等）は当時の原稿内の値で、Ver2 で独立再検証していない。拡張は M-FES の新規 OU 推定と FC の母集団重みを未計算。<br/>- 旧論文番号・旧ファイル名は当時の記録。現行索引 ID（RW / OC / SP / XC / CL）とは一致しない箇所がある。</p></blockquote>
+<blockquote><p>superseded — 旧版。現行版: XC-02 M-FES（MFES_paper_draft.md）。本文は当時のまま保存。</p></blockquote>
+<p><strong>M-FES 統合理論サマリー</strong></p>
+<p>Manifold-Fiber Evolutionary Space</p>
+<p><em>tM-FES_λ への収束 --- 時間変化する系統シグナルによる統合モデル</em></p>
+<p>v3.5 (DPT) → v4.0 (分岐解析) → v4.1 (スペクトル) → v5.0 (IFB) → v5.1 (独立性) → v6.0 (M-FES_λ) → v6.1 (tM-FES_λ)</p>
+<h1><strong>1. 理論概要 (Overview)</strong></h1>
+<p>M-FES (Manifold-Fiber Evolutionary Space) は、脊椎動物の表現型進化をファイバー束の幾何学として定式化する統合的フレームワークである。表現型多様体 M (k 次元) と BHV 系統樹空間 F をファイバー束 E = M ×_G F として接続し、系統的制約と独自の生態適応の双方を同一の数学的構造で記述する。</p>
+<p>本サマリーは v3.5 から v6.1 に至る一連の計算実験の結果を整理し、最終モデル tM-FES_λ に至るまでの理論的発展を体系化したものである。</p>
+<h2><strong>1.1 ファイバー束の基本構造</strong></h2>
+<blockquote><p>E = M ×_G F<br/><br/>M : k 次元表現型多様体 (底空間)<br/><br/>F : BHV 系統樹空間 (ファイバー)<br/><br/>G : 構造群 (遷移関数 g_αβ の属する群)</p></blockquote>
+<p>底空間 M の各点は一つの種の表現型状態を表し、ファイバー F は対応する系統樹上の位置を与える。コサイクル条件 g_αβ · g_βγ = g_αγ が満たされることで大域的なバンドル構造が保証される。</p>
+<h2><strong>1.2 リーマン計量と Jacobian</strong></h2>
+<p>表現型空間の局所距離は、自己符号化器の Jacobian J から誘導される引き込みリーマン計量 g = JᵀJ によって定まる。計算には解析的 Jacobian (Analytical Jacobian) を用い、数値微分に比べて計算コストを大幅に削減しながら精度を維持している。</p>
+<blockquote><p>J = W_d3ᵀ D₄ W_d2ᵀ D₃ W_d1ᵀ (バッチ計算)</p></blockquote>
+<h1><strong>2. 表現型空間の次元定義 (Phenotypic Dimensions)</strong></h1>
+<p>底空間 M の座標軸は以下の 8 次元から構成される。各次元は独立した進化的自由度を表すように設計されているが、実際には次元間に相関があり、その構造が M-FES モデルの設計を規定する。</p>
+<p>  ----------------------------------------------------------------------------------------------------<br/>      <strong>次元</strong>           <strong>名称 (英語)</strong>             <strong>生物学的内容</strong>          <strong>λ_j (系統シグナル)</strong><br/>  ----------------- ------------------------- ------------------------------- ------------------------<br/>         D2           Body Plan Complexity        体制複雑性・器官分化度               0.619</p>
+<p>         D3              Terrestriality        陸上適応度 (四肢・気道・羊膜)           0.497</p>
+<p>         D4          Reproductive Complexity       繁殖複雑性・親性投資                0.720</p>
+<p>        D5'             Brain×Lifespan           脳容量×寿命 (複合指標)               0.576</p>
+<p>         D6             Neural Complexity          神経統合・大脳皮質化                0.756</p>
+<p>        D7_NB           Neural-Behavioral        神経行動 (学習・道具使用)             0.365</p>
+<p>        D7_LH        Life History Deviation    生活史逸脱指数 (寿命予測残差)           0.131</p>
+<p>         D8             Social Complexity         社会複雑性・文化的行動               0.647<br/>  ----------------------------------------------------------------------------------------------------</p>
+<p>λ_j は各次元の系統シグナル (Pagel's λ の代替推定値) であり、λ_j → 1 は系統的ドリフト支配 (M-FES1 的)、λ_j → 0 は強い自然選択による収斂 (M-FES2 的) を示す。D6 (Neural) と D4 (Reproductive) が最も高い系統シグナルを持ち、D7_LH (Life History Deviation) が最も低い。</p>
+<h2><strong>2.1 重要な次元間相関</strong></h2>
+<p>D6 (Neural) と D8 (Social) の間には強い相関 (r = 0.889) が存在する。これは「神経容量」が社会行動の基盤となるという生物学的事実を反映しており、設計上の問題ではない。D8 は D6 と D4 の媒介変数として機能しており、D8 を除去すると D4↔D6 偏相関が悪化する (0.753 → 0.848)。</p>
+<p>D7 は神経行動 (D7_NB) と生活史逸脱 (D7_LH) に分割して使用する。両者の相関は r = 0.049 (独立) であり、真に独立した 2 次元を与える。</p>
+<h1><strong>3. 主要発見 (Key Findings)</strong></h1>
+<h2><strong>3.1 Branch 2 --- 収斂的水棲・幼形成熟クレード</strong></h2>
+<p>拡散擬似時間 (DPT) の第2固有値と第3固有値がほぼ縮退 (λ₂ = 0.500, λ₃ = 0.486) することで、ψ₂--ψ₃ 平面に O(2) 対称性を持つ「分岐平面」が形成される。この平面での角度 θ を用いた k-means クラスタリングにより 5 つの分岐が同定され、最も理論的に重要な Branch 2 が発見された。</p>
+<p>Branch 2 の構成種と特性:</p>
+<blockquote><p><strong>{Axolotl, Penguin, Dolphin, Whale} --- θ ≈ −106°</strong><br/><br/>これら 4 種は全て「D3 (陸上性) の著しい低下」という共通の方向ベクトルを持つ。Axolotl は幼形成熟 (neoteny) による陸上化の未完成として、Penguin・Dolphin・Whale は二次的水棲移行 (secondary aquatic adaptation) として、それぞれ独立した進化経路を辿りながら同一の形態空間方向に収斂している。</p></blockquote>
+<p>この発見は「陸上性の喪失」が進化の独立した 1 自由度を形成することを示し、底空間 M の D3 軸が帰納的に定義されることを実証している。</p>
+<h2><strong>3.2 ファイバー束の平坦性 (Holonomy = 0°)</strong></h2>
+<p>5 分岐間の繊維接続 (fiber connection) のホロノミーを計算したところ、ホロノミー誤差 = 0.00° という結果が得られた。これは M-FES のファイバー束が局所的に平坦 (flat) であることを意味し、コサイクル条件が厳密に成立している証拠となる。平坦なバンドルにおいては、並行移送が経路に依存せず、系統的な曲率バイアスなしに形態空間の比較が可能となる。</p>
+<h2><strong>3.3 Iterated Fiber Bundle (IFB) 構造</strong></h2>
+<p>k &gt; 7 での平坦な積構造の限界を超えるため、Iterated Fiber Bundle (IFB) として底空間を階層化する手法を導入した。</p>
+<blockquote><p>E_IFB = F ×_{G₂} (V ×_{G₁} L)<br/><br/>L : l 次元基底 (F との相関が最も高い次元集合)<br/><br/>V : (k−l) 次元条件付きファイバー (L を所与とした残差変動)<br/><br/>d_IFB(x,y)² = d_L(x,y)² + α² · d_V(x,y)²</p></blockquote>
+<p>Forward Mantel 選択法により l = 2、L = {D6, D4} が最適基底として同定された。最適 α = 0.25 のもとで IFB Mantel r = 0.6913 (k=7 平坦 0.640 より +0.051) を達成した。Whitney 層別化との対応から、この IFB 構造は系統グレードによる状態空間の自然な層別化と整合していることが確認された。</p>
+<h1><strong>4. M-FES モデル体系</strong></h1>
+<p>M-FES は「系統の反映を優先するか、生物独自の逸脱の捕捉を優先するか」という二つの目標の緊張から生じる複数のモデルを包含する。これらは全て tM-FES_λ の特殊ケースとして統一される。</p>
+<h2><strong>4.1 M-FES1 --- 系統反映型 (Phylogeny-reflecting)</strong></h2>
+<p>λ_j &gt; θ の次元 (D4, D6, D8 など) のみを使用し、系統距離との整合を最大化するモデル。Brownian motion (OU 過程の α → 0 極限) に対応し、Sidlauskas (2008) の phylomorphospace の直接の拡張となる。</p>
+<blockquote><p>d₁(x,y)² = Σ_{j∈Λ₁} (xⱼ − yⱼ)² <span class="imath">Λ₁ = {j \| λⱼ &gt; θ}</span></p></blockquote>
+<p>適用範囲: 大型形態進化、化石記録の解釈、系統比較研究。投稿先候補: Systematic Biology, Evolution, J. Evolutionary Biology。</p>
+<h2><strong>4.2 M-FES2 --- 逸脱捕捉型 (Deviation-capturing)</strong></h2>
+<p>λ_j &lt; θ の次元 (D7_NB, D7_LH など) を使用し、系統に拘束されない独立変動を捉えるモデル。強い OU 選択圧 (α → ∞) に対応し、収斂進化の定量化に適する。</p>
+<blockquote><p>d₂(x,y)² = Σ_{j∈Λ₂} (xⱼ − yⱼ)² <span class="imath">Λ₂ = {j \| λⱼ &lt; θ}</span></p></blockquote>
+<p>適用範囲: 収斂進化研究、生活史多様性、生態的適応の定量化。投稿先候補: Ecology, Functional Ecology, Proc. Royal Soc. B。</p>
+<h2><strong>4.3 M-FES_λ --- 静的重み付き統合モデル</strong></h2>
+<p>全次元を λ_j で重み付けした統合距離。M-FES1 と M-FES2 を連続的に統合し、Mantel r = 0.6525 (k=8 全次元平坦 0.6150 より +3.75%) を達成した。</p>
+<blockquote><p>d_λ(x,y)² = Σⱼ λⱼ · (xⱼ − yⱼ)²</p></blockquote>
+<p>λ_j は Pagel's λ の次元別アナログであり、「0.6 × 単次元 Mantel r + 0.4 × η² (グレード分離能)」として推定する。OU 過程の共分散行列から導かれる系統比較距離の一般形と同型である。</p>
+<h2><strong>4.4 tM-FES_λ --- 時変系統シグナル統合モデル (最終モデル)</strong></h2>
+<p>M-FES_λ の「別の要素」として導入された時間変化する系統シグナル λ_j(t) により、M-FES1 と M-FES2 を時間的連続体として統合した最終モデル。Mantel r = 0.6726 (M-FES_λ 比 +0.020) を達成した。</p>
+<blockquote><p>λⱼ(t) = λ∞ⱼ + (λ₀ⱼ − λ∞ⱼ) · exp(−μⱼ · t)<br/><br/>d_tλ(x,y)² = Σⱼ λⱼ(t̄ₓᵧ) · (xⱼ − yⱼ)²<br/><br/>where t̄ₓᵧ = (tₓ + tᵧ) / 2 (種 x, y の平均 DPT 擬似時間)</p></blockquote>
+<p>各パラメータの意味:</p>
+<blockquote><p>λ₀ⱼ : 初期系統シグナル (t=0: 共通祖先付近での系統反映度)<br/><br/>λ∞ⱼ : 漸近系統シグナル (t→∞: 現代での収斂度)<br/><br/>μⱼ : 系統シグナルの減衰速度 = α_j / σ²_j (OU 過程の選択強度/分散比)<br/><br/>tₓ : 種 x の拡散擬似時間 (DPT; Hagfish root から計測)</p></blockquote>
+<p>特殊ケースとしての統一性:</p>
+<blockquote><p><strong>t → 0 : λⱼ(0) = λ₀ⱼ (大) → M-FES1 (系統反映距離)</strong><br/><br/><strong>t → ∞ : λⱼ(∞) = λ∞ⱼ (小) → M-FES2 (収斂・逸脱検出距離)</strong><br/><br/><strong>時間平均: λ̄ⱼ → M-FES_λ (静的統合距離)</strong></p></blockquote>
+<h1><strong>5. 数値結果 (Numerical Results)</strong></h1>
+<h2><strong>5.1 Mantel r --- モデル比較</strong></h2>
+<p>以下は各モデルの系統距離行列 (F) との Mantel 相関係数。値が高いほど、モデルの距離行列が系統距離をよく反映している。</p>
+<p>  --------------------------------------------------------------------------------<br/>         <strong>モデル</strong>           <strong>Mantel r</strong>       <strong>次元数</strong>      <strong>Δr (flat 比)</strong><br/>  ------------------------- ----------------- ----------------- ------------------<br/>    M-FES flat (重みなし)        0.6150              k=8               ---</p>
+<p>    M-FES1 (λ高次元のみ)         0.6327              k=5             +0.0177</p>
+<p>    M-FES2 (λ低次元のみ)         0.2083              k=2             −0.4067</p>
+<p>   M-FES_λ (静的λ重み付け)       0.6525              k=8             +0.0375</p>
+<p>      tM-FES_λ (時変λ)           0.6726              k=8             +0.0576</p>
+<p>      IFB (α=0.25, l=2)          0.6913              k=8             +0.0763<br/>  --------------------------------------------------------------------------------</p>
+<p>注: IFB (Iterated Fiber Bundle) は基底 L={D6,D4} + ファイバー V の 2 層構造であり、単純な重み付き距離ではなく階層的距離計算を採用している。論文で主張するモデルとしては tM-FES_λ (Mantel 0.6726) または M-FES_λ (0.6525) が適切。</p>
+<h2><strong>5.2 λⱼ 系統シグナルと μⱼ 減衰速度</strong></h2>
+<p>  -------------------------------------------------------------------------------------------------------------------<br/>   <strong>次元</strong>    <strong>λⱼ (系統シグナル)</strong>   <strong>λ₀ (初期)</strong>   <strong>λ∞ (漸近)</strong>   <strong>μⱼ (減衰速度)</strong>          <strong>OU解釈</strong><br/>  ----------- ----------------------- --------------- --------------- ------------------- ---------------------------<br/>      D6               0.756               0.168           0.267             10.0            α→0 緩やかなドリフト</p>
+<p>      D4               0.720               0.000           0.476              2.0          α中程度, 後期で系統依存↑</p>
+<p>      D8               0.647               0.101           0.205              0.5          α中程度, 収斂と系統の混在</p>
+<p>      D2               0.619               0.393           0.130             10.0           初期に高い系統シグナル</p>
+<p>     D5'              0.576               0.163           0.169             10.0           安定した中程度シグナル</p>
+<p>      D3               0.497               0.738           0.000              2.0          初期↑→急減衰 (収斂的水棲)</p>
+<p>     D7_NB             0.365               0.064           0.156              5.0              α大, 弱い系統依存</p>
+<p>     D7_LH             0.131               0.124           0.016              0.5            α≫0 強選択, 純粋収斂<br/>  -------------------------------------------------------------------------------------------------------------------</p>
+<h2><strong>5.3 擬似時間帯別 Mantel r</strong></h2>
+<p>tM-FES_λ の優位性は特に「古い分岐ペア (DPT ≤ median)」で顕著に現れる。</p>
+<p>  --------------------------------------------------------------------------------------<br/>            <strong>分岐ペア</strong>             <strong>tM-FES_λ</strong>        <strong>flat</strong>         <strong>改善 Δr</strong><br/>  -------------------------------- ----------------- ----------------- -----------------<br/>    古い分岐 (DPT ≤ 0.45, 20種)         0.6849            0.4552            +0.2297</p>
+<p>   新しい分岐 (DPT &gt; 0.45, 19種)       0.2356            0.0859            +0.1497</p>
+<p>               全ペア                   0.6726            0.6150            +0.0576<br/>  --------------------------------------------------------------------------------------</p>
+<h1><strong>6. 図 (Figures)</strong></h1>
+<h2><strong>Figure 1: Branch 2 収斂進化の空間解析 (v4.0)</strong></h2>
+<p>ψ₂--ψ₃ 平面 (縮退固有空間) での 5 分岐の分布。Branch 2 (θ ≈ −106°) が {Axolotl, Penguin, Dolphin, Whale} の収斂クレードを形成している。右下パネルは円筒座標 (DPT 擬似時間, 分岐角度 θ) の進化マップ。</p>
+<p><em>[図版 media/image1.png：画像ファイルは本パッケージに含まれないため、ここでは参照のみ（Ver2 注記）]</em></p>
+<p><em>Figure 1. ψ₂--ψ₃ 分岐平面解析: Branch 2 収斂クレード (v4.0)</em></p>
+<h2><strong>Figure 2: M-FES_λ 統合理論 --- λⱼ と OU 過程の対応 (v6.0)</strong></h2>
+<p>各次元の系統シグナル λ_j の推定値と、M-FES1/M-FES2/M-FES_λ の Mantel r 比較。右下パネルは OU 過程 (Ornstein-Uhlenbeck) との理論的対応を示す。</p>
+<p><em>[図版 media/image2.png：画像ファイルは本パッケージに含まれないため、ここでは参照のみ（Ver2 注記）]</em></p>
+<p><em>Figure 2. M-FES_λ 統合理論: λⱼ推定・OU過程対応・Mantel r比較 (v6.0)</em></p>
+<h2><strong>Figure 3: tM-FES_λ --- 時変系統シグナル λⱼ(t) (v6.1)</strong></h2>
+<p>上段左: DPT 擬似時間の種別分布 (Hagfish=0, Human=1)。上段中: 各次元の λ_j(t) 曲線 (指数減衰フィット)。D3 (赤) が急減衰しλ∞→0、D7_LH (桃) が低い λ₀ を維持。上段右: μ_j ランキング (系統シグナル減衰速度)。下段: λ_j(t) ヒートマップ (緑=高λ, 赤=低λ) と、tM-FES_λ vs M-FES_λ の距離散布図。</p>
+<p><em>[図版 media/image3.png：画像ファイルは本パッケージに含まれないため、ここでは参照のみ（Ver2 注記）]</em></p>
+<p><em>Figure 3. tM-FES_λ: 時間変化する系統シグナル λⱼ(t) (v6.1)</em></p>
+<h1><strong>7. 論文化戦略 (Publication Strategy)</strong></h1>
+<p>現在の計算実験の結果は、少なくとも 2 本の独立した論文として展開できる構造を持つ。</p>
+<h2><strong>7.1 論文 1 --- 方法論論文 (Methods Paper)</strong></h2>
+<p>  ---------------------------------------------------------------------------------------------------------------------<br/>               <strong>項目</strong>                                                   <strong>内容</strong><br/>  ----------------------------------- ---------------------------------------------------------------------------------<br/>              タイトル案               M-FES_λ: A Manifold-Fiber Framework with Dimension-Specific Phylogenetic Signal</p>
+<p>                投稿先                           Methods in Ecology &amp; Evolution / PLoS Computational Biology</p>
+<p>             核心的新規性                     OU過程とファイバー束の数学的統合 (tM-FES_λ); λⱼ(t) による時変接続</p>
+<p>              主要な主張                   Mantel r 0.6726 は既存の phylomorphospace (Mantel ~0.5) を大幅に上回る</p>
+<p>            必要な追加作業                        λⱼ の Bayesian 推定実装; 実データ (化石形態測定) での検証</p>
+<p>             Section 構成                     1.イントロ 2.M-FES 理論 3.λⱼ推定法 4.tM-FES_λ 拡張 5.実証 6.考察<br/>  ---------------------------------------------------------------------------------------------------------------------</p>
+<h2><strong>7.2 論文 2 --- 応用論文 (Application Paper)</strong></h2>
+<p>  ---------------------------------------------------------------------------------------------------------------------------------<br/>               <strong>項目</strong>                                                         <strong>内容</strong><br/>  ----------------------------------- ---------------------------------------------------------------------------------------------<br/>              タイトル案               Convergent Aquatic Adaptation as an Independent Evolutionary Dimension: Evidence from M-FES</p>
+<p>                投稿先                                       Proceedings of the Royal Society B / Evolution</p>
+<p>             核心的新規性                     Branch 2 の定量的発見: θ≈−106° に収斂する {Axolotl, Penguin, Dolphin, Whale}</p>
+<p>              主要な主張                       D3 (陸上性) が独立の進化自由度を形成する帰納的証明; μ_D3=2.02 による定量化</p>
+<p>            必要な追加作業                                   より多くの水棲移行種での検証; 収斂度の統計検定</p>
+<p>             Section 構成                       1.イントロ 2.手法 (M-FES v4.0) 3.Branch2発見 4.D3独立性の統計検定 5.考察<br/>  ---------------------------------------------------------------------------------------------------------------------------------</p>
+<h2><strong>7.3 受け入れやすさ vs 新規性のトレードオフ</strong></h2>
+<p>  -------------------------------------------------------------------------------------------------------------<br/>     <strong>モデル</strong>      <strong>受け入れやすさ</strong>     <strong>新規性</strong>                         <strong>推奨戦略</strong><br/>  ----------------- -------------------- ----------------- ----------------------------------------------------<br/>       M-FES1              ★★★★★               ★★☆☆☆        Systematic Biology: 査読通過しやすいが新規性リスク</p>
+<p>       M-FES2              ★★★★☆               ★★★☆☆            Branch 2 応用で Proc. Royal Soc. B に適合</p>
+<p>       M-FES_λ             ★★★☆☆               ★★★★★                主論文; λⱼ推定 Bayesian 実装が必要</p>
+<p>      tM-FES_λ             ★★☆☆☆               ★★★★★               M-FES_λ のExtension節として展開推奨<br/>  -------------------------------------------------------------------------------------------------------------</p>
+<p>推奨アプローチ: M-FES_λ を主論文の中核モデルとし、tM-FES_λ を Section 4「拡張」として収録する。Branch 2 の収斂発見を第 2 論文として独立させることで、方法論と応用の両面で高インパクトジャーナルへの投稿戦略を取れる。</p>
+<h1><strong>8. 数学的補足 (Mathematical Supplement)</strong></h1>
+<h2><strong>8.1 DPT 拡散擬似時間の計算</strong></h2>
+<blockquote><p>K_{ij} = exp(−D²_{ij} / ε) (拡散カーネル)<br/><br/>P = D⁻¹ K (行正規化遷移行列)<br/><br/>P ψ_k = λ_k ψ_k (固有分解)<br/><br/>t_i = |ψ₂(i) − ψ₂(Hagfish)| (Hagfish根からの拡散距離)</p></blockquote>
+<p>ε はカーネルバンド幅で、フェノタイプ距離行列の中央値二乗として設定する。第 2 固有ベクトル ψ₂ が主要な時間軸を与え、第 3 固有ベクトル ψ₃ との縮退が分岐平面を形成する。</p>
+<h2><strong>8.2 Whitney 層別化との対応</strong></h2>
+<p>IFB の階層構造は BHV 系統樹空間の Whitney 層別化と自然に対応する。BHV 空間は系統グレード k ごとに層 S_k を持ち (S_0 ⊂ S_1 ⊂ ... ⊂ S_max)、これは IFB の底空間 L の Whitney 層別化に対応する。この対応が「部分順序」ではなく「層別化」であることが重要であり、論理的な破綻を引き起こさない。</p>
+<h2><strong>8.3 コサイクル条件と平坦性</strong></h2>
+<blockquote><p>g_αβ = R(Δθ) ∈ SO(2) (分岐平面の遷移関数)<br/><br/>Holonomy error = 0.00° (平坦なバンドル)</p></blockquote>
+<p>5 分岐間で測定されたホロノミー誤差 0.00° は、コサイクル条件 g_αβ · g_βγ = g_αγ が数値的に厳密に成立することを示す。これは tM-FES_λ においても g_αβ(t) ∈ SO(k, Λ(t)) が時変接続を持つ平坦なファイバー束を形成することの根拠となる。</p>
+<h1><strong>9. Bayesian λⱼ 推定 --- OU 過程の MCMC 推定 (v6.2)</strong></h1>
+<p>v6.0/v6.1 で使用した Heuristic λ_j (= 0.6·|Mantel r| + 0.4·η²) を超えて、各次元 D_j の進化ダイナミクスを Ornstein-Uhlenbeck (OU) 過程として定式化し、Metropolis-Hastings MCMC による Bayesian パラメータ推定を実施した。</p>
+<h2><strong>9.1 OU モデルと Pagel の λ の解析的導出</strong></h2>
+<p>星型系統樹上の OU 過程:</p>
+<blockquote><p>dD_j(t) = −α_j(D_j − θ_j)dt + σ_j dW_t<br/><br/>D_j(i) ~ N(θ_j + (D₀_j−θ_j)exp(−α_j t_i), (σ²_j/2α_j)(1−exp(−2α_j t_i)))<br/><br/>t_i = (560 − F_dist<span class="imath">i</span>) / 560 ∈ <span class="imath">0,1</span> (Hagfish=0, Human=1)</p></blockquote>
+<p>Pagel の λ を OU パラメータから解析的に導出:</p>
+<blockquote><p>λ_j = (1 − exp(−2α_j T)) / (2α_j T) (T=1: 正規化系統樹深さ)</p></blockquote>
+<p>α_j → 0 (Brownian motion) では λ_j → 1 (完全な系統シグナル)。α_j → ∞ (強い自然選択) では λ_j → 0 (完全な収斂)。この解析的対応により、MCMC で推定された α_j の事後分布からλ_j の事後分布が直接得られる。</p>
+<h2><strong>9.2 MCMC 推定結果と Heuristic との比較</strong></h2>
+<p>  -------------------------------------------------------------------------------------------------------------------<br/>   <strong>次元</strong>   <strong>Bayesian α_j</strong>     <strong>95% CI</strong>     <strong>Bayesian λ_j</strong>      <strong>95% CI</strong>      <strong>Heuristic λ_j</strong>   <strong>差異</strong><br/>  ---------- ------------------ ---------------- ------------------ ------------------ ------------------- ----------<br/>      D2           1.451         <span class="imath">0.81, 2.46</span>        0.326         <span class="imath">0.202, 0.496</span>         0.619          −0.293</p>
+<p>      D3           0.837         <span class="imath">0.41, 1.80</span>        0.485         <span class="imath">0.271, 0.681</span>         0.497          −0.012</p>
+<p>      D4           0.696         <span class="imath">0.43, 1.32</span>        0.540         <span class="imath">0.352, 0.672</span>         0.720          −0.180</p>
+<p>     D5'          0.641         <span class="imath">0.32, 1.42</span>        0.564         <span class="imath">0.332, 0.740</span>         0.576          −0.013</p>
+<p>      D6           0.799         <span class="imath">0.49, 1.36</span>        0.499         <span class="imath">0.344, 0.638</span>         0.756          −0.257</p>
+<p>    D7_NB          1.398         <span class="imath">0.67, 2.85</span>        0.336         <span class="imath">0.175, 0.550</span>         0.365          −0.029</p>
+<p>    D7_LH          0.807         <span class="imath">0.15, 3.25</span>        0.496         <span class="imath">0.154, 0.867</span>         0.131          +0.365</p>
+<p>      D8           0.514         <span class="imath">0.28, 1.03</span>        0.625         <span class="imath">0.423, 0.763</span>         0.647          −0.022<br/>  -------------------------------------------------------------------------------------------------------------------</p>
+<h2><strong>9.3 M-FES_dual: 両推定法の役割分担</strong></h2>
+<p>Bayesian α_j と Heuristic λ_j は互いに補完的な情報を測定している。Heuristic λ_j は Mantel r (モデルの目的関数) を直接最適化しているため距離計算には優れる一方、不確実性を定量化できない。Bayesian α_j は OU 過程の機構的パラメータを信頼区間付きで推定するため、生物学的解釈と論文中での統計的主張に適する。</p>
+<p>  --------------------------------------------------------------------------------<br/>         <strong>項目</strong>          <strong>Heuristic λ_j (計算用)</strong>   <strong>Bayesian α_j (解釈用)</strong><br/>  ----------------------- ---------------------------- ---------------------------<br/>        数学的基盤          Mantel r + η² の線形結合     OU 過程の MCMC/MAP 推定</p>
+<p>         測定対象              距離行列の系統相関         枝長に沿った分散構造</p>
+<p>       Mantel r 最適         直接 (目的関数と整合)        間接 (枝長モデル経由)</p>
+<p>       不確実性定量              なし (点推定)             あり (95% 信頼区間)</p>
+<p>       論文上の役割              d_λ の計算重み         M-FES1/2 分類の統計的根拠<br/>  --------------------------------------------------------------------------------</p>
+<h2><strong>Figure 4: Bayesian α_j 事後分布と λ_j (v6.2)</strong></h2>
+<p>各次元の α_j 事後ヒストグラム (白: 中央値・95% CI)。黄色ヒストグラムは対応する λ_j の事後分布。右下パネル: α vs λ の理論曲線 (白線) と事後サンプル散布。</p>
+<p><em>[図版 media/image4.png：画像ファイルは本パッケージに含まれないため、ここでは参照のみ（Ver2 注記）]</em></p>
+<p><em>Figure 4. Bayesian OU MCMC: α_j 事後分布・λ_j 推定・Heuristic との比較 (v6.2)</em></p>
+<h1><strong>10. 外部検証 --- シミュレーション較正・LOO・感度分析 (v6.3)</strong></h1>
+<p>M-FES_λ の統計的信頼性を 3 つの独立した方法で検証した: (1) シミュレーション較正 (SBC)、(2) Leave-One-Out 交差検証、(3) 感度分析。</p>
+<h2><strong>10.1 Simulation-Based Calibration (SBC)</strong></h2>
+<p>既知の OU パラメータ α_true でシミュレーションデータを生成し、Heuristic λ_j と Bayesian MAP α_j 推定器の回収精度を評価した。α_true ∈ {0.1, 0.3, 0.5, 1.0, 2.0, 5.0, 10.0} × 25 回 = 175 シミュレーション。</p>
+<p>  -----------------------------------------------------------------------------------------------------------<br/>   <strong>α_true</strong>   <strong>λ_true</strong>   <strong>Heuristic Bias</strong>   <strong>Heuristic RMSE</strong>   <strong>Bayesian Bias</strong>   <strong>Bayesian RMSE</strong><br/>  ------------ ------------ -------------------- -------------------- ------------------- -------------------<br/>      0.1         0.906            −0.740               0.742               −0.379               0.418</p>
+<p>      0.5         0.632            −0.132               0.160               −0.299               0.305</p>
+<p>      1.0         0.432            +0.279               0.286               −0.089               0.101</p>
+<p>      2.0         0.245            +0.547               0.547               −0.013               0.036</p>
+<p>      5.0         0.100            +0.582               0.583               +0.002               0.007</p>
+<p>      10.0        0.050            +0.451               0.452               +0.007               0.007<br/>  -----------------------------------------------------------------------------------------------------------</p>
+<p>主要な発見: Bayesian MAP は中〜高 α (α ≥ 1) での RMSE が Heuristic より1〜2 桁小さく、M-FES2 的な次元の OU 強度推定に優れる。α &lt; 0.5 (Brownian 極限付近) では両手法とも大きな推定誤差を示すが、これは低 α での識別可能性 (identifiability) の限界である。α の対数スケールでの回収精度は log-log R² = 0.911 であり、M-FES1/M-FES2 の相対的な分類は正確に行えることが確認された。</p>
+<h2><strong>10.2 Leave-One-Out (LOO) 交差検証</strong></h2>
+<p>1 種ずつ除外して残り 38 種で M-FES_λ を再推定し、除外種の系統的位置 (F 距離) を最近傍法で予測した。</p>
+<p>  -----------------------------------------------------------------------<br/>         <strong>指標</strong>                 <strong>値</strong>                 <strong>解釈</strong><br/>  ----------------------- ----------------------- -----------------------<br/>    RMSE (系統距離予測)          97.1 Mya              平均予測誤差</p>
+<p>            MAE                  59.7 Mya              中央的な誤差</p>
+<p>            R²                     0.579           系統位置の 58% を説明</p>
+<p>        相関係数 r                 0.805               高い順位相関<br/>  -----------------------------------------------------------------------</p>
+<p>LOO R² = 0.579 は M-FES_λ が新規種の系統的位置の約 58% を説明できることを示す。予測誤差が最大の種は Penguin (誤差 224 Mya)・Bat・Mouse であり、いずれも収斂進化または生活史逸脱を示す M-FES2 的な種である。これらは「系統距離」と「表現型距離」が乖離する生物学的に興味深い例であり、誤予測自体が M-FES2 的な逸脱指標として機能する。</p>
+<h2><strong>10.3 感度分析</strong></h2>
+<p>各次元の値に ±10% のランダム摂動を 50 回加え、λ_j 推定の安定性を評価した。</p>
+<p>  ----------------------------------------------------------------------------------<br/>     <strong>次元</strong>     <strong>元の λ_j</strong>   <strong>摂動後 SD</strong>   <strong>変動係数 (CV)</strong>   <strong>安定性評価</strong><br/>  -------------- -------------- --------------- ------------------- ----------------<br/>        D2           0.619           0.011             1.7%               高い</p>
+<p>        D3           0.497           0.007             1.5%               高い</p>
+<p>        D4           0.720           0.012             1.7%               高い</p>
+<p>       D5'          0.576           0.010             1.7%               高い</p>
+<p>        D6           0.756           0.018             2.4%               高い</p>
+<p>      D7_NB          0.365           0.021             5.8%              中程度</p>
+<p>      D7_LH          0.131           0.011             8.1%              中程度</p>
+<p>        D8           0.647           0.012             1.8%               高い<br/>  ----------------------------------------------------------------------------------</p>
+<p>全次元で CV &lt; 10% (D7_LH の 8.1% が最大) であり、±10% 程度のデータ誤差に対して λ_j 推定は堅牢であることが確認された。D7_LH の相対的不安定性は Bayesian 推定での広い信頼区間と整合する。</p>
+<h2><strong>Figure 5: 外部検証の総括 (v6.3)</strong></h2>
+<p>上段: SBC バイアス・RMSE カーブ (青=Heuristic, 黄=Bayesian)、α 回収精度の対数スケール散布図 (log-log R²=0.911)。中段左: LOO 交差検証 (実際の系統距離 vs 予測)。中段右: 感度分析 (±10% 摂動での λ_j 変動)。下段: M-FES_dual 役割分担図、全バージョン Mantel r 比較、Heuristic vs Bayesian λ_j 散布図 (r=相関係数)。</p>
+<p><em>[図版 media/image5.png：画像ファイルは本パッケージに含まれないため、ここでは参照のみ（Ver2 注記）]</em></p>
+<p><em>Figure 5. 外部検証: SBC + LOO 交差検証 + 感度分析 (v6.3)</em></p>
+<h1><strong>11. 全バージョン統合結果まとめ</strong></h1>
+<p>v3.5 から v6.3 までの計算実験の全結果を統合すると、M-FES の性能は以下の表のように推移している。</p>
+<p>  -----------------------------------------------------------------------------------------------------------<br/>   <strong>バージョン</strong>                <strong>モデル</strong>                <strong>Mantel r / 指標</strong>           <strong>新規性</strong><br/>  ----------------- ------------------------------------- --------------------- -----------------------------<br/>        v3.5           M-FES AE (Geometry-aware + DPT)           0.6139          自己符号化器+擬似時間の基盤</p>
+<p>        v4.0                  Branch 2 収斂解析                Holonomy=0°           収斂クレードの発見</p>
+<p>        v4.1            Spectral Correspondence (k=7)            0.6367              スペクトル対応行列</p>
+<p>        v5.0         IFB (Iterated Fiber Bundle, α=0.25)        0.6913 ★           階層的ファイバー束構造</p>
+<p>        v5.1             次元独立性 (D7_NB + D7_LH)              Δ案比較                 次元再設計</p>
+<p>        v6.0               M-FES_λ (Heuristic λ_j)               0.6525              λ_j による統合距離</p>
+<p>        v6.1               tM-FES_λ (時変 λ_j(t))                0.6726               時変系統シグナル</p>
+<p>        v6.2               M-FES_λ (Bayesian MCMC)               0.6155          OU 過程 MCMC, 不確実性定量</p>
+<p>        v6.3              外部検証 (SBC + LOO + SA)           LOO R²=0.579        シミュレーション較正済み<br/>  -----------------------------------------------------------------------------------------------------------</p>
+<p>★ IFB は Mantel r = 0.6913 と最高値を示すが、2 層の距離計算を要する別モデル。主論文で推奨するモデルは M-FES_λ (Heuristic, Mantel=0.6525) であり、tM-FES_λ を Extension、Bayesian α_j を生物学的解釈の補足として使用する。</p>
+<h2><strong>11.1 論文化に向けた最終推奨</strong></h2>
+<p>以上の検証を踏まえた論文化の最終推奨は次の通りである:</p>
+<blockquote><p><strong>論文1 (方法論): M-FES_λ + tM-FES_λ + Bayesian 検証</strong><br/><br/>Methods in Ecology &amp; Evolution / PLoS Computational Biology を想定。Mantel r 0.6525〜0.6726、LOO R² = 0.579、SBC log-log R² = 0.911 を定量的エビデンスとして提示。Bayesian α_j による次元別 OU 強度の信頼区間付き推定が方法論的核心。<br/><br/><strong>論文2 (応用): Branch 2 収斂進化 + tM-FES_λ 時間軸</strong><br/><br/>Proceedings of the Royal Society B を想定。{Axolotl, Penguin, Dolphin, Whale} の θ≈−106° 収斂クレードをD3 の μ_j=2.02 (高い系統シグナル減衰速度) で定量的に説明。LOO 誤差が大きい種が M-FES2 的逸脱指数として機能することを示す。</p></blockquote>
+<blockquote><p><strong>Ver2 注記（2026-12-18）:</strong> M-FES の現行位置は XC-02（MFES_paper_draft.md）で、UC-O/MC-O との接続は拡張の M-FES–UC-O 橋渡し Ver2 と FC_BEC_MFES_Ver2.md を参照。このサマリーの Mantel r・OU / Bayesian λ 推定・ホロノミー 0.00°（当時の5分岐での測定値）は原稿内の値であり、Ver2 で独立に再検証した数値ではない。拡張は M-FES の新規 OU 推定と FC の母集団重みを再計算していない（未計算）。本文の Mantel r ≈ 0.87（Reptilia）は系統相関の値で、撤回された VC/EC-O の r=0.83 / r=0.87 とは別の量。画像参照（media/image*.png、各5件）は画像が本パッケージに含まれないため、Ver2 本文ではリンクを外して図版名の注記に置き換えた。</p></blockquote>
+</div><section class="figures" id="figures">
+<h2>図</h2>
+<figure class="fig" id="fig-FIG-MFES-B1">
+<a href="../figures/FIG-MFES-B1_phenotypic-signal-correlations.svg"><img src="../figures/FIG-MFES-B1_phenotypic-signal-correlations.png" alt="Historical eight-dimensional trait signal estimates and two pair-correlations, with Branch 2 interpretation." width="2240" height="1260"></a>
+<figcaption>
+<span class="figen" lang="ja">別版：表現型次元と次元間相関、Branch 2 の収斂的水棲・幼形成熟クレード。</span>
+<span class="fignote">NOTE: Uses values explicitly printed in the supplied summary; they are not independently verified.</span>
+<span class="figid">FIG-MFES-B1 · <a href="../figures/FIG-MFES-B1_phenotypic-signal-correlations.png">PNG</a> · <a href="../figures/FIG-MFES-B1_phenotypic-signal-correlations.svg">SVG</a> · <a href="../figures/index.html">figure index</a></span>
+</figcaption></figure>
+<figure class="fig" id="fig-FIG-MFES-B2">
+<a href="../figures/FIG-MFES-B2_zero-holonomy.svg"><img src="../figures/FIG-MFES-B2_zero-holonomy.png" alt="Parallel transport around a loop with no net rotation at its start." width="2240" height="1260"></a>
+<figcaption>
+<span class="figen" lang="ja">別版：ファイバー束の平坦性（ホロノミー = 0°）。</span>
+<span class="figid">FIG-MFES-B2 · <a href="../figures/FIG-MFES-B2_zero-holonomy.png">PNG</a> · <a href="../figures/FIG-MFES-B2_zero-holonomy.svg">SVG</a> · <a href="../figures/index.html">figure index</a></span>
+</figcaption></figure>
+</section>
+</body></html>

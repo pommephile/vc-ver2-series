@@ -1,0 +1,3 @@
+JA: λ_c は連続的生命度であり、R 関与度から離散的な λ へ閾値で区切る。
+EN: Continuous life-degree rule and the seven interval classes plus the exceptional RNA World class.
+NOTE: Equal-width category tiles deliberately are not a scaled axis; intervals come from Paper VII. Model, not a measured continuum.

@@ -1,0 +1,2 @@
+JA: ニュース記事版：3論文（VC・EC-O・IC-O）の要約。
+EN: VC and EC-O describe distinct molecular spaces; IC-O is the joint framework.

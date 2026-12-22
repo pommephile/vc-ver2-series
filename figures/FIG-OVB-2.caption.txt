@@ -1,0 +1,2 @@
+JA: 初級：単語の座標と、順番を保つ切り方4通り。
+EN: The first letter and length are recorded separately from the four order-preserving splits of cat.

@@ -1,0 +1,3 @@
+JA: SC⁺ の拡張余積：カテナン・ロタキサン・分子結び目の分解。
+EN: Three molecular topologies decomposed into covalent descriptions plus topological contributions.
+NOTE: The paper’s full terms differ by class, so the + icons summarise contributions rather than claiming identical tensor formulas.

@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How do we compare things that can be described in different ways? — Ver2 Research Series</title>
+<link rel="alternate" hreflang="ja" href="OVERVIEW_BEGINNER_JA.html">
+<style>
+:root { color-scheme: light; --paper:#f9f7f0; --panel:#fffdf9; --ink:#232820; --muted:#4c5249; --rule:#d5d6c9; --accent:#31593f; --wash:#e9eee3; }
+body[data-level="history"] { --paper:#fbf7ef; --panel:#fffdf8; --ink:#29261f; --muted:#565244; --rule:#dcd1ba; --accent:#725121; --wash:#f3ead6; }
+body[data-level="intermediate"] { --paper:#f2f6f8; --panel:#fcfeff; --ink:#1b2930; --muted:#42525a; --rule:#c6d6dd; --accent:#18556b; --wash:#e5eff4; }
+body[data-level="advanced"] { --paper:#faf5f0; --panel:#fffdfa; --ink:#2d2420; --muted:#5b4d45; --rule:#ddcec2; --accent:#85462b; --wash:#f3e7dc; }
+* { box-sizing:border-box; }
+body { margin:0; background:var(--paper); color:var(--ink); font:1.09rem/1.72 Georgia, "Hiragino Mincho ProN", "Yu Mincho", serif; overflow-wrap:break-word; }
+:lang(ja) body { line-height:1.95; }
+header.site, main { width:min(calc(100% - 2.25rem), 46rem); margin-inline:auto; }
+header.site { border-bottom:1px solid var(--rule); padding-block:.8rem; }
+header.site nav, .levels, .toc ul { display:flex; flex-wrap:wrap; gap:.25rem 1.1rem; align-items:baseline; margin:0; padding:0; list-style:none; }
+header.site nav, .toc, .kicker, .facts dt, small { font-family:system-ui, "Hiragino Sans", sans-serif; }
+header.site nav { font-size:.86rem; }
+header.site strong { flex:1 0 100%; font-size:.95rem; }
+@media(min-width:42rem) { header.site strong { flex:1 0 auto; } }
+main { padding-block:clamp(2rem, 6vw, 3.6rem) 4rem; }
+a { color:var(--accent); text-underline-offset:.17em; }
+a:focus-visible, summary:focus-visible { outline:2px solid var(--accent); outline-offset:3px; }
+.kicker { color:var(--accent); font-size:.84rem; font-weight:700; margin:0 0 .6rem; }
+h1 { font-size:clamp(2.1rem, 5.7vw, 3.25rem); letter-spacing:-.025em; line-height:1.21; margin:0 0 .6rem; text-wrap:balance; }
+.lead { margin:.9rem 0 1.4rem; font-size:1.19rem; color:var(--muted); }
+.toc { font-size:.84rem; border-block:1px solid var(--rule); padding:.55rem 0; }
+section { margin:2.25rem 0 0; scroll-margin-top:1rem; }
+h2 { font-size:clamp(1.34rem, 3.4vw, 1.78rem); margin:0 0 .55rem; line-height:1.38; text-wrap:balance; }
+p { margin:.65rem 0 .95rem; }
+ul, ol { padding-inline-start:1.3rem; }
+li { margin-block:.22rem; }
+dl.facts { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,2fr); gap:.55rem .8rem; margin:1rem 0; padding:1rem; background:var(--panel); border:1px solid var(--rule); }
+.facts dt { color:var(--accent); font-size:.9rem; font-weight:700; line-height:1.6; }
+.facts dd { margin:0; line-height:1.65; }
+@media(max-width:29rem) { dl.facts { grid-template-columns:1fr; gap:.16rem; } .facts dd + dt { margin-top:.55rem; } }
+figure, .equation, details { margin:1rem 0; padding:.85rem 1rem; background:var(--panel); border:1px solid var(--rule); }
+figcaption, summary { font-weight:700; color:var(--accent); }
+summary { cursor:pointer; }
+.cuts { display:flex; flex-wrap:wrap; gap:.35rem .65rem; list-style:none; padding:0; margin:.5rem 0 0; }
+.cuts li { background:var(--wash); padding:.1rem .45rem; margin:0; }
+.equation { margin-block:1rem; font-family:"Cambria Math","STIX Two Math",serif; line-height:1.65; }
+.equation span { display:inline-block; }
+code { font-size:.86em; overflow-wrap:anywhere; }
+footer { margin-top:3rem; border-top:1px solid var(--rule); padding-top:1rem; }
+footer h2 { font-size:1.12rem; }
+@media print { body { background:#fff; } header.site nav { display:none; } figure, .equation, dl { break-inside:avoid; } }
+</style>
+<style id="figcss">
+.figures{margin:2.2em 0 2.6em;padding:0}
+.figures h2{font-size:1.25em;margin:0 0 .8em}
+figure.fig{margin:0 0 1.6em;padding:0}
+figure.fig img{display:block;width:100%;height:auto;border:1px solid rgba(0,0,0,.12);background:#fff}
+figure.fig figcaption{margin-top:.55em;font-size:.88em;line-height:1.65}
+.figen{display:block;font-weight:600}
+.figja{display:block;opacity:.8}
+.fignote{display:block;font-size:.88em;opacity:.65;margin-top:.25em}
+.figid{display:block;font-size:.8em;opacity:.55;margin-top:.25em}
+</style>
+</head>
+<body data-level="beginner">
+<header class="site"><nav aria-label="Series navigation">
+<strong>Ver2 Research Series</strong>
+<ul class="levels"><li><a href="OVERVIEW_HISTORY_EN.html">Ver1 to Ver2</a></li>
+<li><a href="OVERVIEW_BEGINNER_EN.html" aria-current="page">Beginner</a></li>
+<li><a href="OVERVIEW_INTERMEDIATE_EN.html">Intermediate</a></li>
+<li><a href="OVERVIEW_ADVANCED_EN.html">Advanced</a></li></ul>
+<a lang="ja" hreflang="ja" href="OVERVIEW_BEGINNER_JA.html">日本語版</a>
+</nav></header>
+<main>
+<article>
+<header>
+<p class="kicker">Beginner overview</p>
+<h1>How do we compare things that can be described in different ways?</h1>
+<p class="lead">The Ver2 Research Series asks this question about molecules, enzymes, cells, and the traits of living organisms. A few short words show how its ideas fit together.</p>
+<nav class="toc" aria-label="Contents"><ul><li><a href="#describe">Choose what to describe</a></li><li><a href="#decompose">Decide how to split an object</a></li><li><a href="#compare">Choose which differences count more</a></li><li><a href="#series">Where these questions lead</a></li></ul></nav>
+</header>
+<section id="describe">
+<h2>Choose what to describe</h2>
+<p>Take three words: <i>cat</i>, <i>cats</i>, and <i>bat</i>. Record the first letter and the number of letters. The word <i>cat</i> becomes (c, 3). Each item you record is a <em>coordinate</em>. Choosing coordinates decides which differences the description can capture.</p>
+<p>The research series makes a similar choice for each subject. VC records features of nucleic acid entities. EC-O records features of enzymes, including the kind of reaction they catalyze. The organic chemistry papers organize features of molecular structure, function, and reaction mechanism. Each subject gives the reader a different reason to choose a particular description.</p>
+</section>
+<section id="decompose">
+<h2>Decide how to split an object</h2>
+<p>Go back to the whole word <i>cat</i>. Choose a cut while keeping the order of the letters. Cutting at either end leaves an empty piece. Here are all four cuts.</p>
+<figure>
+<figcaption>One cut, four possible pairs</figcaption>
+<ul class="cuts"><li>∅ | cat</li><li>c | at</li><li>ca | t</li><li>cat | ∅</li></ul>
+</figure>
+<p>Make two cuts to get c | a | t. You can first cut after <i>c</i> and then split <i>at</i>, or first cut before <i>t</i> and then split <i>ca</i>. Both routes give the same three pieces in the same order. A <em>coalgebra</em> gives mathematicians a way to express this kind of consistency across all the cuts. The sequence t | ca is missing for a simple reason: the rule preserves order. In the papers, a mathematical conclusion likewise depends on the rule and the assumptions that produced it.</p>
+</section>
+<section id="compare">
+<h2>Choose which differences count more</h2>
+<p><i>Cats</i> differs from <i>cat</i> in length. <i>Bat</i> differs in its first letter. Assign 3 points to a first-letter difference and 1 to a length difference. The smaller score makes <i>cats</i> the closer word. Swap the points and <i>bat</i> is closer.</p>
+<details>
+<summary>What changes when you swap the points?</summary>
+<p>The ranking changes. The coordinates (c, 3), (c, 4), and (b, 3) still describe the same words, and the four cuts of <i>cat</i> still follow the same rule. In parts of Ver2, weights play the same role: they specify how to count differences when comparing objects.</p>
+</details>
+</section>
+<section id="series">
+<h2>Where these questions lead</h2>
+<dl class="facts">
+<dt>Molecules and reactions</dt><dd>The RNA World and organic chemistry papers ask how to describe molecular entities and how to relate a molecule’s structure, function, and reactions.</dd>
+<dt>Cells and evolution</dt><dd>The cellular extensions (MC-O, pMC-O, and UC-O) classify aspects of cell organization and activity. Spin-offs explore ideas about evolutionary history. M-FES studies how traits reflect evolutionary relationships.</dd>
+<dt>Comparisons and evidence</dt><dd>BEC explores a mathematical link between nucleic acid coordinates and sets of enzymes. The empirical paper ICOB gives you a different kind of claim to read: one tied to observations and a statistical analysis.</dd>
+</dl>
+<p>VC is one coordinate system in the wider Ver2 Research Series. The detailed paper index groups the main papers, empirical work, spin-offs, cross-cutting studies, and background reading, with a separate entry point for the cellular extensions. Pick a subject and look for the features the paper records, its rules for decomposition, the conclusions those rules support, and the comparisons for which it uses weights.</p>
+</section>
+
+<section class="figures" id="figures">
+<h2>Figures</h2>
+<figure class="fig" id="fig-FIG-OVB-1">
+<a href="../figures/FIG-OVB-1_four-questions.svg"><img src="../figures/FIG-OVB-1_four-questions.png" alt="Four questions illustrated with the same carriage sequences." width="2240" height="1260"></a>
+<figcaption>
+<span class="figen">Four questions illustrated with the same carriage sequences.</span>
+<span class="figja" lang="ja">初級：4つの問い（何を記録するか・どう分けるか・どの違いを重く見るか・どこへ続くか）。</span>
+<span class="figid">FIG-OVB-1 · <a href="../figures/FIG-OVB-1_four-questions.png">PNG</a> · <a href="../figures/FIG-OVB-1_four-questions.svg">SVG</a> · <a href="../figures/index.html">figure index</a></span>
+</figcaption></figure>
+<figure class="fig" id="fig-FIG-OVB-2">
+<a href="../figures/FIG-OVB-2_word-coordinates-cuts.svg"><img src="../figures/FIG-OVB-2_word-coordinates-cuts.png" alt="The first letter and length are recorded separately from the four order-preserving splits of cat." width="2240" height="1260"></a>
+<figcaption>
+<span class="figen">The first letter and length are recorded separately from the four order-preserving splits of cat.</span>
+<span class="figja" lang="ja">初級：単語の座標と、順番を保つ切り方4通り。</span>
+<span class="figid">FIG-OVB-2 · <a href="../figures/FIG-OVB-2_word-coordinates-cuts.png">PNG</a> · <a href="../figures/FIG-OVB-2_word-coordinates-cuts.svg">SVG</a> · <a href="../figures/index.html">figure index</a></span>
+</figcaption></figure>
+</section>
+<footer>
+<h2>Sources and related reading</h2>
+<ul>
+<li><a href="SYNTHESIS.html#sec-5" hreflang="ja">Detailed paper index (Japanese)</a></li>
+<li><a href="OVERVIEW_BEGINNER_JA.html" hreflang="ja">Japanese translation</a></li>
+</ul>
+</footer>
+</article>
+</main>
+</body>
+</html>

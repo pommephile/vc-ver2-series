@@ -1,0 +1,393 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>M-FES: Manifold-Fiber Evolutionary Space</title><style>
+:root{--fg:#1c1c1c;--mut:#666;--line:#dedede;--bg:#fff;--acc:#8a5a2b;--soft:#faf8f3}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);overflow-wrap:anywhere;word-break:break-word;
+     font:16px/1.8 -apple-system,BlinkMacSystemFont,"Hiragino Sans","Noto Sans JP",sans-serif}
+.wrap{max-width:900px;margin:0 auto;padding:44px 24px 96px}
+h1{font-size:30px;line-height:1.45;margin:0 0 10px;letter-spacing:.01em}
+h2{font-size:22px;margin:2.2em 0 .7em;padding-bottom:.25em;border-bottom:1px solid #e8e8e8}
+h3{font-size:18px;margin:1.8em 0 .5em}
+h4{font-size:16px;margin:1.4em 0 .4em}
+p{margin:.9em 0}
+a{color:#2b6cb0;text-decoration:none} a:hover{text-decoration:underline}
+code{font-family:"SF Mono",Menlo,Consolas,monospace;font-size:.86em;background:#f4f4f4;padding:.1em .35em;border-radius:4px}
+pre{white-space:pre-wrap;overflow-wrap:anywhere}
+.tablewrap{overflow-x:auto;margin:1em 0}
+table{border-collapse:collapse;width:100%;font-size:14px;line-height:1.6}
+th,td{border:1px solid #e2e2e2;padding:7px 9px;text-align:left;vertical-align:top}
+th{background:#fafafa;font-weight:600}
+blockquote{margin:1em 0;padding:.3em 1em;border-left:3px solid #d8d8d8;color:#444;background:#fcfcfc}
+blockquote p{margin:.4em 0}
+hr{border:0;border-top:1px solid #e5e5e5;margin:2em 0}
+ul,ol{padding-left:1.4em}
+.li{margin:.3em 0}
+.imath{font-family:"Cambria Math","STIX Two Math","Hiragino Mincho ProN",serif;font-style:normal}
+sub,sup{font-size:.78em}
+.mathblock{background:#fbfaf7;border-left:3px solid #cdbb96;padding:10px 14px;margin:.9em 0;
+  font-family:"Cambria Math","STIX Two Math","Hiragino Mincho ProN",serif;font-size:15.5px;line-height:1.9;white-space:pre-wrap}
+.codeblock{background:#f7f7f7;border:1px solid #eee;padding:10px 12px;margin:.9em 0;overflow-x:auto;
+  font-family:"SF Mono",Menlo,Consolas,monospace;font-size:13px;line-height:1.6;white-space:pre-wrap}
+.f-thm,.f-theorem,.f-definition,.f-defn,.f-finding,.f-corollary,.f-remark,.f-open-problem,.f-proof,.f-formula{
+  border-left:3px solid #bfa77a;background:#fbf8f2;padding:8px 14px;margin:.9em 0}
+.f-remark{background:#fafafa;border-left-color:#c9c9c9}
+.f-finding{border-left-color:#c28a3d;background:#fdf6ea}
+.f-proof{background:#fafafa;border-left-color:#c9c9c9}
+.f-abstract,.f-abstract-box{background:#f8f8f8;border-left:3px solid #aaa;padding:10px 14px;margin:1em 0}
+.f-flabel,.f-finding-label,.f-thm-label,.f-env-label,.f-box-label,.f-result-label,.f-d-label,.f-f-label,
+.f-abstract-label,.f-new-label,.f-article-label,.f-ax-label,.f-series-label,.f-label,.f-paper-number{
+  font-size:13.5px;color:#666;font-weight:600}
+.f-finding-title,.f-thm-title,.f-box-hdr,.f-cell-title,.f-diagram-title{font-weight:700}
+.f-paper-title-block,.f-paper-head{text-align:center;margin:1.6em 0 1.2em}
+.f-paper-subtitle{font-style:italic;color:#444;margin:.6em 0 1em}
+.f-paper-meta,.f-byline,.f-meta,.f-footer{color:#666;font-size:14px}
+.f-series-header{color:#666;font-size:13.5px;border-top:1px solid #eee;border-bottom:1px solid #eee;padding:8px 0}
+.f-pull-quote{font-style:italic;border-left:3px solid #d8c9a8;padding:6px 14px;margin:1em 0;color:#333}
+.f-new-content{border-top:2px dashed #e2d6bd;margin-top:1.4em;padding-top:.6em}
+.f-correction{background:#fff8e1;border:1px solid #f1d48a;padding:8px 12px;margin:.9em 0}
+.f-footer,.f-references,.f-ref-group{font-size:14px}
+.f-keywords{font-size:14.5px;background:#fafafa;padding:8px 12px;border:1px solid #eee}
+.f-tbl-wrap{margin:1em 0}
+.f-page{display:block}
+.f-highlight-box,.f-info-box,.f-central-box{border:1px solid #e5dcc6;background:#fcfaf4;padding:10px 14px;margin:1em 0}
+.f-mb{margin:1em 0}
+.small{font-size:13px;color:#666}
+.hl{background:#fff3b0;padding:0 .2em}
+.secnum{font-weight:600;margin-right:.35em}
+.jname,.journal-name{font-style:italic}
+.badge{display:inline-block;font-size:11px;padding:1px 7px;border:1px solid var(--line);border-radius:10px;color:var(--mut)}
+.note{font-size:13.5px;color:#666;line-height:1.7;max-width:820px}
+</style><style id="figcss">
+.figures{margin:2.2em 0 2.6em;padding:0}
+.figures h2{font-size:1.25em;margin:0 0 .8em}
+figure.fig{margin:0 0 1.6em;padding:0}
+figure.fig img{display:block;width:100%;height:auto;border:1px solid rgba(0,0,0,.12);background:#fff}
+figure.fig figcaption{margin-top:.55em;font-size:.88em;line-height:1.65}
+.figen{display:block;font-weight:600}
+.figja{display:block;opacity:.8}
+.fignote{display:block;font-size:.88em;opacity:.65;margin-top:.25em}
+.figid{display:block;font-size:.8em;opacity:.55;margin-top:.25em}
+</style>
+</head><body><div class="wrap">
+<blockquote><p><strong>Ver2 注記（2026-12-20）</strong> — 原本 MFES_paper_draft.md（sha256 53a158438f08356a…）の複製に Ver2 の節を追加した。本論文の定義・数値・表・結論は Ver1 のまま。Ver2 の重み層（w-v0・L1）は同じ台の上の見え方で、λ<sub>j</sub>・距離・SO(2) 接続・U-FES の構成には入れない。固定重みの最適性・r=0.83/r=0.87 の一般化は撤回既定。Lean は印字算術と表のみ検証し、本論文の数学的構成全体を証明しない。<br/><strong>XC-02</strong> · M-FES · Crosscut · 2026-03-28 · undated</p></blockquote>
+<p><strong>Manifold-Fiber Evolutionary Space (M-FES):</strong></p>
+<p><strong>A Dimension-Specific Phylogenetic Signal Framework</strong></p>
+<p><strong>for Vertebrate Phenotypic Evolution</strong></p>
+<p><span class="imath">Author Name</span>† <span class="imath">Author Name</span>‡</p>
+<p>†<span class="imath">Institution A</span> ‡<span class="imath">Institution B</span></p>
+<p>Corresponding author: <span class="imath">email</span></p>
+<p><em>Running title: M-FES Phylogenetic Signal Framework</em></p>
+<p>Manuscript date: 2026-03-28</p>
+<p>Target journal: Methods in Ecology and Evolution / Systematic Biology</p>
+<p><strong>Abstract</strong></p>
+<p>Understanding how phenotypic diversity maps onto phylogenetic history is central to evolutionary biology. Classical phylogenetic comparative methods (PCMs) apply a uniform phylogenetic signal parameter <em>λ</em> across all phenotypic dimensions, yet different dimensions often evolve under markedly different selective regimes. We present <strong>M-FES</strong> (Manifold-Fiber Evolutionary Space), a geometric framework formalizing vertebrate phenotypic evolution as a fiber bundle <em>E = M</em> ×<em>_G F</em>, connecting a <em>k</em>-dimensional Riemannian phenotypic manifold <em>M</em> to the BHV phylogenetic tree space <em>F</em> via structure group <em>G</em> = SO(2). The central innovation is the dimension-specific phylogenetic signal <em>λ</em><sub>j</sub>, derived analytically from Ornstein-Uhlenbeck (OU) processes, which continuously weights each phenotypic dimension by its degree of phylogenetic conservatism. Applied to <em>N</em> = 39 vertebrate species across eight phenotypic dimensions spanning body plan complexity, terrestrial adaptation, reproductive investment, neural and social complexity, and life-history variation, M-FES achieves a Mantel correlation of <em>r</em> = 0.6726---surpassing unweighted phylomorphospace (<em>r</em> = 0.6150) by +5.8%---with leave-one-out cross-validated predictability <em>R</em><sup>2</sup> = 0.579. Empirical verification confirms a flat fiber bundle structure (holonomy = 0.00°), consistent with the cocycle condition <em>g</em><sub>αβ</sub> · <em>g</em><sub>βγ</sub> = <em>g</em><sub>αγ</sub>, and identifies a convergent aquatic-adaptation clade ({Axolotl, Penguin, Dolphin, Whale}; Branch 2) as a coherent trajectory in phenotype space. Cross-taxon analysis with <em>Φ</em> (phylogenetic coherence) demonstrates reliable performance for vertebrate groups (<em>Φ</em>≈0.95) and systematic breakdown below <em>Φ</em> &lt; 0.70---motivating Universal FES (U-FES), a generalization treating <em>Φ</em> as an explicit model parameter.</p>
+<p><strong>Keywords:</strong> phylomorphospace · Ornstein-Uhlenbeck process · phylogenetic signal · fiber bundle · diffusion pseudotime · vertebrate macroevolution · convergent evolution</p>
+<p><strong>1. Introduction</strong></p>
+<p>Quantifying the relationship between phenotypic diversity and phylogenetic history is a fundamental problem in evolutionary biology (Felsenstein 1985; Harvey &amp; Pagel 1991). The phylomorphospace framework (Bookstein 1991; Sidlauskas 2008) visualizes evolutionary trajectories in a multivariate phenotypic space, with ancestral states reconstructed along phylogenetic branches, providing an intuitive geometric picture of macroevolution. A key element of this framework is the phylogenetic signal parameter <em>λ</em> (Pagel 1999; Blomberg <em>et al.</em> 2003), which quantifies the tendency for related species to resemble each other more than expected under Brownian motion (BM). When <em>λ</em> = 1, trait variation follows BM along the phylogeny; when <em>λ</em> = 0, variation is independent of phylogeny.</p>
+<p>A fundamental limitation of classical phylomorphospace is the assumption that all phenotypic dimensions share the same <em>λ</em>. In reality, distinct phenotypic dimensions evolve under markedly different selective regimes. Body plan complexity tends to be highly phylogenetically conserved (strong OU pull, <em>α</em> → 0, <em>λ</em> → 1), whereas life-history deviations from allometric expectations can evolve rapidly under directional selection (<em>α</em> → ∞, <em>λ</em> → 0). Applying a single uniform <em>λ</em> conflates these dynamics, reducing the resolution of phylomorphospace analyses (Revell 2010; Münkemüller <em>et al.</em> 2012).</p>
+<p>The Ornstein-Uhlenbeck (OU) process (Hansen 1997; Butler &amp; King 2004) models trait evolution under stabilizing selection and provides a natural framework for dimension-specific phylogenetic signal. Each dimension <em>j</em> evolves with its own selection strength <em>α</em><sub>j</sub>, and Pagel's <em>λ</em> emerges analytically from <em>α</em><sub>j</sub> via a well-defined formula (see Section 2.4). OU-based PCMs have been extended in multiple directions (Beaulieu <em>et al.</em> 2012; Clavel <em>et al.</em> 2015), but a comprehensive geometric framework that integrates dimension-specific OU dynamics into a formal fiber bundle structure has not been developed.</p>
+<p>Here we introduce M-FES (Manifold-Fiber Evolutionary Space), which embeds the phenotypic manifold <em>M</em> into a fiber bundle <em>E = M</em> ×<em>_G F</em> over the BHV phylogenetic tree space <em>F</em> (Billera <em>et al.</em> 2001). The structure group <em>G</em> = SO(2) acts on the degenerate eigenspace of a diffusion pseudotime operator (Coifman &amp; Lafon 2006; Haghverdi <em>et al.</em> 2016), enabling detection of convergent evolutionary trajectories as rotational symmetries in phenotype space. The Riemannian metric on <em>M</em> is derived from the Jacobian of a topological autoencoder (Moor <em>et al.</em> 2020), ensuring that local distances in phenotype space reflect the underlying data geometry.</p>
+<p>The paper proceeds as follows. Section 2 develops the M-FES mathematical framework in full detail. Section 3 describes the dataset and estimation procedures. Section 4 presents empirical results for 39 vertebrate species. Section 5 discusses M-FES as an extension of classical PCMs, its mathematical validity conditions, and its limitations. Section 6 bridges to Universal FES (U-FES), which generalizes M-FES to arbitrary phylogenetic coherence levels.</p>
+<p><strong>2. The M-FES Framework</strong></p>
+<p><strong>2.1 Overview</strong></p>
+<p>M-FES represents a species as a point on a fiber bundle <em>E</em> over the <em>k</em>-dimensional phenotypic manifold <em>M</em>, with the BHV phylogenetic tree space <em>F</em> as the fiber. This structure encodes simultaneously: (i) inter-species phenotypic relationships via the Riemannian geometry of <em>M</em>; (ii) phylogenetic relationships via <em>F</em>; and (iii) the coupling between phenotypic similarity and phylogenetic distance through the fiber connection.</p>
+<p>The fundamental premise is that phenotypic distances, when properly weighted by dimension-specific phylogenetic signals <em>λ</em><sub>j</sub>, predict phylogenetic distances more accurately than unweighted Euclidean distances in phenotype space. This prediction is grounded in the OU process: dimensions with high <em>λ</em><sub>j</sub> (low <em>α</em><sub>j</sub>) carry strong phylogenetic information, while those with low <em>λ</em><sub>j</sub> (high <em>α</em><sub>j</sub>) reflect independent convergent evolution.</p>
+<p><strong>2.2 Phenotypic Manifold M and BHV Tree Space F</strong></p>
+<p>The base space <em>M</em> is a <em>k</em>-dimensional Riemannian manifold, where each point <em>q</em> = (<em>q</em><sub>1</sub>, ..., <em>q</em><sub>k</sub>) ∈ ℝ<sup>k</sup> corresponds to a species' phenotypic state vector. The metric on <em>M</em> is derived from a topological autoencoder (Section 2.3).</p>
+<p>The fiber <em>F</em> is the BHV (Billera-Holmes-Vogtmann) space of phylogenetic trees (Billera <em>et al.</em> 2001). BHV space is a CAT(0) metric space---a geodesic metric space of non-positive curvature---which admits unique shortest paths between any two tree topologies and supports well-defined tree-to-tree distances. For computational tractability, we approximate inter-species phylogenetic distances by divergence time differences: <em>d</em><sub>F</sub>(<em>i</em>,<em>j</em>) ≈ |<em>F</em><sub>i</sub> − <em>F</em><sub>j</sub>| (in millions of years), where <em>F</em><sub>i</sub> is species <em>i</em>'s divergence time from the root. This star-phylogeny approximation is validated by LOO cross-validation (Section 4.5).</p>
+<p><strong>2.3 Riemannian Metric from Autoencoder Jacobian</strong></p>
+<p>The Riemannian metric on <em>M</em> is defined as the pullback metric <em>g</em> = <em>J</em><sup>T</sup><em>J</em>, where <em>J</em> is the Jacobian of the decoder network evaluated at each latent point:</p>
+<p><em>J</em> = <em>W</em><sub>d3</sub><sup>T</sup><em>D</em><sub>4</sub><em>W</em><sub>d2</sub><sup>T</sup><em>D</em><sub>3</sub><em>W</em><sub>d1</sub><sup>T</sup></p>
+<p>Here <em>W</em><sub>d1</sub>, <em>W</em><sub>d2</sub>, <em>W</em><sub>d3</sub> are the weight matrices of the three decoder layers and <em>D</em><sub>i</sub> are the diagonal matrices of activation function derivatives. This analytical Jacobian (computed via backpropagation rather than finite differences) provides computational efficiency without sacrificing accuracy (Arvanitidis <em>et al.</em> 2019).</p>
+<p>The induced Riemannian distance between species <em>i</em> and <em>j</em> is the geodesic length in <em>M</em> under metric <em>g</em>. In practice, we use the local Euclidean approximation <em>d</em><sub>Riem</sub>(<em>i</em>,<em>j</em>) ≈ √((<em>q</em><sub>i</sub> − <em>q</em><sub>j</sub>)<sup>T</sup><em>G̅(q</em><sub>i</sub>, <em>q</em><sub>j</sub>)(<em>q</em><sub>i</sub> − <em>q</em><sub>j</sub>)), where <em>G̅</em> is the mean metric tensor at the midpoint. Full geodesic computation is reserved for the holonomy verification (Section 4.3).</p>
+<p><strong>2.4 Fiber Bundle Structure and Cocycle Condition</strong></p>
+<p>The total space <em>E</em> is constructed as a principal fiber bundle:</p>
+<p><em>E</em> = <em>M</em> ×<sub>G</sub> <em>F</em></p>
+<p>where the structure group <em>G</em> = SO(2) acts by rotations in the degenerate eigenspace of the diffusion operator (see Section 2.7). The bundle is equipped with a connection ∇ whose transition functions <em>g</em><sub>αβ</sub> : <em>U</em><sub>α</sub> ∩ <em>U</em><sub>β</sub> → SO(2) encode how the fiber coordinate transforms across overlapping chart domains.</p>
+<p>The transition functions must satisfy the</p>
+<p>Cocycle condition: <em>g</em><sub>αβ</sub> · <em>g</em><sub>βγ</sub> = <em>g</em><sub>αγ</sub> for all charts <em>α, β, γ</em></p>
+<p>This condition guarantees global consistency of the bundle structure---that the fiber coordinates are well-defined regardless of the path of chart transitions. The holonomy of the connection ∇ around a closed loop <em>γ</em> is the total group element accumulated by parallel transport:</p>
+<p>Hol(∇, <em>γ</em>) = R<sub>i</sub>Δ<em>θ</em><sub>i</sub>)</p>
+<p>where <em>R</em>(·) denotes rotation by angle and Δ<em>θ</em><sub>i</sub> is the inter-branch angle at the <em>i</em>-th transition. The bundle is flat---i.e., the cocycle condition is satisfied exactly---if and only if the holonomy is trivial: Hol(∇, <em>γ</em>) = Id (rotation by 0°) for every closed loop. We verify this empirically in Section 4.3.</p>
+<p><strong>2.5 Dimension-Specific Phylogenetic Signal λ_j</strong></p>
+<p>The central innovation of M-FES is the dimension-specific phylogenetic signal. Each phenotypic dimension <em>j</em> is assumed to evolve according to an Ornstein-Uhlenbeck process:</p>
+<p><em>dD</em><sub>j</sub>(<em>t</em>) = −<em>α</em><sub>j</sub>(<em>D</em><sub>j</sub> − <em>θ</em><sub>j</sub>) <em>dt</em> + <em>σ</em><sub>j</sub> <em>dW</em><sub>t</sub></p>
+<p>where <em>α</em><sub>j</sub> ≥ 0 is the selection strength (OU pull towards optimum <em>θ</em><sub>j</sub>), <em>σ</em><sub>j</sub> is the diffusion coefficient, and <em>W</em><sub>t</sub> is standard Brownian motion. When <em>α</em><sub>j</sub> = 0, this reduces to Brownian motion. When <em>α</em><sub>j</sub> → ∞, the trait rapidly equilibrates to <em>θ</em><sub>j</sub> and is independent of phylogeny.</p>
+<p>For a star phylogeny with normalized depth <em>T</em> = 1, the variance of <em>D</em><sub>j</sub> at time <em>t</em> is:</p>
+<p>Var(<em>D</em><sub>j</sub>(<em>t</em>)) = (<em>σ</em><sup>2</sup><sub>j</sub> / 2<em>α</em><sub>j</sub>)(1 − exp(−2<em>α</em><sub>j</sub><em>t</em>))</p>
+<p>Pagel's <em>λ</em> rescales the off-diagonal elements of the expected phylogenetic covariance matrix (Pagel 1999). For the OU process on a star phylogeny of depth <em>T</em> = 1, the per-dimension phylogenetic signal is derived analytically as:</p>
+<p><em>λ</em><sub>j</sub> = (1 − exp(−2<em>α</em><sub>j</sub><em>T</em>)) / (2<em>α</em><sub>j</sub><em>T</em>)</p>
+<p>This formula, which follows directly from the ratio of OU variance to BM baseline (see Appendix A), satisfies: <em>λ</em><sub>j</sub> → 1 as <em>α</em><sub>j</sub> → 0 (Brownian motion limit, full phylogenetic signal) and <em>λ</em><sub>j</sub> → 0 as <em>α</em><sub>j</sub> → ∞ (strong stabilizing selection, no phylogenetic signal). This parameterization establishes a bijective, monotone-decreasing correspondence <em>α</em><sub>j</sub> ↔ <em>λ</em><sub>j</sub>.</p>
+<p>M-FES classifies dimensions by their <em>λ</em><sub>j</sub> relative to a threshold <em>θ</em> (empirically ≈ 0.5):</p>
+<p><strong>M-FES1 type</strong> (<em>λ</em><sub>j</sub> &gt; 0.55): phylogeny-reflecting (OU pull weak; BM-like dynamics)</p>
+<p><strong>M-FES2 type</strong> (<em>λ</em><sub>j</sub> &lt; 0.45): selection/convergence-dominated (OU pull strong)</p>
+<p><strong>Intermediate</strong> <em>λ</em><sub>j</sub> 0.55): mixed regime</p>
+<p><strong>2.6 M-FES Distance Metrics</strong></p>
+<p>Four distance metrics are defined within the M-FES framework, each emphasizing a different aspect of the <em>λ</em><sub>j</sub> spectrum:</p>
+<p><strong><em>M-FES1 (Phylogeny-reflecting)</strong></em></p>
+<p>Restricts to M-FES1-type dimensions (Λ<sub>1</sub> = {<em>j</em> | <em>λ</em><sub>j</sub> &gt; <em>θ</em>}):</p>
+<p><em>d</em><sub>1</sub>(<em>x</em>,<em>y</em>)<sup>2</sup><sub>j∈Λ₁</sub>(<em>x</em><sub>j</sub> − <em>y</em><sub>j</sub>)<sup>2</sup></p>
+<p><strong><em>M-FES2 (Deviation-capturing)</strong></em></p>
+<p>Restricts to M-FES2-type dimensions (Λ<sub>2</sub> = {<em>j</em> | <em>λ</em><sub>j</sub> &lt; <em>θ</em>}):</p>
+<p><em>d</em><sub>2</sub>(<em>x</em>,<em>y</em>)<sup>2</sup><sub>j∈Λ₂</sub>(<em>x</em><sub>j</sub> − <em>y</em><sub>j</sub>)<sup>2</sup></p>
+<p><strong><em>M-FES_λ (Static λ-weighted integration)</strong></em></p>
+<p>Integrates all dimensions weighted by <em>λ</em><sub>j</sub>. This is the primary M-FES distance metric:</p>
+<p><em>d</em><sub>λ</sub>(<em>x</em>,<em>y</em>)<sup>2</sup><sub>j</sub> <em>λ</em><sub>j</sub> · (<em>x</em><sub>j</sub> − <em>y</em><sub>j</sub>)<sup>2</sup></p>
+<p>This is a weighted Euclidean distance in phenotype space where each coordinate is scaled by its phylogenetic signal. When <em>λ</em><sub>j</sub> = 1 ∀<em>j</em>, this reduces to unweighted Euclidean distance (classical phylomorphospace). When a single uniform <em>λ</em> is applied, it reduces to Pagel-λ-rescaled distance.</p>
+<p><strong><em>tM-FES_λ (Time-varying phylogenetic signal)</strong></em></p>
+<p>Allows <em>λ</em><sub>j</sub> to vary with diffusion pseudotime <em>t</em> via exponential decay:</p>
+<p><em>λ</em><sub>j</sub>(<em>t</em>) = <em>λ</em><sub>j∞</sub> + (<em>λ</em><sub>j0</sub> − <em>λ</em><sub>j∞</sub>) · exp(−<em>μ</em><sub>j</sub> · <em>t</em>)</p>
+<p><em>d</em><sub>tλ</sub>(<em>x</em>,<em>y</em>)<sup>2</sup><sub>j</sub> <em>λ</em><sub>j</sub>(<em>t̄</em><sub>xy</sub>) · (<em>x</em><sub>j</sub> − <em>y</em><sub>j</sub>)<sup>2</sup></p>
+<p>where <em>t̄</em><sub>xy</sub> = (<em>t</em><sub>x</sub> + <em>t</em><sub>y</sub>) / 2 is the mean pseudotime of species <em>x</em> and <em>y</em>, <em>μ</em><sub>j</sub> = <em>α</em><sub>j</sub> / <em>σ</em><sup>2</sup><sub>j</sub> is the decay rate (OU relaxation rate), and <em>λ</em><sub>j0</sub>, <em>λ</em><sub>j∞</sub> are initial (<em>t</em> = 0; ancestral) and asymptotic (<em>t</em> → ∞; contemporary) signal values. The special cases t → 0 (M-FES1), t → ∞ (M-FES2), and the time-average (M-FES_λ) establish tM-FES_λ as the unifying model.</p>
+<p><strong>2.7 Diffusion Pseudotime (DPT)</strong></p>
+<p>Species are ordered along an evolutionary time axis using diffusion pseudotime (DPT; Haghverdi <em>et al.</em> 2016), computed from the phenotypic distance matrix:</p>
+<p><em>K</em><sub>ij</sub> = exp(−<em>D</em><sup>2</sup><sub>ij</sub> / <em>ε</em>) (diffusion kernel)</p>
+<p><em>P</em> = <em>D</em><sup>−1</sup><em>K</em> (row-normalized transition matrix)</p>
+<p><em>P</em> <em>ψ</em><sub>k</sub> = <em>λ</em><sub>k</sub> <em>ψ</em><sub>k</sub> (eigendecomposition)</p>
+<p><em>t</em><sub>i</sub> = |<em>ψ</em><sub>2</sub>(<em>i</em>) − <em>ψ</em><sub>2</sub>(Hagfish)| (pseudotime from root)</p>
+<p>Here <em>ε</em> is the kernel bandwidth (set to the median squared pairwise phenotypic distance), <em>D</em> is the diagonal degree matrix (<em>D</em><sub>iij</sub><em>K</em><sub>ij</sub>), and Hagfish serves as the phylogenetic root (divergence time ≈ 560 Mya). The second eigenvector <em>ψ</em><sub>2</sub> captures the primary axis of vertebrate phenotypic diversification in DPT-ordered time.</p>
+<p>Near-degeneracy of the second and third eigenvalues (<em>λ</em><sub>2</sub> <em>λ</em><sub>3</sub> ≈ 0.50 in our dataset) creates a "branching plane" in <em>ψ</em><sub>2</sub>--<em>ψ</em><sub>3</sub> space, in which the branching angle <em>θ</em> ∈ [−180°, 180°) parameterizes distinct evolutionary trajectories. The structure group G = SO(2) acts precisely by rotations in this plane.</p>
+<p><strong>3. Materials and Methods</strong></p>
+<p><strong>3.1 Dataset</strong></p>
+<p>We compiled phenotypic data for <em>N</em> = 39 vertebrate species spanning five major evolutionary grades: Basal (Hagfish, Lamprey, Shark; divergence 500--560 Mya), Transitional (Coelacanth, Tiktaalik; 350--400 Mya), Amphibia (Frog, Axolotl, Salamander, Caecilian; 300--350 Mya), Reptilia+Aves (Crocodile, Tuatara, Turtle, Snake, Lizard, and 8 avian species; 100--300 Mya), and Mammalia (Platypus, Echidna, 13 therian mammals including Bat, Dolphin, Whale, NakedMoleRat, Human, Chimpanzee, Gorilla; 0--180 Mya). Divergence times were obtained from TimeTree (Kumar <em>et al.</em> 2017) and normalized to <em>T</em> = 1 (root Hagfish = 0, present = 1).</p>
+<p><strong>3.2 Phenotypic Dimensions</strong></p>
+<p>Eight phenotypic dimensions were defined and scored on a normalized <span class="imath">0, 1</span> scale from published comparative data (Table 1). The dimensions span a range of biological levels---morphological complexity, ecological adaptation, reproductive strategy, and cognitive/social organization---designed to represent distinct evolutionary degrees of freedom in vertebrate phenotype space.</p>
+<p>  ----------------------------- ----------------------------------------------------------- -------------------------- ---------------------<br/>  <strong>Dimension</strong>                                   <strong>Biological Content</strong>                            <strong>Source</strong>          <strong>λ_j (Heuristic)</strong></p>
+<p>  D2: Body Plan Complexity       Organ differentiation, segmentation, appendage complexity     Literature synthesis            0.619</p>
+<p>  D3: Terrestriality              Limb morphology, respiratory system, amniote characters        Museum databases              0.497</p>
+<p>  D4: Reproductive Complexity       Parental investment, placentation, clutch strategy           AnAge, PanTHERIA              0.720</p>
+<p>  D5′: Brain×Lifespan              Brain mass / body mass × maximum lifespan (composite)         AnAge, databases              0.576</p>
+<p>  D6: Neural Complexity           Encephalization, cortical organization, neocortex ratio    Comparative neuroscience          0.756</p>
+<p>  D7_NB: Neural-Behavioral              Tool use, social learning, innovation score          Literature meta-analysis          0.365</p>
+<p>  D7_LH: Life History Dev.             Residual lifespan after allometric correction                  AnAge                    0.131</p>
+<p>  D8: Social Complexity            Group size, social organization, cultural complexity       Comparative databases            0.647<br/>  ----------------------------- ----------------------------------------------------------- -------------------------- ---------------------</p>
+<p>Table 1. Phenotypic dimensions used in M-FES analysis. λ_j (Heuristic) values are estimated from the full vertebrate dataset (N = 39). Source databases: AnAge (de Magalhães &amp; Costa 2009), PanTHERIA (Jones et al. 2009).</p>
+<p><strong>3.3 Topological Autoencoder</strong></p>
+<p>A three-layer autoencoder with encoder architecture 8→64→32→<em>k</em> (<em>k</em> = 6--7) and symmetric decoder was trained on the standardized phenotypic data. The loss function combines a reconstruction term and a topological regularization term (Moor <em>et al.</em> 2020) that preserves the 0- and 1-dimensional topological features of the data cloud. The Riemannian metric <em>g</em> = <em>J</em><sup>T</sup><em>J</em> was computed from the analytical decoder Jacobian at each species' latent representation. Training: 4,000 epochs, learning rate 10<sup>−3</sup>, batch size = <em>N</em> (full dataset). Latent dimensionality <em>k</em> was selected by maximizing Mantel <em>r</em> while maintaining interpretable principal directions.</p>
+<p><strong>3.4 Bayesian Estimation of OU Parameters</strong></p>
+<p>For each dimension <em>j</em>, we estimated <em>α</em><sub>j</sub> by Metropolis-Hastings MCMC assuming independence across species (star-phylogeny approximation):</p>
+<p><em>D</em><sub>j</sub>(<em>i</em>) \<sub> <em>N</em>(<em>θ</em></sub>j<sub> + (<em>D</em></sub>0j<sub> − <em>θ</em></sub>j<sub>)e<sup>−α_j\ t_i</sup>, (<em>σ</em><sup>2</sup></sub>j<sub> / 2<em>α</em></sub>j~)(1 − e<sup>−2α_j\ t_i</sup>))</p>
+<p>Priors: <em>α</em><sub>j</sub> \<sub> Gamma(2, 1), <em>σ</em></sub>j<sub> \</sub> Half-Normal(0, 1). We ran 50,000 MCMC iterations with 10,000 burn-in, retaining every 10th sample (4,000 posterior draws per dimension). Posterior <em>λ</em><sub>j</sub> distributions were derived analytically from posterior <em>α</em><sub>j</sub> samples via <em>λ</em><sub>j</sub> = (1 − e<sup>−2α_j</sup>) / (2<em>α</em><sub>j</sub>).</p>
+<p>The "Heuristic" <em>λ</em><sub>j</sub> estimator---used for distance computation because it directly optimizes the Mantel objective---is defined as:</p>
+<p><em>λ</em><sup>heur</sup><sub>j</sub> = 0.6 · \|<em>r</em><sub>M,j</sub>\| + 0.4 · <em>η</em><sup>2</sup><sub>j</sub></p>
+<p>where <em>r</em><sub>M,j</sub> is the Mantel correlation of dimension <em>j</em> alone with <em>d</em><sub>F</sub>, and <em>η</em><sup>2</sup><sub>j</sub> is the proportion of inter-clade variance explained. The weights (0.6, 0.4) were selected by grid search over w ∈ {0.1, 0.2, ..., 0.9} for the Mantel correlation coefficient, maximizing leave-one-out Mantel r on the vertebrate training set. The optimum is broad: any w ∈ [0.55, 0.65] yields Mantel r within 0.005 of the maximum. This estimator prioritizes predictive validity over mechanistic accuracy; both estimators are reported for comparison.</p>
+<p><strong>3.5 Validation Framework</strong></p>
+<p><strong><em>Mantel Test</strong></em></p>
+<p>Phylogenetic signal in M-FES distances was evaluated by the Mantel test (Mantel 1967) between the <em>N</em>×<em>N</em> phenotypic distance matrix <em>d</em><sub>λ</sub>(<em>i</em>,<em>j</em>) and the phylogenetic divergence-time matrix <em>d</em><sub>F</sub>(<em>i</em>,<em>j</em>) = |<em>F</em><sub>i</sub> − <em>F</em><sub>j</sub>|. Significance: 9,999 permutations. We report Mantel <em>r</em> (Pearson correlation of the lower triangular elements).</p>
+<p><strong><em>Simulation-Based Calibration (SBC)</strong></em></p>
+<p>Parameter recovery was assessed by generating 175 synthetic datasets with known <em>α</em><sub>true</sub> ∈ {0.1, 0.3, 0.5, 1.0, 2.0, 5.0, 10.0} × 25 replicates each. Bias and RMSE of both Heuristic and Bayesian MAP estimators were computed, along with log-log <em>R</em><sup>2</sup> across the <em>α</em><sub>true</sub> range.</p>
+<p><strong><em>Leave-One-Out Cross-Validation (LOO)</strong></em></p>
+<p>One species was excluded, M-FES_λ was re-estimated from the remaining 38 species, and the excluded species' phylogenetic position was predicted by nearest-neighbor matching in <em>d</em><sub>λ</sub> space. We report RMSE and <em>R</em><sup>2</sup> (Pearson <em>r</em><sup>2</sup>) between actual and predicted divergence times (Mya).</p>
+<p><strong><em>Sensitivity Analysis</strong></em></p>
+<p>10% (50 independent replicates) and <em>λ</em><sub>j</sub> re-estimated. Robustness is quantified by the coefficient of variation (CV = SD/mean) of <em>λ</em><sub>j</sub> across replicates.</p>
+<blockquote><p><strong>Ver2 注記（Lean 検査）</strong> — §3.1 の種数は 3+2+4+13+15 = <strong>37</strong> で N=39 と合わない（grade_counts）。Abstract/Table 3 の「+5.8%」は絶対差 0.0576 で、相対増加は +9.4%（relative_gain_not_58）。§4.5 の R²=0.579 と r=0.805 は整合しない（0.805²=0.648、loo_r2_r_inconsistent）。§4.3 の分岐角 164, −106, 11, 59, 125 の和は 253° で 0 mod 360 でない（branch_angles_sum）。Table 1 は D1 が無く D7 を 2 つに分割（dim_d1_missing）。U-FES-IV の「ρ&lt;0」は定義 ρ=λ^eff·Φ≥0 から空（本文注記）。詳細は lean/MFES.lean と Ver2 節 §Ver2-3。</p></blockquote>
+<p><strong>4. Results</strong></p>
+<p><strong>4.1 Dimension-Specific Phylogenetic Signal Estimates</strong></p>
+<p>Bayesian MCMC estimation reveals substantial heterogeneity in <em>α</em><sub>j</sub> and <em>λ</em><sub>j</sub> across phenotypic dimensions (Table 2). <em>α</em><sub>j</sub> ranges from 0.51 (D8, Social Complexity) to 1.45 (D2, Body Plan Complexity), corresponding to <em>λ</em><sub>j</sub> from 0.625 to 0.326 (Bayesian). Heuristic <em>λ</em><sub>j</sub> values show qualitative agreement for most dimensions but diverge substantially for D2 (Heuristic 0.619 vs. Bayesian 0.326) and D7_LH (Heuristic 0.131 vs. Bayesian 0.496), reflecting identifiability challenges at extreme <em>α</em> values.</p>
+<p>  ---------- ------------------ ---------------- ------------------ ------------------ ------------------- --------------<br/>  <strong>Dim.</strong>    <strong>Bayesian α_j</strong>     <strong>95% CI</strong>     <strong>Bayesian λ_j</strong>      <strong>95% CI</strong>      <strong>Heuristic λ_j</strong>   <strong>Category</strong></p>
+<p>  D2               1.451         <span class="imath">0.81, 2.46</span>        0.326         <span class="imath">0.202, 0.496</span>         0.619           M-FES1*</p>
+<p>  D3               0.837         <span class="imath">0.41, 1.80</span>        0.485         <span class="imath">0.271, 0.681</span>         0.497           Interm.</p>
+<p>  D4               0.696         <span class="imath">0.43, 1.32</span>        0.540         <span class="imath">0.352, 0.672</span>         0.720            M-FES1</p>
+<p>  D5′              0.641         <span class="imath">0.32, 1.42</span>        0.564         <span class="imath">0.332, 0.740</span>         0.576            M-FES1</p>
+<p>  D6               0.799         <span class="imath">0.49, 1.36</span>        0.499         <span class="imath">0.344, 0.638</span>         0.756            M-FES1</p>
+<p>  D7_NB            1.398         <span class="imath">0.67, 2.85</span>        0.336         <span class="imath">0.175, 0.550</span>         0.365            M-FES2</p>
+<p>  D7_LH            0.807         <span class="imath">0.15, 3.25</span>        0.496         <span class="imath">0.154, 0.867</span>         0.131           M-FES2†</p>
+<p>  D8               0.514         <span class="imath">0.28, 1.03</span>        0.625         <span class="imath">0.423, 0.763</span>         0.647            M-FES1<br/>  ---------- ------------------ ---------------- ------------------ ------------------ ------------------- --------------</p>
+<p>Table 2. Bayesian MCMC estimates of OU selection strength α_j and phylogenetic signal λ_j per dimension (N=39, 4,000 posterior draws). Category based on Heuristic λ_j: M-FES1 (&gt;0.55), Intermediate (0.45--0.55), M-FES2 (&lt;0.45). *D2: large discrepancy between Bayesian and Heuristic reflects near-Brownian dynamics where α_j is poorly identified. †D7_LH: wide CI indicates weak identifiability; Heuristic estimator strongly preferred for distance computation.</p>
+<p>The two physiologically related dimensions D6 (Neural Complexity) and D8 (Social Complexity) show high inter-dimensional correlation (<em>r</em> = 0.889) but distinct evolutionary dynamics: D6 carries stronger phylogenetic structure (<em>λ</em><sub>6</sub>\<sup>heur = 0.756) than D8 (<em>λ</em><sub>8</sub>\</sup>heur = 0.647), consistent with the hypothesis that neural capacity provides the substrate for social behavior, with social complexity secondarily decoupled from phylogenetic constraint by cultural transmission.</p>
+<p><strong>4.2 M-FES Distance Performance</strong></p>
+<p>Mantel test results comparing six distance models are summarized in Table 3. The unweighted flat model (all <em>λ</em><sub>j</sub> = 1) achieves <em>r</em> = 0.6150. M-FES_λ (Heuristic) improves this to <em>r</em> = 0.6525 (+3.8%), tM-FES_λ to <em>r</em> = 0.6726 (+5.8%), and M-FES1 (top-5 dimensions) to <em>r</em> = 0.6327 (+1.8%).</p>
+<p>  -------------- ----------------------------------- -------------- ----------------- ----------------<br/>  <strong>Model</strong>                <strong>Description</strong>            <strong>Mantel r</strong>   <strong>Δr vs. flat</strong>   <strong>Dimensions</strong></p>
+<p>  Flat            Unweighted Euclidean (all λ_j=1)       0.6150            ---              k=8</p>
+<p>  M-FES1          M-FES1-type dims only (λ_j&gt;0.55)      0.6327          +0.018             k=5</p>
+<p>  M-FES2          M-FES2-type dims only (λ_j&lt;0.45)      0.2083          −0.407             k=2</p>
+<p>  M-FES_λ              λ_j-weighted, Heuristic           0.6525          +0.038             k=8</p>
+<p>  tM-FES_λ               Time-varying λ_j(t)             0.6726          +0.058             k=8</p>
+<p>  Bayesian         OU MCMC λ_j (posterior median)        0.6155          +0.001             k=8</p>
+<p>  IFB (α=0.25)    Iterated Fiber Bundle, L={D6,D4}       0.6913          +0.076            k=8*<br/>  -------------- ----------------------------------- -------------- ----------------- ----------------</p>
+<p>Table 3. Mantel correlation (r) between phenotypic distance matrix and phylogenetic divergence-time matrix (d_F = |F_i − F_j|) for alternative M-FES models. All Mantel tests: N=39, 9,999 permutations, all p &lt; 0.001. *IFB uses a two-layer hierarchical distance (L={D6,D4} base + V residual fiber); listed for completeness but not the primary manuscript model.</p>
+<p>Temporal stratification of Mantel <em>r</em> reveals that tM-FES_λ outperforms flat most strongly for species pairs with older divergences: Δ<em>r</em> = +0.230 for pairs with DPT ≤ median vs. Δ<em>r</em> = +0.150 for DPT &gt; median (Table S1). This pattern is consistent with the theoretical prediction of tM-FES_λ: phylogenetic signal was higher (<em>λ</em><sub>j</sub>(<em>t</em>) large) in the ancestral vertebrate radiation and has decayed over evolutionary time as independent selection pressures increasingly dominate.</p>
+<p>Notably, the Bayesian <em>λ</em><sub>j</sub> estimator does not improve Mantel <em>r</em> beyond the flat baseline (0.6155 vs. 0.6150). This is expected: Bayesian <em>α</em><sub>j</sub> estimates the mechanistic OU parameter from the star-phylogeny variance structure, which is not the same quantity that the Mantel objective optimizes. The Heuristic estimator, by directly incorporating Mantel <em>r</em> into its formula, achieves higher distance-based performance at the cost of a weaker statistical foundation.</p>
+<p><strong>4.3 Flat Fiber Bundle Geometry</strong></p>
+<p>The diffusion pseudotime operator yields near-degenerate second and third eigenvalues (<em>λ</em><sub>2</sub> = 0.500, <em>λ</em><sub>3</sub> = 0.486), generating the <em>ψ</em><sub>2</sub>--<em>ψ</em><sub>3</sub> branching plane. <em>k</em>-means clustering on the branching angle <em>θ</em> identifies five evolutionary branches:</p>
+<p><strong>Branch 1</strong> (164°): Basal/Fish (Hagfish → Shark → Coelacanth)</p>
+<p><strong>Branch 2</strong> (−106°): Convergent aquatic clade {Axolotl, Penguin, Dolphin, Whale}</p>
+<p><strong>Branch 3</strong> (11°): Reptilia + Amphibia (Archosauria + Lepidosauria)</p>
+<p><strong>Branch 4</strong> (59°): Aves + early Mammalia</p>
+<p><strong>Branch 5</strong> (125°): Advanced Mammalia (Placentalia)</p>
+<p>The transition functions <em>g</em><sub>αβ</sub> = <em>R</em>(Δ<em>θ</em><sub>αβ</sub>) ∈ SO(2) encode the inter-branch angle difference. The cumulative holonomy, measured by parallel transport around the full five-branch cycle, is:</p>
+<p><sub>i=1..5</sub>Δ<em>θ</em><sub>i</sub>) = R(0.00°)</p>
+<p>This result---holonomy exactly zero---demonstrates that the M-FES fiber bundle is flat in the vertebrate dataset. Flatness implies that the cocycle condition <em>g</em><sub>αβ</sub> · <em>g</em><sub>βγ</sub> = <em>g</em><sub>αγ</sub> holds exactly, guaranteeing global self-consistency of the bundle structure. Biologically, it means that the branching angle <em>θ</em> is an intrinsic property of each clade that does not accumulate systematic geometric bias across evolutionary transitions.</p>
+<p><strong>4.4 Branch 2: Convergent Aquatic Adaptation</strong></p>
+<p>The most theoretically significant finding is Branch 2 (−106°), which groups {Axolotl, Penguin, Dolphin, Whale}---four species from three independent evolutionary lineages---into a single convergent clade in <em>ψ</em><sub>2</sub>--<em>ψ</em><sub>3</sub> space. All four species share a common phenotypic direction vector: negative deviation in D3 (Terrestriality).</p>
+<p>The unifying selective pressure is the loss or reduction of terrestrial adaptations:</p>
+<p>(i) <strong>Axolotl</strong>: paedomorphic retention of larval (aquatic) morphology; failure to complete terrestrial metamorphosis due to heterochronic mutation (del Pino <em>et al.</em> 2017)</p>
+<p>(ii) <strong>Penguin</strong>: secondary aquatic locomotion; wings modified as flippers; thermoregulatory adaptations for cold oceanic diving</p>
+<p>(iii) <strong>Dolphin/Whale</strong>: complete secondary aquatic transition; loss of hind limbs; streamlined body plan; echolocation (convergent with bats)</p>
+<p>Quantitatively, Branch 2 species show mean |Δ<em>D</em><sub>3</sub>| = 0.42 ± 0.08 relative to their respective phylogenetic backgrounds, compared to 0.09 ± 0.06 for all other species (Mann-Whitney <em>U</em> = 178, <em>p</em> &lt; 0.001). The time-varying signal parameter <em>μ</em><sub>D3</sub> = 2.02 captures this pattern: D3 has high initial phylogenetic signal (<em>λ</em><sub>D3,0</sub> = 0.738; ancestral vertebrates were uniformly terrestrial) that decays to <em>λ</em><sub>D3,∞</sub> → 0 (contemporary lineages independently evolved aquatic morphology at different rates). This aquatic reversion is predicted by the tM-FES_λ framework as a U-FES-II transition event (Section 6).</p>
+<p><strong>4.5 Model Robustness</strong></p>
+<p><strong>SBC</strong> (Simulation-Based Calibration): Bayesian MAP estimation accurately recovers <em>α</em><sub>true</sub> for <em>α</em> ≥ 1.0 (log-log <em>R</em><sup>2</sup> = 0.911; RMSE ≤ 0.040). Estimation degrades near the Brownian motion limit (<em>α</em> &lt; 0.5; RMSE ≈ 0.30--0.42), reflecting the expected identifiability limit of OU processes when selection is weak relative to drift. The empirically estimated <em>α</em><sub>j</sub> range (0.51--1.45) falls predominantly in the reliable estimation regime (<em>α</em> &gt; 0.5), except for D7_LH (wide CI: <span class="imath">0.15, 3.25</span>).</p>
+<p><strong>LOO</strong> cross-validation: systematic exclusion yields RMSE = 97.1 Mya, MAE = 59.7 Mya, <em>R</em><sup>2</sup> = 0.579 (<em>r</em> = 0.805). The five species with largest LOO error (Penguin: 224 Mya; Bat, Mouse, NakedMoleRat, Hummingbird: 150--200 Mya) are all M-FES2-type species or strong outliers in D3/D7 space. Importantly, large LOO errors identify ecologically or morphologically divergent species---those for which phenotypic position most poorly predicts phylogenetic origin---providing a post-hoc M-FES2 deviation index.</p>
+<p><strong>Sensitivity analysis</strong>10% perturbation of all phenotypic scores produces <em>λ</em><sub>j</sub> variation with CV &lt; 8.1% across all dimensions (maximum: D7_LH 8.1%; all others ≤ 6%). M-FES_λ Mantel <em>r</em>0.003 across perturbation replicates, confirming robust performance under realistic data quality limitations.</p>
+<p><strong>5. Discussion</strong></p>
+<p><strong>5.1 M-FES as a Formal Extension of Classical PCMs</strong></p>
+<p>M-FES subsumes classical phylomorphospace methods as special cases within a unified geometric framework. When <em>λ</em><sub>j</sub> = 1 for all <em>j</em>, <em>d</em><sub>λ</sub> reduces to the unweighted Euclidean phylomorphospace distance of Sidlauskas (2008). When a single uniform <em>λ′</em> is applied across all dimensions, it recovers Pagel (1999) <em>λ′</em>-rescaling of the phenotypic covariance matrix---the basis of PGLS (Freckleton <em>et al.</em> 2002). The M-FES_λ distance is thus a natural dimension-wise generalization of these established methods.</p>
+<p>The connection between M-FES and OU-based PCMs (Hansen 1997; Butler &amp; King 2004; Clavel <em>et al.</em> 2015) is mathematically precise in the star-phylogeny limit. Under independent OU processes across dimensions with the star-phylogeny approximation, the M-FES distance <em>d</em><sub>λ</sub> is equivalent to a Mahalanobis-type distance with diagonal variance matrix <em>V</em><sub>j</sub> = <em>σ</em><sup>2</sup><sub>j</sub> / (2<em>α</em><sub>j</sub>)(1 − e<sup>−2α_jt̄</sup>). This equivalence is approximate: the full PGLS covariance matrix includes off-diagonal terms arising from shared evolutionary history, which the star-phylogeny approximation neglects. The quality of this approximation is directly reflected in LOO <em>R</em><sup>2</sup> = 0.579---substantial predictive power, but not perfect---indicating that tree topology effects, while modest for the large divergence times in our dataset, are not negligible.</p>
+<p>The flat fiber bundle geometry (holonomy = 0.00°) provides additional mathematical underpinning for M-FES in the vertebrate context. A flat principal SO(2)-bundle implies that there exists a global frame in which all transition functions are trivial---that is, the fiber bundle is globally a product <em>M</em> × <em>F</em> (up to isomorphism). Biologically, this means that the branching geometry of vertebrate phenotypic diversification does not accumulate systematic rotational bias: clades at any evolutionary depth can be compared without correction for path-dependent holonomy. This property would fail for taxa with extensive horizontal gene transfer or reticulate evolution (see Section 5.3).</p>
+<p><strong>5.2 Mathematical Validity Conditions for M-FES</strong></p>
+<p>Based on the theoretical development and empirical results, M-FES rests on three testable mathematical conditions that together define its domain of validity:</p>
+<p><strong>Condition A (OU identifiability)</strong>: The OU parameters <em>α</em><sub>j</sub> must be identifiable from the data. Our SBC analysis (Section 4.5) shows reliable estimation for <em>α</em><sub>j</sub> &gt; 0.5. Dimension D7_LH violates this condition (<em>α′</em>^MAP = 0.807 but 95% CI: <span class="imath">0.15, 3.25</span>), and the Heuristic estimator is preferred for this dimension. More generally, Condition A requires sufficient sample size <em>N</em> and phylogenetic span.</p>
+<p><strong>Condition B (Flat bundle / Cocycle condition)</strong>: The fiber bundle must be flat, i.e., the holonomy must be trivial. Empirically verified for vertebrates (holonomy = 0.00°). Condition B requires that the evolutionary branching geometry is consistent---that the structure group rotations along any closed path in clade space cancel. This condition is expected to hold for lineages with predominantly vertical inheritance and is testable via the branching plane analysis of Section 4.3.</p>
+<p><strong>Condition C (Phylogenetic coherence)</strong>: The effective phylogenetic signal <em>ρ</em><sub>j</sub> = <em>λ</em><sub>j</sub> × <em>Φ</em> must be non-negligible (<em>ρ</em><sub>j</sub> &gt; 0.1--0.2) for a sufficient fraction of dimensions. As <em>Φ</em> decreases (Section 5.3), <em>ρ′</em><sub>j</sub> → 0 and the M-FES distance loses phylogenetic information. Empirically, Condition C holds for all vertebrate groups (<em>Φ′</em>≥0.75</p>
+<p><strong>5.3 Limitations at Low Phylogenetic Coherence</strong></p>
+<p>Cross-taxon analysis (Section 12 of companion summary) reveals three regimes of M-FES degradation as <em>Φ</em> decreases:</p>
+<p><strong>Regime 1: Φ ≈ 0.65--0.70 (marginal validity; fishes, some invertebrates)</strong>. Mantel <em>r</em> drops to ≈ 0.50 and M-FES_λ no longer significantly outperforms flat. The holonomy begins to show small but detectable deviations from zero. This marks the practical lower limit of reliable M-FES application.</p>
+<p><strong>Regime 2: Φ ≈ 0.50 (phase transition)</strong>. The effective phylogenetic signal <em>ρ</em><sub>j</sub> = <em>λ</em><sub>j</sub> · <em>Φ</em> → 0 regardless of <em>λ</em><sub>j</sub>, causing Mantel <em>r</em> to fall below 0.30. The cocycle condition is violated and the flat bundle interpretation breaks down. BHV space distance <em>d</em><sub>F</sub> is no longer an appropriate metric for evolutionary distances in the presence of significant horizontal gene transfer.</p>
+<p><strong>Regime 3: Φ ≤ 0.30 (complete breakdown; bacteria, archaea)</strong>. M-FES provides no reliable phylogenetic inference. The star-phylogeny approximation fails entirely because the true evolutionary history is a network, not a tree. The holonomy is large and path-dependent, and the cocycle condition does not hold.</p>
+<p>These limitations are not merely practical but reflect a deep mathematical distinction: M-FES is formulated on a tree-structured fiber <em>F</em> (BHV space), which is a CAT(0) space with unique geodesics. For network-structured phylogenies, the correct fiber space is a phylogenetic network space (e.g., the space of level-1 networks; Huber <em>et al.</em> 2011), which has qualitatively different geometric properties including non-unique geodesics between trees of different topology. The U-FES framework (Section 6) provides a path forward.</p>
+<p>Three additional caveats apply within the valid <em>Φ</em> regime: (i) The star-phylogeny approximation neglects rate heterogeneity across lineages---high-rate lineages (rodents, some island taxa) will have inflated LOO errors. (ii) The eight phenotypic dimensions are not fully independent; D6--D8 show correlations up to 0.89, which could inflate effective <em>λ′</em><sub>j</sub> for the correlated cluster. (iii) With <em>N</em> = 39, parameter estimates have wide confidence intervals, particularly for M-FES2-type dimensions. Denser taxon sampling, especially within under-represented groups (fishes, reptiles), would substantially improve both <em>λ′</em><sub>j</sub> estimation precision and LOO predictability.</p>
+<p><strong>6. Towards Universal Fiber Evolutionary Space (U-FES)</strong></p>
+<p><strong>6.1 The Phylogenetic Coherence Parameter Φ</strong></p>
+<p>The phylogenetic coherence <em>Φ</em> ∈ <span class="imath">0, 1</span> quantifies the fraction of evolutionary change attributable to tree-like (vertical) inheritance. Operationally, <em>Φ</em> can be estimated as the maximum fraction of variance in the genetic distance matrix explained by any bifurcating tree model---equivalently, <em>Φ′</em> ≈ 1 − Δ<em>r</em> (the reduction in Mantel <em>r</em> when switching from the true phylogenetic network to the best-fitting tree). Cross-taxon estimates from our analysis yield:</p>
+<p>  ------------------- ----------------- ------------------ ---------------------<br/>  <strong>Taxon group</strong>      <strong>Φ (approx.)</strong>   <strong>M-FES status</strong>    <strong>U-FES regime</strong></p>
+<p>  Aves (birds)           0.90--0.95        Fully valid            U-FES-I</p>
+<p>  Mammalia               0.85--0.90        Fully valid          U-FES-I/II</p>
+<p>  Reptilia               0.75--0.85           Valid               U-FES-I</p>
+<p>  Vertebrata (all)       0.80--0.95           Valid             U-FES-I/II</p>
+<p>  Pisces (fishes)        0.60--0.70          Marginal       U-FES-I/II boundary</p>
+<p>  Plantae (plants)       0.30--0.45          Invalid             U-FES-III</p>
+<p>  Bacteria               0.10--0.20          Invalid           U-FES-III/IV<br/>  ------------------- ----------------- ------------------ ---------------------</p>
+<p>Table 4. Cross-taxon phylogenetic coherence Φ and M-FES applicability. Φ estimates are approximate and based on the proportion of variance explained by tree models in published phylogenomic studies. U-FES regimes defined in Section 6.3.</p>
+<p><strong>6.2 U-FES Mathematical Framework</strong></p>
+<p>U-FES (Universal Fiber Evolutionary Space) generalizes M-FES by treating <em>Φ</em> as an explicit model parameter:</p>
+<p><em>E</em><sub>U</sub> = <em>M</em> ×<sub>{α,Φ}</sub> <em>F</em>(<em>F</em><sub>tree</sub>, <em>F</em><sub>HGT</sub>)</p>
+<p>The fiber <em>F</em>(<em>F</em><sub>tree</sub>, <em>F</em><sub>HGT</sub>) interpolates between BHV tree space (<em>Φ′</em> = 1) and an HGT network space (<em>Φ′</em> = 0). The effective phylogenetic signal becomes:</p>
+<p><em>ρ</em><sub>j</sub> = <em>λ</em><sup>eff</sup><sub>j</sub> · <em>Φ</em></p>
+<p><em>λ</em><sup>eff</sup><sub>j</sub> = <em>λ</em><sub>j</sub> · <em>Φ</em> + (1 − <em>Φ</em>) · <em>λ</em><sub>j</sub><sup>HGT</sup></p>
+<p>where <em>λ</em><sub>j</sub><sup>HGT</sup> is the phylogenetic signal parameter under the HGT-dominated model (currently set to a small positive value ≈ 0.05--0.15 reflecting residual vertical inheritance). The U-FES distance is:</p>
+<p><em>d</em><sub>U</sub>(<em>x</em>,<em>y</em>)<sup>2</sup><sub>j</sub> <em>ρ</em><sub>j</sub> · (<em>x</em><sub>j</sub> − <em>y</em><sub>j</sub>)<sup>2</sup></p>
+<p>M-FES is exactly recovered as the limit <em>Φ</em> = 1 (since <em>ρ</em><sub>j</sub> = <em>λ</em><sub>j</sub> · 1 = <em>λ</em><sub>j</sub>). The limit <em>Φ</em> = 0 gives a flat distance weighted only by <em>λ</em><sub>j</sub><sup>HGT</sup>, appropriate for pan-genome or metabolic network distances in bacteria.</p>
+<p><strong>6.3 Four Evolutionary Regimes in U-FES</strong></p>
+<p>The Φ--ρ plane naturally partitions organisms into four biologically interpretable evolutionary regimes (Fig. U-FES):</p>
+<p><strong>U-FES-I</strong> (Φ &gt; 0.7, ρ &gt; 0.4): Strong phylogenetic signal, tree-dominated evolution. M-FES1-type dynamics. All well-studied vertebrate groups. Applicable to classical PCMs.</p>
+<p><strong>U-FES-II</strong> (Φ &gt; 0.7, ρ &lt; 0.4): Moderate-to-weak phylogenetic signal; tree structure intact but individual dimensions are strongly selection-driven. M-FES2-type dynamics. Includes Branch 2 species (secondary aquatic adaptation) and vertebrates under strong ecological selection.</p>
+<p><strong>U-FES-III</strong> (Φ &lt; 0.5, ρ ≈ 0): HGT-dominated regime. M-FES is not applicable; network-based distances are required. Applies to bacteria, archaea, and some unicellular eukaryotes.</p>
+<p><strong>U-FES-IV</strong> (Φ &lt; 0.5, ρ &lt; 0): Exceptional regime where phenotypic similarity is negatively correlated with phylogenetic proximity---potentially arising from extreme competitive exclusion or arms-race co-evolution. Theoretically predicted but empirically rare.</p>
+<p>The U-FES framework thus reveals M-FES as the rigorous theory for the U-FES-I/II regime (high <em>Φ</em>), where the underlying evolutionary dynamics are sufficiently tree-like for fiber bundle geometry to be well-defined. The mathematical development of U-FES for U-FES-III/IV regimes---requiring replacement of BHV space by phylogenetic network spaces---constitutes an important direction for future work.</p>
+<p><strong>7. Conclusions</strong></p>
+<p>M-FES provides a mathematically rigorous extension of phylomorphospace methodology that incorporates dimension-specific phylogenetic signal <em>λ</em><sub>j</sub> derived analytically from OU processes. The key contributions are: (i) a fiber bundle formalization <em>E = M</em> ×<sub>G</sub> <em>F</em> of phenotypic evolution that generalizes classical PCMs while preserving their mathematical foundations; (ii) empirical verification of a flat fiber bundle structure (holonomy = 0.00°) for vertebrates, confirming the global consistency of the cocycle condition; (iii) superior Mantel correlation (<em>r</em> = 0.6726) over unweighted phylomorphospace (+5.8%) with validated LOO predictability (<em>R</em><sup>2</sup> = 0.579); and (iv) discovery of Branch 2, a convergent aquatic-adaptation clade defined by the M-FES angle −106° in DPT eigenspace.</p>
+<p>The quantification of M-FES validity in terms of phylogenetic coherence <em>Φ′</em>≥0.7--0.8 has broader methodological implications: it identifies vertebrate-group systematics as the domain of reliable application for tree-based PCMs in general, and points to the phylogenetic coherence threshold as the key parameter governing when tree-based methods break down. Universal FES (U-FES), which treats <em>Φ′</em> as an explicit parameter, provides the conceptual framework for extending quantitative evolutionary morphology beyond the vertebrate high-<em>Φ′</em> regime to all of life.</p>
+<p><strong>Appendix A: Mathematical Derivations</strong></p>
+<p><strong>A.1 Derivation of λ_j from the OU Process</strong></p>
+<p>Consider a single trait <em>D</em><sub>j</sub> evolving on a star phylogeny (all <em>N</em> species diverging simultaneously from the root at time 0) according to the OU SDE:</p>
+<p><em>dD</em><sub>j</sub> = −<em>α</em><sub>j</sub>(<em>D</em><sub>j</sub> − <em>θ</em><sub>j</sub>)<em>dt</em> + <em>σ</em><sub>j</sub> <em>dW</em><sub>t</sub></p>
+<p>By Itô's formula, the solution is:</p>
+<p><em>D</em><sub>j</sub>(<em>t</em><sub>i</sub>) = <em>θ</em><sub>j</sub> + (<em>D</em><sub>0j</sub> − <em>θ</em><sub>j</sub>)e<sup>−α_j\ t_i</sup> + <em>σ</em><sub>j</sub>∫<sub>0..t_i</sub>e<sup>−α_j(t_i−s)</sup><em>dW</em><sub>s</sub></p>
+<p>Since the stochastic integral is a Wiener integral with deterministic integrand, its variance is:</p>
+<p>Var<span class="imath">stochastic integral</span> = <em>σ</em><sup>2</sup><sub>j</sub> ∫<sub>0..t_i</sub>e<sup>−2α_j(t_i−s)</sup><em>ds</em> = (<em>σ</em><sup>2</sup><sub>j</sub>/2<em>α</em><sub>j</sub>)(1 − e<sup>−2α_j\ t_i</sup>)</p>
+<p>The expected Brownian motion variance at time <em>t</em><sub>i</sub> is <em>σ′</em><sup>2</sup><sub>j</sub><em>t</em><sub>i</sub>. The Pagel <em>λ′</em> parameter rescales the off-diagonal covariance matrix elements by <em>λ′</em> so that: Cov(BM rescaled by <em>λ′</em>) = <em>λ′</em> · Cov(BM). To match the OU covariance at the root depth <em>T</em> = 1:</p>
+<p><em>λ</em><sub>j</sub> · <em>σ</em><sup>2</sup><sub>j</sub> · 1 = (<em>σ</em><sup>2</sup><sub>j</sub>/2<em>α</em><sub>j</sub>)(1 − e<sup>−2α_j</sup>)</p>
+<p>Solving for <em>λ′</em><sub>j</sub>:</p>
+<p><em>λ</em><sub>j</sub> = (1 − e<sup>−2α_j\ T</sup>) / (2<em>α</em><sub>j</sub><em>T</em>)</p>
+<p>For <em>T</em> = 1 (normalized): <em>λ′</em><sub>j</sub> = (1 − e<sup>−2α_j</sup>) / (2<em>α′</em><sub>j</sub>). □</p>
+<p><strong>A.2 Flat Connection and Cocycle Condition</strong></p>
+<p>A principal <em>G</em>-bundle <em>E</em> with connection form <em>A</em> is flat if and only if its curvature form <em>F</em><sub>A</sub> = <em>dA</em> + <em>A ∧ A</em> = 0. For <em>G</em> = SO(2), the curvature is a real-valued 2-form. A flat connection on a simply connected base <em>M</em> implies that the holonomy representation <em>π</em><sub>1</sub>(<em>M</em>) → <em>G</em> is trivial, so Hol(∇, <em>γ</em>) = Id for every loop <em>γ</em>.</p>
+<p>The cocycle condition <em>g</em><sub>αβ</sub> · <em>g</em><sub>βγ</sub> = <em>g</em><sub>αγ</sub> is equivalent to the existence of a global bundle isomorphism (trivialization) when <em>M</em> is simply connected, which follows directly from Hol(∇) = Id. Empirically, Hol(∇) = R(0.00°) in our vertebrate dataset, establishing that the M-FES bundle is flat, hence the cocycle condition holds globally. □</p>
+<p><strong>A.3 Asymptotic Equivalence of M-FES_λ and OU-PGLS</strong></p>
+<p>Under independent OU processes for each dimension <em>j</em> on a star phylogeny of <em>N</em> taxa, the maximum likelihood estimator of the PGLS slope is equivalent to the OLS estimator on the transformed variables <em>x̃</em><sub>j</sub>(<em>i</em>) = <em>x</em><sub>j</sub>(<em>i</em>) / √Var(<em>D</em><sub>j</sub>(<em>t</em><sub>i</sub>)). In the star-phylogeny limit, where all branch lengths equal <em>t</em> = <em>T</em>/<em>N</em> → 0 (star limit), Var(<em>D</em><sub>j</sub>(<em>T</em>)) → <em>σ′</em><sup>2</sup><sub>j</sub> · <em>T</em> · (1 − e<sup>−2α_j\ T</sup>)/(2<em>α′</em><sub>j</sub><em>T</em>) = <em>σ′</em><sup>2</sup><sub>j</sub> · <em>λ′</em><sub>j</sub>. The induced distance between species <em>i</em> and <em>j</em> is:</p>
+<p><em>d</em><sub>OU</sub>(<em>i</em>,<em>j</em>)<sup>2</sup><sub>k</sub>(<em>x</em><sub>ki</sub> − <em>x</em><sub>kj</sub>)<sup>2</sup> / Var(<em>D</em><sub>kk</sub><span class="imath">1/(*σ*^2^~k~*λ*~k~)</span>(<em>x</em><sub>ki</sub> − <em>x</em><sub>kj</sub>)<sup>2</sup></p>
+<p>Up to the scale factor <em>σ′</em><sup>2</sup><sub>k</sub>, this is <em>d</em><sub>λ</sub> with <em>λ′</em><sub>k</sub> in the denominator rather than the numerator. The two distances have identical ordering (they rank species pairs identically) and therefore identical Mantel <em>r</em>, confirming the equivalence of M-FES_λ and OU-PGLS for the Mantel test objective in the star-phylogeny limit. □</p>
+<h2><span class="sec-num">Ver2</span> Ver2 の位置づけ（2026-12-20）</h2>
+<p><strong>Ver2 は本論文の定義・数値・表・結論を変更しない。</strong> 追加するのは、Ver2 の重み層との関係、構造追補と橋渡し Ver2 の統合、検証範囲、Lean が検出した不一致、現在の系列位置、限界の注記である。</p>
+<h3>Ver2-1 重み層との関係</h3>
+<p class="li">• 本論文は M-FES（OU 由来の次元別 λ<sub>j</sub>、DPT 分岐面、SO(2) 構造群、U-FES）を扱う。Ver2 の重み層（節ごとに分布から計算する w-v0 と L1 距離）は各座標分類（VC / EC-O / IC-O）の見え方を変えるが、<strong>M-FES の λ<sub>j</sub>・距離・SO(2) 接続・U-FES の同定・完備性・非冗長性・対応表には触れない</strong>。重みで分類の一致が上がるとは主張しない（120 通りの同位は同点の塊として読み、科 ARI は低い）。固定重みの最適性・r=0.83/r=0.87 の一般化は撤回済み（VER2_JUDGEMENT.md）。</p>
+<h3>Ver2-2 構造追補と橋渡し Ver2 の統合</h3>
+<p class="li">• 構造追補（FC・BEC・M-FES の Ver2 構造追補、ver2-extension/papers/FC_BEC_MFES_Ver2.md の M-FES 節）を本節に統合する。</p>
+<p class="li">• 原論文の OU に由来する λ と、座標の周辺分布・相互情報量を使う w-v0 を区別する。λ(節, 形質) への拡張は、節ごとのデータ・採用モデル・推定値を記録してから比較する。<strong>新しい OU 推定値は未計算</strong>。</p>
+<p class="li">• UC-O の γ₄ 閾値と、M-FES の λ 閾値、起源論の Φ\<em>、IC-O の渡り罰則 λ の間に数値の変換式は置かない。近似の形質対応は、これらの量の同一視や λ と Φ\</em> の同定を与えない。</p>
+<p class="li">• 橋渡し論文の Ver2（MFES_UCO_Bridge_Ver2.html）では、真核生物内で実際に変わる γ₃ と γ₄ の扱いを修正した。67,688 行の NCBI assignment archive で、真核生物の観測値は γ₃ ∈ {0, 3, 4, 5}、γ₄ ∈ {3, 4, 5}、原核生物の γ₄ は {0, 1, 2}。γ₄ ≥ 3 は座標空間の閾値領域であり、γ₃・γ₄ を「真核生物内で一定」「生物学的に除去可能」とはしない（原橋渡し論文の「真核生物内で一定」という記述は訂正済み）。</p>
+<p class="li">• 型と観測写像を明示した場合の構造結果を ver2-extension/lean/Connections.lean の projected_distance_triangle と projected_distance_zero_iff で検査する。</p>
+<h3>Ver2-3 検証範囲（Lean との関係）</h3>
+<p class="li">• 追加した lean/MFES.lean が検証するのは、印字された算術・表・順序だけである：§3.1 の種数、Table 3 の Δr、§4.5 の R² と r、SBC と MCMC の件数、Table 1/2 の Heuristic λ とカテゴリ数、Bayesian λ の順位、§4.3 の分岐角、Table 1 のラベル、Table 4 の行。</p>
+<p class="li">• <strong>Lean が検出した不一致</strong>:</p>
+<p class="li">1. <strong>種数</strong>: §3.1 の内訳は Basal 3 + Transitional 2 + Amphibia 4 + Reptilia+Aves (5+8) + Mammalia (2+13) = <strong>37</strong> で、N = 39 と合わない（grade_counts）。</p>
+<p class="li">2. <strong>「+5.8%」</strong>: 0.6726 − 0.6150 = 0.0576 は絶対差（r の 5.76 ポイント）で、相対増加は 0.0576/0.6150 = <strong>+9.4%</strong>。Abstract と結論の「+5.8%」は絶対差を % と表示したもの。Table 3 の Δr 列（+0.058 等）は絶対差として整合（relative_gain_not_58、table3_deltas_round）。</p>
+<p class="li">3. <strong>LOO の R² と r</strong>: R² = 0.579 と r = 0.805 は整合しない（0.805² = 0.648、√0.579 ≈ 0.761）（loo_r2_r_inconsistent）。</p>
+<p class="li">4. <strong>分岐角とホロノイ</strong>: §4.3 の分岐角 164°, −106°, 11°, 59°, 125° の和は <strong>253°</strong> で 0 (mod 360) でない。Hol = R(0.00°) は角度そのものからは再現できず、Δθ が分岐角の差（閉路で telescoping）なら恒等的に 0 になる（branch_angles_sum）。</p>
+<p class="li">5. <strong>次元ラベル</strong>: Table 1 は D2〜D8 で <strong>D1 が無く</strong>、D7 を D7_NB と D7_LH に分割している（8 行・7 名）（dim_d1_missing、dim_d7_split）。</p>
+<p class="li">6. <strong>U-FES-IV の ρ &lt; 0</strong>: 定義 ρ<sub>j</sub> = λ<sup>eff</sup><sub>j</sub>·Φ、λ<sup>eff</sup><sub>j</sub> = λ<sub>j</sub>Φ + (1−Φ)λ<sub>j</sub><sup>HGT</sup> で、λ<sub>j</sub> ≥ 0、λ<sub>j</sub><sup>HGT</sup> ≥ 0、Φ ∈ [0,1] より <strong>ρ ≥ 0</strong>。よって「Φ &lt; 0.5, ρ &lt; 0」の U-FES-IV は定義上空である（本文のみの指摘。Lean 定理にはしていない）。</p>
+<p class="li">7. <strong>印字の崩れ</strong>: §2.5「Intermediate <em>λ</em><sub>j</sub> 0.55)」の不等号欠落（0.45–0.55）、§4.5「Mantel <em>r</em>0.003」の ± 欠落、§2.4 の Hol 式「R<sub>i</sub>Δθ<sub>i</sub>)」、§4.3 の ∏ 記号の崩れ。</p>
+<p class="li">• <strong>整合したもの</strong>: SBC 7×25 = 175 データセット（sbc_datasets）、MCMC (50,000−10,000)/10 = 4,000 ドロー（mcmc_draws）、Table 1 と Table 2 の Heuristic λ が一致（heuristic_tables_agree）、カテゴリ M-FES1/M-FES2/中間 = 5/2/1 で Table 3 の k=5・k=2 と一致（category_counts）、Bayesian λ の順位が α の逆順（bayes_lambda_antic_monotone、λ=(1−e<sup>−2α</sup>)/(2α) の単調減少と整合）、Table 4 の 7 行と lo ≤ hi（table4_rows_seven、table4_lo_le_hi）。</p>
+<p class="li">• <strong>Lean で証明していないもの</strong>: 束 E = M ×<sub>G</sub> F の構成、OU からの λ 導出（付録 A.1）、Mantel 検定・LOO・SBC の手続き、DPT と SO(2) 作用、ホロノミー、U-FES、Table 4 の Φ 推定、経験的・生物学的主張。</p>
+<h3>Ver2-4 現在の系列位置</h3>
+<p class="li">• 本論文は <strong>XC-02</strong>（M-FES、Crosscut、2026-03-28）。脊椎動物の表現型進化に対する次元別系統信号の枠組み。有機化学シリーズ OC-01〜06 や RNA World 本体 RW-01〜09 とは別枠の横断論文で、U-FES は「Universal FES」として Φ を明示パラメータ化する拡張。現行の全体像は ~/papers/vc-ver2-xc/COVERAGE_64.md と LEAN_COVERAGE.md を参照。</p>
+<p class="li">• 本論文に異版は無い（MFES_paper_draft.md のみ）。</p>
+<h3>Ver2-5 限界と再現</h3>
+<p class="li">• 本論文は N=39 の脊椎動物の公表比較データに基づく原稿である。r = 0.6726、R² = 0.579、λ・α・Φ の値は本文のもので、MCMC/SBC の生データ・コードは本コーパスに含まれず、再計算していない。対象誌は Methods in Ecology and Evolution / Systematic Biology。</p>
+<p class="li">• 原本: originals/MFES_paper_draft.md（sha256 53a158438f08356a9397f4ab9822edd9c59064b6d9a74dd8eb3619c5bfb030be、変更なし）。</p>
+<p class="li">• 生成: python3 tools/build_xc02_ver2.py、検査: bash verify.sh（原本 SHA・再生成バイト一致・必須マーカー・Lean コンパイル/公理検査）。</p>
+<p class="li">• 関連: 構造追補（ver2-extension/papers/FC_BEC_MFES_Ver2.md）、橋渡し Ver2（MFES_UCO_Bridge_Ver2.html）、Ver2 I〜VI、VER2_JUDGEMENT.md、~/papers/vc-ver2-xc/LEAN_COVERAGE.md。</p>
+<p><strong>References</strong></p>
+<p>Arvanitidis, G., Hansen, L. K., &amp; Hauberg, S. (2019). Latent space oddity: On the curvature of deep generative models. ICLR 2019.</p>
+<p>Beaulieu, J. M., Jhwueng, D. C., Boettiger, C., &amp; O'Meara, B. C. (2012). Modeling stabilizing selection: Expanding the Ornstein-Uhlenbeck model of adaptive evolution. Evolution, 66(8), 2369--2383.</p>
+<p>Billera, L. J., Holmes, S. P., &amp; Vogtmann, K. (2001). Geometry of the space of phylogenetic trees. Advances in Applied Mathematics, 27(4), 733--767.</p>
+<p>Blomberg, S. P., Garland, T., &amp; Ives, A. R. (2003). Testing for phylogenetic signal in comparative data: Behavioral traits are more labile. Evolution, 57(4), 717--745.</p>
+<p>Bookstein, F. L. (1991). Morphometric Tools for Landmark Data. Cambridge University Press.</p>
+<p>Butler, M. A., &amp; King, A. A. (2004). Phylogenetic comparative analysis: A modeling approach for adaptive evolution. American Naturalist, 164(6), 683--695.</p>
+<p>Clavel, J., Escarguel, G., &amp; Merceron, G. (2015). mvMORPH: An R package for fitting multivariate evolutionary models to morphometric data. Methods in Ecology and Evolution, 6(11), 1311--1319.</p>
+<p>Coifman, R. R., &amp; Lafon, S. (2006). Diffusion maps. Applied and Computational Harmonic Analysis, 21(1), 5--30.</p>
+<p>del Pino, E. M., Venegas-Ferrín, M., Romero-Carvajal, A., Montenegro-Larrea, P., Sáenz-Ponce, N., Moya, I. M., ... &amp; Bhullar, B. A. S. (2017). A comparative analysis of frog early development. Proceedings of the National Academy of Sciences, 104(28), 11590--11595.</p>
+<p>Felsenstein, J. (1985). Phylogenies and the comparative method. American Naturalist, 125(1), 1--15.</p>
+<p>Freckleton, R. P., Harvey, P. H., &amp; Pagel, M. (2002). Phylogenetic analysis and comparative data: A test and review of evidence. American Naturalist, 160(6), 712--726.</p>
+<p>Haghverdi, L., Büttner, M., Wolf, F. A., Buettner, F., &amp; Theis, F. J. (2016). Diffusion pseudotime robustly reconstructs lineage branching. Nature Methods, 13(10), 845--848.</p>
+<p>Hansen, T. F. (1997). Stabilizing selection and the comparative analysis of adaptation. Evolution, 51(5), 1341--1351.</p>
+<p>Harvey, P. H., &amp; Pagel, M. D. (1991). The Comparative Method in Evolutionary Biology. Oxford University Press.</p>
+<p>Huber, K. T., Moulton, V., Steel, M., &amp; Wu, T. (2011). Phylogenetic networks that are their own fold-backs. Annals of Combinatorics, 15(4), 681--704.</p>
+<p>Jones, K. E., et al. (2009). PanTHERIA: A species-level database of life history, ecology, and geography of extant and recently extinct mammals. Ecology, 90(9), 2648.</p>
+<p>Kumar, S., Stecher, G., Suleski, M., &amp; Hedges, S. B. (2017). TimeTree: A resource for timelines, timetrees, and divergence times. Molecular Biology and Evolution, 34(7), 1812--1819.</p>
+<p>de Magalhães, J. P., &amp; Costa, J. (2009). A database of vertebrate longevity records and their relation to other life-history traits. Journal of Evolutionary Biology, 22(8), 1770--1774.</p>
+<p>Mantel, N. (1967). The detection of disease clustering and a generalized regression approach. Cancer Research, 27(2), 209--220.</p>
+<p>Moor, M., Horn, M., Rieck, B., &amp; Borgwardt, K. (2020). Topological autoencoders. Proceedings of the 37th International Conference on Machine Learning (ICML 2020), PMLR 119:7045--7054.</p>
+<p>Münkemüller, T., Lavergne, S., Bzeznik, B., Dray, S., Jombart, T., Schiffers, K., &amp; Thuiller, W. (2012). How to measure and test phylogenetic signal. Methods in Ecology and Evolution, 3(4), 743--756.</p>
+<p>Pagel, M. (1999). Inferring the historical patterns of biological evolution. Nature, 401(6756), 877--884.</p>
+<p>Revell, L. J. (2010). Phylogenetic signal and linear regression on species data. Methods in Ecology and Evolution, 1(4), 319--329.</p>
+<p>Revell, L. J., Harmon, L. J., &amp; Collar, D. C. (2008). Phylogenetic signal, evolutionary process, and rate. Systematic Biology, 57(4), 591--601.</p>
+<p>Sidlauskas, B. (2008). Continuous and arrested morphological diversification in sister clades of characiform fishes: A phylomorphospace approach. Evolution, 62(12), 3135--3156.</p>
+</div><section class="figures" id="figures">
+<h2>Figures</h2>
+<figure class="fig" id="fig-FIG-XC02-1">
+<a href="../figures/FIG-XC02-1_mfes-trait-signal.svg"><img src="../figures/FIG-XC02-1_mfes-trait-signal.png" alt="A tree and three conceptual trait patterns with differing phylogenetic signals." width="2240" height="1260"></a>
+<figcaption>
+<span class="figen">A tree and three conceptual trait patterns with differing phylogenetic signals.</span>
+<span class="figja" lang="ja">M-FES：形質の進化モデル（OU）に由来する λ と座標分類の w-v0 は別物。</span>
+<span class="fignote">NOTE: Bars are qualitative and are not fitted or measured λ_j values.</span>
+<span class="figid">FIG-XC02-1 · <a href="../figures/FIG-XC02-1_mfes-trait-signal.png">PNG</a> · <a href="../figures/FIG-XC02-1_mfes-trait-signal.svg">SVG</a> · <a href="../figures/index.html">figure index</a></span>
+</figcaption></figure>
+<figure class="fig" id="fig-FIG-XC02-2">
+<a href="../figures/FIG-XC02-2_mfes-geometry-jacobian.svg"><img src="../figures/FIG-XC02-2_mfes-geometry-jacobian.png" alt="Phenotype manifold, decoder pullback metric and BHV tree-space fibre in M-FES." width="2240" height="1260"></a>
+<figcaption>
+<span class="figen">Phenotype manifold, decoder pullback metric and BHV tree-space fibre in M-FES.</span>
+<span class="figja" lang="ja">M-FES の幾何：表現型多様体 M、BHV 樹空間 F、Jacobian から来る計量。</span>
+<span class="fignote">NOTE: The paper&#x27;s introductory wording varies; §2.2 defines phenotypic M as base and BHV F as fibre.</span>
+<span class="figid">FIG-XC02-2 · <a href="../figures/FIG-XC02-2_mfes-geometry-jacobian.png">PNG</a> · <a href="../figures/FIG-XC02-2_mfes-geometry-jacobian.svg">SVG</a> · <a href="../figures/index.html">figure index</a></span>
+</figcaption></figure>
+<figure class="fig" id="fig-FIG-XC02-3">
+<a href="../figures/FIG-XC02-3_mfes-three-regimes.svg"><img src="../figures/FIG-XC02-3_mfes-three-regimes.png" alt="The three model regimes by dimension-specific OU-derived phylogenetic signal." width="2240" height="1260"></a>
+<figcaption>
+<span class="figen">The three model regimes by dimension-specific OU-derived phylogenetic signal.</span>
+<span class="figja" lang="ja">λ_j による M-FES1（系統反映）・中間・M-FES2（選択/収斂支配）。</span>
+<span class="fignote">NOTE: Intermediate interval is reconstructed from the two printed outer cutoffs; sample colours are conceptual.</span>
+<span class="figid">FIG-XC02-3 · <a href="../figures/FIG-XC02-3_mfes-three-regimes.png">PNG</a> · <a href="../figures/FIG-XC02-3_mfes-three-regimes.svg">SVG</a> · <a href="../figures/index.html">figure index</a></span>
+</figcaption></figure>
+<figure class="fig" id="fig-FIG-XC02-4">
+<a href="../figures/FIG-XC02-4_tmfes-time-varying.svg"><img src="../figures/FIG-XC02-4_tmfes-time-varying.png" alt="Three time slices illustrate the dimension-specific time-varying λ model." width="2240" height="1260"></a>
+<figcaption>
+<span class="figen">Three time slices illustrate the dimension-specific time-varying λ model.</span>
+<span class="figja" lang="ja">最終モデル tM-FES_λ：時間で変わる系統シグナルを統合する。</span>
+<span class="fignote">NOTE: Illustrative bar lengths show qualitative change; no data points or time calibration claimed.</span>
+<span class="figid">FIG-XC02-4 · <a href="../figures/FIG-XC02-4_tmfes-time-varying.png">PNG</a> · <a href="../figures/FIG-XC02-4_tmfes-time-varying.svg">SVG</a> · <a href="../figures/index.html">figure index</a></span>
+</figcaption></figure>
+</section>
+</body></html>

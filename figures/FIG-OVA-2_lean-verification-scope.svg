@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2240" height="1260" viewBox="0 0 2240 1260">
+<rect x="0" y="0" width="2240" height="1260" rx="0" fill="#FFFFFF" stroke="none" stroke-width="2"/>
+<text x="80" y="88.68" fill="#172A30" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="52" font-weight="700" text-anchor="start">What Lean checks and what it does not</text>
+<text x="82" y="140.2" fill="#51656A" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="30" font-weight="400" text-anchor="start">Formal verification is a boundary around specific encoded statements, not a blanket validation of the whole theory.</text>
+<line x1="82" y1="166" x2="2158" y2="166" stroke="#9CAEB1" stroke-width="2" stroke-linecap="round"/>
+<rect x="92" y="230" width="825" height="792" rx="18" fill="#EAF5F3" stroke="#006B65" stroke-width="2"/>
+<text x="140" y="303.56" fill="#006B65" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="34" font-weight="700" text-anchor="start">Lean-checked</text>
+<rect x="150" y="348" width="126" height="150" rx="8" fill="#FFFFFF" stroke="#9CAEB1" stroke-width="2"/>
+<line x1="172" y1="387" x2="254" y2="387" stroke="#9CAEB1" stroke-width="3" stroke-linecap="round"/>
+<line x1="172" y1="420" x2="254" y2="420" stroke="#9CAEB1" stroke-width="3" stroke-linecap="round"/>
+<line x1="172" y1="453" x2="254" y2="453" stroke="#9CAEB1" stroke-width="3" stroke-linecap="round"/>
+<circle cx="267" cy="481" r="24" fill="#006B65" stroke="none" stroke-width="2"/>
+<line x1="256" y1="480" x2="265" y2="489" stroke="#FFFFFF" stroke-width="3.5" stroke-linecap="round"/>
+<line x1="265" y1="489" x2="280" y2="471" stroke="#FFFFFF" stroke-width="3.5" stroke-linecap="round"/>
+<text x="322" y="398.56" fill="#172A30" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="34" font-weight="700" text-anchor="start">Printed arithmetic</text>
+<text x="322" y="441.52" fill="#51656A" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="28" font-weight="400" text-anchor="start">Recalculate encoded expressions</text>
+<rect x="150" y="555" width="126" height="150" rx="8" fill="#FFFFFF" stroke="#9CAEB1" stroke-width="2"/>
+<line x1="172" y1="594" x2="254" y2="594" stroke="#9CAEB1" stroke-width="3" stroke-linecap="round"/>
+<line x1="172" y1="627" x2="254" y2="627" stroke="#9CAEB1" stroke-width="3" stroke-linecap="round"/>
+<line x1="172" y1="660" x2="254" y2="660" stroke="#9CAEB1" stroke-width="3" stroke-linecap="round"/>
+<circle cx="267" cy="688" r="24" fill="#006B65" stroke="none" stroke-width="2"/>
+<line x1="256" y1="687" x2="265" y2="696" stroke="#FFFFFF" stroke-width="3.5" stroke-linecap="round"/>
+<line x1="265" y1="696" x2="280" y2="678" stroke="#FFFFFF" stroke-width="3.5" stroke-linecap="round"/>
+<text x="322" y="605.56" fill="#172A30" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="34" font-weight="700" text-anchor="start">Finite tables</text>
+<text x="322" y="648.52" fill="#51656A" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="28" font-weight="400" text-anchor="start">Check encoded entries and constraints</text>
+<rect x="150" y="762" width="126" height="150" rx="8" fill="#FFFFFF" stroke="#9CAEB1" stroke-width="2"/>
+<line x1="172" y1="801" x2="254" y2="801" stroke="#9CAEB1" stroke-width="3" stroke-linecap="round"/>
+<line x1="172" y1="834" x2="254" y2="834" stroke="#9CAEB1" stroke-width="3" stroke-linecap="round"/>
+<line x1="172" y1="867" x2="254" y2="867" stroke="#9CAEB1" stroke-width="3" stroke-linecap="round"/>
+<circle cx="267" cy="895" r="24" fill="#006B65" stroke="none" stroke-width="2"/>
+<line x1="256" y1="894" x2="265" y2="903" stroke="#FFFFFF" stroke-width="3.5" stroke-linecap="round"/>
+<line x1="265" y1="903" x2="280" y2="885" stroke="#FFFFFF" stroke-width="3.5" stroke-linecap="round"/>
+<text x="322" y="812.56" fill="#172A30" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="34" font-weight="700" text-anchor="start">Abstract logical cores</text>
+<text x="322" y="855.52" fill="#51656A" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="28" font-weight="400" text-anchor="start">Verify formal statements</text>
+<line x1="990" y1="230" x2="990" y2="1025" stroke="#E07028" stroke-width="5" stroke-linecap="round"/>
+<text x="990" y="1077.0" fill="#BA4B27" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="25" font-weight="700" text-anchor="middle">Verification boundary</text>
+<text x="1065" y="303.56" fill="#006B65" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="34" font-weight="700" text-anchor="start">Documented but not formalised</text>
+<line x1="1125.25" y1="440.0" x2="1190.0" y2="389.125" stroke="#172A30" stroke-width="4" stroke-linecap="round"/>
+<line x1="1190.0" y1="389.125" x2="1254.75" y2="440.0" stroke="#172A30" stroke-width="4" stroke-linecap="round"/>
+<line x1="1254.75" y1="440.0" x2="1190.0" y2="490.875" stroke="#172A30" stroke-width="4" stroke-linecap="round"/>
+<line x1="1190.0" y1="490.875" x2="1125.25" y2="440.0" stroke="#172A30" stroke-width="4" stroke-linecap="round"/>
+<circle cx="1125.25" cy="440.0" r="16.25" fill="#078F84" stroke="#172A30" stroke-width="2"/>
+<circle cx="1190.0" cy="389.125" r="16.25" fill="#FFFFFF" stroke="#172A30" stroke-width="2"/>
+<circle cx="1254.75" cy="440.0" r="16.25" fill="#078F84" stroke="#172A30" stroke-width="2"/>
+<circle cx="1190.0" cy="490.875" r="16.25" fill="#FFFFFF" stroke="#172A30" stroke-width="2"/>
+<line x1="1300" y1="440" x2="1445" y2="440" stroke="#006B65" stroke-width="4" stroke-linecap="round"/>
+<polygon points="1445,440 1429.0,432.32 1429.0,447.68" fill="#006B65"/>
+<line x1="1486.0" y1="440.0" x2="1536.875" y2="401.15" stroke="#172A30" stroke-width="4" stroke-linecap="round"/>
+<line x1="1536.875" y1="401.15" x2="1592.375" y2="456.65" stroke="#172A30" stroke-width="4" stroke-linecap="round"/>
+<line x1="1592.375" y1="456.65" x2="1643.25" y2="416.875" stroke="#172A30" stroke-width="4" stroke-linecap="round"/>
+<circle cx="1486.0" cy="440.0" r="16.25" fill="#E07028" stroke="#172A30" stroke-width="2"/>
+<circle cx="1536.875" cy="401.15" r="16.25" fill="#FFFFFF" stroke="#172A30" stroke-width="2"/>
+<circle cx="1592.375" cy="456.65" r="16.25" fill="#E07028" stroke="#172A30" stroke-width="2"/>
+<circle cx="1643.25" cy="416.875" r="16.25" fill="#FFFFFF" stroke="#172A30" stroke-width="2"/>
+<text x="1065" y="594.36" fill="#172A30" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="29" font-weight="700" text-anchor="start">Full coalgebra constructions · chemical interpretation</text>
+<line x1="1065" y1="650" x2="2143" y2="650" stroke="#9CAEB1" stroke-width="2" stroke-linecap="round"/>
+<text x="1065" y="732.56" fill="#006B65" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="34" font-weight="700" text-anchor="start">Empirical inputs</text>
+<rect x="1080" y="790" width="80" height="80" rx="6" fill="#F3F6F6" stroke="#9CAEB1" stroke-width="2"/>
+<rect x="1180" y="790" width="80" height="80" rx="6" fill="#F3F6F6" stroke="#9CAEB1" stroke-width="2"/>
+<rect x="1280" y="790" width="80" height="80" rx="6" fill="#F3F6F6" stroke="#9CAEB1" stroke-width="2"/>
+<text x="1170" y="908.84" fill="#51656A" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="26" font-weight="400" text-anchor="middle">uncomputed</text>
+<rect x="1620" y="790" width="126" height="150" rx="8" fill="#FFFFFF" stroke="#9CAEB1" stroke-width="2"/>
+<line x1="1642" y1="829" x2="1724" y2="829" stroke="#9CAEB1" stroke-width="3" stroke-linecap="round"/>
+<line x1="1642" y1="862" x2="1724" y2="862" stroke="#9CAEB1" stroke-width="3" stroke-linecap="round"/>
+<line x1="1642" y1="895" x2="1724" y2="895" stroke="#9CAEB1" stroke-width="3" stroke-linecap="round"/>
+<line x1="1680" y1="845" x2="1697" y2="862" stroke="#BA4B27" stroke-width="3.5" stroke-linecap="round"/>
+<line x1="1697" y1="845" x2="1680" y2="862" stroke="#BA4B27" stroke-width="3.5" stroke-linecap="round"/>
+<text x="1810" y="850.88" fill="#172A30" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="32" font-weight="700" text-anchor="start">Raw data not in corpus</text>
+<rect x="82" y="1142" width="2076" height="72" rx="12" fill="#EAF5F3" stroke="none" stroke-width="2"/>
+<text x="1120" y="1185.36" fill="#006B65" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="29" font-weight="700" text-anchor="middle">Do not read Lean as proof of the whole theory.</text>
+</svg>

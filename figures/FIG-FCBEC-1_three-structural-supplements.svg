@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2240" height="1260" viewBox="0 0 2240 1260">
+<rect x="0" y="0" width="2240" height="1260" rx="0" fill="#FFFFFF" stroke="none" stroke-width="2"/>
+<text x="80" y="88.68" fill="#172A30" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="52" font-weight="700" text-anchor="start">Ver2 structural supplement: FC, BEC, M-FES</text>
+<text x="82" y="140.2" fill="#51656A" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="30" font-weight="400" text-anchor="start">Comparison layers are distinct from source data, admissibility constraints and phylogenetic signal.</text>
+<line x1="82" y1="166" x2="2158" y2="166" stroke="#9CAEB1" stroke-width="2" stroke-linecap="round"/>
+<text x="400" y="282.8" fill="#006B65" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="45" font-weight="700" text-anchor="middle">FC</text>
+<text x="1120" y="282.8" fill="#006B65" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="45" font-weight="700" text-anchor="middle">BEC</text>
+<text x="1840" y="282.8" fill="#006B65" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="45" font-weight="700" text-anchor="middle">M-FES</text>
+<line x1="760" y1="205" x2="760" y2="1100" stroke="#9CAEB1" stroke-width="2" stroke-linecap="round"/>
+<line x1="1480" y1="205" x2="1480" y2="1100" stroke="#9CAEB1" stroke-width="2" stroke-linecap="round"/>
+<circle cx="195" cy="382" r="13" fill="#078F84" stroke="none" stroke-width="2"/>
+<line x1="225" y1="382" x2="410" y2="382" stroke="#9CAEB1" stroke-width="4" stroke-linecap="round"/>
+<circle cx="280" cy="382" r="10" fill="#078F84" stroke="none" stroke-width="2"/>
+<line x1="430" y1="382" x2="500" y2="382" stroke="#006B65" stroke-width="4" stroke-linecap="round"/>
+<polygon points="500,382 484.0,374.32 484.0,389.68" fill="#006B65"/>
+<rect x="525" y="354" width="93" height="56" rx="5" fill="#EAF5F3" stroke="#006B65" stroke-width="3"/>
+<circle cx="195" cy="503" r="13" fill="#326083" stroke="none" stroke-width="2"/>
+<line x1="225" y1="503" x2="410" y2="503" stroke="#9CAEB1" stroke-width="4" stroke-linecap="round"/>
+<circle cx="315" cy="503" r="10" fill="#078F84" stroke="none" stroke-width="2"/>
+<line x1="430" y1="503" x2="500" y2="503" stroke="#006B65" stroke-width="4" stroke-linecap="round"/>
+<polygon points="500,503 484.0,495.32 484.0,510.68" fill="#006B65"/>
+<rect x="525" y="475" width="93" height="56" rx="5" fill="#EAF5F3" stroke="#006B65" stroke-width="3"/>
+<circle cx="195" cy="624" r="13" fill="#E07028" stroke="none" stroke-width="2"/>
+<line x1="225" y1="624" x2="410" y2="624" stroke="#9CAEB1" stroke-width="4" stroke-linecap="round"/>
+<circle cx="350" cy="624" r="10" fill="#078F84" stroke="none" stroke-width="2"/>
+<line x1="430" y1="624" x2="500" y2="624" stroke="#006B65" stroke-width="4" stroke-linecap="round"/>
+<polygon points="500,624 484.0,616.32 484.0,631.68" fill="#006B65"/>
+<rect x="525" y="596" width="93" height="56" rx="5" fill="#EAF5F3" stroke="#006B65" stroke-width="3"/>
+<text x="400" y="836.88" fill="#172A30" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="32" font-weight="700" text-anchor="middle">observations → discrete bins</text>
+<text x="400" y="909.36" fill="#51656A" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="29" font-weight="400" text-anchor="middle">Declare bin boundaries; no imputed reaction</text>
+<text x="400" y="946.48" fill="#51656A" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="29" font-weight="400" text-anchor="middle">data.</text>
+<rect x="1008.8999999999999" y="335.8" width="37.400000000000006" height="48.400000000000006" rx="4" fill="#078F84" stroke="none" stroke-width="2"/>
+<rect x="1055.1" y="335.8" width="37.400000000000006" height="48.400000000000006" rx="4" fill="#078F84" stroke="none" stroke-width="2"/>
+<rect x="1101.3" y="335.8" width="37.400000000000006" height="48.400000000000006" rx="4" fill="#078F84" stroke="none" stroke-width="2"/>
+<rect x="1147.5" y="335.8" width="37.400000000000006" height="48.400000000000006" rx="4" fill="#078F84" stroke="none" stroke-width="2"/>
+<rect x="1193.7" y="335.8" width="37.400000000000006" height="48.400000000000006" rx="4" fill="#E07028" stroke="none" stroke-width="2"/>
+<line x1="1120" y1="415" x2="1120" y2="475" stroke="#006B65" stroke-width="4" stroke-linecap="round"/>
+<polygon points="1120,475 1127.68,459.0 1112.32,459.0" fill="#006B65"/>
+<rect x="890" y="515" width="465" height="75" rx="8" fill="#EAF5F3" stroke="#9CAEB1" stroke-width="2"/>
+<polygon points="954.0,571.0 946.8,548.6 964.0,525.4 986.0,529.4 1003.2,523.0 1012.0,546.2 995.2,555.4 1006.0,573.8 978.0,580.6 964.8,565.0" fill="#078F84"/>
+<polyline points="954.0,571.0 946.8,548.6 964.0,525.4 986.0,529.4 1003.2,523.0 1012.0,546.2 995.2,555.4 1006.0,573.8 978.0,580.6 964.8,565.0 954.0,571.0" fill="none" stroke="#172A30" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="1054.0,571.0 1046.8,548.6 1064.0,525.4 1086.0,529.4 1103.2,523.0 1112.0,546.2 1095.2,555.4 1106.0,573.8 1078.0,580.6 1064.8,565.0" fill="#326083"/>
+<polyline points="1054.0,571.0 1046.8,548.6 1064.0,525.4 1086.0,529.4 1103.2,523.0 1112.0,546.2 1095.2,555.4 1106.0,573.8 1078.0,580.6 1064.8,565.0 1054.0,571.0" fill="none" stroke="#172A30" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<line x1="1245" y1="550" x2="1254" y2="559" stroke="#006B65" stroke-width="3.5" stroke-linecap="round"/>
+<line x1="1254" y1="559" x2="1269" y2="541" stroke="#006B65" stroke-width="3.5" stroke-linecap="round"/>
+<rect x="890" y="605" width="465" height="75" rx="8" fill="#F3F6F6" stroke="#9CAEB1" stroke-width="2"/>
+<polygon points="954.0,661.0 946.8,638.6 964.0,615.4 986.0,619.4 1003.2,613.0 1012.0,636.2 995.2,645.4 1006.0,663.8 978.0,670.6 964.8,655.0" fill="#9CAEB1"/>
+<polyline points="954.0,661.0 946.8,638.6 964.0,615.4 986.0,619.4 1003.2,613.0 1012.0,636.2 995.2,645.4 1006.0,663.8 978.0,670.6 964.8,655.0 954.0,661.0" fill="none" stroke="#172A30" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="1054.0,661.0 1046.8,638.6 1064.0,615.4 1086.0,619.4 1103.2,613.0 1112.0,636.2 1095.2,645.4 1106.0,663.8 1078.0,670.6 1064.8,655.0" fill="#326083"/>
+<polyline points="1054.0,661.0 1046.8,638.6 1064.0,615.4 1086.0,619.4 1103.2,613.0 1112.0,636.2 1095.2,645.4 1106.0,663.8 1078.0,670.6 1064.8,655.0 1054.0,661.0" fill="none" stroke="#172A30" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<line x1="1245" y1="631" x2="1262" y2="648" stroke="#E07028" stroke-width="3.5" stroke-linecap="round"/>
+<line x1="1262" y1="631" x2="1245" y2="648" stroke="#E07028" stroke-width="3.5" stroke-linecap="round"/>
+<rect x="890" y="695" width="465" height="75" rx="8" fill="#EAF5F3" stroke="#9CAEB1" stroke-width="2"/>
+<polygon points="954.0,751.0 946.8,728.6 964.0,705.4 986.0,709.4 1003.2,703.0 1012.0,726.2 995.2,735.4 1006.0,753.8 978.0,760.6 964.8,745.0" fill="#078F84"/>
+<polyline points="954.0,751.0 946.8,728.6 964.0,705.4 986.0,709.4 1003.2,703.0 1012.0,726.2 995.2,735.4 1006.0,753.8 978.0,760.6 964.8,745.0 954.0,751.0" fill="none" stroke="#172A30" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="1054.0,751.0 1046.8,728.6 1064.0,705.4 1086.0,709.4 1103.2,703.0 1112.0,726.2 1095.2,735.4 1106.0,753.8 1078.0,760.6 1064.8,745.0" fill="#326083"/>
+<polyline points="1054.0,751.0 1046.8,728.6 1064.0,705.4 1086.0,709.4 1103.2,703.0 1112.0,726.2 1095.2,735.4 1106.0,753.8 1078.0,760.6 1064.8,745.0 1054.0,751.0" fill="none" stroke="#172A30" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<line x1="1245" y1="730" x2="1254" y2="739" stroke="#006B65" stroke-width="3.5" stroke-linecap="round"/>
+<line x1="1254" y1="739" x2="1269" y2="721" stroke="#006B65" stroke-width="3.5" stroke-linecap="round"/>
+<text x="1120" y="836.88" fill="#172A30" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="32" font-weight="700" text-anchor="middle">admissibility ≠ distance</text>
+<text x="1120" y="909.36" fill="#51656A" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="29" font-weight="400" text-anchor="middle">Fixed coordinate-weight distances leave the</text>
+<text x="1120" y="946.48" fill="#51656A" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="29" font-weight="400" text-anchor="middle">constraint set unchanged.</text>
+<line x1="1757.5" y1="420.0" x2="1802.5" y2="420.0" stroke="#006B65" stroke-width="3.75" stroke-linecap="round"/>
+<line x1="1802.5" y1="371.25" x2="1802.5" y2="468.75" stroke="#006B65" stroke-width="3.75" stroke-linecap="round"/>
+<line x1="1802.5" y1="468.75" x2="1922.5" y2="468.75" stroke="#006B65" stroke-width="3.75" stroke-linecap="round"/>
+<line x1="1802.5" y1="371.25" x2="1862.5" y2="371.25" stroke="#006B65" stroke-width="3.75" stroke-linecap="round"/>
+<line x1="1862.5" y1="345.0" x2="1862.5" y2="397.5" stroke="#006B65" stroke-width="3.75" stroke-linecap="round"/>
+<line x1="1862.5" y1="345.0" x2="1922.5" y2="345.0" stroke="#006B65" stroke-width="3.75" stroke-linecap="round"/>
+<line x1="1862.5" y1="397.5" x2="1922.5" y2="397.5" stroke="#006B65" stroke-width="3.75" stroke-linecap="round"/>
+<circle cx="1922.5" cy="468.75" r="6.0" fill="#006B65" stroke="none" stroke-width="2"/>
+<circle cx="1922.5" cy="345.0" r="6.0" fill="#006B65" stroke="none" stroke-width="2"/>
+<circle cx="1922.5" cy="397.5" r="6.0" fill="#006B65" stroke="none" stroke-width="2"/>
+<text x="1840" y="545.56" fill="#006B65" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="34" font-weight="700" text-anchor="middle">OU-derived λ</text>
+<line x1="1590" y1="580" x2="2090" y2="580" stroke="#9CAEB1" stroke-width="3" stroke-linecap="round"/>
+<rect x="1705.8" y="641.8" width="37.400000000000006" height="48.400000000000006" rx="4" fill="#078F84" stroke="none" stroke-width="2"/>
+<rect x="1752.0" y="641.8" width="37.400000000000006" height="48.400000000000006" rx="4" fill="#078F84" stroke="none" stroke-width="2"/>
+<rect x="1798.2" y="641.8" width="37.400000000000006" height="48.400000000000006" rx="4" fill="#078F84" stroke="none" stroke-width="2"/>
+<rect x="1844.3999999999999" y="641.8" width="37.400000000000006" height="48.400000000000006" rx="4" fill="#078F84" stroke="none" stroke-width="2"/>
+<rect x="1890.6" y="641.8" width="37.400000000000006" height="48.400000000000006" rx="4" fill="#078F84" stroke="none" stroke-width="2"/>
+<rect x="1936.8" y="641.8" width="37.400000000000006" height="48.400000000000006" rx="4" fill="#E07028" stroke="none" stroke-width="2"/>
+<text x="1840" y="759.4" fill="#E07028" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="35" font-weight="700" text-anchor="middle">w-v0</text>
+<text x="1840" y="836.88" fill="#172A30" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="32" font-weight="700" text-anchor="middle">two different weights</text>
+<text x="1840" y="909.36" fill="#51656A" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="29" font-weight="400" text-anchor="middle">Do not equate λ, w-v0, or UC-O thresholds.</text>
+<rect x="82" y="1142" width="2076" height="72" rx="12" fill="#EAF5F3" stroke="none" stroke-width="2"/>
+<text x="1120" y="1185.36" fill="#006B65" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="29" font-weight="700" text-anchor="middle">No FC population weights or new M-FES OU estimates are available; the supplement establishes only specified structural results.</text>
+</svg>

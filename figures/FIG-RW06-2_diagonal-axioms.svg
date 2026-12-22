@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2240" height="1260" viewBox="0 0 2240 1260">
+<rect x="0" y="0" width="2240" height="1260" rx="0" fill="#FFFFFF" stroke="none" stroke-width="2"/>
+<text x="80" y="88.68" fill="#172A30" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="52" font-weight="700" text-anchor="start">A diagonal coproduct satisfies two identities on basis pairs</text>
+<text x="82" y="140.2" fill="#51656A" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="30" font-weight="400" text-anchor="start">For a matched formal basis pair p, duplicating p twice gives the same ordered triple; a counit removes one copy.</text>
+<line x1="82" y1="166" x2="2158" y2="166" stroke="#9CAEB1" stroke-width="2" stroke-linecap="round"/>
+<text x="100" y="258.56" fill="#006B65" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="34" font-weight="700" text-anchor="start">Coassociativity</text>
+<rect x="1013.75" y="290.0" width="212.5" height="110.0" rx="9" fill="#EAF5F3" stroke="#006B65" stroke-width="2"/>
+<circle cx="1072.5" cy="345" r="22.5" fill="#078F84" stroke="none" stroke-width="2"/>
+<circle cx="1167.5" cy="345" r="22.5" fill="#E07028" stroke="none" stroke-width="2"/>
+<line x1="1070" y1="410" x2="555" y2="505" stroke="#172A30" stroke-width="3" stroke-linecap="round"/>
+<polygon points="555,505 568.9162790162841,508.7781977636077 566.6523392262643,496.5052610071844" fill="#172A30"/>
+<line x1="1170" y1="410" x2="1685" y2="505" stroke="#172A30" stroke-width="3" stroke-linecap="round"/>
+<polygon points="1685,505 1673.3476607737357,496.50526100718434 1671.083720983716,508.77819776360764" fill="#172A30"/>
+<rect x="348.5" y="520.4" width="153.0" height="79.2" rx="9" fill="#EAF5F3" stroke="#006B65" stroke-width="2"/>
+<circle cx="390.8" cy="560" r="16.2" fill="#078F84" stroke="none" stroke-width="2"/>
+<circle cx="459.2" cy="560" r="16.2" fill="#E07028" stroke="none" stroke-width="2"/>
+<rect x="608.5" y="520.4" width="153.0" height="79.2" rx="9" fill="#EAF5F3" stroke="#006B65" stroke-width="2"/>
+<circle cx="650.8" cy="560" r="16.2" fill="#078F84" stroke="none" stroke-width="2"/>
+<circle cx="719.2" cy="560" r="16.2" fill="#E07028" stroke="none" stroke-width="2"/>
+<rect x="1478.5" y="520.4" width="153.0" height="79.2" rx="9" fill="#EAF5F3" stroke="#006B65" stroke-width="2"/>
+<circle cx="1520.8" cy="560" r="16.2" fill="#078F84" stroke="none" stroke-width="2"/>
+<circle cx="1589.2" cy="560" r="16.2" fill="#E07028" stroke="none" stroke-width="2"/>
+<rect x="1738.5" y="520.4" width="153.0" height="79.2" rx="9" fill="#EAF5F3" stroke="#006B65" stroke-width="2"/>
+<circle cx="1780.8" cy="560" r="16.2" fill="#078F84" stroke="none" stroke-width="2"/>
+<circle cx="1849.2" cy="560" r="16.2" fill="#E07028" stroke="none" stroke-width="2"/>
+<text x="555" y="650.2" fill="#172A30" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="30" font-weight="700" text-anchor="middle">split left copy</text>
+<text x="1685" y="650.2" fill="#172A30" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="30" font-weight="700" text-anchor="middle">split right copy</text>
+<line x1="555" y1="671" x2="555" y2="755" stroke="#006B65" stroke-width="4" stroke-linecap="round"/>
+<polygon points="555,755 562.68,739.0 547.32,739.0" fill="#006B65"/>
+<line x1="1685" y1="671" x2="1685" y2="755" stroke="#006B65" stroke-width="4" stroke-linecap="round"/>
+<polygon points="1685,755 1692.68,739.0 1677.32,739.0" fill="#006B65"/>
+<rect x="291.9" y="792.16" width="146.2" height="75.67999999999999" rx="9" fill="#EAF5F3" stroke="#006B65" stroke-width="2"/>
+<circle cx="332.32" cy="830" r="15.48" fill="#078F84" stroke="none" stroke-width="2"/>
+<circle cx="397.68" cy="830" r="15.48" fill="#E07028" stroke="none" stroke-width="2"/>
+<rect x="481.9" y="792.16" width="146.2" height="75.67999999999999" rx="9" fill="#EAF5F3" stroke="#006B65" stroke-width="2"/>
+<circle cx="522.32" cy="830" r="15.48" fill="#078F84" stroke="none" stroke-width="2"/>
+<circle cx="587.68" cy="830" r="15.48" fill="#E07028" stroke="none" stroke-width="2"/>
+<rect x="671.9" y="792.16" width="146.2" height="75.67999999999999" rx="9" fill="#EAF5F3" stroke="#006B65" stroke-width="2"/>
+<circle cx="712.32" cy="830" r="15.48" fill="#078F84" stroke="none" stroke-width="2"/>
+<circle cx="777.68" cy="830" r="15.48" fill="#E07028" stroke="none" stroke-width="2"/>
+<rect x="1421.9" y="792.16" width="146.2" height="75.67999999999999" rx="9" fill="#EAF5F3" stroke="#006B65" stroke-width="2"/>
+<circle cx="1462.32" cy="830" r="15.48" fill="#078F84" stroke="none" stroke-width="2"/>
+<circle cx="1527.68" cy="830" r="15.48" fill="#E07028" stroke="none" stroke-width="2"/>
+<rect x="1611.9" y="792.16" width="146.2" height="75.67999999999999" rx="9" fill="#EAF5F3" stroke="#006B65" stroke-width="2"/>
+<circle cx="1652.32" cy="830" r="15.48" fill="#078F84" stroke="none" stroke-width="2"/>
+<circle cx="1717.68" cy="830" r="15.48" fill="#E07028" stroke="none" stroke-width="2"/>
+<rect x="1801.9" y="792.16" width="146.2" height="75.67999999999999" rx="9" fill="#EAF5F3" stroke="#006B65" stroke-width="2"/>
+<circle cx="1842.32" cy="830" r="15.48" fill="#078F84" stroke="none" stroke-width="2"/>
+<circle cx="1907.68" cy="830" r="15.48" fill="#E07028" stroke="none" stroke-width="2"/>
+<text x="1120" y="857.92" fill="#006B65" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="63" font-weight="700" text-anchor="middle">=</text>
+<text x="555" y="943.4" fill="#172A30" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="35" font-weight="700" text-anchor="middle">(Δ ⊗ id)Δ(p)</text>
+<text x="1685" y="943.4" fill="#172A30" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="35" font-weight="700" text-anchor="middle">(id ⊗ Δ)Δ(p)</text>
+<line x1="120" y1="982" x2="2120" y2="982" stroke="#9CAEB1" stroke-width="2" stroke-linecap="round"/>
+<text x="1120" y="1041.92" fill="#172A30" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="38" font-weight="700" text-anchor="middle">Counit ε(p)=1:  (ε ⊗ id)Δ(p) = p = (id ⊗ ε)Δ(p)</text>
+<rect x="82" y="1142" width="2076" height="72" rx="12" fill="#EAF5F3" stroke="none" stroke-width="2"/>
+<text x="1120" y="1185.36" fill="#006B65" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="29" font-weight="700" text-anchor="middle">This is the formal basis-diagonal coalgebra check, not a proof of all biological or cross-space morphisms.</text>
+</svg>

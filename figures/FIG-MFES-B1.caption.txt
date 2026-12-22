@@ -1,0 +1,3 @@
+JA: 別版：表現型次元と次元間相関、Branch 2 の収斂的水棲・幼形成熟クレード。
+EN: Historical eight-dimensional trait signal estimates and two pair-correlations, with Branch 2 interpretation.
+NOTE: Uses values explicitly printed in the supplied summary; they are not independently verified.

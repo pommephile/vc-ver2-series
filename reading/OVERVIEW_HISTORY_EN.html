@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>From Ver1 to Ver2: the ideas that carried forward — Ver2 Research Series</title>
+<link rel="alternate" hreflang="ja" href="OVERVIEW_HISTORY_JA.html">
+<style>
+:root { color-scheme: light; --paper:#f9f7f0; --panel:#fffdf9; --ink:#232820; --muted:#4c5249; --rule:#d5d6c9; --accent:#31593f; --wash:#e9eee3; }
+body[data-level="history"] { --paper:#fbf7ef; --panel:#fffdf8; --ink:#29261f; --muted:#565244; --rule:#dcd1ba; --accent:#725121; --wash:#f3ead6; }
+body[data-level="intermediate"] { --paper:#f2f6f8; --panel:#fcfeff; --ink:#1b2930; --muted:#42525a; --rule:#c6d6dd; --accent:#18556b; --wash:#e5eff4; }
+body[data-level="advanced"] { --paper:#faf5f0; --panel:#fffdfa; --ink:#2d2420; --muted:#5b4d45; --rule:#ddcec2; --accent:#85462b; --wash:#f3e7dc; }
+* { box-sizing:border-box; }
+body { margin:0; background:var(--paper); color:var(--ink); font:1.09rem/1.72 Georgia, "Hiragino Mincho ProN", "Yu Mincho", serif; overflow-wrap:break-word; }
+:lang(ja) body { line-height:1.95; }
+header.site, main { width:min(calc(100% - 2.25rem), 46rem); margin-inline:auto; }
+header.site { border-bottom:1px solid var(--rule); padding-block:.8rem; }
+header.site nav, .levels, .toc ul { display:flex; flex-wrap:wrap; gap:.25rem 1.1rem; align-items:baseline; margin:0; padding:0; list-style:none; }
+header.site nav, .toc, .kicker, .facts dt, small { font-family:system-ui, "Hiragino Sans", sans-serif; }
+header.site nav { font-size:.86rem; }
+header.site strong { flex:1 0 100%; font-size:.95rem; }
+@media(min-width:42rem) { header.site strong { flex:1 0 auto; } }
+main { padding-block:clamp(2rem, 6vw, 3.6rem) 4rem; }
+a { color:var(--accent); text-underline-offset:.17em; }
+a:focus-visible, summary:focus-visible { outline:2px solid var(--accent); outline-offset:3px; }
+.kicker { color:var(--accent); font-size:.84rem; font-weight:700; margin:0 0 .6rem; }
+h1 { font-size:clamp(2.1rem, 5.7vw, 3.25rem); letter-spacing:-.025em; line-height:1.21; margin:0 0 .6rem; text-wrap:balance; }
+.lead { margin:.9rem 0 1.4rem; font-size:1.19rem; color:var(--muted); }
+.toc { font-size:.84rem; border-block:1px solid var(--rule); padding:.55rem 0; }
+section { margin:2.25rem 0 0; scroll-margin-top:1rem; }
+h2 { font-size:clamp(1.34rem, 3.4vw, 1.78rem); margin:0 0 .55rem; line-height:1.38; text-wrap:balance; }
+p { margin:.65rem 0 .95rem; }
+ul, ol { padding-inline-start:1.3rem; }
+li { margin-block:.22rem; }
+dl.facts { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,2fr); gap:.55rem .8rem; margin:1rem 0; padding:1rem; background:var(--panel); border:1px solid var(--rule); }
+.facts dt { color:var(--accent); font-size:.9rem; font-weight:700; line-height:1.6; }
+.facts dd { margin:0; line-height:1.65; }
+@media(max-width:29rem) { dl.facts { grid-template-columns:1fr; gap:.16rem; } .facts dd + dt { margin-top:.55rem; } }
+figure, .equation, details { margin:1rem 0; padding:.85rem 1rem; background:var(--panel); border:1px solid var(--rule); }
+figcaption, summary { font-weight:700; color:var(--accent); }
+summary { cursor:pointer; }
+.cuts { display:flex; flex-wrap:wrap; gap:.35rem .65rem; list-style:none; padding:0; margin:.5rem 0 0; }
+.cuts li { background:var(--wash); padding:.1rem .45rem; margin:0; }
+.equation { margin-block:1rem; font-family:"Cambria Math","STIX Two Math",serif; line-height:1.65; }
+.equation span { display:inline-block; }
+code { font-size:.86em; overflow-wrap:anywhere; }
+footer { margin-top:3rem; border-top:1px solid var(--rule); padding-top:1rem; }
+footer h2 { font-size:1.12rem; }
+@media print { body { background:#fff; } header.site nav { display:none; } figure, .equation, dl { break-inside:avoid; } }
+</style>
+<style id="figcss">
+.figures{margin:2.2em 0 2.6em;padding:0}
+.figures h2{font-size:1.25em;margin:0 0 .8em}
+figure.fig{margin:0 0 1.6em;padding:0}
+figure.fig img{display:block;width:100%;height:auto;border:1px solid rgba(0,0,0,.12);background:#fff}
+figure.fig figcaption{margin-top:.55em;font-size:.88em;line-height:1.65}
+.figen{display:block;font-weight:600}
+.figja{display:block;opacity:.8}
+.fignote{display:block;font-size:.88em;opacity:.65;margin-top:.25em}
+.figid{display:block;font-size:.8em;opacity:.55;margin-top:.25em}
+</style>
+</head>
+<body data-level="history">
+<header class="site"><nav aria-label="Series navigation">
+<strong>Ver2 Research Series</strong>
+<ul class="levels"><li><a href="OVERVIEW_HISTORY_EN.html" aria-current="page">Ver1 to Ver2</a></li>
+<li><a href="OVERVIEW_BEGINNER_EN.html">Beginner</a></li>
+<li><a href="OVERVIEW_INTERMEDIATE_EN.html">Intermediate</a></li>
+<li><a href="OVERVIEW_ADVANCED_EN.html">Advanced</a></li></ul>
+<a lang="ja" hreflang="ja" href="OVERVIEW_HISTORY_JA.html">日本語版</a>
+</nav></header>
+<main>
+<article>
+<header>
+<p class="kicker">Opening column</p>
+<h1>From Ver1 to Ver2: the ideas that carried forward</h1>
+<p class="lead">The coordinates and coalgebras in Ver2 grew out of the earlier manuscripts. The revision kept those mathematical starting points and reconsidered how to compare their objects, what the evidence supported, and how readers could trace the changes.</p>
+<nav class="toc" aria-label="Contents"><ul><li><a href="#inheritance">What Ver1 made possible</a></li><li><a href="#comparison">How the comparison changed</a></li><li><a href="#evidence">What the revision changed about the evidence</a></li><li><a href="#timeline">How the revision took shape</a></li><li><a href="#reading">Read the two versions together</a></li></ul></nav>
+</header>
+<section id="inheritance">
+<h2>What Ver1 made possible</h2>
+<p>Here, <em>Ver1</em> refers to the earlier corpus, which contains papers, drafts, and alternate versions with their own histories. The RNA World sequence began with coordinates for nucleic acid entities (VC) and enzymes (EC-O), and explored how to pair information and catalysis (IC-O). Its companion papers put coalgebraic decomposition on those descriptions. The organic chemistry papers used related ideas to study structure, function, and mechanism. The earlier corpus also contained empirical work, spin-offs, and cross-cutting studies. Ver2 inherited both this range of subjects and the questions it raised.</p>
+<p>A coordinate code answers “Which characteristics does this object have?” A distance answers “How far apart should we count these two objects?” The first question fixes features; the second requires a rule for comparing them. The Ver2 decision record retains the coordinate codes and specified structural maps in the first six papers. It treats the choice of weights as a separate, revisable decision.</p>
+</section>
+<section id="comparison">
+<h2>How the comparison changed</h2>
+<p>The earlier VC and EC-O work used manually chosen, fixed weights. In the Ver2 treatment, w-v0 uses the observed distribution at each node of a classification tree to compute weights. It accounts for variation along an axis and how much information about it is already carried by an earlier axis. The weighted L1 comparison adds the weight for each coordinate that differs. The same two codes can therefore have different distances when compared in different parts of the tree.</p>
+<details>
+<summary>Why record the population along with the weights?</summary>
+<p>Within a population, a coordinate can vary and still be determined by another coordinate. For example, if every sample in category A has label X and every sample in B has label Y, category already tells you the label within those samples. A zero weight on the label can reflect that redundancy. If later samples break the association, keeping the old zero weight can give distance zero to samples that differ in their labels. The Ver2 distinction between the observed population and the full space makes this limit explicit.</p>
+</details>
+</section>
+<section id="evidence">
+<h2>What the revision changed about the evidence</h2>
+<p>The claim that the fixed VC weights were unconditionally optimal was withdrawn. So was the general claim that weighting improves agreement with an external classification. The earlier correlations, r = 0.83 for VC and r = 0.87 for EC-O, were withdrawn because the original inputs were unavailable for reproduction. Those were specific decisions about claims. They can be traced separately from the definitions and results that were retained.</p>
+<p>Ver2 pairs its papers with decision tables, calculation records, and Lean checks. What Lean establishes depends on the statement encoded. It can check a printed calculation or a formal implication under stated assumptions. Claims about molecular systems and evolutionary history still need their own evidence. The new record lets a reader ask exactly which conclusion each check supports.</p>
+</section>
+<section id="timeline">
+<h2>How the revision took shape</h2>
+<dl class="facts">
+<dt>Earlier corpus</dt><dd>The manuscripts built the coordinate systems, companion coalgebras, and related lines of research that Ver2 revisited.</dd>
+<dt><time datetime="2026-12-17">17 December 2026</time></dt><dd>The first six papers (RW-01–06) were the center of the initial Ver2 indexing, with a decision record for what to retain, qualify, or withdraw.</dd>
+<dt><time datetime="2026-12-18">18 December 2026</time></dt><dd>The corpus ledger and coverage notes documented the wider set of papers. The extension index connected cellular classification and the M-FES–UC-O bridge to the existing work.</dd>
+<dt><time datetime="2026-12-20">By 20 December 2026</time></dt><dd>Ver2 texts and Lean files were in place for the remaining RNA World papers, the organic chemistry papers, empirical work, spin-offs, and cross-cutting studies. The corpus ledger records 64 original files grouped into 23 canonical groups, with 41 alternate versions archived. The cellular extensions have their own entry in the series map.</dd>
+</dl>
+</section>
+<section id="reading">
+<h2>Read the two versions together</h2>
+<p>Start with the original definition or question, then open the corresponding Ver2 notes and see what was retained, checked, or withdrawn. The <a href="SYNTHESIS.html#sec-7" hreflang="ja">series map</a> leads to the corpus ledger (<code>COVERAGE_64.md</code>), the decision record (<code>VER2_JUDGEMENT.md</code>), and the coverage notes (<code>LEAN_COVERAGE.md</code>). To continue with the ideas themselves, choose the <a href="OVERVIEW_BEGINNER_EN.html">beginner</a>, <a href="OVERVIEW_INTERMEDIATE_EN.html">intermediate</a>, or <a href="OVERVIEW_ADVANCED_EN.html">advanced</a> overview.</p>
+</section>
+
+<section class="figures" id="figures">
+<h2>Figures</h2>
+<figure class="fig" id="fig-FIG-OVH-1">
+<a href="../figures/FIG-OVH-1_revision-weights.svg"><img src="../figures/FIG-OVH-1_revision-weights.png" alt="Ver1 uses a shared weight vector; Ver2 assigns revisable node-specific w-v0 weights." width="2240" height="1260"></a>
+<figcaption>
+<span class="figen">Ver1 uses a shared weight vector; Ver2 assigns revisable node-specific w-v0 weights.</span>
+<span class="figja" lang="ja">Ver1→Ver2：固定重みからノード別 w-v0 へ。旧相関は撤回済み。</span>
+<span class="fignote">NOTE: Illustrative bar patterns, not empirical weights.</span>
+<span class="figid">FIG-OVH-1 · <a href="../figures/FIG-OVH-1_revision-weights.png">PNG</a> · <a href="../figures/FIG-OVH-1_revision-weights.svg">SVG</a> · <a href="../figures/index.html">figure index</a></span>
+</figcaption></figure>
+<figure class="fig" id="fig-FIG-OVH-2">
+<a href="../figures/FIG-OVH-2_revision-timeline.svg"><img src="../figures/FIG-OVH-2_revision-timeline.png" alt="Four revision milestones from December 17 to 21 and the archive counts specified in the brief." width="2240" height="1260"></a>
+<figcaption>
+<span class="figen">Four revision milestones from December 17 to 21 and the archive counts specified in the brief.</span>
+<span class="figja" lang="ja">改訂の歩み：12/17 最初の6本と判定表、12/18 台帳、12/20 残り、12/21 総説と HTML 版。23グループ・異版41本。</span>
+<span class="figid">FIG-OVH-2 · <a href="../figures/FIG-OVH-2_revision-timeline.png">PNG</a> · <a href="../figures/FIG-OVH-2_revision-timeline.svg">SVG</a> · <a href="../figures/index.html">figure index</a></span>
+</figcaption></figure>
+</section>
+<footer>
+<h2>Sources and related reading</h2>
+<ul>
+<li><a href="SYNTHESIS.html#sec-5" hreflang="ja">Detailed paper index (Japanese)</a></li>
+<li><a href="OVERVIEW_HISTORY_JA.html" hreflang="ja">Japanese translation</a></li>
+</ul>
+</footer>
+</article>
+</main>
+</body>
+</html>

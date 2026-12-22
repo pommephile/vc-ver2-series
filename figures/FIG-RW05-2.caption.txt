@@ -1,0 +1,3 @@
+JA: coEC-O の余積：次元分解 Δ_dim と多機能酵素 Δ_multi。
+EN: Functional-dimension and multifunctional-activity decompositions in the coEC-O proposal.
+NOTE: The paper calls the first Δ_fd; brief used Δ_dim.

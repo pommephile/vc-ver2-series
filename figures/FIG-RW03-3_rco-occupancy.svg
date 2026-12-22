@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2240" height="1260" viewBox="0 0 2240 1260">
+<rect x="0" y="0" width="2240" height="1260" rx="0" fill="#FFFFFF" stroke="none" stroke-width="2"/>
+<text x="80" y="88.68" fill="#172A30" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="52" font-weight="700" text-anchor="start">RC-O: occupied coordinates, vacancies and the PTC</text>
+<text x="82" y="140.2" fill="#51656A" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="30" font-weight="400" text-anchor="start">A two-axis projection of Table 2 illustrates known ribozymes and distinguishes candidates and the ribosomal PTC.</text>
+<line x1="82" y1="166" x2="2158" y2="166" stroke="#9CAEB1" stroke-width="2" stroke-linecap="round"/>
+<text x="460" y="274.2" fill="#172A30" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="30" font-weight="700" text-anchor="middle">0</text>
+<text x="705" y="274.2" fill="#172A30" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="30" font-weight="700" text-anchor="middle">1</text>
+<text x="950" y="274.2" fill="#172A30" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="30" font-weight="700" text-anchor="middle">2</text>
+<text x="1195" y="274.2" fill="#172A30" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="30" font-weight="700" text-anchor="middle">3</text>
+<text x="1440" y="274.2" fill="#172A30" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="30" font-weight="700" text-anchor="middle">4</text>
+<text x="1685" y="274.2" fill="#172A30" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="30" font-weight="700" text-anchor="middle">5</text>
+<text x="380" y="329.2" fill="#172A30" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="30" font-weight="700" text-anchor="middle">0</text>
+<circle cx="460" cy="320" r="23" fill="#FFFFFF" stroke="#9CAEB1" stroke-width="2"/>
+<circle cx="705" cy="320" r="23" fill="#FFFFFF" stroke="#9CAEB1" stroke-width="2"/>
+<circle cx="950" cy="320" r="23" fill="#FFFFFF" stroke="#9CAEB1" stroke-width="2"/>
+<circle cx="1195" cy="320" r="23" fill="#FFFFFF" stroke="#9CAEB1" stroke-width="2"/>
+<circle cx="1440" cy="320" r="23" fill="#FFFFFF" stroke="#9CAEB1" stroke-width="2"/>
+<circle cx="1685" cy="320" r="23" fill="#FFFFFF" stroke="#9CAEB1" stroke-width="2"/>
+<text x="380" y="423.2" fill="#172A30" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="30" font-weight="700" text-anchor="middle">1</text>
+<circle cx="460" cy="414" r="23" fill="#FFFFFF" stroke="#9CAEB1" stroke-width="2"/>
+<circle cx="705" cy="414" r="23" fill="#FFFFFF" stroke="#9CAEB1" stroke-width="2"/>
+<circle cx="950" cy="414" r="23" fill="#FFFFFF" stroke="#9CAEB1" stroke-width="2"/>
+<circle cx="1195" cy="414" r="23" fill="#FFFFFF" stroke="#9CAEB1" stroke-width="2"/>
+<circle cx="1440" cy="414" r="23" fill="#FFFFFF" stroke="#9CAEB1" stroke-width="2"/>
+<circle cx="1685" cy="414" r="23" fill="#FFFFFF" stroke="#9CAEB1" stroke-width="2"/>
+<text x="380" y="517.2" fill="#172A30" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="30" font-weight="700" text-anchor="middle">2</text>
+<circle cx="460" cy="508" r="23" fill="#FFFFFF" stroke="#9CAEB1" stroke-width="2"/>
+<circle cx="705" cy="508" r="23" fill="#FFFFFF" stroke="#9CAEB1" stroke-width="2"/>
+<circle cx="950" cy="508" r="23" fill="#FFFFFF" stroke="#9CAEB1" stroke-width="2"/>
+<circle cx="1195" cy="508" r="23" fill="#FFFFFF" stroke="#9CAEB1" stroke-width="2"/>
+<circle cx="1440" cy="508" r="23" fill="#FFFFFF" stroke="#9CAEB1" stroke-width="2"/>
+<circle cx="1685" cy="508" r="23" fill="#FFFFFF" stroke="#9CAEB1" stroke-width="2"/>
+<text x="380" y="611.2" fill="#172A30" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="30" font-weight="700" text-anchor="middle">3</text>
+<circle cx="460" cy="602" r="23" fill="#FFFFFF" stroke="#9CAEB1" stroke-width="2"/>
+<circle cx="705" cy="602" r="23" fill="#FFFFFF" stroke="#9CAEB1" stroke-width="2"/>
+<circle cx="950" cy="602" r="23" fill="#FFFFFF" stroke="#9CAEB1" stroke-width="2"/>
+<circle cx="1195" cy="602" r="23" fill="#FFFFFF" stroke="#9CAEB1" stroke-width="2"/>
+<circle cx="1440" cy="602" r="23" fill="#FFFFFF" stroke="#9CAEB1" stroke-width="2"/>
+<circle cx="1685" cy="602" r="23" fill="#FFFFFF" stroke="#9CAEB1" stroke-width="2"/>
+<text x="380" y="705.2" fill="#172A30" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="30" font-weight="700" text-anchor="middle">4</text>
+<circle cx="460" cy="696" r="23" fill="#FFFFFF" stroke="#9CAEB1" stroke-width="2"/>
+<circle cx="705" cy="696" r="23" fill="#FFFFFF" stroke="#9CAEB1" stroke-width="2"/>
+<circle cx="950" cy="696" r="23" fill="#FFFFFF" stroke="#9CAEB1" stroke-width="2"/>
+<circle cx="1195" cy="696" r="23" fill="#FFFFFF" stroke="#9CAEB1" stroke-width="2"/>
+<circle cx="1440" cy="696" r="23" fill="#FFFFFF" stroke="#9CAEB1" stroke-width="2"/>
+<circle cx="1685" cy="696" r="23" fill="#FFFFFF" stroke="#9CAEB1" stroke-width="2"/>
+<text x="380" y="799.2" fill="#172A30" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="30" font-weight="700" text-anchor="middle">5</text>
+<circle cx="460" cy="790" r="23" fill="#FFFFFF" stroke="#9CAEB1" stroke-width="2"/>
+<circle cx="705" cy="790" r="23" fill="#FFFFFF" stroke="#9CAEB1" stroke-width="2"/>
+<circle cx="950" cy="790" r="23" fill="#FFFFFF" stroke="#9CAEB1" stroke-width="2"/>
+<circle cx="1195" cy="790" r="23" fill="#FFFFFF" stroke="#9CAEB1" stroke-width="2"/>
+<circle cx="1440" cy="790" r="23" fill="#FFFFFF" stroke="#9CAEB1" stroke-width="2"/>
+<circle cx="1685" cy="790" r="23" fill="#FFFFFF" stroke="#9CAEB1" stroke-width="2"/>
+<text x="1060" y="231.88" fill="#172A30" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="32" font-weight="700" text-anchor="middle">substrate class s (0–5)</text>
+<text x="100" y="584.36" fill="#006B65" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="29" font-weight="700" text-anchor="start">reaction</text>
+<text x="100" y="624.36" fill="#006B65" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="29" font-weight="700" text-anchor="start">type r</text>
+<circle cx="1195" cy="508" r="28" fill="#078F84" stroke="none" stroke-width="2"/>
+<text x="1195" y="515.52" fill="#FFFFFF" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="28" font-weight="700" text-anchor="middle">6</text>
+<circle cx="1195" cy="602" r="28" fill="#078F84" stroke="none" stroke-width="2"/>
+<text x="1195" y="609.52" fill="#FFFFFF" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="28" font-weight="700" text-anchor="middle">2</text>
+<circle cx="950" cy="414" r="28" fill="#E07028" stroke="none" stroke-width="2"/>
+<text x="950" y="421.52" fill="#FFFFFF" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="28" font-weight="700" text-anchor="middle">1</text>
+<circle cx="1195" cy="508" r="28" fill="#078F84" stroke="none" stroke-width="2"/>
+<text x="1195" y="515.52" fill="#FFFFFF" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="28" font-weight="700" text-anchor="middle">7</text>
+<circle cx="460" cy="508" r="29" fill="#FFFFFF" stroke="#E9B62E" stroke-width="5"/>
+<text x="460" y="515.36" fill="#E07028" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="29" font-weight="700" text-anchor="middle">?</text>
+<circle cx="1195" cy="790" r="29" fill="#FFFFFF" stroke="#E9B62E" stroke-width="5"/>
+<text x="1195" y="797.36" fill="#E07028" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="29" font-weight="700" text-anchor="middle">?</text>
+<circle cx="300" cy="945" r="25" fill="#078F84" stroke="none" stroke-width="2"/>
+<text x="347" y="955.2" fill="#172A30" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="30" font-weight="700" text-anchor="start">known class count</text>
+<circle cx="970" cy="945" r="25" fill="#E07028" stroke="none" stroke-width="2"/>
+<text x="1017" y="955.2" fill="#172A30" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="30" font-weight="700" text-anchor="start">ribosomal PTC</text>
+<circle cx="1640" cy="945" r="25" fill="#E9B62E" stroke="none" stroke-width="2"/>
+<text x="1687" y="955.2" fill="#172A30" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="30" font-weight="700" text-anchor="start">candidate vacancy</text>
+<rect x="82" y="1142" width="2076" height="72" rx="12" fill="#EAF5F3" stroke="none" stroke-width="2"/>
+<text x="1120" y="1185.36" fill="#006B65" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="29" font-weight="700" text-anchor="middle">Projection only: other RC-O dimensions are suppressed. The PTC is the proposed IC-O coradical bridge.</text>
+</svg>

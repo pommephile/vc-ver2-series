@@ -1,0 +1,3 @@
+JA: MC：反応機構を順序付きの段階に分解する余代数。
+EN: Two internal cuts decompose a three-step ordered mechanism into prefix and suffix.
+NOTE: Graph icons are schematic step identifiers and do not describe a chemical reaction. End cuts are not shown.

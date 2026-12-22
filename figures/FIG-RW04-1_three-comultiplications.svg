@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2240" height="1260" viewBox="0 0 2240 1260">
+<rect x="0" y="0" width="2240" height="1260" rx="0" fill="#FFFFFF" stroke="none" stroke-width="2"/>
+<text x="80" y="88.68" fill="#172A30" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="52" font-weight="700" text-anchor="start">coVC: three comultiplications</text>
+<text x="82" y="140.2" fill="#51656A" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="30" font-weight="400" text-anchor="start">Different rules answer different questions about the same kind of object.</text>
+<line x1="82" y1="166" x2="2158" y2="166" stroke="#9CAEB1" stroke-width="2" stroke-linecap="round"/>
+<line x1="745" y1="205" x2="745" y2="1100" stroke="#9CAEB1" stroke-width="2" stroke-linecap="round"/>
+<line x1="1490" y1="205" x2="1490" y2="1100" stroke="#9CAEB1" stroke-width="2" stroke-linecap="round"/>
+<text x="90" y="263.56" fill="#006B65" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="34" font-weight="700" text-anchor="start">Δ_diag · diagonal</text>
+<text x="90" y="324.2" fill="#51656A" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="30" font-weight="400" text-anchor="start">Copy the same basis element into both</text>
+<text x="90" y="362.59999999999997" fill="#51656A" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="30" font-weight="400" text-anchor="start">tensor factors.</text>
+<circle cx="420" cy="462" r="54" fill="#078F84" stroke="#172A30" stroke-width="1.5"/>
+<text x="420" y="471.88" fill="#FFFFFF" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="32" font-weight="700" text-anchor="middle">e</text>
+<line x1="420" y1="540" x2="420" y2="650" stroke="#006B65" stroke-width="4" stroke-linecap="round"/>
+<polygon points="420,650 427.68,634.0 412.32,634.0" fill="#006B65"/>
+<circle cx="285" cy="745" r="54" fill="#078F84" stroke="#172A30" stroke-width="1.5"/>
+<circle cx="555" cy="745" r="54" fill="#078F84" stroke="#172A30" stroke-width="1.5"/>
+<text x="285" y="754.88" fill="#FFFFFF" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="32" font-weight="700" text-anchor="middle">e</text>
+<text x="555" y="754.88" fill="#FFFFFF" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="32" font-weight="700" text-anchor="middle">e</text>
+<text x="420" y="770.72" fill="#172A30" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="58" font-weight="700" text-anchor="middle">⊗</text>
+<text x="420" y="916.76" fill="#172A30" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="39" font-weight="700" text-anchor="middle">e → e ⊗ e</text>
+<text x="805" y="263.56" fill="#006B65" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="34" font-weight="700" text-anchor="start">Δ_dim · dimension split</text>
+<text x="805" y="324.2" fill="#51656A" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="30" font-weight="400" text-anchor="start">Separate the six closed coordinates from the</text>
+<text x="805" y="362.59999999999997" fill="#51656A" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="30" font-weight="400" text-anchor="start">role coordinate.</text>
+<rect x="810" y="446" width="73" height="80" rx="6" fill="#078F84" stroke="none" stroke-width="2"/>
+<text x="846" y="495.04" fill="#FFFFFF" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="31" font-weight="700" text-anchor="middle">1</text>
+<rect x="894" y="446" width="73" height="80" rx="6" fill="#078F84" stroke="none" stroke-width="2"/>
+<text x="930" y="495.04" fill="#FFFFFF" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="31" font-weight="700" text-anchor="middle">2</text>
+<rect x="978" y="446" width="73" height="80" rx="6" fill="#078F84" stroke="none" stroke-width="2"/>
+<text x="1014" y="495.04" fill="#FFFFFF" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="31" font-weight="700" text-anchor="middle">3</text>
+<rect x="1062" y="446" width="73" height="80" rx="6" fill="#078F84" stroke="none" stroke-width="2"/>
+<text x="1098" y="495.04" fill="#FFFFFF" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="31" font-weight="700" text-anchor="middle">4</text>
+<rect x="1146" y="446" width="73" height="80" rx="6" fill="#078F84" stroke="none" stroke-width="2"/>
+<text x="1182" y="495.04" fill="#FFFFFF" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="31" font-weight="700" text-anchor="middle">5</text>
+<rect x="1230" y="446" width="73" height="80" rx="6" fill="#078F84" stroke="none" stroke-width="2"/>
+<text x="1266" y="495.04" fill="#FFFFFF" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="31" font-weight="700" text-anchor="middle">6</text>
+<rect x="1314" y="446" width="73" height="80" rx="6" fill="#E07028" stroke="none" stroke-width="2"/>
+<text x="1350" y="495.04" fill="#FFFFFF" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="31" font-weight="700" text-anchor="middle">7</text>
+<line x1="1100" y1="550" x2="1100" y2="640" stroke="#006B65" stroke-width="4" stroke-linecap="round"/>
+<polygon points="1100,640 1107.68,624.0 1092.32,624.0" fill="#006B65"/>
+<rect x="810" y="720" width="61" height="69" rx="5" fill="#078F84" stroke="none" stroke-width="2"/>
+<rect x="880" y="720" width="61" height="69" rx="5" fill="#078F84" stroke="none" stroke-width="2"/>
+<rect x="950" y="720" width="61" height="69" rx="5" fill="#078F84" stroke="none" stroke-width="2"/>
+<rect x="1020" y="720" width="61" height="69" rx="5" fill="#078F84" stroke="none" stroke-width="2"/>
+<rect x="1090" y="720" width="61" height="69" rx="5" fill="#078F84" stroke="none" stroke-width="2"/>
+<rect x="1160" y="720" width="61" height="69" rx="5" fill="#078F84" stroke="none" stroke-width="2"/>
+<text x="1250" y="767.32" fill="#172A30" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="48" font-weight="700" text-anchor="middle">⊗</text>
+<rect x="1324" y="720" width="66" height="69" rx="5" fill="#E07028" stroke="none" stroke-width="2"/>
+<text x="1100" y="916.08" fill="#172A30" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="37" font-weight="700" text-anchor="middle">VC(6) ⊗ k_role</text>
+<text x="1535" y="263.56" fill="#006B65" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="34" font-weight="700" text-anchor="start">Δ_inc · interval split</text>
+<text x="1535" y="324.2" fill="#51656A" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="30" font-weight="400" text-anchor="start">Sum over all intermediate points z.</text>
+<line x1="1582" y1="465" x2="2110" y2="465" stroke="#172A30" stroke-width="5" stroke-linecap="round"/>
+<circle cx="1582.0" cy="465" r="14" fill="#078F84" stroke="#172A30" stroke-width="1.5"/>
+<circle cx="1758.0" cy="465" r="14" fill="#E07028" stroke="#172A30" stroke-width="1.5"/>
+<circle cx="1934.0" cy="465" r="14" fill="#E07028" stroke="#172A30" stroke-width="1.5"/>
+<circle cx="2110.0" cy="465" r="14" fill="#078F84" stroke="#172A30" stroke-width="1.5"/>
+<text x="1582" y="519.36" fill="#172A30" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="29" font-weight="700" text-anchor="middle">x</text>
+<text x="2110" y="519.36" fill="#172A30" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="29" font-weight="700" text-anchor="middle">y</text>
+<line x1="1582" y1="595" x2="1582.0" y2="595" stroke="#078F84" stroke-width="7" stroke-linecap="round"/>
+<line x1="1582.0" y1="595" x2="2110" y2="595" stroke="#E07028" stroke-width="7" stroke-linecap="round"/>
+<circle cx="1582.0" cy="595" r="13" fill="#FFFFFF" stroke="#172A30" stroke-width="1.5"/>
+<line x1="1582" y1="690" x2="1758.0" y2="690" stroke="#078F84" stroke-width="7" stroke-linecap="round"/>
+<line x1="1758.0" y1="690" x2="2110" y2="690" stroke="#E07028" stroke-width="7" stroke-linecap="round"/>
+<circle cx="1758.0" cy="690" r="13" fill="#FFFFFF" stroke="#172A30" stroke-width="1.5"/>
+<line x1="1582" y1="785" x2="1934.0" y2="785" stroke="#078F84" stroke-width="7" stroke-linecap="round"/>
+<line x1="1934.0" y1="785" x2="2110" y2="785" stroke="#E07028" stroke-width="7" stroke-linecap="round"/>
+<circle cx="1934.0" cy="785" r="13" fill="#FFFFFF" stroke="#172A30" stroke-width="1.5"/>
+<line x1="1582" y1="880" x2="2110.0" y2="880" stroke="#078F84" stroke-width="7" stroke-linecap="round"/>
+<line x1="2110.0" y1="880" x2="2110" y2="880" stroke="#E07028" stroke-width="7" stroke-linecap="round"/>
+<circle cx="2110.0" cy="880" r="13" fill="#FFFFFF" stroke="#172A30" stroke-width="1.5"/>
+<text x="1840" y="1042.2" fill="#172A30" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="30" font-weight="700" text-anchor="middle">[x,y] → Σ [x,z] ⊗ [z,y]</text>
+<rect x="82" y="1142" width="2076" height="72" rx="12" fill="#EAF5F3" stroke="none" stroke-width="2"/>
+<text x="1120" y="1185.36" fill="#006B65" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="29" font-weight="700" text-anchor="middle">The decomposition rule determines what information the coproduct exposes.</text>
+</svg>

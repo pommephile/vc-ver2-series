@@ -1,0 +1,3 @@
+JA: IC-O は VC と RC-O の役割集合上のファイバー積。両極を役割で貼り合わせる。
+EN: A shared role constrains the informational and catalytic descriptions; only matching pairs are in the fibre product.
+NOTE: Three coloured roles are illustrative, not a measured list. Full IC-O decomposition follows Paper III, not the brief's shorthand pushout.

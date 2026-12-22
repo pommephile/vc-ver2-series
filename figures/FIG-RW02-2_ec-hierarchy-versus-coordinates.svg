@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2240" height="1260" viewBox="0 0 2240 1260">
+<rect x="0" y="0" width="2240" height="1260" rx="0" fill="#FFFFFF" stroke="none" stroke-width="2"/>
+<text x="80" y="88.68" fill="#172A30" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="52" font-weight="700" text-anchor="start">Why a single EC branch is not enough</text>
+<text x="82" y="140.2" fill="#51656A" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="30" font-weight="400" text-anchor="start">A bifunctional enzyme can perform distinct reactions. EC-O stores its activity descriptions as coordinate tuples, with self-reference explicit.</text>
+<line x1="82" y1="166" x2="2158" y2="166" stroke="#9CAEB1" stroke-width="2" stroke-linecap="round"/>
+<text x="100" y="263.56" fill="#006B65" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="34" font-weight="700" text-anchor="start">EC hierarchy · two branches</text>
+<circle cx="440" cy="360" r="28" fill="#006B65" stroke="none" stroke-width="2"/>
+<line x1="440" y1="385" x2="275" y2="500" stroke="#9CAEB1" stroke-width="5" stroke-linecap="round"/>
+<circle cx="275" cy="510" r="28" fill="#078F84" stroke="none" stroke-width="2"/>
+<line x1="275" y1="537" x2="275" y2="655" stroke="#9CAEB1" stroke-width="5" stroke-linecap="round"/>
+<circle cx="275" cy="670" r="36" fill="#326083" stroke="none" stroke-width="2"/>
+<text x="275" y="755.2" fill="#172A30" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="30" font-weight="700" text-anchor="middle">oxidoreduction</text>
+<line x1="440" y1="385" x2="605" y2="500" stroke="#9CAEB1" stroke-width="5" stroke-linecap="round"/>
+<circle cx="605" cy="510" r="28" fill="#078F84" stroke="none" stroke-width="2"/>
+<line x1="605" y1="537" x2="605" y2="655" stroke="#9CAEB1" stroke-width="5" stroke-linecap="round"/>
+<circle cx="605" cy="670" r="36" fill="#E07028" stroke="none" stroke-width="2"/>
+<text x="605" y="755.2" fill="#172A30" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="30" font-weight="700" text-anchor="middle">transfer</text>
+<polygon points="368.5,944.5 348.7,882.9 396.0,819.1 456.5,830.1 503.8,812.5 528.0,876.3 481.8,901.6 511.5,952.2 434.5,970.9 398.2,928.0" fill="#078F84"/>
+<polyline points="368.5,944.5 348.7,882.9 396.0,819.1 456.5,830.1 503.8,812.5 528.0,876.3 481.8,901.6 511.5,952.2 434.5,970.9 398.2,928.0 368.5,944.5" fill="none" stroke="#172A30" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<line x1="360.0" y1="845.0" x2="349.3600222243091" y2="833.0504864980702" stroke="#326083" stroke-width="4" stroke-linecap="round"/>
+<line x1="338.7200444486181" y1="821.1009729961404" x2="328.0800666729272" y2="809.1514594942106" stroke="#326083" stroke-width="4" stroke-linecap="round"/>
+<line x1="317.44008889723625" y1="797.2019459922807" x2="306.80011112154534" y2="785.2524324903509" stroke="#326083" stroke-width="4" stroke-linecap="round"/>
+<line x1="296.16013334585443" y1="773.3029189884211" x2="295.0" y2="772.0" stroke="#326083" stroke-width="4" stroke-linecap="round"/>
+<line x1="520.0" y1="845.0" x2="530.6399777756909" y2="833.0504864980702" stroke="#E07028" stroke-width="4" stroke-linecap="round"/>
+<line x1="541.2799555513818" y1="821.1009729961404" x2="551.9199333270728" y2="809.1514594942106" stroke="#E07028" stroke-width="4" stroke-linecap="round"/>
+<line x1="562.5599111027637" y1="797.2019459922807" x2="573.1998888784547" y2="785.2524324903509" stroke="#E07028" stroke-width="4" stroke-linecap="round"/>
+<line x1="583.8398666541456" y1="773.3029189884211" x2="585.0" y2="772.0" stroke="#E07028" stroke-width="4" stroke-linecap="round"/>
+<text x="440" y="1035.2" fill="#172A30" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="30" font-weight="700" text-anchor="middle">DHFR–TS · one protein</text>
+<line x1="875" y1="210" x2="875" y2="1105" stroke="#9CAEB1" stroke-width="2" stroke-linecap="round"/>
+<text x="940" y="263.56" fill="#006B65" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="34" font-weight="700" text-anchor="start">EC-O · two activity descriptions</text>
+<text x="1127.5" y="373.4" fill="#006B65" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="35" font-weight="700" text-anchor="middle">r</text>
+<text x="1270.5" y="373.4" fill="#006B65" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="35" font-weight="700" text-anchor="middle">s</text>
+<text x="1413.5" y="373.4" fill="#006B65" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="35" font-weight="700" text-anchor="middle">c</text>
+<text x="1556.5" y="373.4" fill="#006B65" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="35" font-weight="700" text-anchor="middle">l</text>
+<text x="1699.5" y="373.4" fill="#006B65" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="35" font-weight="700" text-anchor="middle">e</text>
+<text x="1842.5" y="373.4" fill="#006B65" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="35" font-weight="700" text-anchor="middle">g</text>
+<text x="1985.5" y="373.4" fill="#E07028" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="35" font-weight="700" text-anchor="middle">σ</text>
+<polygon points="917.8,527.6 901.96,478.32 939.8,427.28 988.2,436.08 1026.04,422.0 1045.4,473.04 1008.44,493.28 1032.2,533.76 970.6,548.72 941.56,514.4" fill="#326083"/>
+<polyline points="917.8,527.6 901.96,478.32 939.8,427.28 988.2,436.08 1026.04,422.0 1045.4,473.04 1008.44,493.28 1032.2,533.76 970.6,548.72 941.56,514.4 917.8,527.6" fill="none" stroke="#172A30" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="1065" y="440" width="125" height="105" rx="9" fill="#EAF5F3" stroke="#9CAEB1" stroke-width="2"/>
+<text x="1127.5" y="500.92" fill="#172A30" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="38" font-weight="700" text-anchor="middle">0</text>
+<rect x="1208" y="440" width="125" height="105" rx="9" fill="#EAF5F3" stroke="#9CAEB1" stroke-width="2"/>
+<text x="1270.5" y="500.92" fill="#172A30" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="38" font-weight="700" text-anchor="middle">5</text>
+<rect x="1351" y="440" width="125" height="105" rx="9" fill="#EAF5F3" stroke="#9CAEB1" stroke-width="2"/>
+<text x="1413.5" y="500.92" fill="#172A30" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="38" font-weight="700" text-anchor="middle">1</text>
+<rect x="1494" y="440" width="125" height="105" rx="9" fill="#EAF5F3" stroke="#9CAEB1" stroke-width="2"/>
+<text x="1556.5" y="500.92" fill="#172A30" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="38" font-weight="700" text-anchor="middle">0</text>
+<rect x="1637" y="440" width="125" height="105" rx="9" fill="#EAF5F3" stroke="#9CAEB1" stroke-width="2"/>
+<text x="1699.5" y="500.92" fill="#172A30" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="38" font-weight="700" text-anchor="middle">0</text>
+<rect x="1780" y="440" width="125" height="105" rx="9" fill="#EAF5F3" stroke="#9CAEB1" stroke-width="2"/>
+<text x="1842.5" y="500.92" fill="#172A30" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="38" font-weight="700" text-anchor="middle">0</text>
+<rect x="1923" y="440" width="125" height="105" rx="9" fill="#FBE9DA" stroke="#9CAEB1" stroke-width="2"/>
+<text x="1985.5" y="500.92" fill="#172A30" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="38" font-weight="700" text-anchor="middle">0</text>
+<text x="975" y="595.2" fill="#172A30" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="30" font-weight="700" text-anchor="middle">DHFR</text>
+<polygon points="917.8,767.6 901.96,718.32 939.8,667.28 988.2,676.08 1026.04,662.0 1045.4,713.04 1008.44,733.28 1032.2,773.76 970.6,788.72 941.56,754.4" fill="#E07028"/>
+<polyline points="917.8,767.6 901.96,718.32 939.8,667.28 988.2,676.08 1026.04,662.0 1045.4,713.04 1008.44,733.28 1032.2,773.76 970.6,788.72 941.56,754.4 917.8,767.6" fill="none" stroke="#172A30" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="1065" y="680" width="125" height="105" rx="9" fill="#EAF5F3" stroke="#9CAEB1" stroke-width="2"/>
+<text x="1127.5" y="740.92" fill="#172A30" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="38" font-weight="700" text-anchor="middle">1</text>
+<rect x="1208" y="680" width="125" height="105" rx="9" fill="#EAF5F3" stroke="#9CAEB1" stroke-width="2"/>
+<text x="1270.5" y="740.92" fill="#172A30" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="38" font-weight="700" text-anchor="middle">5</text>
+<rect x="1351" y="680" width="125" height="105" rx="9" fill="#EAF5F3" stroke="#9CAEB1" stroke-width="2"/>
+<text x="1413.5" y="740.92" fill="#172A30" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="38" font-weight="700" text-anchor="middle">3</text>
+<rect x="1494" y="680" width="125" height="105" rx="9" fill="#EAF5F3" stroke="#9CAEB1" stroke-width="2"/>
+<text x="1556.5" y="740.92" fill="#172A30" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="38" font-weight="700" text-anchor="middle">0</text>
+<rect x="1637" y="680" width="125" height="105" rx="9" fill="#EAF5F3" stroke="#9CAEB1" stroke-width="2"/>
+<text x="1699.5" y="740.92" fill="#172A30" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="38" font-weight="700" text-anchor="middle">1</text>
+<rect x="1780" y="680" width="125" height="105" rx="9" fill="#EAF5F3" stroke="#9CAEB1" stroke-width="2"/>
+<text x="1842.5" y="740.92" fill="#172A30" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="38" font-weight="700" text-anchor="middle">0</text>
+<rect x="1923" y="680" width="125" height="105" rx="9" fill="#FBE9DA" stroke="#9CAEB1" stroke-width="2"/>
+<text x="1985.5" y="740.92" fill="#172A30" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="38" font-weight="700" text-anchor="middle">0</text>
+<text x="975" y="835.2" fill="#172A30" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="30" font-weight="700" text-anchor="middle">TS</text>
+<text x="1998" y="896.92" fill="#E07028" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="38" font-weight="700" text-anchor="middle">σ = 0</text>
+<text x="1998" y="940.68" fill="#51656A" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="27" font-weight="700" text-anchor="middle">trans-acting</text>
+<text x="1585" y="1051.04" fill="#172A30" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="31" font-weight="700" text-anchor="middle">Multiple activities: multiple points, same enzyme</text>
+<rect x="82" y="1142" width="2076" height="72" rx="12" fill="#EAF5F3" stroke="none" stroke-width="2"/>
+<text x="1120" y="1185.36" fill="#006B65" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="29" font-weight="700" text-anchor="middle">Paper II’s DHFR–TS example; EC alone lacks the paper’s explicit self-reference coordinate.</text>
+</svg>

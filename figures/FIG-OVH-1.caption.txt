@@ -1,0 +1,3 @@
+JA: Ver1→Ver2：固定重みからノード別 w-v0 へ。旧相関は撤回済み。
+EN: Ver1 uses a shared weight vector; Ver2 assigns revisable node-specific w-v0 weights.
+NOTE: Illustrative bar patterns, not empirical weights.

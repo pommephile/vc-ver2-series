@@ -1,0 +1,3 @@
+JA: RC-O の座標：既知リボザイム、空の座標（予言的空白）、リボソーム PTC。
+EN: Projection of representative ribozyme entries in Table 2 onto r and s. Empty candidate points are marked separately.
+NOTE: Seven classes share r=2,s=3; two share r=3,s=3; PTC at r=1,s=2. Empty marks do not prove absence; not a census of full RC-O.

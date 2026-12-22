@@ -1,0 +1,3 @@
+JA: 逆合成余積の余結合律：左右どちらから切っても同じ3断片になる。
+EN: Two cutting orders reach the same three ordered abstract fragments.
+NOTE: Schematic chain, not a specific synthesis. The paper explicitly distinguishes selected strategies from the full coproduct.

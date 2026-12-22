@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ver1からVer2へ　何を受け継ぎ、何を見直したか — Ver2 研究シリーズ</title>
+<link rel="alternate" hreflang="en" href="OVERVIEW_HISTORY_EN.html">
+<style>
+:root { color-scheme: light; --paper:#f9f7f0; --panel:#fffdf9; --ink:#232820; --muted:#4c5249; --rule:#d5d6c9; --accent:#31593f; --wash:#e9eee3; }
+body[data-level="history"] { --paper:#fbf7ef; --panel:#fffdf8; --ink:#29261f; --muted:#565244; --rule:#dcd1ba; --accent:#725121; --wash:#f3ead6; }
+body[data-level="intermediate"] { --paper:#f2f6f8; --panel:#fcfeff; --ink:#1b2930; --muted:#42525a; --rule:#c6d6dd; --accent:#18556b; --wash:#e5eff4; }
+body[data-level="advanced"] { --paper:#faf5f0; --panel:#fffdfa; --ink:#2d2420; --muted:#5b4d45; --rule:#ddcec2; --accent:#85462b; --wash:#f3e7dc; }
+* { box-sizing:border-box; }
+body { margin:0; background:var(--paper); color:var(--ink); font:1.09rem/1.72 Georgia, "Hiragino Mincho ProN", "Yu Mincho", serif; overflow-wrap:break-word; }
+:lang(ja) body { line-height:1.95; }
+header.site, main { width:min(calc(100% - 2.25rem), 46rem); margin-inline:auto; }
+header.site { border-bottom:1px solid var(--rule); padding-block:.8rem; }
+header.site nav, .levels, .toc ul { display:flex; flex-wrap:wrap; gap:.25rem 1.1rem; align-items:baseline; margin:0; padding:0; list-style:none; }
+header.site nav, .toc, .kicker, .facts dt, small { font-family:system-ui, "Hiragino Sans", sans-serif; }
+header.site nav { font-size:.86rem; }
+header.site strong { flex:1 0 100%; font-size:.95rem; }
+@media(min-width:42rem) { header.site strong { flex:1 0 auto; } }
+main { padding-block:clamp(2rem, 6vw, 3.6rem) 4rem; }
+a { color:var(--accent); text-underline-offset:.17em; }
+a:focus-visible, summary:focus-visible { outline:2px solid var(--accent); outline-offset:3px; }
+.kicker { color:var(--accent); font-size:.84rem; font-weight:700; margin:0 0 .6rem; }
+h1 { font-size:clamp(2.1rem, 5.7vw, 3.25rem); letter-spacing:-.025em; line-height:1.21; margin:0 0 .6rem; text-wrap:balance; }
+.lead { margin:.9rem 0 1.4rem; font-size:1.19rem; color:var(--muted); }
+.toc { font-size:.84rem; border-block:1px solid var(--rule); padding:.55rem 0; }
+section { margin:2.25rem 0 0; scroll-margin-top:1rem; }
+h2 { font-size:clamp(1.34rem, 3.4vw, 1.78rem); margin:0 0 .55rem; line-height:1.38; text-wrap:balance; }
+p { margin:.65rem 0 .95rem; }
+ul, ol { padding-inline-start:1.3rem; }
+li { margin-block:.22rem; }
+dl.facts { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,2fr); gap:.55rem .8rem; margin:1rem 0; padding:1rem; background:var(--panel); border:1px solid var(--rule); }
+.facts dt { color:var(--accent); font-size:.9rem; font-weight:700; line-height:1.6; }
+.facts dd { margin:0; line-height:1.65; }
+@media(max-width:29rem) { dl.facts { grid-template-columns:1fr; gap:.16rem; } .facts dd + dt { margin-top:.55rem; } }
+figure, .equation, details { margin:1rem 0; padding:.85rem 1rem; background:var(--panel); border:1px solid var(--rule); }
+figcaption, summary { font-weight:700; color:var(--accent); }
+summary { cursor:pointer; }
+.cuts { display:flex; flex-wrap:wrap; gap:.35rem .65rem; list-style:none; padding:0; margin:.5rem 0 0; }
+.cuts li { background:var(--wash); padding:.1rem .45rem; margin:0; }
+.equation { margin-block:1rem; font-family:"Cambria Math","STIX Two Math",serif; line-height:1.65; }
+.equation span { display:inline-block; }
+code { font-size:.86em; overflow-wrap:anywhere; }
+footer { margin-top:3rem; border-top:1px solid var(--rule); padding-top:1rem; }
+footer h2 { font-size:1.12rem; }
+@media print { body { background:#fff; } header.site nav { display:none; } figure, .equation, dl { break-inside:avoid; } }
+</style>
+<style id="figcss">
+.figures{margin:2.2em 0 2.6em;padding:0}
+.figures h2{font-size:1.25em;margin:0 0 .8em}
+figure.fig{margin:0 0 1.6em;padding:0}
+figure.fig img{display:block;width:100%;height:auto;border:1px solid rgba(0,0,0,.12);background:#fff}
+figure.fig figcaption{margin-top:.55em;font-size:.88em;line-height:1.65}
+.figen{display:block;font-weight:600}
+.figja{display:block;opacity:.8}
+.fignote{display:block;font-size:.88em;opacity:.65;margin-top:.25em}
+.figid{display:block;font-size:.8em;opacity:.55;margin-top:.25em}
+</style>
+</head>
+<body data-level="history">
+<header class="site"><nav aria-label="シリーズ内の案内">
+<strong>Ver2 研究シリーズ</strong>
+<ul class="levels"><li><a href="OVERVIEW_HISTORY_JA.html" aria-current="page">Ver1からVer2へ</a></li>
+<li><a href="OVERVIEW_BEGINNER_JA.html">初級</a></li>
+<li><a href="OVERVIEW_INTERMEDIATE_JA.html">中級</a></li>
+<li><a href="OVERVIEW_ADVANCED_JA.html">上級</a></li></ul>
+<a lang="en" hreflang="en" href="OVERVIEW_HISTORY_EN.html">English</a>
+</nav></header>
+<main>
+<article>
+<header>
+<p class="kicker">導入コラム</p>
+<h1>Ver1からVer2へ　何を受け継ぎ、何を見直したか</h1>
+<p class="lead">Ver2 の座標系と余代数は、先行する原稿から生まれました。Ver2 はその数学的な土台を引き継ぎ、対象の比べ方、証拠が支える主張の範囲、変更をたどるための記録を見直しました。</p>
+<nav class="toc" aria-label="目次"><ul><li><a href="#inheritance">Ver1が可能にしたこと</a></li><li><a href="#comparison">何を変えて比べ直したか</a></li><li><a href="#evidence">どの主張を見直したか</a></li><li><a href="#timeline">改訂はどう進んだか</a></li><li><a href="#reading">二つの版を行き来して読む</a></li></ul></nav>
+</header>
+<section id="inheritance">
+<h2>Ver1が可能にしたこと</h2>
+<p>ここでいう <em>Ver1</em> は、それぞれに成立の経緯を持つ論文、草稿、異版からなる先行コーパスを指します。RNA ワールド系列は、核酸をもつ対象の座標 VC と酵素の座標 EC-O から始まり、IC-O で情報と触媒の対応を考えました。続く論文は、その記述に余代数による分解を与えました。有機化学の論文では、関連する考え方を使って構造、機能、機構を扱いました。実証研究、スピンオフ、横断研究もすでにあり、Ver2 はこの対象の広がりと、そこで生まれた問いを引き継いでいます。</p>
+<p>座標コードは「この対象にはどの特徴があるか」を表します。距離は「二つの対象をどれだけ離れていると数えるか」を表します。前者では特徴を決め、後者では比較の規則を選びます。Ver2 の判定表では、最初の6本で定めた座標コードと構造上の写像を引き継ぎながら、重みの選択は見直せるものとして扱っています。</p>
+</section>
+<section id="comparison">
+<h2>何を変えて比べ直したか</h2>
+<p>Ver1 の VC と EC-O では、手で設定した固定重みを使っていました。Ver2 の w-v0 は、分類木の各節で観測された分布から重みを計算します。軸の値にどれだけばらつきがあるかと、先に並んだ軸の情報でそのばらつきをどれだけ説明できるかを考慮します。重み付き L1 距離では、値が異なる座標の重みを足します。同じ二つのコードでも、分類木のどの節で比べるかによって距離が変わり得ます。</p>
+<details>
+<summary>なぜ重みとともに母集団を記録するのか</summary>
+<p>母集団の中で値が変わる座標でも、別の座標からその値が決まることがあります。たとえば、分類 A の試料がすべてラベル X、分類 B の試料がすべてラベル Y なら、その試料の範囲では分類を見ればラベルが分かります。ラベルの重みが0になるのは、このような重複を反映している場合があります。新しい試料でこの対応が崩れると、以前の重み0を使い続けた場合、ラベルの異なる試料の距離が0になることがあります。Ver2 では、観測された母集団と座標空間全体を区別して、この限界を明示しています。</p>
+</details>
+</section>
+<section id="evidence">
+<h2>どの主張を見直したか</h2>
+<p>VC の固定重みが無条件に最適だという主張と、重みを使えば外部の分類との一致が一般に改善するという主張は撤回されました。VC の r = 0.83、EC-O の r = 0.87 という旧相関も、再現に必要な元の入力が得られないため撤回されています。これらは個々の主張についての判断です。引き継いだ定義や結果とは、判定表で区別してたどれます。</p>
+<p>Ver2 では、論文に判定表、計算記録、Lean による検査が添えられています。Lean で確認できる範囲は、何を定理として記述したかによります。表に印刷された計算や、明示した仮定からの形式的な含意を検査できます。分子系や進化史に関する主張にはそれぞれの証拠が要ります。記録をたどれば、どの検査がどの結論を支えているかを確認できます。</p>
+</section>
+<section id="timeline">
+<h2>改訂はどう進んだか</h2>
+<dl class="facts">
+<dt>先行コーパス</dt><dd>Ver2 が見直す座標系、余代数の companion 論文、関連する研究が先行原稿で形になりました。</dd>
+<dt><time datetime="2026-12-17">2026年12月17日</time></dt><dd>最初の6本（RW-01〜06）を軸に Ver2 の索引が整い、何を維持し、条件を付け、撤回するかを記した判定表が作られました。</dd>
+<dt><time datetime="2026-12-18">2026年12月18日</time></dt><dd>対応台帳と検証範囲の記録で、対象とする論文の広がりが整理されました。拡張の索引は、細胞分類と M-FES–UC-O の橋渡しを既存の研究と結びつけました。</dd>
+<dt><time datetime="2026-12-20">2026年12月20日まで</time></dt><dd>RNA ワールド系列の残り、有機化学、実証研究、スピンオフ、横断研究でも、Ver2 本文と Lean ファイルが揃いました。対応台帳では原本64ファイルを23の正規グループに整理し、41の異版をアーカイブしています。細胞分類の拡張は、シリーズ全体の地図に別の入口があります。</dd>
+</dl>
+</section>
+<section id="reading">
+<h2>二つの版を行き来して読む</h2>
+<p>まず原本で定義や問いを確認し、対応する Ver2 注記で何を引き継ぎ、検査し、撤回したかをたどります。<a href="SYNTHESIS.html#sec-7" hreflang="ja">シリーズ全体の地図</a>から、対応台帳（<code>COVERAGE_64.md</code>）、判定表（<code>VER2_JUDGEMENT.md</code>）、Lean の検証範囲（<code>LEAN_COVERAGE.md</code>）へ進めます。考え方の詳細は、<a href="OVERVIEW_BEGINNER_JA.html">初級</a>、<a href="OVERVIEW_INTERMEDIATE_JA.html">中級</a>、<a href="OVERVIEW_ADVANCED_JA.html">上級</a>の総説で読めます。</p>
+</section>
+
+<section class="figures" id="figures">
+<h2>図</h2>
+<figure class="fig" id="fig-FIG-OVH-1">
+<a href="../figures/FIG-OVH-1_revision-weights.svg"><img src="../figures/FIG-OVH-1_revision-weights.png" alt="Ver1 uses a shared weight vector; Ver2 assigns revisable node-specific w-v0 weights." width="2240" height="1260"></a>
+<figcaption>
+<span class="figen" lang="ja">Ver1→Ver2：固定重みからノード別 w-v0 へ。旧相関は撤回済み。</span>
+<span class="fignote">NOTE: Illustrative bar patterns, not empirical weights.</span>
+<span class="figid">FIG-OVH-1 · <a href="../figures/FIG-OVH-1_revision-weights.png">PNG</a> · <a href="../figures/FIG-OVH-1_revision-weights.svg">SVG</a> · <a href="../figures/index.html">figure index</a></span>
+</figcaption></figure>
+<figure class="fig" id="fig-FIG-OVH-2">
+<a href="../figures/FIG-OVH-2_revision-timeline.svg"><img src="../figures/FIG-OVH-2_revision-timeline.png" alt="Four revision milestones from December 17 to 21 and the archive counts specified in the brief." width="2240" height="1260"></a>
+<figcaption>
+<span class="figen" lang="ja">改訂の歩み：12/17 最初の6本と判定表、12/18 台帳、12/20 残り、12/21 総説と HTML 版。23グループ・異版41本。</span>
+<span class="figid">FIG-OVH-2 · <a href="../figures/FIG-OVH-2_revision-timeline.png">PNG</a> · <a href="../figures/FIG-OVH-2_revision-timeline.svg">SVG</a> · <a href="../figures/index.html">figure index</a></span>
+</figcaption></figure>
+</section>
+<footer>
+<h2>出典と関連資料</h2>
+<ul>
+<li><a href="SYNTHESIS.html#sec-5" hreflang="ja">統合総説・論文別道標</a></li>
+<li><a href="OVERVIEW_HISTORY_EN.html" hreflang="en">英語原文</a></li>
+</ul>
+</footer>
+</article>
+</main>
+</body>
+</html>

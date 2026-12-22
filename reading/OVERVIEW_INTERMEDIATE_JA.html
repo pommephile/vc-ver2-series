@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>座標から結論までをたどる — Ver2 研究シリーズ</title>
+<link rel="alternate" hreflang="en" href="OVERVIEW_INTERMEDIATE_EN.html">
+<style>
+:root { color-scheme: light; --paper:#f9f7f0; --panel:#fffdf9; --ink:#232820; --muted:#4c5249; --rule:#d5d6c9; --accent:#31593f; --wash:#e9eee3; }
+body[data-level="history"] { --paper:#fbf7ef; --panel:#fffdf8; --ink:#29261f; --muted:#565244; --rule:#dcd1ba; --accent:#725121; --wash:#f3ead6; }
+body[data-level="intermediate"] { --paper:#f2f6f8; --panel:#fcfeff; --ink:#1b2930; --muted:#42525a; --rule:#c6d6dd; --accent:#18556b; --wash:#e5eff4; }
+body[data-level="advanced"] { --paper:#faf5f0; --panel:#fffdfa; --ink:#2d2420; --muted:#5b4d45; --rule:#ddcec2; --accent:#85462b; --wash:#f3e7dc; }
+* { box-sizing:border-box; }
+body { margin:0; background:var(--paper); color:var(--ink); font:1.09rem/1.72 Georgia, "Hiragino Mincho ProN", "Yu Mincho", serif; overflow-wrap:break-word; }
+:lang(ja) body { line-height:1.95; }
+header.site, main { width:min(calc(100% - 2.25rem), 46rem); margin-inline:auto; }
+header.site { border-bottom:1px solid var(--rule); padding-block:.8rem; }
+header.site nav, .levels, .toc ul { display:flex; flex-wrap:wrap; gap:.25rem 1.1rem; align-items:baseline; margin:0; padding:0; list-style:none; }
+header.site nav, .toc, .kicker, .facts dt, small { font-family:system-ui, "Hiragino Sans", sans-serif; }
+header.site nav { font-size:.86rem; }
+header.site strong { flex:1 0 100%; font-size:.95rem; }
+@media(min-width:42rem) { header.site strong { flex:1 0 auto; } }
+main { padding-block:clamp(2rem, 6vw, 3.6rem) 4rem; }
+a { color:var(--accent); text-underline-offset:.17em; }
+a:focus-visible, summary:focus-visible { outline:2px solid var(--accent); outline-offset:3px; }
+.kicker { color:var(--accent); font-size:.84rem; font-weight:700; margin:0 0 .6rem; }
+h1 { font-size:clamp(2.1rem, 5.7vw, 3.25rem); letter-spacing:-.025em; line-height:1.21; margin:0 0 .6rem; text-wrap:balance; }
+.lead { margin:.9rem 0 1.4rem; font-size:1.19rem; color:var(--muted); }
+.toc { font-size:.84rem; border-block:1px solid var(--rule); padding:.55rem 0; }
+section { margin:2.25rem 0 0; scroll-margin-top:1rem; }
+h2 { font-size:clamp(1.34rem, 3.4vw, 1.78rem); margin:0 0 .55rem; line-height:1.38; text-wrap:balance; }
+p { margin:.65rem 0 .95rem; }
+ul, ol { padding-inline-start:1.3rem; }
+li { margin-block:.22rem; }
+dl.facts { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,2fr); gap:.55rem .8rem; margin:1rem 0; padding:1rem; background:var(--panel); border:1px solid var(--rule); }
+.facts dt { color:var(--accent); font-size:.9rem; font-weight:700; line-height:1.6; }
+.facts dd { margin:0; line-height:1.65; }
+@media(max-width:29rem) { dl.facts { grid-template-columns:1fr; gap:.16rem; } .facts dd + dt { margin-top:.55rem; } }
+figure, .equation, details { margin:1rem 0; padding:.85rem 1rem; background:var(--panel); border:1px solid var(--rule); }
+figcaption, summary { font-weight:700; color:var(--accent); }
+summary { cursor:pointer; }
+.cuts { display:flex; flex-wrap:wrap; gap:.35rem .65rem; list-style:none; padding:0; margin:.5rem 0 0; }
+.cuts li { background:var(--wash); padding:.1rem .45rem; margin:0; }
+.equation { margin-block:1rem; font-family:"Cambria Math","STIX Two Math",serif; line-height:1.65; }
+.equation span { display:inline-block; }
+code { font-size:.86em; overflow-wrap:anywhere; }
+footer { margin-top:3rem; border-top:1px solid var(--rule); padding-top:1rem; }
+footer h2 { font-size:1.12rem; }
+@media print { body { background:#fff; } header.site nav { display:none; } figure, .equation, dl { break-inside:avoid; } }
+</style>
+<style id="figcss">
+.figures{margin:2.2em 0 2.6em;padding:0}
+.figures h2{font-size:1.25em;margin:0 0 .8em}
+figure.fig{margin:0 0 1.6em;padding:0}
+figure.fig img{display:block;width:100%;height:auto;border:1px solid rgba(0,0,0,.12);background:#fff}
+figure.fig figcaption{margin-top:.55em;font-size:.88em;line-height:1.65}
+.figen{display:block;font-weight:600}
+.figja{display:block;opacity:.8}
+.fignote{display:block;font-size:.88em;opacity:.65;margin-top:.25em}
+.figid{display:block;font-size:.8em;opacity:.55;margin-top:.25em}
+</style>
+</head>
+<body data-level="intermediate">
+<header class="site"><nav aria-label="シリーズ内の案内">
+<strong>Ver2 研究シリーズ</strong>
+<ul class="levels"><li><a href="OVERVIEW_HISTORY_JA.html">Ver1からVer2へ</a></li>
+<li><a href="OVERVIEW_BEGINNER_JA.html">初級</a></li>
+<li><a href="OVERVIEW_INTERMEDIATE_JA.html" aria-current="page">中級</a></li>
+<li><a href="OVERVIEW_ADVANCED_JA.html">上級</a></li></ul>
+<a lang="en" hreflang="en" href="OVERVIEW_INTERMEDIATE_EN.html">English</a>
+</nav></header>
+<main>
+<article>
+<header>
+<p class="kicker">中級向け総説</p>
+<h1>座標から結論までをたどる</h1>
+<p class="lead">Ver2 研究シリーズは、分子、反応、細胞、形質を異なる数学的な記述で扱います。それぞれで何を対象にし、どんな演算を定め、どの仮定から結論を得て、比較にどんな重みを使うかを読み解きます。</p>
+<nav class="toc" aria-label="目次"><ul><li><a href="#coordinates">座標系が比較できる範囲を決める</a></li><li><a href="#coalgebra">分解の規則を線形写像にする</a></li><li><a href="#claims">仮定と結論を一緒に読む</a></li><li><a href="#distance">モデルの規則と距離の定め方を分けて読む</a></li><li><a href="#evidence">どの証拠がどの主張を支えるか</a></li></ul></nav>
+</header>
+<section id="coordinates">
+<h2>座標系が比較できる範囲を決める</h2>
+<p>VC は核酸をもつ対象に七つの座標を、EC-O は酵素に七つの座標を与えます。IC-O では、共通の役割が一致するときに情報側と触媒側の記述を組にできます。このように組が空間に入るための整合条件を設けたものがファイバー積です。有機化学の系列は、構造（SC と SC⁺）、機能（FC）、機構（MC）を記述します。OC-05 はそれを受けて、構造の情報をどのように機能の情報へ写せるかを問います。</p>
+</section>
+<section id="coalgebra">
+<h2>分解の規則を線形写像にする</h2>
+<p>空文字列 <i>e</i> を含む有限文字列を基底とする、体 <i>k</i> 上のベクトル空間を <i>C</i> とします。文字の順番を保ったすべての切り分けの和として Δ を定めます。ε(<i>e</i>) = 1、空でない基底文字列には ε(<i>w</i>) = 0 と置き、両方の写像を線形に拡張します。</p>
+<div class="equation">
+<div><span>Δ: C → C ⊗ C</span> <span>ε: C → k</span></div>
+<div><span>Δ(cat) = e ⊗ cat</span> + <span>c ⊗ at</span> + <span>ca ⊗ t</span> + <span>cat ⊗ e</span></div>
+<div><span>(Δ ⊗ id)Δ</span> = <span>(id ⊗ Δ)Δ</span></div>
+</div>
+<p>二つの合成は、連接すると元の文字列になる三つ組をすべて列挙するため、余結合律が成り立ちます。片方の因子に ε を適用すると、<i>k</i> ⊗ <i>C</i> または <i>C</i> ⊗ <i>k</i> を <i>C</i> と同一視したときに元の文字列が得られます。これが余単位律です。対角の規則 Δ(<i>w</i>) = <i>w</i> ⊗ <i>w</i> と、全基底文字列で ε(<i>w</i>) = 1 を採用すると、各基底文字列が群様元になります。切断の規則で群様元になる基底文字列は <i>e</i> だけです。同じ基底でも、余積の選択が数学的な分類を左右します。</p>
+<p>coVC（RW-04 §2）には、対角、座標の成分分け、区間の切り分けが並びます。二つの特徴を取り出す操作と、指定されたベクトル空間上の余積とでは、満たすべき条件が異なります。それぞれの式の始域と終域を確かめて読んでください。<a href="https://www.math.purdue.edu/~otsymbal/MATH%20667%20%28Spring%202018%29/MATH667_LectureNotes/01.%20Lecture%201.pdf#page=1">余代数の定義と公理</a>。</p>
+</section>
+<section id="claims">
+<h2>仮定と結論を一緒に読む</h2>
+<dl class="facts">
+<dt>RNA ワールド（RW-07〜09）</dt><dd>RW-07 の余根基による排除の議論は、モデル内の成分の区分と写像の性質に基づきます。RW-08 で転移時刻の一意性を扱う Q1 は、H<sub>RNA</sub> の連結性を仮定します。完成時刻と凍結時刻を扱う Q3b は代謝閉包数が64であることを条件とし、その値は未計算です。Q4 の部分一意性はコドンの家族構造に関わります。RW-09 は代数的な不変量から生命度の指標を組み立てます。</dd>
+<dt>有機化学（OC-01〜06）</dt><dd>OC-05 は、構造から機能への写像を提案します。Ver2 注記には、<i>e</i> 座標の意味と値域が OC-03 と食い違う箇所が挙げられています。この違いは、提案された写像の終域を FC として読むときに関わります。</dd>
+<dt>実証研究とスピンオフ</dt><dd>ICOB（IF-01）は実証分析から得た比較を報告しています。分析の元データと解析コードはこのコーパスに収録されていません。SP-01 と SP-02 は、特殊化リボソームや進化史に関するモデルと仮説を展開します。</dd>
+</dl>
+</section>
+<section id="distance">
+<h2>モデルの規則と距離の定め方を分けて読む</h2>
+<p>離散座標に対する w-v0 の重み付き L1 比較では、値の異なる軸の重みを足します。正の重みを持つ座標がすべて一致すれば、異なる二点の距離も0になり得ます。対象とする母集団で、残した座標から重み0の軸の値が決まる場合、その軸を落としても点の区別は保たれます。</p>
+<div class="equation"><span>d<sub>w</sub>(x,y)</span> = <span>∑<sub>i</sub> w<sub>i</sub> · 1[x<sub>i</sub> ≠ y<sub>i</sub>]</span></div>
+<p>BEC（XC-01）では、距離を加える前に、底空間、候補となるファイバー、許容条件を区別します。その上で、底とファイバーの座標に固定した重み付き比較の和を解釈できます。M-FES（XC-02）の λ は形質の進化モデルに属し、w-v0 は座標比較に使う重みを与えます。MC-O、pMC-O、UC-O と M-FES–UC-O の橋渡しにも、それぞれ観測に使う座標の選択があります。これらの記述をまたいで比べるには、まず観測を何で表すかを明示します。</p>
+</section>
+<section id="evidence">
+<h2>どの証拠がどの主張を支えるか</h2>
+<p>Lean が検証するのは、定理として記述された抽象的な含意や有限計算です。論文中の余代数の構成、化学的な解釈、進化史の仮説には、それぞれに追加の論証や証拠が要る場合があります。Ver2 の判定表では、固定重みの無条件の最適性と、重みを使うと参照分類との一致が改善するという一般化を撤回しています。二つの旧相関も、入力が失われたため撤回されています。</p>
+<p><a href="SYNTHESIS.html#sec-7" hreflang="ja">研究シリーズの地図</a>では、元のコーパスから整理した正規23グループと、細胞分類の拡張を案内しています。論文IDから、原典の定義と、何を検査したかを記した Ver2 注記をたどれます。</p>
+</section>
+
+<section class="figures" id="figures">
+<h2>図</h2>
+<figure class="fig" id="fig-FIG-OVI-1">
+<a href="../figures/FIG-OVI-1_from-coordinates-to-conclusions.svg"><img src="../figures/FIG-OVI-1_from-coordinates-to-conclusions.png" alt="Object, record, chosen coproduct, assumptions, and a conditional consequence." width="2240" height="1260"></a>
+<figcaption>
+<span class="figen" lang="ja">中級：座標から結論まで。仮定と結論をセットで読む。</span>
+<span class="figid">FIG-OVI-1 · <a href="../figures/FIG-OVI-1_from-coordinates-to-conclusions.png">PNG</a> · <a href="../figures/FIG-OVI-1_from-coordinates-to-conclusions.svg">SVG</a> · <a href="../figures/index.html">figure index</a></span>
+</figcaption></figure>
+<figure class="fig" id="fig-FIG-OVI-2">
+<a href="../figures/FIG-OVI-2_weighted-l1-population.svg"><img src="../figures/FIG-OVI-2_weighted-l1-population.png" alt="A zero-weight coordinate can give zero distance between distinct full-space points; injectivity may survive on a restricted population." width="2240" height="1260"></a>
+<figcaption>
+<span class="figen" lang="ja">中級：重み付き L1 距離。母集団の内外で零距離の扱いが変わる。</span>
+<span class="fignote">NOTE: Illustrative two-coordinate categorical example; the population condition is conditional, not generally guaranteed.</span>
+<span class="figid">FIG-OVI-2 · <a href="../figures/FIG-OVI-2_weighted-l1-population.png">PNG</a> · <a href="../figures/FIG-OVI-2_weighted-l1-population.svg">SVG</a> · <a href="../figures/index.html">figure index</a></span>
+</figcaption></figure>
+</section>
+<footer>
+<h2>出典と関連資料</h2>
+<ul>
+<li><a href="SYNTHESIS.html#sec-5" hreflang="ja">統合総説・論文別道標</a></li>
+<li><a href="OVERVIEW_INTERMEDIATE_EN.html" hreflang="en">英語原文</a></li>
+</ul>
+</footer>
+</article>
+</main>
+</body>
+</html>

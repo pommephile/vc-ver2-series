@@ -1,0 +1,561 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>S-VC: VC_abstract 仮説と定量的 ΔΦ* 解析</title><style>
+:root{--fg:#1c1c1c;--mut:#666;--line:#dedede;--bg:#fff;--acc:#8a5a2b;--soft:#faf8f3}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);overflow-wrap:anywhere;word-break:break-word;
+     font:16px/1.8 -apple-system,BlinkMacSystemFont,"Hiragino Sans","Noto Sans JP",sans-serif}
+.wrap{max-width:900px;margin:0 auto;padding:44px 24px 96px}
+h1{font-size:30px;line-height:1.45;margin:0 0 10px;letter-spacing:.01em}
+h2{font-size:22px;margin:2.2em 0 .7em;padding-bottom:.25em;border-bottom:1px solid #e8e8e8}
+h3{font-size:18px;margin:1.8em 0 .5em}
+h4{font-size:16px;margin:1.4em 0 .4em}
+p{margin:.9em 0}
+a{color:#2b6cb0;text-decoration:none} a:hover{text-decoration:underline}
+code{font-family:"SF Mono",Menlo,Consolas,monospace;font-size:.86em;background:#f4f4f4;padding:.1em .35em;border-radius:4px}
+pre{white-space:pre-wrap;overflow-wrap:anywhere}
+.tablewrap{overflow-x:auto;margin:1em 0}
+table{border-collapse:collapse;width:100%;font-size:14px;line-height:1.6}
+th,td{border:1px solid #e2e2e2;padding:7px 9px;text-align:left;vertical-align:top}
+th{background:#fafafa;font-weight:600}
+blockquote{margin:1em 0;padding:.3em 1em;border-left:3px solid #d8d8d8;color:#444;background:#fcfcfc}
+blockquote p{margin:.4em 0}
+hr{border:0;border-top:1px solid #e5e5e5;margin:2em 0}
+ul,ol{padding-left:1.4em}
+.li{margin:.3em 0}
+.imath{font-family:"Cambria Math","STIX Two Math","Hiragino Mincho ProN",serif;font-style:normal}
+sub,sup{font-size:.78em}
+.mathblock{background:#fbfaf7;border-left:3px solid #cdbb96;padding:10px 14px;margin:.9em 0;
+  font-family:"Cambria Math","STIX Two Math","Hiragino Mincho ProN",serif;font-size:15.5px;line-height:1.9;white-space:pre-wrap}
+.codeblock{background:#f7f7f7;border:1px solid #eee;padding:10px 12px;margin:.9em 0;overflow-x:auto;
+  font-family:"SF Mono",Menlo,Consolas,monospace;font-size:13px;line-height:1.6;white-space:pre-wrap}
+.f-thm,.f-theorem,.f-definition,.f-defn,.f-finding,.f-corollary,.f-remark,.f-open-problem,.f-proof,.f-formula{
+  border-left:3px solid #bfa77a;background:#fbf8f2;padding:8px 14px;margin:.9em 0}
+.f-remark{background:#fafafa;border-left-color:#c9c9c9}
+.f-finding{border-left-color:#c28a3d;background:#fdf6ea}
+.f-proof{background:#fafafa;border-left-color:#c9c9c9}
+.f-abstract,.f-abstract-box{background:#f8f8f8;border-left:3px solid #aaa;padding:10px 14px;margin:1em 0}
+.f-flabel,.f-finding-label,.f-thm-label,.f-env-label,.f-box-label,.f-result-label,.f-d-label,.f-f-label,
+.f-abstract-label,.f-new-label,.f-article-label,.f-ax-label,.f-series-label,.f-label,.f-paper-number{
+  font-size:13.5px;color:#666;font-weight:600}
+.f-finding-title,.f-thm-title,.f-box-hdr,.f-cell-title,.f-diagram-title{font-weight:700}
+.f-paper-title-block,.f-paper-head{text-align:center;margin:1.6em 0 1.2em}
+.f-paper-subtitle{font-style:italic;color:#444;margin:.6em 0 1em}
+.f-paper-meta,.f-byline,.f-meta,.f-footer{color:#666;font-size:14px}
+.f-series-header{color:#666;font-size:13.5px;border-top:1px solid #eee;border-bottom:1px solid #eee;padding:8px 0}
+.f-pull-quote{font-style:italic;border-left:3px solid #d8c9a8;padding:6px 14px;margin:1em 0;color:#333}
+.f-new-content{border-top:2px dashed #e2d6bd;margin-top:1.4em;padding-top:.6em}
+.f-correction{background:#fff8e1;border:1px solid #f1d48a;padding:8px 12px;margin:.9em 0}
+.f-footer,.f-references,.f-ref-group{font-size:14px}
+.f-keywords{font-size:14.5px;background:#fafafa;padding:8px 12px;border:1px solid #eee}
+.f-tbl-wrap{margin:1em 0}
+.f-page{display:block}
+.f-highlight-box,.f-info-box,.f-central-box{border:1px solid #e5dcc6;background:#fcfaf4;padding:10px 14px;margin:1em 0}
+.f-mb{margin:1em 0}
+.small{font-size:13px;color:#666}
+.hl{background:#fff3b0;padding:0 .2em}
+.secnum{font-weight:600;margin-right:.35em}
+.jname,.journal-name{font-style:italic}
+.badge{display:inline-block;font-size:11px;padding:1px 7px;border:1px solid var(--line);border-radius:10px;color:var(--mut)}
+.note{font-size:13.5px;color:#666;line-height:1.7;max-width:820px}
+</style><style id="figcss">
+.figures{margin:2.2em 0 2.6em;padding:0}
+.figures h2{font-size:1.25em;margin:0 0 .8em}
+figure.fig{margin:0 0 1.6em;padding:0}
+figure.fig img{display:block;width:100%;height:auto;border:1px solid rgba(0,0,0,.12);background:#fff}
+figure.fig figcaption{margin-top:.55em;font-size:.88em;line-height:1.65}
+.figen{display:block;font-weight:600}
+.figja{display:block;opacity:.8}
+.fignote{display:block;font-size:.88em;opacity:.65;margin-top:.25em}
+.figid{display:block;font-size:.8em;opacity:.55;margin-top:.25em}
+</style>
+</head><body><div class="wrap">
+<blockquote><p><strong>Ver2 注記（2026-12-20）</strong> — 原本 SpinoffSVC_v1.md（sha256 feb99960d5314d0b…）の複製に Ver2 の節を追加した。本論文の定理・命題・仮説・定義・定量値は Ver1 のまま。Ver2 の重み層（w-v0・L1）は同じ台の上の見え方で、Δ・m・φ・コスト関数・熱力学計算には入れない。固定重みの最適性・r=0.83/r=0.87・「重みで一致が上がる」の一般化は撤回既定。Lean は印字算術と表のみ検証し、本論文の数学的構成全体を証明しない。<br/><strong>SP-02</strong> · S-VC · Spinoff · 2026-04-07 · current</p></blockquote>
+<div class="f-title-block">
+<div class="f-wrap">
+<div class="f-series-label">
+<p>IC-O シリーズ　スピンオフ S-VC（初版）--- Spinoff S-VC rev.1</p>
+</div>
+<div class="f-main-title">
+<p>VC<sub>abstract</sub> 仮説と定量的 ΔΦ* 解析</p>
+</div>
+<div class="f-sub-title">
+<p>核小体 C<sub>n</sub> 分類 ／ 逆転写酵素の代数的位置づけ ／ マクロ分子クラウディング補正 ／ ROS 防御コスト ／ 温度依存的ゲノム分岐（T<sub>diverge</sub> ≈ 50–60°C）</p>
+</div>
+</div>
+</div>
+<div class="f-wrap">
+<div class="f-meta-bar">
+<p>位置づけ：IC-O シリーズ（Papers I--VII・Spinoff S-EU）の連番外スピンオフ　初版 ／ 主な内容：定理 VC-1〜VC-3・命題 VC-1〜VC-6・仮説 VC-1〜VC-4・定量解析 Q_C/Q_G/Q_J ／ 前提論文：Paper I (VC)・Paper IV (coVC)・Paper VII (H<sub>RNA</sub>)・Spinoff S-EU ／ 改訂経緯：TheoreticalNotes v1〜v4 の統合・v3.1 批評（クラウディング・ROS・温度分岐）への完全応答</p>
+</div>
+<div class="f-abstract">
+<h2>要旨</h2>
+<p>本論文は IC-O シリーズのホップ代数フレームワークを VC<sub>circ</sub>（原核型・環状ゲノム）と VC<sub>lin</sub>（真核型・線状ゲノム）の分岐問題に適用し、三つの柱を展開する。</p>
+<p><strong>第一の柱</strong>は「VC<sub>abstract</sub> 仮説（仮説 VC-1）」である。VC<sub>circ</sub> と VC<sub>lin</sub> の共通祖先は skew-primitive 余元を持つ擬環状ゲノム VC<sub>abstract</sub> だったと提案する。同仮説は H<sub>RNA</sub> のコラジカル拡大として自然に定式化され、余代数の型変換（skew-primitive → group-like / primitive）として分岐を記述する。</p>
+<p><strong>第二の柱</strong>は「定量的 ΔΦ\<em> 解析（Q_C・Q_G・Q_J）」である。マクロ分子クラウディング下での DNA 末端自由回転の臨界スケール（L<sub>crit</sub> ≈ 2.2 kb）を算出し、VC<sub>lin_proto</sub> が現実的ゲノムサイズ（≥ 1 Mb）では VC<sub>circ</sub> より 32% コスト高であることを示す（v3 の「84% 優位性」を否定）。ROS 防御コストを含む葉緑体獲得の再計算では ΔΦ\</em><sub>photo</sub> ≈ 13--19% × ΔΦ*<sub>lin</sub>（Σ コスト）と推定する。</p>
+<p><strong>第三の柱</strong>は「温度依存的 VC<sub>abstract</sub> 分岐（命題 VC-4・Q_J）」である。DNA ヘアピンの van't Hoff 溶融計算から臨界分岐温度 T<sub>diverge</sub> ≈ 50--60°C を導出し、Asgard 古細菌（2--10°C の冷温海底堆積物生息）が VC<sub>lin_proto</sub> の祖先的生態的地位を占めることと整合させる。LUCA が熱水域起源（&gt;70°C）とする分子時計仮説との整合性も論じる。</p>
+</div>
+<div class="f-toc">
+<h2>目次</h2>
+<p class="li">1. <a href="#s1">序論</a></p>
+<p class="li">2. <a href="#s2">前提：IC-O シリーズの関連結果</a></p>
+<p class="li">3. <a href="#s3">核小体の C~n~ 分類と T1\' の物理的実装</a></p>
+<p class="li">4. <a href="#s4">VC~abstract~ 仮説：共通祖先の代数的定式化</a></p>
+<p class="li" style="margin-left:4px">1. <a href="#s4-1">skew-primitive 余元としての VC~abstract~</a></p>
+<p class="li" style="margin-left:4px">2. <a href="#s4-2">C₀(VC) の拡大系列</a></p>
+<p class="li" style="margin-left:4px">3. <a href="#s4-3">現代における VC~abstract~ 残存候補</a></p>
+<p class="li">5. <a href="#s5">δT 仮説と逆転写酵素（RT）の代数的位置づけ</a></p>
+<p class="li" style="margin-left:4px">1. <a href="#s5-1">最小テロメア要素 δT の定義</a></p>
+<p class="li" style="margin-left:4px">2. <a href="#s5-2">RT の三形態と代数的分類</a></p>
+<p class="li" style="margin-left:4px">3. <a href="#s5-3">I 要素（II 型イントロン）の複合体構造</a></p>
+<p class="li">6. <a href="#s6">Σ 元素：TR-TL 脱共役と VC~lin_full~</a></p>
+<p class="li">7. <a href="#s7">Q_C：DNA 維持コストの修正計算（マクロ分子クラウディング）</a></p>
+<p class="li" style="margin-left:4px">1. <a href="#s7-1">v3 計算の問題点</a></p>
+<p class="li" style="margin-left:4px">2. <a href="#s7-2">臨界ゲノムサイズ L~crit~ の導出</a></p>
+<p class="li" style="margin-left:4px">3. <a href="#s7-3">修正 ATP コスト比較表</a></p>
+<p class="li">8. <a href="#s7b">Q_L：均衡ゲノムサイズと占有率の推移（t\* → t\*~lin~）</a></p>
+<p class="li" style="margin-left:4px">1. <a href="#最小機能ゲノムサイズ-lmin-の推定">最小機能ゲノムサイズ L~min~ の推定</a></p>
+<p class="li" style="margin-left:4px">2. <a href="#コスト関数の解析的構造">固定コスト不等式（定理 VC-4）</a></p>
+<p class="li" style="margin-left:4px">3. <a href="#生存のパラドックスと-i-要素による脱出経路">生存のパラドックスと I 要素脱出経路（命題 VC-5）</a></p>
+<p class="li" style="margin-left:4px">4. <a href="#占有率の時間推移t-tlin">占有率の時間推移・Ghost Life の定量化</a></p>
+<p class="li">9. <a href="#s8">Q_G：葉緑体獲得コストの修正計算（ROS 防御）</a></p>
+<p class="li" style="margin-left:4px">1. <a href="#s8-1">ROS 発生量の推定</a></p>
+<p class="li" style="margin-left:4px">2. <a href="#s8-2">防御コストの分解</a></p>
+<p class="li" style="margin-left:4px">3. <a href="#s8-3">ΔΦ\*~photo~ の改訂値</a></p>
+<p class="li">10. <a href="#s9">Q_J：温度依存的 VC~abstract~ 分岐（van\'t Hoff 解析）</a></p>
+<p class="li" style="margin-left:4px">1. <a href="#s9-1">DNA ヘアピン Tm の計算</a></p>
+<p class="li" style="margin-left:4px">2. <a href="#s9-2">熱力学的相転移図</a></p>
+<p class="li" style="margin-left:4px">3. <a href="#s9-3">Asgard 古細菌と LUCA 温度仮説との整合性</a></p>
+<p class="li">11. <a href="#s10">Φ 階段仮説の改訂（v4）</a></p>
+<p class="li">12. <a href="#s11">Ghost Life 期の再解釈</a></p>
+<p class="li">13. <a href="#s12">未解決問題（Q_A〜Q_K）</a></p>
+<p class="li">14. <a href="#s13">結論</a></p>
+<p class="li">15. <a href="#refs">参考文献</a></p>
+</div>
+<h1 id="s1" class="sec">1．序論</h1>
+<p>IC-O シリーズ（Papers I--VII）は、生命体を余代数 VC（遺伝情報担体）・関手 R（リボソーム）・代数 EC-O（酵素系）の三成分ホップ代数 H<sub>RNA</sub> として定式化する。Spinoff S-EU はこのフレームワークを真核生物の起源と特殊化リボソームに適用した。本論文はさらに一歩進め、VC<sub>circ</sub>（原核型・環状ゲノム）と VC<sub>lin</sub>（真核型・線状ゲノム）の分岐問題そのものを代数的に扱う。</p>
+<p>中心的な問いは次の三つである。第一に、VC<sub>circ</sub> と VC<sub>lin</sub> に共通の代数的祖先（VC<sub>abstract</sub>）を想定できるか。第二に、VC<sub>lin_proto</sub>（線状ゲノムを持つが核膜を欠く原始真核生物）が VC<sub>circ</sub> に対して何らかのエネルギー優位性を持っていたか。第三に、VC<sub>lin_proto</sub> が出現した初期条件とはどのようなものか。これらの問いに対して、本論文は定量計算（Q_C・Q_G・Q_J）を通じた具体的な回答を与える。</p>
+<p>重要な結論を先取りすれば：VC<sub>lin_proto</sub> は現実的なゲノムサイズ（≥ 1 Mb）では DNA 維持コストの点で VC<sub>circ</sub> より不利（−32%）であり、Spinoff S-EU が仮定した「エネルギー優位性による Ghost Life 期の生存」という描像は否定される。しかし代わりに、低温ニッチへの進出（T &lt; 50°C 環境）が VC<sub>lin_proto</sub> 分岐を可能にしたという新たな説明軸（Q_J）が得られ、理論全体の整合性はかえって高まる。</p>
+<h1 id="s2" class="sec">2．前提：IC-O シリーズの関連結果</h1>
+<div class="f-tbl-wrap">
+<p>  出典                 概念・定理                                 本論文での使用<br/>  -------------------- ------------------------------------------ ----------------------------------------------<br/>  Paper I (VC)         VC の 7 次元直積空間                       VC<sub>circ</sub> / VC<sub>lin</sub> の座標系的基礎<br/>  Paper IV (coVC)      VC 余代数・余基底 C₀(VC)                   C₀(VC<sub>abstract</sub>) → C₀(VC<sub>circ/lin</sub>) 拡大問題<br/>  Paper VII (H<sub>RNA</sub>)   H<sub>RNA</sub> = C₁ ⊕ C₂ ⊕ C₀ の三元分解           RT・I 要素の C<sub>n</sub> 分類<br/>  Paper VII            定理 T1/T1'：Coradical Exclusion          核小体の C<sub>n</sub> 分類；LLPS との接続<br/>  Paper VII            Φ(x)：生命度（自律サイクル閉包率）         ΔΦ\<em> 障壁の定量化基礎<br/>  Paper VIII           t\</em> の一意性                               t\<em><sub>lin</sub>（第二相転移）の類比的定義<br/>  Spinoff S-EU         定理 EU-4：Φ\</em> 障壁・系 EU-5：Ghost Life   Ghost Life 期の再解釈の出発点<br/>  Spinoff S-EU         定理 EU-1/EU-1b：多細胞化の VC<sub>lin</sub> 要件   Σ 必要性の背景</p>
+</div>
+<h1 id="s3" class="sec">3．核小体の C<sub>n</sub> 分類と T1' の物理的実装</h1>
+<p>H<sub>RNA</sub> = C₁ ⊕ C₂ ⊕ C₀ の三元分解において、核小体はどの成分に属するか。核小体は rRNA（C₂：核酸・リボザイム）とリボソームタンパク質（C₁：タンパク質酵素）が集積し、リボソームが組み立てられる場である。</p>
+<div class="box box-thm">
+<div class="f-box-hdr">
+<p>定理 VC-1　核小体の C<sub>n</sub> 分類</p>
+</div>
+<div class="f-box-body">
+<p>核小体は C₂（核酸・リボザイム成分の集積体）に分類される。Paper VII の定理 T1' が要求する C₀ ∩ C₂ = ∅ は核小体に対して二層の物理的機構として実装される：</p>
+<div class="mathblock">層 1（構造的）：核膜孔複合体 NPC → 完成 C₀（リボソーム）の核外輸出 層 2（動的）：LLPS（液-液相分離） → 完成 C₀ の核小体相からの熱力学的排除 <span class="imath">Lafontaine et al. 2021; Riback et al. 2020</span></div>
+<p>rRNA（C₂）とリボソームタンパク質（C₁）は核小体の液相に混和するが、完成したリボソーム（C₀）は表面特性の変化（折り畳み完了）により相分離・排除される。代数的禁止（ハードな制約）と熱力学的排除（ソフトな制約）が同一現象の二つの記述レベルを形成する。</p>
+</div>
+</div>
+<p>この分類は Paper I--VII に修正を要求しない。核小体が「C₀ の生産工場」という機能的記述は C₂ 内に C₀ が生成される過程を記述するものであり、完成した C₀ の核小体内残留を意味しない（T1' と整合）。</p>
+<h1 id="s4" class="sec">4．VC<sub>abstract</sub> 仮説：共通祖先の代数的定式化</h1>
+<h2 id="s4-1" class="sec">4.1　skew-primitive 余元としての VC<sub>abstract</sub></h2>
+<p>従来モデル（Spinoff S-EU まで）では VC<sub>circ</sub> が系統的に先行し VC<sub>lin</sub> が後から分岐するとしていた。本論文では、両者の共通祖先として「擬環状（pseudo-circular）」形態 VC<sub>abstract</sub> を導入する。</p>
+<div class="box box-hyp">
+<div class="f-box-hdr">
+<p>仮説 VC-1　VC<sub>abstract</sub>（擬環状共通祖先）</p>
+</div>
+<div class="f-box-body">
+<p>RNA ワールド相転移（t*）における遺伝暗号の結晶化後、DNA ゲノムへの凝縮過程で「末端が完全に閉じていない」中間状態 VC<sub>abstract</sub> が存在した。VC<sub>abstract</sub> は Paper IV の C₂ 分類における skew-primitive 元（歪対称不変元）に対応する：</p>
+<div class="mathblock">VC<sub>abstract</sub> の余積型：Δ(v) = g₁ ⊗ v + v ⊗ g₂ （skew-primitive） C₂ 内の余元の型： RNA : group-like Δ(g) = g ⊗ g DNA : primitive Δ(p) = p ⊗ 1 + 1 ⊗ p VC<sub>abstract</sub> : skew-primitive ← 両者の中間 分岐の代数的意味： skew-primitive → group-like （末端閉環・DNAリガーゼ）: VC<sub>circ</sub> skew-primitive → primitive （末端固定化・TERT 原型）: VC<sub>lin_proto</sub></div>
+</div>
+</div>
+<h2 id="s4-2" class="sec">4.2　C₀(VC) の拡大系列</h2>
+<p>VC<sub>abstract</sub> から VC<sub>lin_full</sub>（核膜・Σ 完備の真核生物）に至る余基底 C₀ の拡大系列を以下に示す：</p>
+<pre class="codeblock"><code>C₀(VCabstract)  = C₀(VCcirc) ⊕ k·δT
+                    （VCcirc の余基底 + δT の胚）
+
+C₀(VCcirc)    = C₀(VCabstract) \ k·δT
+                    （末端閉環により δT を除去）
+
+C₀(VClin_proto) = C₀(VCcirc) ⊕ k·δT ⊕ k·RTtelo
+                    （末端保護 δT + それを維持する RTtelo）
+
+C₀(VClin_full)  = C₀(VCcirc) ⊕ k·δT ⊕ k·RTtelo ⊕ k·Σ
+                    （TR-TL 脱共役 Σ の追加 → 核膜・80S の実現）</code></pre>
+<div class="box box-prop">
+<div class="f-box-hdr">
+<p>命題 VC-1　δT と RT<sub>telo</sub> の不可分性</p>
+</div>
+<div class="f-box-body">
+<p>テロメア要素 δT と逆転写酵素 RT<sub>telo</sub>（TERT の祖先型）は代数的に不可分なペアを形成する：</p>
+<div class="mathblock">δT ∈ C₂（核酸；テロメア繰返し配列） RT<sub>telo</sub> ∈ C₁（酵素；鋳型 RNA を用いて δT を延長） δT の安定維持 ⟺ RT<sub>telo</sub> の機能的存在 ∴ k·δT ⊕ k·RT<sub>telo</sub> は C₀(VC<sub>lin_proto</sub>) の不可分な二元素対</div>
+<p>δT のみを持ち RT<sub>telo</sub> を欠く VC は端末短縮死（end-replication problem）により生存不能。逆も同様。</p>
+</div>
+</div>
+<h2 id="s4-3" class="sec">4.3　現代における VC<sub>abstract</sub> 残存候補</h2>
+<div class="f-tbl-wrap">
+<p>  生物種                                     ゲノム形態                               VC<sub>abstract</sub> との対応<br/>  ------------------------------------------ ---------------------------------------- ---------------------------------------------------------------------------<br/>  <em>Borrelia burgdorferi</em>（ライム病螺旋菌）   線状染色体・末端共有結合ヘアピン         テロメラーゼ不要・擬環状 → VC<sub>abstract</sub> の最も直接的な現生候補<br/>  <em>Agrobacterium tumefaciens</em>                環状 + 線状 Ti プラスミド混在            同一細胞内で VC<sub>circ</sub> と VC<sub>lin</sub> が共存 → VC<sub>abstract</sub> の「分岐前状態」的<br/>  一部の Archaea（Haloarcula 等）            末端に特殊ヘアピン構造を持つ線状染色体   高温適応下での擬環状構造 → Q_J の熱力学モデルと整合<br/>  RNA ウイルス（分節型）                     複数 RNA 断片（疑似線状）                最も原始的な VC<sub>abstract</sub> の遺存形？</p>
+</div>
+<h1 id="s5" class="sec">5．δT 仮説と逆転写酵素（RT）の代数的位置づけ</h1>
+<h2 id="s5-1" class="sec">5.1　最小テロメア要素 δT の定義</h2>
+<p>線状染色体の末端問題（end-replication problem）を解決する最小限の構造として δT（最小テロメア要素）を定義する。現代のテロメアとの違いは、δT がヘアピン → T-loop 様の重複（overlap）構造をとることで「擬環状」的に末端を保護するという点にある。</p>
+<div class="box box-def">
+<div class="f-box-hdr">
+<p>定義 VC-1　δT（最小テロメア要素）</p>
+</div>
+<div class="f-box-body">
+<div class="mathblock">δT := (短い繰返し配列) + (3' 突出 G-オーバーハング) + (ヘアピン/T-loop 閉鎖) ∈ C₂（核酸・構造的機能元素） コスト（TERT による維持）： NTP 消費 ≈ 8,000 bp × 2 末端 = 16,000 NTP/分裂 （比較：VC<sub>circ</sub> ジャイレース = 200,000 ATP/分裂/Mb）</div>
+<p>δT は「テロメアの最小機能単位」であり、フル装備のシェルタリン複合体や種依存的な繰返し配列はこの上に後付けされた付加的構造である。</p>
+</div>
+</div>
+<h2 id="s5-2" class="sec">5.2　RT の三形態と代数的分類</h2>
+<p>逆転写酵素（RT）は t\<em> 以前から RNA-RT（C₂ リボザイム型）として潜在していたが、t\</em> 後に三つの形態へ分化した。それぞれの代数的位置づけを示す：</p>
+<div class="f-tbl-wrap">
+<p>  形態                         代数的分類             機能                                                出現時期<br/>  ---------------------------- ---------------------- --------------------------------------------------- ------------------------------------<br/>  RT<sub>telo</sub>（TERT 祖先型）      C₁（タンパク質酵素）   δT の維持；RNA 鋳型から DNA テロメア伸長            VC<sub>lin_proto</sub> 分岐と同時<br/>  RT<sub>I</sub>（II 型イントロン型）   C₂ ⊗ C₁ の複合体       I 要素の自律複製（転位）；ミトコンドリア由来        t\<em><sub>lin</sub>（ミトコンドリア内共生後）<br/>  RT<sub>conv</sub>（型変換 RT）        C₁（タンパク質酵素）   RNA（group-like）→ DNA（primitive）の代数的型変換   t\</em> 直後〜（レトロウイルス等）</p>
+</div>
+<div class="box box-prop">
+<div class="f-box-hdr">
+<p>命題 VC-2　RT の代数的型変換機能</p>
+</div>
+<div class="f-box-body">
+<p>RT<sub>conv</sub> は H<sub>RNA</sub> 内で唯一、余代数の型変換（RNA group-like → DNA primitive）を媒介する C₁ 元素である：</p>
+<div class="mathblock">RT<sub>conv</sub> : C₂(RNA) → C₂(DNA) group-like primitive この型変換は余積演算の変化を伴う： Δ(RNA) = RNA ⊗ RNA （group-like） Δ(DNA) = DNA ⊗ 1 + 1 ⊗ DNA （primitive） RT なしでは Δ の型が変化しないため、RNA ワールドから DNA ゲノムへの移行は H<sub>RNA</sub> フレームワーク内で RT<sub>conv</sub> の存在を論理的に要求する。</div>
+</div>
+</div>
+<h2 id="s5-3" class="sec">5.3　I 要素（II 型イントロン）の複合体構造</h2>
+<p>II 型イントロン（I 要素）はリボザイム活性（C₂）と内包する逆転写酵素（C₁）が不可分な複合体を形成し、autonomous な転位・複製能を持つ。H<sub>RNA</sub> の三元分解 C₀ ⊕ C₁ ⊕ C₂ に対して、I 要素は C₂ ⊗ C₁ のテンソル積成分として表現される：</p>
+<div class="box box-prop">
+<div class="f-box-hdr">
+<p>命題 VC-3　I 要素の複合体構造と Replicator Sovereignty</p>
+</div>
+<div class="f-box-body">
+<div class="mathblock">I_element ∈ C₂ ⊗ C₁ （C₂ リボザイム構造 + C₁ RT の包含複合体） 余積型（primitive → 自律複製）： Δ(I) = I ⊗ 1 + 1 ⊗ I I 要素の自律複製 → 宿主ゲノムへの挿入累積 → 核への DNA 蓄積 ⇒ 核の「隔離」進化圧 → Σ（TR-TL 脱共役）への選択圧</div>
+<p>「Replicator Sovereignty Model」：真核生物の複雑さ（核膜・スプライシング・核輸送）は利己的複製子（I 要素）の乱入を制御するために宿主が構築したインフラとして解釈できる <span class="imath">Martin &amp; Koonin 2006</span>。この解釈は Σ 元素の出現を能動的適応として捉え直す。</p>
+</div>
+</div>
+<h1 id="s6" class="sec">6．Σ 元素：TR-TL 脱共役と VC<sub>lin_full</sub></h1>
+<p>VC<sub>lin_proto</sub> から VC<sub>lin_full</sub>（真正真核生物）への移行を可能にする鍵的要素として Σ（転写・翻訳の空間的脱共役）を定義する。原核生物では転写と翻訳が同じ細胞区画で連続的に行われる（共役：TR‖TL）。Σ の獲得によりこれが空間的に分離される（核内 TR / 細胞質 TL）。</p>
+<div class="box box-def">
+<div class="f-box-hdr">
+<p>定義 VC-2　Σ（TR-TL 脱共役元素）</p>
+</div>
+<div class="f-box-body">
+<div class="mathblock">Σ := {核膜 + 核膜孔複合体 NPC + mRNA スプライシング機構 + 核内 mRNA 品質管理 + 核輸送シグナル系} ∈ k·Σ ⊂ C₀(VC<sub>lin_full</sub>) コスト（獲得時の ΔΦ* 障壁）： Σ 構築 ATP ≈ 3.3×10⁹ ATP/分裂 ≈ 290,000 × δT コスト（16,000 NTP） → Φ 階段上で断然支配的な障壁</div>
+</div>
+</div>
+<div class="box box-thm">
+<div class="f-box-hdr">
+<p>定理 VC-2　Σ の 80S・多細胞化への必要性</p>
+</div>
+<div class="f-box-body">
+<p>80S リボソーム（R<sub>lin</sub>）の拡張セグメント（ES）依存的翻訳制御（定理 EU-1・Spinoff S-EU）は、TR-TL 脱共役なしには機能しない：</p>
+<div class="mathblock">理由 1（サイズ制約）：原核生物での TR‖TL は翻訳中の mRNA をリボソームが占有。 核内での転写後修飾（スプライシング・5'キャップ・poly-A 付加）が不可能。 ∴ ES との mRNA 5' UTR 相互作用（翻訳フィルター F_α）が機能しない。 理由 2（スプライシング）：II 型イントロン爆発（I 要素由来）が生じると mRNA は成熟前スプライシングで翻訳不能になる。 Σ による核内スプライシング完了後の輸送が必須。 ∴ Σ ∈ C₀(VC<sub>lin_full</sub>) は R<sub>lin</sub> と多細胞化への必要条件 （Spinoff S-EU 定理 EU-1 の前提条件として Σ が要求される）</div>
+</div>
+</div>
+<blockquote><p><strong>Ver2 注記（Lean 検査）</strong> — §6/Theorem VC-3 の「3.3×10⁹ / 1.6×10⁴ ≈ 290,000 倍」は計算すると 206,250（sigma_deltaT_ratio）。§7.3 合計の ΔC = 263,140 − 200,000 = 63,140 は定理 VC-4 の 64,000 と合わない（deltaC_mismatch）。§7.5.1 の L<sub>min</sub> 表を式から逆算した f<sub>nc</sub> は 20/20/20/25/10/12% で一定でない（lmin_implied_nc）。§7.5.3 の「15% 到達 約27年」は ΔC=11% の時点で、15% を切るのは ≈19年（threshold_crossing）。§7.2 の「10¹¹倍超過」は 10⁸（tau_ratio_1Mb）。§8.3 の比 0.13–0.19 は 0.1% 漏出で 0.067 になり下限を外れる（photo_ratio_low）。詳細は lean/SVC.lean と Ver2 節 §Ver2-2。</p></blockquote>
+<h1 id="s7" class="sec">7．Q_C：DNA 維持コストの修正計算 <span class="badge badge-fix">v3 修正</span></h1>
+<h2 id="s7-1" class="sec">7.1　v3 計算の問題点</h2>
+<p>TheoreticalNotes v3 では「1 Mb ゲノムにおいて VC<sub>lin_proto</sub> は VC<sub>circ</sub> に対して 84% の DNA 維持コスト削減をもたらす」と計算された。この計算は DNA の自由末端が超らせん（supercoil）を「回転して解消できる」ことを根拠としていた。v3.1 批評はこの前提に対して二点の欠落を指摘した。</p>
+<div class="box box-warn">
+<div class="f-box-hdr">
+<p>v3 の問題点（v3.1 批評より）</p>
+</div>
+<div class="f-box-body">
+<p><strong>問題 1：マクロ分子クラウディングの無視。</strong>細胞内は高濃度のタンパク質・RNA で充填されており（総濃度 200--400 g/L）、DNA 末端の回転緩和時間は希薄溶液の仮定（τ<sub>rot</sub> ∝ L）とは全く異なる挙動を示す。クラウディング媒体ではレプテーション理論が適用され τ<sub>rot</sub> ∝ L³ となり、わずかなゲノム長の増加で回転が急激に阻害される。</p>
+<p><strong>問題 2：シェルタリン合成コストの欠落。</strong>線状末端の保護にはシェルタリン複合体（TRF1・TRF2・POT1・TPP1・TIN2・RAP1）が必要であり、そのタンパク質合成コストが計算から抜けていた。</p>
+</div>
+</div>
+<h2 id="s7-2" class="sec">7.2　臨界ゲノムサイズ L<sub>crit</sub> の導出</h2>
+<p>クラウディング媒体中での DNA 末端回転緩和時間は以下のようにスケールする（レプテーション理論）：</p>
+<div class="mathblock">τ<sub>rot</sub>(L) ≈ τ<sub>rot</sub>(1 kb) × (L / 1 kb)³ 実測値（細胞質様クラウディング媒体）：τ<sub>rot</sub>(1 kb) ≈ 1 ms 複製フォーク速度：1,000 bp/sec；超らせん生成：10 bp / 1 supercoil → 超らせん生成間隔 t<sub>between</sub> = 10 ms 臨界ゲノムサイズ（τ<sub>rot</sub> = t<sub>between</sub>）： L<sub>crit</sub> = 1 kb × (10 ms / 1 ms)^(1/3) ≈ 2,154 bp ≈ 2.2 kb</div>
+<div class="f-tbl-wrap">
+<p>  ゲノムサイズ   τ<sub>rot</sub>（ms）   t<sub>between</sub>（ms）   末端自由回転の有効性<br/>  -------------- -------------- ------------------ --------------------------------------<br/>  1 kb           1              10                 <strong>有効</strong>（VC<sub>lin_proto</sub> の利点あり）<br/>  10 kb          1,000          10                 無効 → ジャイレース必要<br/>  100 kb         10⁶            10                 完全無効<br/>  1 Mb           10⁹            10                 完全無効（比: 10¹¹倍超過）</p>
+</div>
+<h2 id="s7-3" class="sec">7.3　修正 ATP コスト比較表</h2>
+<p>1 Mb ゲノムを仮定した修正計算（クラウディング補正 + シェルタリンコスト追加）：</p>
+<pre class="codeblock"><code>臨界末端効果：Lcrit = 2,154 bp；末端近傍で自由回転有効な割合
+  fraction_free = 2 × 2,154 / 1,000,000 ≈ 0.43%
+
+VCcirc  Gyrase ATP（100,000 supercoils × 2）= 200,000 ATP/分裂/Mb
+
+VClin_proto  内部 Gyrase（0.43% 節約）     ≈ 199,140 ATP
+              TERT NTP（8 kb × 2 末端）        =  16,000 NTP
+              シェルタリン合成（1% turnover）  =  48,000 ATP
+              ─────────────────────────────────
+              合計                             ≈ 263,140 ATP</code></pre>
+<div class="f-tbl-wrap">
+<p>  コスト要素                                        VC<sub>circ</sub>   VC<sub>lin_proto</sub><br/>  ------------------------------------------- -------------- ---------------<br/>  Gyrase / トポイソメラーゼ（超らせん解消）         2.00×10⁵        1.99×10⁵<br/>  TERT（テロメア NTP）                                   ---        1.60×10⁴<br/>  シェルタリン合成（ATP）                                ---        4.80×10⁴<br/>  <strong>合計 ATP/分裂/Mb</strong>                          <strong>2.00×10⁵</strong>    <strong>2.63×10⁵</strong></p>
+</div>
+<div class="box box-cor">
+<div class="f-box-hdr">
+<p>系 VC-1　DNA 維持コスト優位性の消失</p>
+</div>
+<div class="f-box-body">
+<p>マクロ分子クラウディングを考慮すると、84% の優位性（v3）は L ≪ 2.2 kb のゲノム（RNA ワールドスケール）にのみ成立する。現実的な VC<sub>lin_proto</sub> ゲノム（≥ 1 Mb）では、VC<sub>lin_proto</sub> は VC<sub>circ</sub> に対して <strong>32% コスト高</strong>となる。</p>
+<div class="mathblock">ΔΦ*(VC<sub>circ</sub> → VC<sub>lin_proto</sub>) &gt; 0 （VC<sub>lin_proto</sub> の方が維持コストが高い） v3 の主張（ΔΦ* &lt; 0）は否定される</div>
+</div>
+</div>
+<h1 id="s7b" class="sec">7.5　Q_L：均衡ゲノムサイズと VC<sub>circ</sub>/VC<sub>lin_proto</sub> 占有率の推移 <span class="badge badge-new">v4 新規</span></h1>
+<p>Q_C の計算では「1 Mb ゲノム」という仮定を置いたが、古代においては複製コストと最小機能単位の釣り合いのとれるゲノムサイズが自然に定まる。そこから導かれる均衡ゲノムサイズを出発点とすれば、VC<sub>circ</sub> と VC<sub>lin_proto</sub> の実際の競争関係と占有率の時間推移が定量的に計算できる。</p>
+<h2 id="最小機能ゲノムサイズ-lmin-の推定" class="sec">7.5.1　最小機能ゲノムサイズ L<sub>min</sub> の推定</h2>
+<p>VC が「生命の参入コスト」Φ* を満たすために必要な最小遺伝子数 N<sub>min</sub>、平均遺伝子長 l<sub>gene</sub>、非コード率 f<sub>nc</sub> から L<sub>min</sub> を推定する：</p>
+<div class="mathblock">L<sub>min</sub> = N<sub>min</sub> × l<sub>gene</sub> / (1 − f<sub>nc</sub>)</div>
+<div class="f-tbl-wrap">
+<p>  進化ステージ                                 N<sub>min</sub>   l<sub>gene</sub> (bp)   L<sub>min</sub> (kb) 参照<br/>  ----------------------------------------- --------- -------------- ------------- -----------------------<br/>  RNA ワールド直後 (t\<em> 前)                        80            300            30 推定<br/>  t\</em>（遺伝暗号結晶化）                           130            500            81 推定<br/>  原始 LUCA 型                                    200            700           175 推定<br/>  <strong>VC<sub>lin_proto</sub> 推定</strong>                      <strong>350</strong>        <strong>800</strong>       <strong>373</strong> 推定（Ghost Life 期）<br/>  <em>Mycoplasma genitalium</em>（現代最小細胞）         470            900           470 実測値<br/>  JCVI-syn3.0（最小合成細胞）                     473          1,122           603 Hutchison et al. 2016</p>
+</div>
+<h2 id="コスト関数の解析的構造" class="sec">7.5.2　コスト関数の解析的構造</h2>
+<p>Part 2（§7.2--7.3）の修正計算から、VC<sub>lin_proto</sub> のコスト差は以下の重要な性質を持つことが判明する：</p>
+<div class="box box-thm">
+<div class="f-box-hdr">
+<p>定理 VC-4　固定コスト不等式（ΔC の L 依存性）</p>
+</div>
+<div class="f-box-body">
+<p>マクロ分子クラウディング補正後、VC<sub>lin_proto</sub> と VC<sub>circ</sub> のコスト差は：</p>
+<div class="mathblock">ΔC(L) := C<sub>lin</sub>(L) − C<sub>circ</sub>(L) ≈ C<sub>overhead</sub> = C<sub>TERT</sub> + C<sub>shelterin</sub> = 64,000 ATP/分裂 = 定数（L に依らない） ΔC/C<sub>circ</sub>(L) = C<sub>overhead</sub> / C<sub>circ</sub>(L) = C<sub>overhead</sub> / (0.2 · L) ∝ 1/L （ゲノムが大きいほど相対コスト差は小さくなる） 等価表記: C<sub>overhead</sub> ≡ C<sub>circ</sub>(L<sub>overhead</sub>) where L<sub>overhead</sub> ≈ 320 kb 決定的比較: L<sub>overhead</sub> ≈ 320 kb L<sub>min</sub>(VC<sub>lin_proto</sub>) ≈ 373 kb → 比率 L<sub>overhead</sub>/L<sub>min</sub> ≈ 0.86 固定コストが最小ゲノムの 86% に相当する重荷</div>
+</div>
+</div>
+<div class="f-tbl-wrap">
+<p>  L (kb)   進化的対応                 ΔC/C<sub>circ</sub> 競争状況<br/>  -------- ------------------------ ------------ -----------------------------------------<br/>  175      原始 LUCA 型                    +180% VC<sub>lin_proto</sub> 成立不可（コスト過大）<br/>  373      VC<sub>lin_proto</sub> 下限推定           +85% Ghost Life 必然（冷温ニッチでのみ許容）<br/>  600      JCVI-syn3.0 類似                 +53% 強い不利、低密度維持<br/>  1,000    VC<sub>lin_proto</sub> 上限推定           +32% 不利だが生存可能（冷温ニッチ内）<br/>  2,000    Asgard 古細菌類似                +16% 中立閾値到達（ΔC ≈ kT<sub>bio</sub>）<br/>  5,000    Lokiarchaeota 推定                +6% ほぼ競争対等<br/>  50,000   現代真核生物                    +0.6% 実質的に差なし</p>
+</div>
+<h2 id="生存のパラドックスと-i-要素による脱出経路" class="sec">7.5.3　生存のパラドックスと I 要素による脱出経路</h2>
+<p>定理 VC-4 は VC<sub>lin_proto</sub> の「生存のパラドックス」を明確に定式化する：最小サイズで生きようとすれば固定コストの重荷が大きく（85% 劣位）、ゲノムを大きくすれば重荷が小さくなるが、そのための遺伝子獲得にはまず高いコストを払わなければならない。</p>
+<div class="box box-prop">
+<div class="f-box-hdr">
+<p>命題 VC-5　I 要素挿入による漸進的ゲノム拡大（正のフィードバック）</p>
+</div>
+<div class="f-box-body">
+<p>この鶏と卵のジレンマを迂回する経路は「I 要素（II 型イントロン; C₂ ⊗ C₁ 複合体）による自律的ゲノム挿入」にある：</p>
+<div class="mathblock">メカニズム: ① I 要素が水平伝達で VC<sub>lin_proto</sub> ゲノムに挿入（L 増加） ② L 増加 → ΔC/C<sub>circ</sub> ∝ 1/L → 相対コスト差が縮小 ③ 競争力が向上 → 冷温ニッチ内で相対密度が上昇 ④ 宿主数増加 → さらに I 要素の挿入機会が増加（正のフィードバック） 定量的推移（I 要素 2.5 kb/個、0.1 個/世代 の挿入頻度を仮定）: 世代 0: L = 373 kb, ΔC = +85% （Ghost Life・極劣位） 世代 1,000: L = 623 kb, ΔC = +51% （不利だが生存可能） 世代 5,000: L = 1,623 kb, ΔC = +20% （不利だが生存可能） 世代10,000: L = 2,873 kb, ΔC = +11% （中立域に接近）← \<sub>27年 世代50,000: L =12,873 kb, ΔC = +2% （ほぼ競争対等）← \</sub>137年</div>
+<blockquote><p><strong>Ver2 注記（2026-12-20、ΔC の丸めと 15% 到達）:</strong> 表の ΔC は連続式 32000/L（%）の表示丸め。L = 1,623 kb は 19.72% で表記 +20%、Lean の整数切捨て確認は 19（growth_deltaC）、四捨五入は 20（growth_deltaC_rounded）。15% 未満は L &gt; 2,133.33 kb で、連続式と 0.25 kb/世代なら初回 7,042 世代（threshold_crossing_continuous）、整数 kb に切り上げた L = 2,134 なら 7,044 世代（threshold_crossing）。どちらも ≈19 年で、印字の約 27 年とは合わない。</p></blockquote>
+<p>中立閾値（ΔC &lt; 15%）への到達は約 27 年（地質時間では瞬時）。これは I 要素の蓄積が VC<sub>lin_proto</sub> の竸争力を急速に高める正のフィードバックループを形成することを示す。「Replicator Sovereignty Model（命題 VC-3）」は利己的 DNA が核膜獲得を強いるという側面だけでなく、VC<sub>lin_proto</sub> の Ghost Life 脱出を加速するという予想外の「正の役割」も担っていた。</p>
+</div>
+</div>
+<h2 id="占有率の時間推移t-tlin" class="sec">7.5.4　占有率の時間推移（t\<em> → t\</em><sub>lin</sub>）</h2>
+<p>占有率モデルを三段階に分解して推定する：(A) 冷温ニッチ割合 f<sub>cold</sub>(t)、(B) 冷温ニッチ内での競争占有率 f<sub>lin/cold</sub>（Boltzmann 型）、(C) 全占有率 f<sub>total</sub> = f<sub>cold</sub> × f<sub>lin/cold</sub>。</p>
+<div class="f-tbl-wrap">
+<p>    時刻 (億年前)   海洋温度 (°C)   f<sub>cold</sub> (T&lt;48°C) L=373 kb 占有率   L=1 Mb 占有率   L=5 Mb 占有率<br/>  --------------- --------------- ------------------- ----------------- --------------- ---------------<br/>         38 ← t\<em>              70                7.3% 0.026%            0.79%           2.9%<br/>               34              61               19.5% 0.069%            2.1%            7.7%<br/>               30              52               39.4% 0.139%            4.3%            15.6%<br/>               26              43               62.7% 0.222%            6.8%            24.9%<br/>    20 ← t\</em><sub>lin</sub>              30               88.8% 0.314%            9.6%            35.2%</p>
+</div>
+<div class="box box-hyp">
+<div class="f-box-hdr">
+<p>仮説 VC-2'　Ghost Life の「見えない巨大集団」</p>
+</div>
+<div class="f-box-body">
+<p>全占有率が 0.1% 程度でも、海洋微生物総個体数 ~10²⁸（Whitman et al. 1998 外挿）に対して：</p>
+<div class="mathblock">N<sub>lin</sub>(Ghost Life 期) ≈ 10²⁸ × 0.001 ≈ 10²⁵ 個体 これは現代の全真核生物の総細胞数（\<sub>10²⁴）を上回る可能性がある。 VC</sub>lin_proto~ は化石記録に現れない「幽霊」だが、個体数は巨大だった。 → Ghost Life 期は「希少」ではなく「不可視」な状態だった。</div>
+<p>この推定は、VC<sub>lin_proto</sub> とミトコンドリア前駆体（α-プロテオバクテリア）との偶発的接触を可能にするのに十分な母数を提供する（確率論的に t*<sub>lin</sub> は必然に近い）。</p>
+</div>
+</div>
+<div class="box box-cor">
+<div class="f-box-hdr">
+<p>系 VC-3　Q_L の統合結論</p>
+</div>
+<div class="f-box-body">
+<div class="mathblock">1. VC<sub>lin_proto</sub> の最小機能ゲノム L<sub>min</sub> ≈ 373 kb で、 固定コストオーバーヘッド L<sub>overhead</sub> ≈ 320 kb（86%）が重荷となる → Ghost Life は「コスト構造上の必然」であった 2. ΔC(L) = 定数（≈ 64,000 ATP）∝ 1/L の関係が成立する → 「1 Mb で −32%」（v4）は VC<sub>lin_proto</sub> の最悪ケースではなく中間ケース → 最悪ケースは最小ゲノム（373 kb）での −85% 3. I 要素挿入による漸進的ゲノム拡大が 生存のパラドックスを迂回する唯一の連続的経路となる → Replicator Sovereignty の「予期せぬ正の役割」 4. Ghost Life 期の VC<sub>lin_proto</sub> は個体数として 10²⁵ 規模に達する可能性があり、 t*<sub>lin</sub>（ミトコンドリア内共生）の確率論的必然性を担保する</div>
+</div>
+</div>
+<h1 id="s8" class="sec">8．Q_G：葉緑体獲得コストの修正計算 <span class="badge badge-fix">v3 修正</span></h1>
+<h2 id="s8-1" class="sec">8.1　ROS 発生量の推定</h2>
+<p>酸素発生型光合成（PSII）は光電子伝達に伴い、電子漏出から活性酸素種（ROS：一重項酸素・スーパーオキシドラジカル・ヒドロキシルラジカル等）を不可避的に発生させる。その定量的推定：</p>
+<div class="mathblock">光量子束： 10⁶ photons/sec（細胞レベル吸収量） ROS 漏出率： 0.2%（PSII 量子漏出の保守的推定） ROS 発生速度： 2,000 ROS/sec ROS/分裂（24 h）： ≈ 1.73×10⁸ ROS</div>
+<h2 id="s8-2" class="sec">8.2　防御コストの分解</h2>
+<div class="f-tbl-wrap">
+<p>  コスト要素                                   ATP/分裂 詳細・仮定<br/>  --------------------------------------- ------------- -------------------------------------------------------------<br/>  DNA 修復（BER；塩基除去修復）                 5.2×10⁵ 損傷 17,280 箇所/分裂 × 30 ATP/BER<br/>  余分なタンパク質合成（+20% turnover）         4.0×10⁸ ROS による酸化タンパク質増加；細胞全タンパク質合成の 20% 増<br/>  抗酸化システム（SOD/CAT/AsA-GSH）             4.3×10⁷ NADPH 消費・グルタチオン合成・アスコルビン酸再生<br/>  葉緑体タンパク質維持（基本コスト）            1.3×10⁴ 800 タンパク質 × 1% turnover × 400 aa × 4 ATP/aa<br/>  <strong>ΔΦ*<sub>photo</sub> 合計</strong>                      <strong>4.4×10⁸</strong></p>
+</div>
+<h2 id="s8-3" class="sec">8.3　ΔΦ*<sub>photo</sub> の改訂値</h2>
+<pre class="codeblock"><code>ΔΦ*lin  （Σ 獲得コスト）  ≈ 3.3×10⁹ ATP/分裂  [v3 より変更なし]
+ΔΦ*photo（葉緑体獲得コスト）≈ 4.4×10⁸ ATP/分裂  [v3.1 修正値]
+
+比率：ΔΦ*photo / ΔΦ*lin ≈ 0.13 〜 0.19（ROS 漏出率 0.1〜1% の範囲）
+
+v3 の推定「10〜20%」と数値は同値域だが：
+  v3：主因 = 葉緑体タンパク質維持コスト
+  v4：主因 = ROS 防御・タンパク質修復コスト（99%以上）
+→ コストの物理的解釈が根本的に変化</code></pre>
+<div class="box box-cor">
+<div class="f-box-hdr">
+<p>系 VC-2　葉緑体獲得障壁の本質</p>
+</div>
+<div class="f-box-body">
+<p>葉緑体獲得の ΔΦ\<em> 障壁は「共生体の維持コスト」ではなく「細胞内に酸化ストレス源を持ち込むランニングコスト（ROS 防御）」が主因である。これは葉緑体獲得が二次・三次共生を除き史上 1 回のみ起きたことへの新たな説明を提供する：ROS 防御システムの確立という生化学的障壁が、ΔΦ\</em><sub>photo</sub> の単なるエネルギー量以上の制約として機能した。</p>
+</div>
+</div>
+<h1 id="s9" class="sec">9．Q_J：温度依存的 VC<sub>abstract</sub> 分岐 <span class="badge badge-new">v4 新規</span></h1>
+<h2 id="s9-1" class="sec">9.1　DNA ヘアピン Tm の計算</h2>
+<p>VC<sub>abstract</sub> の VC<sub>circ</sub> / VC<sub>lin_proto</sub> への分岐は、末端 DNA の二次構造（ヘアピン）の熱的安定性によって物理的に決まる。ヘアピンが安定ならば末端は閉じずに保護され（→ VC<sub>lin_proto</sub>）、溶融すれば粘着末端が生じて DNAリガーゼで閉環される（→ VC<sub>circ</sub>）。</p>
+<p>Santa Lucia (1998) の最近接塩基対熱力学パラメータを使用し、van't Hoff 解析を適用して各ヘアピン構成の Tm を計算した：</p>
+<div class="f-tbl-wrap">
+<p>  ヘアピン構成                GC bp   AT bp   Tm (°C) T<sub>safe</sub> (°C) <sup>*</sup><br/>  ------------------------- ------- ------- --------- -------------------<br/>  短い茎（5GC + 5AT）             5       5      58.2 43.2<br/>  GC リッチ（8GC + 2AT）          8       2      74.5 59.5<br/>  AT リッチ（2GC + 8AT）          2       8      39.8 24.8<br/>  T-loop 様（15GC + 5AT）        15       5      94.9 79.9<br/>  最短茎（3GC + 3AT）             3       3      31.5 16.5</p>
+</div>
+<p>* T<sub>safe</sub> = Tm − 15°C：ヘアピンが安定に保護機能を果たせる温度（安全マージン 15°C）</p>
+<h2 id="s9-2" class="sec">9.2　熱力学的相転移図</h2>
+<p>van't Hoff 式を用いた溶融確率（5GC+5AT 茎, Tm = 58.2°C, ΔH = −67.5 kcal/mol）：</p>
+<div class="mathblock">ΔG<sub>fold</sub>(T) = ΔH · (1 − T/T<sub>m</sub>) K<sub>melt</sub> = exp(ΔG<sub>fold</sub> / RT) P(melted) = K<sub>melt</sub> / (1 + K<sub>melt</sub>)</div>
+<div class="f-tbl-wrap">
+<p>    T (°C)   ΔG<sub>fold</sub> (kcal/mol)   P(melted) VC<sub>abstract</sub> の向かう先<br/>  -------- --------------------- ----------- -------------------------------------<br/>         4                −11.03         ≈ 0 <strong>VC<sub>lin_proto</sub></strong>（ヘアピン高安定）<br/>        20                 −7.78    0.000002 <strong>VC<sub>lin_proto</sub></strong><br/>        40                 −3.70      0.0026 <strong>VC<sub>lin_proto</sub></strong><br/>        60                 +0.37       0.638 <strong>VC<sub>circ</sub></strong>（粘着末端 → 閉環）<br/>        70                 +2.41       0.972 <strong>VC<sub>circ</sub></strong><br/>        80                 +4.45       0.998 <strong>VC<sub>circ</sub></strong></p>
+</div>
+<div class="box box-prop">
+<div class="f-box-hdr">
+<p>命題 VC-4　VC<sub>abstract</sub> 分岐の熱力学的相転移</p>
+</div>
+<div class="f-box-body">
+<div class="mathblock">T &gt; T<sub>diverge</sub>（≈ 50--60°C）：P(melted) &gt; 0.05 → VC<sub>circ</sub> に分岐 T &lt; T<sub>diverge</sub> − 10°C ：P(melted) &lt; 0.001 → VC<sub>lin_proto</sub> 分岐可能 T<sub>diverge</sub> はヘアピン組成に依存（AT-rich: ≈ 40°C; GC-rich: ≈ 75°C） 典型的な 10-bp 混合茎（5GC+5AT）: T<sub>diverge</sub> ≈ 58°C</div>
+<p>これは ΔΦ* の代わりに温度という外部パラメータによって分岐が駆動されることを示す。温度相転移は一次相転移的な性格を持ち、環境温度の違いが VC<sub>circ</sub> / VC<sub>lin_proto</sub> の「生態的ニッチの違い」として定着する。</p>
+</div>
+</div>
+<h2 id="s9-3" class="sec">9.3　Asgard 古細菌と LUCA 温度仮説との整合性</h2>
+<div class="f-tbl-wrap">
+<p>  生息環境・分類                 温度範囲      命題 VC-4 による予測         実際の観察<br/>  ------------------------------ ------------- ---------------------------- --------------------------------------<br/>  熱水噴出孔                     80--120°C     VC<sub>circ</sub> のみ安定            超好熱性古細菌（環状ゲノム）のみ<br/>  好熱菌（<em>Sulfolobus</em> 等）      65--85°C      主に VC<sub>circ</sub>                環状ゲノムの古細菌<br/>  中温域                         30--50°C      競合・VC<sub>lin_proto</sub> 可       中温古細菌・一部の真核生物<br/>  <strong>Asgard 古細菌（Loki 等）</strong>   <strong>2--10°C</strong>   <strong>VC<sub>lin_proto</sub> 強く選択</strong>   真核生物の最近縁祖先；深海堆積物生息</p>
+</div>
+<div class="box box-hyp">
+<div class="f-box-hdr">
+<p>仮説 VC-2　VC<sub>lin_proto</sub> の低温ニッチ起源</p>
+</div>
+<div class="f-box-body">
+<p>VC<sub>lin_proto</sub> への分岐は LUCA の生息温度（&gt;70°C，rRNA 再構成による推定）では不可能であり、VC<sub>abstract</sub> 系統の一部が低温環境（T &lt; 50°C）に進出した際に初めて実現された。</p>
+<div class="mathblock">LUCA（&gt;70°C） → VC<sub>abstract</sub> 系統 → VC<sub>circ</sub>（高温では唯一安定） ↓ 海洋温度低下 or 深海冷温ニッチへの進出 VC<sub>abstract</sub> の一系統（T ≈ 2--10°C） → VC<sub>lin_proto</sub>（Asgard 型祖先）</div>
+<p>「VC<sub>circ</sub> / VC<sub>lin_proto</sub> 同時出現仮説」（TheoreticalNotes v1--v3）の修正：<strong>代数的・潜在的には同時出現可能だが、時間的な実現は順序を持つ</strong>------VC<sub>circ</sub> が先行し、VC<sub>lin_proto</sub> は後に低温ニッチで実現した。Asgard 古細菌の冷温生息がその直接的証拠となる。</p>
+</div>
+</div>
+<h1 id="s10" class="sec">10．Φ 階段仮説の改訂（v4）</h1>
+<p>Spinoff S-EU の定理 EU-4・系 EU-5 に本論文の定量結果を反映した Φ 階段の全体像を示す：</p>
+<pre class="codeblock"><code>ΔΦ* の正規化：ΔΦ*(VClin_proto → VClin_full; Σ コスト) = 1.0
+
+移行                                     ΔΦ*(v3)   ΔΦ*(v4)   変更の根拠
+──────────────────────────────────────────────────────────────────────
+VCabstract → VCcirc  (T &gt; 60°C)          —        ≈ 0      Q_J：熱的末端閉環
+VCabstract → VClin_proto (T &lt; 50°C)      —        ≈ 0      Q_J：ヘアピン安定化
+VCcirc → VClin_proto  (Φ 上昇)       −0.001   +0.0003  Q_C：クラウディング修正
+VClin_proto → VClin_full  (Σ)          1.00     1.00     不変（支配的障壁）
+VClin_full → +P元（葉緑体）                0.15     0.15     Q_G：ROS 込みで同値域
+──────────────────────────────────────────────────────────────────────</code></pre>
+<div class="box box-thm">
+<div class="f-box-hdr">
+<p>定理 VC-3　ΔΦ* 支配構造の不変性</p>
+</div>
+<div class="f-box-body">
+<p>v3.1 批評の三指摘（クラウディング・ROS・温度）をすべて取り込んだ v4 改訂後も、ΔΦ* の支配構造は変化しない：</p>
+<div class="mathblock">ΔΦ*(Σ 獲得) ≈ 3.3×10⁹ ATP/分裂 （支配的・最大障壁） ΔΦ*(葉緑体) ≈ 4.4×10⁸ ATP/分裂 （Σ の 13--19%） ΔΦ*(δT) ≈ 1.6×10⁴ NTP/分裂 （Σ の 0.0005%） ───────────────────────────────────────────── 比：ΔΦ*(Σ) / ΔΦ*(δT) ≈ 290,000 倍 ∴ 真核生物出現の律速ステップは Σ 獲得であり、他は全て Σ コストの ノイズレベル（小数パーセント以下）に収まる</div>
+</div>
+</div>
+<h1 id="s11" class="sec">11．Ghost Life 期の再解釈</h1>
+<p>Spinoff S-EU 系 EU-5 では、VC<sub>lin_proto</sub> が Ghost Life 期（≈ 35〜20 億年前、1.5 Gyr 間）に低密度に留まった理由として「ΔΦ*(Σ) という圧倒的障壁の前に停滞した」という説明が与えられていた。これは正しいが、TheoreticalNotes v3 は「エネルギー的優位性（84% DNA コスト削減）によって VC<sub>lin_proto</sub> は低密度ながら生存できた」という追加の説明を加えた。系 VC-1 はこの追加説明を否定する。</p>
+<div class="box box-hyp">
+<div class="f-box-hdr">
+<p>仮説 VC-3　Ghost Life 期の改訂されたメカニズム</p>
+</div>
+<div class="f-box-body">
+<div class="mathblock">Ghost Life 期（≈ 35 億〜20 億年前）における VC<sub>lin_proto</sub> の生存要因： 1. 低温ニッチの独占（命題 VC-4） VC<sub>circ</sub> の大部分は高温・中温域に適応 → 競合回避 VC<sub>lin_proto</sub> は深海・冷温堆積物等の低温ニッチを占有 2. ΔΦ*(Σ) という達成不可能な障壁（定理 EU-4） 核膜・核輸送・スプライシング機構の同時確立は 単独では不可能 → 待機状態 3. DNA 維持コストの「中立的な劣位」（系 VC-1） v4: VC<sub>lin_proto</sub> は VC<sub>circ</sub> より 32% コスト高 → エネルギー優位性ではなく、低温ニッチに隠れることで 生態的コストを回避（選択圧が小さい環境） Ghost Life の解除条件（ΔΦ* 障壁の突破）： α-プロテオバクテリアとの偶発的内共生 → ミトコンドリアが大量の ATP を供給（EC-O の外部補充） → Φ(x) ≥ Φ*(VC<sub>lin</sub>) の達成 = t*<sub>lin</sub>（第二の相転移）</div>
+</div>
+</div>
+<h1 id="s12" class="sec">12．未解決問題（Q_A〜Q_K）</h1>
+<div class="f-tbl-wrap">
+<p>  Q         問い                                                       状態                      参照節<br/>  --------- ---------------------------------------------------------- ------------------------- -----------<br/>  Q_A       Σ の代数的唯一性（真核生物単系統性の H<sub>RNA</sub> 的証明）       Framework 完成            §6<br/>  Q_B       VC<sub>lin_proto</sub> の現存候補の直接的同定（分子・化石証拠）     探索中                    §4.3<br/>  Q_C       ΔΦ\<em>(circ→lin_proto) の定量化（クラウディング補正）        <strong>v4 で修正完了</strong>         §7<br/>  Q_D       δT + RT<sub>telo</sub> ペアの不可分性の証明                         概念的に確立              §5.1--5.2<br/>  Q_E       II 型イントロン爆発の定量的シミュレーション                Framework 完成            §5.3<br/>  Q_F       I 要素の C₄ 成分の可能性（H<sub>RNA</sub> の拡張要否）              解釈的議論中              §5.3<br/>  Q_G       ΔΦ\</em><sub>photo</sub>（葉緑体コスト；ROS 含む）                      <strong>v4 で再計算完了</strong>       §8<br/>  Q_H       Σ 獲得の分子機構（核膜起源・ESCRT との接続）               未解答                    §6<br/>  Q_I       Asgard 古細菌の VC<sub>lin_proto</sub> 的特徴の確認                 文献的証拠あり            §9.3<br/>  Q_J       VC<sub>abstract</sub> 分岐の初期条件（温度依存性）                  <strong>v4 で定量解答完成</strong>     §9<br/>  Q_K       LUCA 温度と VC<sub>lin_proto</sub> 出現の時間的分離の検証           <strong>v4 で新規追加・考察</strong>   §9.3<br/>  Q_G'     ROS 漏出率の生物学的拘束（進化的圧縮可能性）               v4 新規・未解答           §8.3<br/>  <strong>Q_L</strong>   <strong>均衡ゲノムサイズと占有率の時間推移（t\<em> → t\</em><sub>lin</sub>）</strong>   <strong>v4 新規・定量解答</strong>     <strong>§7.5</strong></p>
+</div>
+<h2 id="未解答の重要問題q_h" class="sec">未解答の重要問題：Q_H</h2>
+<p>Σ（TR-TL 脱共役）の分子機構として、核膜の起源問題が残る。現在の有力仮説は（a）ER 膜の核への特化、（b）ESCRT-III 依存的な膜陥入、（c）大型 DNA ウイルス由来、の三つに大別されるが、H<sub>RNA</sub> フレームワークで記述可能な形式化は未完である。特に Replicator Sovereignty Model（命題 VC-3）との整合性------「I 要素の乱入が核膜獲得への進化圧を生んだ」------を代数的に示す命題が必要である。</p>
+<h2 id="未解答の重要問題q_f" class="sec">未解答の重要問題：Q_F</h2>
+<p>I_element ∈ C₂ ⊗ C₁ は H<sub>RNA</sub> = C₀ ⊕ C₁ ⊕ C₂ の枠内で表現可能だが、I 要素が持つ「宿主ゲノムに外部化された自律複製子」という性質は、既存の三成分では捉えきれない可能性がある。第 4 成分 C₃ あるいは C₄ の必要性を正式に検討する余地がある。</p>
+<h1 id="s13" class="sec">13．結論</h1>
+<p>本論文は三つの定量的修正を通じて TheoreticalNotes v1--v3 の知見を統合・改訂した。</p>
+<p><strong>第一の修正（Q_C）</strong>は VC<sub>lin_proto</sub> の DNA 維持コスト優位性という v3 の主張を否定した。マクロ分子クラウディング下では末端の自由回転は L &lt; 2.2 kb のゲノムにのみ有効であり、現実的なゲノムサイズ（≥ 1 Mb）では VC<sub>lin_proto</sub> は VC<sub>circ</sub> より 32% コスト高となる。この修正は Ghost Life 期の説明を「エネルギー優位性によるニッチ利用」から「エネルギー的に不利ながらも低温ニッチによる競合回避」へと刷新した。</p>
+<p><strong>第二の修正（Q_G）</strong>は葉緑体獲得障壁の物理的解釈を刷新した。ΔΦ\<em><sub>photo</sub> ≈ 13--19% × ΔΦ\</em><sub>lin</sub> という数値は v3 推定と同値域だが、その内訳は「葉緑体維持コスト」ではなく「ROS 防御・タンパク質修復コスト」が 99% 以上を占める。葉緑体獲得の稀少性は ΔΦ* の大きさだけでなく ROS 防御システム確立という生化学的障壁によって説明される。</p>
+<p><strong>第三の修正（Q_J）</strong>は VC<sub>abstract</sub> 分岐の物理的機構を van't Hoff 溶融計算で定量化した。臨界温度 T<sub>diverge</sub> ≈ 50--60°C（典型的ヘアピン構成）が導かれ、Asgard 古細菌の冷温生息（2--10°C）が VC<sub>lin_proto</sub> 分岐の生態学的証拠として位置づけられた。LUCA 熱水域起源（&gt;70°C）との整合性も確立した。</p>
+<div class="box box-hyp">
+<div class="f-box-hdr">
+<p>仮説 VC-4　H<sub>RNA</sub> 理論の「強化された版」（v4 統合命題）</p>
+</div>
+<div class="f-box-body">
+<div class="mathblock">1. VC<sub>abstract</sub> → VC<sub>circ</sub>（T &gt; 60°C）/ VC<sub>lin_proto</sub>（T &lt; 50°C）の分岐は DNA ヘアピン溶融の van't Hoff 相転移として定式化される（命題 VC-4） 2. VC<sub>lin_proto</sub> は VC<sub>circ</sub> に対してエネルギー的に劣位（系 VC-1）。 Ghost Life の生存は低温ニッチによる競合回避によって可能だった（仮説 VC-3） 3. Φ 階段の律速ステップは Σ 獲得（ΔΦ* ≈ 3.3×10⁹ ATP/分裂）であり、 他のすべての障壁はこれに対してノイズレベルである（定理 VC-3） 4. 葉緑体獲得の障壁の本質は ROS 防御コストにあり、 ΔΦ*<sub>photo</sub> ≈ 13--19% × ΔΦ*<sub>lin</sub>（系 VC-2） 5. H<sub>RNA</sub> の三元分解 C₀ ⊕ C₁ ⊕ C₂ は主要事実を記述するが、 I 要素の自律複製子的性質は C₄ 成分の必要性を示唆する（未解決 Q_F）</div>
+</div>
+</div>
+<h2><span class="sec-num">Ver2</span> Ver2 の位置づけ（2026-12-20）</h2>
+<p><strong>Ver2 は本論文の定理・命題・仮説・定義・定量値を変更しない。</strong> 追加するのは、Ver2 の重み層との関係、検証範囲、Lean が検出した不一致、現在の系列位置、限界の注記である。</p>
+<h3>Ver2-1 重み層との関係</h3>
+<p class="li">• 本論文は IC-O シリーズのスピンオフ（S-VC）で、VC<sub>abstract</sub> 仮説・ΔΦ* の定量解析（Q_C・Q_G・Q_J）・特殊化リボソームを扱う。Ver2 の重み層（節ごとに分布から計算する w-v0 と L1 距離）は同じ台の上の見え方だけを変え、<strong>Δ・m・φ・コスト関数・熱力学計算の構成には重みを入れない</strong>。固定重みの最適性・r=0.83/r=0.87・「重みで一致が上がる」の一般化は撤回済み（VER2_JUDGEMENT.md）。</p>
+<h3>Ver2-2 検証範囲（Lean との関係）</h3>
+<p class="li">• 追加した lean/SVC.lean が検証するのは、印字された算術と表だけである：§7.2 の L<sub>crit</sub>・τ<sub>rot</sub> 比、§7.3 の ATP 表、§7.5.1 の L<sub>min</sub> 表、§7.5.2 の固定コスト、§7.5.3 の成長表と 15% 閾値、§7.5.4 の占有率表、§8 の ROS・コスト表、§6 / Theorem VC-3 の比、§9.1 の T<sub>safe</sub>、§9.2 の van't Hoff ΔG、§12 の Q 表行数。</p>
+<p class="li">• <strong>Lean が検出した不一致</strong>:</p>
+<p class="li">1. <strong>Σ/δT 比</strong>: §6 と Theorem VC-3 は ΔΦ*(Σ) ≈ 3.3×10⁹ ATP / δT 1.6×10⁴ NTP を「≈ 290,000 倍」とするが、3.3×10⁹ / 1.6×10⁴ = 206,250。290,000 × 16,000 = 4.64×10⁹ で 3.3×10⁹ と合わない（sigma_deltaT_ratio、printed_290000_product）。0.0005% の方は 4.85×10⁻⁶ ≈ 0.00049% で整合。</p>
+<p class="li">2. <strong>ΔC の値</strong>: §7.3 の合計は 263,140 − 200,000 = 63,140 ATP だが、§7.5.2 の定理 VC-4 は ΔC = C<sub>overhead</sub> = 64,000 ATP（一定）と書く。差 860 ATP は §7.3 の 0.43% ジャイレース節約を落とした分（deltaC_mismatch）。</p>
+<p class="li">3. <strong>L<sub>min</sub> 表の非コード率</strong>: L<sub>min</sub> = N<sub>min</sub> × l<sub>gene</sub> / (1 − f<sub>nc</sub>) の式から各行の f<sub>nc</sub> を逆算すると 20, 20, 20, 25, 10, 12% で一定でない（F=0.2 なら 373 kb 行は 350 kb、470 kb 行は 528.75 kb、603 kb 行は 663 kb になる）。表の列は単一の f<sub>nc</sub> では再現できない（lmin_implied_nc、lmin_nc_not_constant）。</p>
+<p class="li">4. <strong>中立閾値 15% への到達年数</strong>: §7.5.3 は「ΔC &lt; 15% への到達は約 27 年」と書くが、表の 10,000 世代（27 年）の ΔC は +11%。ΔC = 32000/L % が 15% を切るのは L &gt; 2,133.33 kb。連続式と 0.25 kb/世代では初回 <strong>7,042 世代</strong>（threshold_crossing_continuous）、L を整数 kb に切り上げた 2,134 で <strong>7,044 世代</strong>（threshold_crossing）。どちらも ≈19 年。</p>
+<p class="li">5. <strong>ΔΦ*<sub>photo</sub> の比の範囲</strong>: 0.2% 漏出の表値 4.435×10⁸ からは 4.435×10⁸ / 3.3×10⁹ = 13.4% で下限 0.13 は合うが、漏出率を 0.1% に半減させると比も半減して約 6%（0.067）になり、印字の範囲 0.13–0.19 の外に出る（photo_ratio_low）。0.1–1% の範囲で 0.13–0.19 を出す式は本文に無い。</p>
+<p class="li">6. <strong>§7.2 τ<sub>rot</sub> 表の「比: 10¹¹倍超過」</strong>: 1 Mb で τ<sub>rot</sub> = 10⁹ ms、t<sub>between</sub> = 10 ms なので比は 10⁸（1 kb 比でも 10⁹）。印字の 10¹¹ と合わない（tau_ratio_1Mb）。</p>
+<p class="li">• <strong>整合したもの</strong>: L<sub>crit</sub> = 1 kb × 10^(1/3) ≈ 2,154 bp（lcrit_cube）、fraction_free 0.43%（fraction_free_round）、ジャイレース節約 199,140・合計 263,140・32% 高（gyrase_saving・lin_total・cost_uplift_round）、成長表 623/1,623/2,873/12,873 kb と 27年/137年 ≈ 0.985/1.00 日/世代（growth_table・generation_times）。ΔC は 1,623 kb で 19.72%、印字 +20% は丸めで、整数切捨ては 19（growth_deltaC）、四捨五入は 20（growth_deltaC_rounded）、占有率表の 373 kb 列と 5 Mb 列が固定ニッチ率で丸めまで再現（occ_373kb・occ_5Mb）、ROS 2,000/s・1.728×10⁸/分裂（ros_per_division）、BER 17,280×30、葉緑体維持 12,800、合計 4.435×10⁸、ROS 防御+修復の占有 ≥99%（photo_total・ros_share_99）、T<sub>safe</sub> = T<sub>m</sub> − 15（tsafes_equal_tm_minus_15）、van't Hoff ΔG が印字値 ±0.02 kcal/mol（vant_hoff_dG_matches）。</p>
+<p class="li">• <strong>Lean で証明していないもの</strong>: 仮説 VC-1（VC<sub>abstract</sub>）、定理 VC-1・VC-2・VC-3・VC-4、命題 VC-1〜VC-5、仮説 VC-2・VC-2'・VC-3・VC-4、系 VC-1〜VC-3、定義 VC-1・VC-2 の内容、モデルの妥当性、生物学・地質学的主張。</p>
+<h3>Ver2-3 未証明・推定の状態</h3>
+<p class="li">• 本論文は TheoreticalNotes v1--v4 の統合・改訂版で、v3 の「84% 優位性」「葉緑体コスト 10〜20%」等の旧主張を v3.1 批評に応じて修正したもの。将来の版で更に改訂される可能性がある前提の計算である。</p>
+<p class="li">• 仮説 VC-1（VC<sub>abstract</sub>）・仮説 VC-2（低温ニッチ起源）・仮説 VC-3（Ghost Life の改訂メカニズム）・仮説 VC-4（v4 統合命題）・仮説 VC-2'（見えない巨大集団）は仮説であって証明ではない。</p>
+<p class="li">• §12 の Q 表（13 行）では Q_C・Q_G・Q_J・Q_L を「v4 で修正/定量解答」、Q_A・Q_E を「Framework 完成」、Q_D を「概念的に確立」としつつ、Q_B・Q_F・Q_H・Q_G' は探索中・未解答、Q_I・Q_K は文献的証拠・考察。</p>
+<p class="li">• 定量値（ATP コスト、Tm、ΔG、ROS 漏出率 0.2%、シェルタリン 1% turnover、I 要素 2.5 kb/0.25 kb/世代、海洋温度・占有率など）は本文の仮定・推定値で、実験データからの独立検証はしていない。M. genitalium・JCVI-syn3.0 の行は「実測値」と記すが、N<sub>min</sub> と l<sub>gene</sub> の積（423 kb・531 kb）と L<sub>min</sub> 列（470 kb・603 kb）が一致しない。</p>
+<h3>Ver2-4 現在の系列位置</h3>
+<p class="li">• 本論文は <strong>SP-02</strong>（S-VC、Spinoff、IC-O シリーズ連番外、初版、2026-04-07）。SP-01（S-EU）と IC-O シリーズ（Papers I–VII）を前提とする。現行の全体像は ~/papers/vc-ver2-xc/COVERAGE_64.md と LEAN_COVERAGE.md を参照。</p>
+<p class="li">• 本論文に異版は無い（SpinoffSVC_v1.md のみ）。</p>
+<h3>Ver2-5 限界と再現</h3>
+<p class="li">• 本論文は生物・地質・熱力学の数値を含む理論的計算論文である。引用文献（Santa Lucia 1998、Martin &amp; Koonin 2006、Zaremba-Niedzwiedzka et al. 2017 等）と本文の仮定に基づく計算で、独立検証は未実施。</p>
+<p class="li">• 原本: originals/SpinoffSVC_v1.md（sha256 feb99960d5314d0bfd80460b26a849ada8e514e41d3a930780e2385ca9afb96b、変更なし）。</p>
+<p class="li">• 生成: python3 tools/build_sp02_ver2.py、検査: bash verify.sh（原本 SHA・再生成バイト一致・必須マーカー・Lean コンパイル/公理検査）。</p>
+<p class="li">• 関連: Ver2 I〜VI、VER2_JUDGEMENT.md、~/papers/vc-ver2-xc/LEAN_COVERAGE.md。</p>
+<h1 id="refs" class="sec">参考文献</h1>
+<div class="f-ref-group">
+<h3>核小体 LLPS・リボソーム</h3>
+<p class="li">• Lafontaine, D.L.J. et al. (2021). The nucleolus as a multiphase liquid condensate. <em>Nature Reviews Molecular Cell Biology</em>, 22, 165--182.</p>
+<p class="li">• Riback, J.A. et al. (2020). Stress-triggered phase separation is an adaptive, evolutionarily tuned response. <em>Cell</em>, 183, 1--16.</p>
+<p class="li">• Xue, S. &amp; Barna, M. (2012). Specialized ribosomes: a new frontier in gene regulation and organismal biology. <em>Nature Reviews Molecular Cell Biology</em>, 13, 355--369.</p>
+</div>
+<div class="f-ref-group">
+<h3>真核生物起源・核小体・イントロン</h3>
+<p class="li">• Martin, W. &amp; Koonin, E.V. (2006). Introns and the origin of nucleus-cytosol compartmentalization. <em>Nature</em>, 440, 41--45.</p>
+<p class="li">• French, S.L. et al. (2007). In exponentially growing <em>Saccharomyces cerevisiae</em> cells, rRNA synthesis is determined by the summed RNA polymerase I loading rate rather than by the number of active genes. <em>Molecular and Cellular Biology</em>, 23, 1558--1568.</p>
+<p class="li">• Karnkowska, A. et al. (2016). A eukaryote without a mitochondrial organelle. <em>Current Biology</em>, 26, 1274--1284.</p>
+</div>
+<div class="f-ref-group">
+<h3>テロメア・ゲノム構造</h3>
+<p class="li">• Griffith, J.D. et al. (1999). Mammalian telomeres end in a large duplex loop. <em>Cell</em>, 97, 503--514.</p>
+</div>
+<div class="f-ref-group">
+<h3>Asgard 古細菌・真核生物系統</h3>
+<p class="li">• Zaremba-Niedzwiedzka, K. et al. (2017). Asgard archaea illuminate the origin of eukaryotic cellular complexity. <em>Nature</em>, 541, 353--358.</p>
+</div>
+<div class="f-ref-group">
+<h3>DNA 熱力学・核酸構造</h3>
+<p class="li">• Santa Lucia, J. Jr. (1998). A unified view of polymer, dumbbell, and oligonucleotide DNA nearest-neighbor thermodynamics. <em>Proceedings of the National Academy of Sciences</em>, 95, 1460--1465.</p>
+</div>
+<div class="f-ref-group">
+<h3>IC-O シリーズ前提論文（内部参照）</h3>
+<p class="li">• IC-O シリーズ Paper I--VII（H<sub>RNA</sub> ホップ代数フレームワーク）</p>
+<p class="li">• Spinoff S-EU（真核生物の代数的起源論；定理 EU-1〜EU-11）</p>
+<p class="li">• TheoreticalNotes v1--v4（本論文の直接の基礎メモ）</p>
+</div>
+<div class="f-page-footer">
+<p>IC-O シリーズ　Spinoff S-VC rev.1 ／ 2026-04-07 ／ TheoreticalNotes v1--v4（H<sub>RNA</sub> 理論拡張メモ）の HTML 統合版</p>
+</div>
+</div>
+</div><section class="figures" id="figures">
+<h2>図</h2>
+<figure class="fig" id="fig-FIG-SP02-1">
+<a href="../figures/FIG-SP02-1_survival-paradox.svg"><img src="../figures/FIG-SP02-1_survival-paradox.png" alt="The survival paradox and the proposed positive-feedback route via I-element insertion. Relative cost values follow the conditional table in §7.5.3." width="2240" height="1260"></a>
+<figcaption>
+<span class="figen" lang="ja">S-VC：生存のパラドックスと I 要素による脱出経路（数値は本文のもののみ）。</span>
+<span class="fignote">NOTE: The brief requested a ΔΦ* curve; the actual paper’s escape example explicitly gives ΔC/C_circ, so this chart displays that quantity and its assumptions instead.</span>
+<span class="figid">FIG-SP02-1 · <a href="../figures/FIG-SP02-1_survival-paradox.png">PNG</a> · <a href="../figures/FIG-SP02-1_survival-paradox.svg">SVG</a> · <a href="../figures/index.html">figure index</a></span>
+</figcaption></figure>
+<figure class="fig" id="fig-FIG-SP02-2">
+<a href="../figures/FIG-SP02-2_vc-abstract-hypothesis.svg"><img src="../figures/FIG-SP02-2_vc-abstract-hypothesis.png" alt="Common-ancestor hypothesis of S-VC and assigned algebraic types." width="2240" height="1260"></a>
+<figcaption>
+<span class="figen" lang="ja">仮説 VC-1：VC_abstract は skew-primitive 余元で、VC_circ / VC_lin の共通祖先。</span>
+<span class="figid">FIG-SP02-2 · <a href="../figures/FIG-SP02-2_vc-abstract-hypothesis.png">PNG</a> · <a href="../figures/FIG-SP02-2_vc-abstract-hypothesis.svg">SVG</a> · <a href="../figures/index.html">figure index</a></span>
+</figcaption></figure>
+<figure class="fig" id="fig-FIG-SP02-3">
+<a href="../figures/FIG-SP02-3_nucleolus-exclusion.svg"><img src="../figures/FIG-SP02-3_nucleolus-exclusion.png" alt="The nuclear membrane/NPC and proposed phase-boundary exclusion illustrate S-VC’s T1′ interpretation." width="2240" height="1260"></a>
+<figcaption>
+<span class="figen" lang="ja">核小体の C_n 分類と T1&#x27;（C0∩C2=∅）の物理実装としての核膜。</span>
+<span class="fignote">NOTE: Biological compartments and assembly drawn schematically; nuclear export is simplified to an assembly/exit path.</span>
+<span class="figid">FIG-SP02-3 · <a href="../figures/FIG-SP02-3_nucleolus-exclusion.png">PNG</a> · <a href="../figures/FIG-SP02-3_nucleolus-exclusion.svg">SVG</a> · <a href="../figures/index.html">figure index</a></span>
+</figcaption></figure>
+<figure class="fig" id="fig-FIG-SP02-4">
+<a href="../figures/FIG-SP02-4_i-element-cost-correction.svg"><img src="../figures/FIG-SP02-4_i-element-cost-correction.png" alt="I-element composition and insertion contrasted with the crowding and end-maintenance corrections to Q_C." width="2240" height="1260"></a>
+<figcaption>
+<span class="figen" lang="ja">I 要素（II 型イントロン）と Q_C の DNA 維持コスト計算の v3 修正。</span>
+<span class="fignote">NOTE: The group-II intron and reverse transcriptase are schematic; cost comparison is qualitative per brief.</span>
+<span class="figid">FIG-SP02-4 · <a href="../figures/FIG-SP02-4_i-element-cost-correction.png">PNG</a> · <a href="../figures/FIG-SP02-4_i-element-cost-correction.svg">SVG</a> · <a href="../figures/index.html">figure index</a></span>
+</figcaption></figure>
+</section>
+</body></html>

@@ -1,0 +1,3 @@
+JA: 三つの投稿の読み替え：矢印を反転すると「何か」から「どう分解されるか」へ。
+EN: Conceptual algebraic and coalgebraic views of the trilogy. Arrows are mirrored for the two readings.
+NOTE: Schematic comparison; arrow directions are not asserted to be exact categorical morphisms.

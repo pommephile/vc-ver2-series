@@ -1,0 +1,3 @@
+JA: VC_abstract は Digit 3 の skew-primitive 余元で、環状・線状への分岐は Q_J のゲートを受ける。
+EN: Proposed skew-primitive ancestor, with high-temperature circularisation and low-temperature hairpin persistence.
+NOTE: Temperature is model-dependent; diagram does not assert spontaneous ligation or an empirically proven ancestor.

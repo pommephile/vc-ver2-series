@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2240" height="1260" viewBox="0 0 2240 1260">
+<rect x="0" y="0" width="2240" height="1260" rx="0" fill="#FFFFFF" stroke="none" stroke-width="2"/>
+<text x="80" y="88.68" fill="#172A30" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="52" font-weight="700" text-anchor="start">FC: seven coordinates of organic function</text>
+<text x="82" y="140.2" fill="#51656A" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="30" font-weight="400" text-anchor="start">A molecular structure and its functional description are different records. The functional coordinate vector has seven entries.</text>
+<line x1="82" y1="166" x2="2158" y2="166" stroke="#9CAEB1" stroke-width="2" stroke-linecap="round"/>
+<line x1="254.78" y1="560.0" x2="405.0" y2="441.97" stroke="#172A30" stroke-width="4" stroke-linecap="round"/>
+<line x1="405.0" y1="441.97" x2="555.22" y2="560.0" stroke="#172A30" stroke-width="4" stroke-linecap="round"/>
+<line x1="555.22" y1="560.0" x2="405.0" y2="678.03" stroke="#172A30" stroke-width="4" stroke-linecap="round"/>
+<line x1="405.0" y1="678.03" x2="254.78" y2="560.0" stroke="#172A30" stroke-width="4" stroke-linecap="round"/>
+<circle cx="254.78" cy="560.0" r="37.699999999999996" fill="#078F84" stroke="#172A30" stroke-width="2"/>
+<circle cx="405.0" cy="441.97" r="37.699999999999996" fill="#FFFFFF" stroke="#172A30" stroke-width="2"/>
+<circle cx="555.22" cy="560.0" r="37.699999999999996" fill="#078F84" stroke="#172A30" stroke-width="2"/>
+<circle cx="405.0" cy="678.03" r="37.699999999999996" fill="#FFFFFF" stroke="#172A30" stroke-width="2"/>
+<text x="155" y="303.56" fill="#006B65" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="34" font-weight="700" text-anchor="start">Molecular structure (SC)</text>
+<text x="405" y="853.88" fill="#172A30" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="32" font-weight="700" text-anchor="middle">bond connectivity</text>
+<line x1="690" y1="560" x2="950" y2="560" stroke="#006B65" stroke-width="4" stroke-linecap="round"/>
+<polygon points="950,560 934.0,552.32 934.0,567.68" fill="#006B65"/>
+<text x="815" y="509.36" fill="#172A30" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="29" font-weight="700" text-anchor="middle">describe function</text>
+<text x="1000" y="303.56" fill="#006B65" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="34" font-weight="700" text-anchor="start">FC vector</text>
+<rect x="1000" y="505" width="151" height="140" rx="8" fill="#EAF5F3" stroke="#9CAEB1" stroke-width="1.7"/>
+<text x="1075.5" y="559.08" fill="#172A30" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="37" font-weight="700" text-anchor="middle">r</text>
+<rect x="1161" y="505" width="151" height="140" rx="8" fill="#EAF5F3" stroke="#9CAEB1" stroke-width="1.7"/>
+<text x="1236.5" y="559.08" fill="#172A30" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="37" font-weight="700" text-anchor="middle">e</text>
+<rect x="1322" y="505" width="151" height="140" rx="8" fill="#EAF5F3" stroke="#9CAEB1" stroke-width="1.7"/>
+<text x="1397.5" y="559.08" fill="#172A30" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="37" font-weight="700" text-anchor="middle">s</text>
+<rect x="1483" y="505" width="151" height="140" rx="8" fill="#EAF5F3" stroke="#9CAEB1" stroke-width="1.7"/>
+<text x="1558.5" y="559.08" fill="#172A30" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="37" font-weight="700" text-anchor="middle">c</text>
+<rect x="1644" y="505" width="151" height="140" rx="8" fill="#EAF5F3" stroke="#9CAEB1" stroke-width="1.7"/>
+<text x="1719.5" y="559.08" fill="#172A30" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="37" font-weight="700" text-anchor="middle">k</text>
+<rect x="1805" y="505" width="151" height="140" rx="8" fill="#EAF5F3" stroke="#9CAEB1" stroke-width="1.7"/>
+<text x="1880.5" y="559.08" fill="#172A30" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="37" font-weight="700" text-anchor="middle">λ</text>
+<rect x="1966" y="505" width="151" height="140" rx="8" fill="#EAF5F3" stroke="#9CAEB1" stroke-width="1.7"/>
+<text x="2041.5" y="559.08" fill="#172A30" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="37" font-weight="700" text-anchor="middle">σ</text>
+<line x1="985" y1="487" x2="985" y2="664" stroke="#006B65" stroke-width="4" stroke-linecap="round"/>
+<line x1="985" y1="487" x2="1000" y2="487" stroke="#006B65" stroke-width="4" stroke-linecap="round"/>
+<line x1="985" y1="664" x2="1000" y2="664" stroke="#006B65" stroke-width="4" stroke-linecap="round"/>
+<line x1="2125" y1="487" x2="2125" y2="664" stroke="#006B65" stroke-width="4" stroke-linecap="round"/>
+<line x1="2110" y1="487" x2="2125" y2="487" stroke="#006B65" stroke-width="4" stroke-linecap="round"/>
+<line x1="2110" y1="664" x2="2125" y2="664" stroke="#006B65" stroke-width="4" stroke-linecap="round"/>
+<text x="1565" y="757.72" fill="#172A30" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="33" font-weight="700" text-anchor="middle">seven-dimensional FC coordinate</text>
+<text x="1565" y="836.72" fill="#51656A" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="33" font-weight="700" text-anchor="middle">These symbols index the functional description; they are not</text>
+<text x="1565" y="878.96" fill="#51656A" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="33" font-weight="700" text-anchor="middle">additional atoms or bonds.</text>
+<rect x="82" y="1142" width="2076" height="72" rx="12" fill="#EAF5F3" stroke="none" stroke-width="2"/>
+<text x="1120" y="1185.36" fill="#006B65" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="29" font-weight="700" text-anchor="middle">Original seven-dimensional FC model. The later bridge paper extends FC with PCET (an eighth primitive).</text>
+</svg>

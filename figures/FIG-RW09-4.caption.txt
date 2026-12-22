@@ -1,0 +1,3 @@
+JA: RNA 層からタンパク質層への方向は可逆ではない（系）。
+EN: Information and catalysis take different roles across the proposed transition; the reverse is excluded within the model.
+NOTE: Not a statement about reverse translation of molecules or universal thermodynamic irreversibility.

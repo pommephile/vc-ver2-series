@@ -1,0 +1,454 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>coVC: A Coalgebraic Companion to Paper I (VC)</title><style>
+:root{--fg:#1c1c1c;--mut:#666;--line:#dedede;--bg:#fff;--acc:#8a5a2b;--soft:#faf8f3}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);overflow-wrap:anywhere;word-break:break-word;
+     font:16px/1.8 -apple-system,BlinkMacSystemFont,"Hiragino Sans","Noto Sans JP",sans-serif}
+.wrap{max-width:900px;margin:0 auto;padding:44px 24px 96px}
+h1{font-size:30px;line-height:1.45;margin:0 0 10px;letter-spacing:.01em}
+h2{font-size:22px;margin:2.2em 0 .7em;padding-bottom:.25em;border-bottom:1px solid #e8e8e8}
+h3{font-size:18px;margin:1.8em 0 .5em}
+h4{font-size:16px;margin:1.4em 0 .4em}
+p{margin:.9em 0}
+a{color:#2b6cb0;text-decoration:none} a:hover{text-decoration:underline}
+code{font-family:"SF Mono",Menlo,Consolas,monospace;font-size:.86em;background:#f4f4f4;padding:.1em .35em;border-radius:4px}
+pre{white-space:pre-wrap;overflow-wrap:anywhere}
+.tablewrap{overflow-x:auto;margin:1em 0}
+table{border-collapse:collapse;width:100%;font-size:14px;line-height:1.6}
+th,td{border:1px solid #e2e2e2;padding:7px 9px;text-align:left;vertical-align:top}
+th{background:#fafafa;font-weight:600}
+blockquote{margin:1em 0;padding:.3em 1em;border-left:3px solid #d8d8d8;color:#444;background:#fcfcfc}
+blockquote p{margin:.4em 0}
+hr{border:0;border-top:1px solid #e5e5e5;margin:2em 0}
+ul,ol{padding-left:1.4em}
+.li{margin:.3em 0}
+.imath{font-family:"Cambria Math","STIX Two Math","Hiragino Mincho ProN",serif;font-style:normal}
+sub,sup{font-size:.78em}
+.mathblock{background:#fbfaf7;border-left:3px solid #cdbb96;padding:10px 14px;margin:.9em 0;
+  font-family:"Cambria Math","STIX Two Math","Hiragino Mincho ProN",serif;font-size:15.5px;line-height:1.9;white-space:pre-wrap}
+.codeblock{background:#f7f7f7;border:1px solid #eee;padding:10px 12px;margin:.9em 0;overflow-x:auto;
+  font-family:"SF Mono",Menlo,Consolas,monospace;font-size:13px;line-height:1.6;white-space:pre-wrap}
+.f-thm,.f-theorem,.f-definition,.f-defn,.f-finding,.f-corollary,.f-remark,.f-open-problem,.f-proof,.f-formula{
+  border-left:3px solid #bfa77a;background:#fbf8f2;padding:8px 14px;margin:.9em 0}
+.f-remark{background:#fafafa;border-left-color:#c9c9c9}
+.f-finding{border-left-color:#c28a3d;background:#fdf6ea}
+.f-proof{background:#fafafa;border-left-color:#c9c9c9}
+.f-abstract,.f-abstract-box{background:#f8f8f8;border-left:3px solid #aaa;padding:10px 14px;margin:1em 0}
+.f-flabel,.f-finding-label,.f-thm-label,.f-env-label,.f-box-label,.f-result-label,.f-d-label,.f-f-label,
+.f-abstract-label,.f-new-label,.f-article-label,.f-ax-label,.f-series-label,.f-label,.f-paper-number{
+  font-size:13.5px;color:#666;font-weight:600}
+.f-finding-title,.f-thm-title,.f-box-hdr,.f-cell-title,.f-diagram-title{font-weight:700}
+.f-paper-title-block,.f-paper-head{text-align:center;margin:1.6em 0 1.2em}
+.f-paper-subtitle{font-style:italic;color:#444;margin:.6em 0 1em}
+.f-paper-meta,.f-byline,.f-meta,.f-footer{color:#666;font-size:14px}
+.f-series-header{color:#666;font-size:13.5px;border-top:1px solid #eee;border-bottom:1px solid #eee;padding:8px 0}
+.f-pull-quote{font-style:italic;border-left:3px solid #d8c9a8;padding:6px 14px;margin:1em 0;color:#333}
+.f-new-content{border-top:2px dashed #e2d6bd;margin-top:1.4em;padding-top:.6em}
+.f-correction{background:#fff8e1;border:1px solid #f1d48a;padding:8px 12px;margin:.9em 0}
+.f-footer,.f-references,.f-ref-group{font-size:14px}
+.f-keywords{font-size:14.5px;background:#fafafa;padding:8px 12px;border:1px solid #eee}
+.f-tbl-wrap{margin:1em 0}
+.f-page{display:block}
+.f-highlight-box,.f-info-box,.f-central-box{border:1px solid #e5dcc6;background:#fcfaf4;padding:10px 14px;margin:1em 0}
+.f-mb{margin:1em 0}
+.small{font-size:13px;color:#666}
+.hl{background:#fff3b0;padding:0 .2em}
+.secnum{font-weight:600;margin-right:.35em}
+.jname,.journal-name{font-style:italic}
+.badge{display:inline-block;font-size:11px;padding:1px 7px;border:1px solid var(--line);border-radius:10px;color:var(--mut)}
+.note{font-size:13.5px;color:#666;line-height:1.7;max-width:820px}
+</style><style id="figcss">
+.figures{margin:2.2em 0 2.6em;padding:0}
+.figures h2{font-size:1.25em;margin:0 0 .8em}
+figure.fig{margin:0 0 1.6em;padding:0}
+figure.fig img{display:block;width:100%;height:auto;border:1px solid rgba(0,0,0,.12);background:#fff}
+figure.fig figcaption{margin-top:.55em;font-size:.88em;line-height:1.65}
+.figen{display:block;font-weight:600}
+.figja{display:block;opacity:.8}
+.fignote{display:block;font-size:.88em;opacity:.65;margin-top:.25em}
+.figid{display:block;font-size:.8em;opacity:.55;margin-top:.25em}
+</style>
+</head><body><div class="wrap">
+<blockquote><p><strong>Ver2 注記（2026-12-17）</strong> — 原本 Paper_IV_coVC_BioRxiv_2.md（sha256 60af92d5e13216ca…）の複製に Ver2 の章を追加した。 座標コードと余代数の構成は Ver1 のまま。Cor. 7.1 の無条件の最適性は撤回し（本文 §8 を参照）、r=0.83 は「再現不能（入力消失）」と明記した。<br/><strong>RW-04</strong> · coVC · RNA World Series · 2026-04 · current</p></blockquote>
+<div style="background:#fff8e1; border:1px solid #f9c74f; padding:10px 18px; margin-bottom:18px; font-family:Arial,sans-serif; font-size:12px; color:#555; text-align:center;">
+<p><strong>bioRxiv Preprint</strong> --- This article is a preprint and has not been peer-reviewed. It reports new research that has not yet been certified by peer review.</p>
+</div>
+<div class="f-page">
+<div class="f-paper-label">
+<p>Paper IV of the RNA World Series · Coalgebraic Companion to Paper I (VC) · Mathematical Biology</p>
+</div>
+<div class="f-paper-title">
+<p>coVC: A Coalgebraic Reinterpretation of the Seven-Dimensional Nucleic Acid Classification System</p>
+</div>
+<div class="f-paper-subtitle">
+<p>Primitive DNA, Group-Like RNA, the VC_abstract Skew-Primitive, and Thermodynamically Gated Genome Topology</p>
+</div>
+<div class="f-paper-meta">
+<p>Paper IV of the RNA World Series · Companion to Paper I (VC) · Original: March 2026 · <strong>Revised April 2026 per H_RNA v4 (TheoreticalNotes_HRNA_v4.md) and RNA_World_Trilogy_Revised.html</strong></p>
+</div>
+<div class="f-revision-banner">
+<p><strong>⚠ Revision Notice (H_RNA v4 Integration)</strong><br/><br/>This revision corrects a foundational error in the original coVC (March 2026) and incorporates three new findings from the H_RNA v4 framework.</p>
+<p class="li">• <strong>Critical correction (§3):</strong> DNA is a <em>primitive</em> element, not group-like. RNA is the <em>unique</em> group-like element of the Digit 1 Hopf algebra. The original paper incorrectly identified both as group-like under the diagonal comultiplication.</p>
+<p class="li">• <strong>New Finding 1b (§3.4):</strong> VC_abstract --- the ancestral genome form from which both VC_circ and VC_lin_proto descend --- is a <em>skew-primitive</em> element at the Digit 3 (topology) level. Its branching is thermodynamically gated (Q_J analysis; T<sub>diverge</sub> ≈ 50--60°C).</p>
+<p class="li">• <strong>New Finding 5 (§9):</strong> VC_lin_proto carries a 32% ATP cost premium relative to VC_circ at ecologically relevant genome sizes (≥ 2.2 kb), reversing the previously assumed energy advantage (Q_C correction). The Ghost Life period is reinterpreted as energetically disadvantaged persistence, not competitive fitness.</p>
+</div>
+<div class="f-abstract">
+<div class="f-abstract-label">
+<p>Abstract (Revised)</p>
+</div>
+<p>The VC system (Paper I, RNA World Trilogy) assigns each nucleic acid entity a seven-dimensional code VC = (v₁, v₂, v₃, v₄, v₅, v₆, k_role) through a direct product construction. We develop a coalgebraic companion, coVC, by equipping the free vector space over the VC coordinate set with natural comultiplication maps Δ. <strong>Five structural results emerge, of which two are corrected or new relative to the original companion analysis.</strong></p>
+<p><strong>Finding 1 (Revised):</strong> In the Digit 1 (nucleic acid chemistry) Hopf algebra, <em>RNA alone</em> is the group-like element (Δ(RNA) = RNA ⊗ RNA), reflecting symmetric self-replication. DNA is a <em>primitive</em> element (Δ(DNA) = DNA ⊗ 1 + 1 ⊗ DNA), reflecting the 5'→3' directional asymmetry of DNA synthesis. The original paper's identification of DNA as group-like was a simplification that the H_RNA v4 framework corrects. The reverse-transcriptase chemistries (v₁ = 3, 4) remain skew-primitive elements bridging RNA (group-like) and the unit/primitive state, and their existence is still a Milnor-Moore consequence of the Hopf algebra structure.</p>
+<p><strong>Finding 1b (New):</strong> At the Digit 3 (genome topology) level, VC_abstract --- the ancestor of both circular (VC_circ) and proto-linear (VC_lin_proto) genomes --- is itself a skew-primitive element (Δ(v) = g₁ ⊗ v + v ⊗ g₂). Its branching into VC_circ (group-like) versus VC_lin_proto (primitive) is thermodynamically gated by DNA hairpin stability: T<sub>diverge</sub> ≈ 50--60°C (Q_J analysis, H_RNA v4 §2). Above this threshold, only VC_circ is stable; below it, VC_lin_proto can persist. Asgard archaea (2--10°C, the closest known eukaryote relatives) provide direct ecological evidence for the low-temperature origin of VC_lin_proto.</p>
+<p><strong>Finding 2--3 (Unchanged); Finding 4 (Definition Revised):</strong> The Digit 4 exo/endo-protein topology distinction is a comodule orientation reversal; Digit 6 defines a filtered coalgebra; the ground layer of the structural filtration is the RNA World (naked, non-enveloped, obligate helper-dependent entities, v₄ = v₅ = v₆ = 0; in the validation table all of them are RNA).</p>
+<p><strong>Finding 5 (New):</strong> VC_lin_proto carries a 32% ATP cost premium relative to VC_circ at genome sizes ≥ 2.2 kb (Q_C analysis). The previously assumed energy advantage of linear genomes is an artifact of ignoring macromolecular crowding effects on end-rotation relaxation. The Ghost Life period (3.5--2.0 Gya) is reinterpreted as energetically disadvantaged low-density persistence, not competitive fitness.</p>
+</div>
+<h2><span class="sec-num">1.</span>Introduction</h2>
+<p>Paper I of the RNA World Trilogy introduces the VC coordinate system as a seven-dimensional direct product V₁ × V₂ × V₃ × V₄ × V₅ × V₆ × K, where each factor encodes an independent physical attribute of a nucleic acid entity. The mathematical instruments --- direct products, fibered products, weighted Euclidean distance --- are the standard apparatus of coordinate geometry.</p>
+<p>A complementary construction asks the reverse question: <em>in what ways does this entity decompose?</em> The apparatus for this question is the <em>coalgebra</em>: a vector space C equipped with a comultiplication Δ: C → C ⊗ C and a counit ε: C → k_role satisfying coassociativity and the counit axioms. When a coalgebra and an algebra coexist on the same space with a connecting antipode S: C → C, the result is a Hopf algebra.</p>
+<p>The present revision (H_RNA v4) corrects a foundational error in the original companion analysis and adds two new structural findings that substantially revise the interpretation of the Ghost Life period and the origin of linear eukaryotic genomes.</p>
+<h3>1.1 Organisation</h3>
+<p>Section 2 establishes notation and the basic comultiplications on the VC space. Sections 3--6 develop the structural findings in order of the digits they concern; Section 3 incorporates the critical DNA primitivity correction and the new VC_abstract analysis. Section 7 asks what a code-level readout retains, and how much of a fibre a readout channel can recover in a worked string model. Section 8 discusses the coalgebraic interpretation of the distance metric. Section 9 derives the new Q_C prediction. Section 10 states the new predictions the coalgebraic structure implies. Sections 11--12 discuss implications and conclude.</p>
+<h2><span class="sec-num">2.</span>The VC Space as a Coalgebra: Setup and Basic Comultiplications</h2>
+<p>Let k denote a field (we work over ℚ or ℝ throughout). Denote by <span class="math-inline">𝒱 = k-span(VC)</span> the free vector space on the 190,512 VC coordinate points. Three comultiplications arise naturally on 𝒱:</p>
+<div class="mathblock">Δ_diag(e) = e ⊗ e <span class="imath">Diagonal / self-replication</span> Δ_dim(v₁,v₂,v₃,v₄,v₅,v₆,k_role) = (v₁,...,v₆) ⊗ k_role <span class="imath">Dimensional decomposition</span> Δ_inc(<span class="imath">x,y</span>) = Σ_{x ≤ z ≤ y} <span class="imath">x,z</span> ⊗ <span class="imath">z,y</span> <span class="imath">Incidence / path</span></div>
+<p>Each captures a distinct biological reality. Δ_diag encodes replicative fidelity; Δ_dim encodes the architectural split between VC(6) and k_role; Δ_inc encodes evolutionary distance as a decomposable path.</p>
+<div class="f-defn">
+<div class="f-defn-label">
+<p>Definition 2.1 --- Hopf Algebra Element Types</p>
+</div>
+<p>In a Hopf algebra (H, μ, η, Δ, ε, S): an element g is <em>group-like</em> if Δ(g) = g ⊗ g and ε(g) = 1. An element p is <em>primitive</em> if Δ(p) = p ⊗ 1 + 1 ⊗ p and ε(p) = 0. More generally, p is <em>(g₁, g₂)-skew-primitive</em> if Δ(p) = g₁ ⊗ p + p ⊗ g₂ for group-like elements g₁, g₂. The standard primitive is the special case where g₁ = g₂ = 1 (the unit element).</p>
+</div>
+<hr/>
+<h2><span class="sec-num">3.</span>Finding 1 (Revised) --- Digit 1: RNA as the Unique Group-Like Element; DNA as Primitive</h2>
+<div class="f-correction">
+<div class="f-correction-label">
+<p>⚠ Correction from Original coVC (March 2026)</p>
+</div>
+<p>The original companion paper stated: "Under the diagonal comultiplication, both DNA (v₁ = 1) and RNA (v₁ = 2) are group-like." This was incorrect. The H_RNA v4 framework, developed in response to the v3.1 critical analysis (TheoreticalNotes_HRNA_v4.md §2), establishes that DNA is a <em>primitive</em> element, not group-like. The biological reason is the 5'→3' directionality constraint of DNA synthesis: a DNA molecule does not produce an identical self-copy (which would require strand-agnostic self-replication); instead, each strand serves as a template for antiparallel synthesis, a process that "builds from the centre outward" in the coalgebraic sense, generating two daughters by asymmetric extension from each end. This asymmetry is precisely the definition of a primitive element: Δ(DNA) = DNA ⊗ 1 + 1 ⊗ DNA, where the 1 (unit) represents the null/completed state at the complementary strand terminus. RNA, by contrast, maintains true self-copying symmetry in the ribozyme world: Δ(RNA) = RNA ⊗ RNA.</p>
+<p>This correction is also internally required by the companion paper coEC-O (same series), which correctly states in its Section 1.1: "RNA is group-like across all k_role-values; DNA and protein enzymes are primitive elements in the VC coalgebra." The original coVC was inconsistent with its own companion paper on this point.</p>
+</div>
+<h3>3.1 RNA as the Unique Group-Like Element of the Digit 1 Hopf Algebra</h3>
+<p>Digit 1 of the VC system takes values in V₁ = {DNA, RNA, DNA-RT, RNA-RT, Hybrid}. Consider the Hopf algebra H₁ = k-span(V₁) with comultiplication Δ and antipode S. Under the <em>replication-faithful</em> comultiplication appropriate to each chemistry, the element types are:</p>
+<div class="mathblock">Δ(RNA) = RNA ⊗ RNA <span class="imath">Group-like: self-symmetric replication; RNA copies RNA</span> Δ(DNA) = DNA ⊗ 1 + 1 ⊗ DNA <span class="imath">Primitive: directed synthesis; each strand → one daughter</span></div>
+<p>The <strong>group-like character of RNA</strong> reflects true self-similarity under replication: in the primordial RNA World, an RNA molecule acts as its own template symmetrically --- the catalytic fold and the informational sequence are the same physical object, and replication generates an identical partner. This is the group-like condition in the mathematical sense.</p>
+<p>The <strong>primitive character of DNA</strong> reflects the structural asymmetry introduced by the 5'→3' directionality constraint of DNA polymerases. A double-stranded DNA molecule does not replicate by symmetric self-copying; it unwinds and generates two antiparallel daughters by extending from each terminus outward. The comultiplication Δ(DNA) = DNA ⊗ 1 + 1 ⊗ DNA encodes this: the DNA "body" decomposes into itself acting as a template (left factor) paired with the neutral completion state at the opposite terminus (right factor = 1), or vice versa. The unit 1 represents the completed newly-synthesized strand at the opposite end --- the entity into which the template "becomes" as synthesis concludes.</p>
+<p>This distinction is not a minor technicality. It is the algebraic expression of a deep biological fact: the RNA World operated by group-like self-replication; the transition to DNA-based information storage involved the acquisition of a primitive, directionally asymmetric chemistry. The Digit 1 value v₁ = 1 (DNA) encodes primitivity; v₁ = 2 (RNA) encodes group-like status. This asymmetry is why RNA, not DNA, is the universal group-like element of the coradical of VC space (Finding 4).</p>
+<h3>3.2 DNA-RT and RNA-RT as Skew-Primitive Bridges Between Group-Like RNA and Primitive DNA</h3>
+<p>The Milnor-Moore structure theorem for connected graded Hopf algebras predicts: in any Hopf algebra containing a group-like element g and primitive elements p, there must exist <em>skew-primitive elements</em> connecting the group-like state to the primitive state. These are elements x satisfying Δ(x) = g ⊗ x + x ⊗ 1 (RNA-group-like to unit) or analogous mixed-source comultiplications.</p>
+<p>The DNA-RT strategy (v₁ = 3, pararetrovirus: dsDNA → RNA → dsDNA, exemplified by HBV) involves a replication cycle that passes through the RNA group-like state before completing in the DNA primitive state. Its natural comultiplication reflects this bridging:</p>
+<div class="mathblock">Δ(DNA-RT) = RNA ⊗ DNA-RT + DNA-RT ⊗ 1 <span class="imath">(RNA group-like, unit)-skew-primitive: cycles through RNA on the way to DNA</span></div>
+<p>The RNA-RT strategy (v₁ = 4, retrovirus: ssRNA → dsDNA via reverse transcriptase, exemplified by HIV-1) passes from RNA to DNA as its primary replication direction:</p>
+<div class="mathblock">Δ(RNA-RT) = RNA ⊗ 1 + RNA ⊗ RNA-RT <span class="imath">Bridges RNA group-like state toward DNA primitive state; asymmetric</span></div>
+<p>Both DNA-RT and RNA-RT remain skew-primitive elements in the revised framework. Their biological existence remains a structural consequence of the Hopf algebra: given that RNA (group-like) and DNA (primitive) coexist, the algebra structure requires bridge chemistries that cycle between them. The Milnor-Moore prediction is preserved in the revised framework.</p>
+<div class="f-finding">
+<div class="f-finding-label">
+<p>Finding 1 (Revised) --- RNA is the Unique Group-Like Element; DNA is Primitive</p>
+</div>
+<p>In the Digit 1 Hopf algebra H₁, RNA (v₁ = 2) is the <em>unique</em> group-like element, satisfying Δ(RNA) = RNA ⊗ RNA. DNA (v₁ = 1) is a <em>primitive</em> element, satisfying Δ(DNA) = DNA ⊗ 1 + 1 ⊗ DNA. The 5'→3' directionality of DNA replication is the physical source of this primitivity: DNA synthesis is an asymmetric, directed process that cannot be expressed as a group-like comultiplication without losing this essential asymmetry.</p>
+<p>The reverse-transcriptase chemistries (v₁ = 3, 4) are skew-primitive elements connecting the RNA group-like state to the DNA primitive state. Their biological existence is a structural consequence of the Hopf algebra structure: any chemistry in which an RNA group-like element and a DNA primitive element coexist must contain bridge chemistries cycling between them. This prediction of the Milnor-Moore structure is realized biologically by the retroviruses and pararetroviruses, the most clinically significant viral families in human disease.</p>
+<p><strong>Revised biological implication:</strong> RNA is not merely the "ancestral" chemistry in the evolutionary sense; it is the algebraic ground state of the nucleic acid Hopf algebra. DNA is derived from RNA not only evolutionarily but algebraically: it occupies the primitive sub-coalgebra generated above the RNA coradical. The RNA-to-DNA transition (reverse transcription) is the canonical skew-primitive bridge between the ancestral group-like state and the derived primitive state.</p>
+</div>
+<p>  v₁   Chemistry   Hopf Algebra Role (Revised)              Comultiplication<br/>  ---- ----------- ---------------------------------------- -----------------------------------<br/>  1    DNA         <strong>Primitive element</strong> (not group-like)   Δ(DNA) = DNA ⊗ 1 + 1 ⊗ DNA<br/>  2    RNA         Group-like element (unique)              Δ(RNA) = RNA ⊗ RNA<br/>  3    DNA-RT      (RNA, 1)-skew-primitive                  Δ(DNA-RT) = RNA⊗DNA-RT + DNA-RT⊗1<br/>  4    RNA-RT      (RNA, 1)-skew-primitive, reversed        Δ(RNA-RT) = RNA⊗1 + RNA⊗RNA-RT<br/>  5    Hybrid      Reserved; potential primitive            Undetermined</p>
+<p>Table 1 (Revised). Hopf algebra classification of Digit 1 values. DNA is primitive (corrected from original), RNA is the unique group-like element, DNA-RT and RNA-RT are skew-primitive bridges.</p>
+<h3>3.3 Connection to the H_RNA v4 C₀/C₁/C₂ Decomposition</h3>
+<p>The H_RNA v4 framework (TheoreticalNotes_HRNA_v4.md) employs a three-component decomposition of the RNA World:</p>
+<div class="mathblock">C₂ : Nucleic acids --- information carriers and ancient catalysts (domain of VC) C₁ : Protein enzymes (domain of EC-O) C₀ : Translation apparatus (ribosome) --- the bridge entity Ω_bridge in IC-O Constraint T1/T1': C₀ ∩ C₂ = ∅</div>
+<p>In this decomposition, VC classifies C₂. The group-like character of RNA places it as the algebraic generator of C₂: RNA is the coradical of the C₂ sub-coalgebra, from which all other nucleic acid forms (DNA, RT-intermediates) are derived by successive applications of the comultiplication. The T1/T1' constraint (C₀ ∩ C₂ = ∅) is the algebraic expression of the nuclear membrane: completed ribosomes (C₀) are physically and algebraically excluded from the nucleic acid information space (C₂), enforcing the TR-TL decoupling that defines the modern eukaryotic cell.</p>
+<hr/>
+<h2><span class="sec-num">3.4</span>Finding 1b (New) --- VC_abstract as Skew-Primitive at the Digit 3 Level; the Q_J Thermodynamic Gate</h2>
+<div class="f-new-content">
+<div class="f-new-label">
+<p>New Finding (H_RNA v4 Integration)</p>
+</div>
+<h3 id="vc_abstract-the-ancestral-skew-primitive-genome-form" style="margin-top:10px;">VC_abstract: The Ancestral Skew-Primitive Genome Form</h3>
+<p>The analysis of Digit 1 chemistry (§3) operates at the level of nucleic acid polymer type. A separate coalgebraic analysis applies at the level of Digit 3 (genome topology). At this level, the H_RNA v4 framework introduces a new entity: <strong>VC_abstract</strong>, the ancestral genome form from which both circular (VC_circ) and proto-linear (VC_lin_proto) genomes descend.</p>
+<p>VC_abstract has <em>skew-primitive</em> coalgebraic character at the Digit 3 level:</p>
+<div class="mathblock">Δ(VC_abstract) = g₁ ⊗ VC_abstract + VC_abstract ⊗ g₂ where g₁ and g₂ are RNA group-like elements representing the two "endpoints" of the ancestral genome --- distinct in the sense that the proto-linear form assigns different roles to the two termini. Comparison: VC_circ (circular) : group-like Δ(g) = g ⊗ g (closed, symmetric) VC_lin_proto (linear) : primitive Δ(p) = p ⊗ 1 + 1⊗p (open, directed) VC_abstract (ancestral) : skew-prim. Δ(v) = g₁⊗v + v⊗g₂ (transitional)</div>
+<p>The skew-primitive character of VC_abstract reflects a symmetry-broken intermediate state in which the two genome "endpoints" g₁ and g₂ carry distinct identity elements --- corresponding to the proto-telomeric hairpin structures that stabilise the ends of the linear form. The branch point from VC_abstract into VC_circ or VC_lin_proto is determined not by chance but by a quantifiable physical parameter: temperature.</p>
+<h3>Q_J Analysis: Thermodynamic Gate on the Circular-to-Linear Transition (H_RNA v4 §2)</h3>
+<p>The branching decision between VC_circ and VC_lin_proto is controlled by the melting probability of DNA hairpin structures that stabilise the proto-telomeric ends of the linear form:</p>
+<div class="mathblock">P(melted) = K_melt / (1 + K_melt) K_melt = exp(ΔG_fold / RT) ΔG_fold = ΔH_fold · (1 − T/Tm) <span class="imath">van't Hoff; ΔH_fold = −67.5 kcal/mol</span> For representative 5GC+5AT hairpin stem (Tm = 58.2°C, Santa Lucia 1998 parameters): ──────────────────────────────────────────────────────────────────────── T (°C) P(melted) VC_abstract → ───── ───────── ───────────────────────────────────── 4--30 ≈ 0 → 0.001 VC_lin_proto (hairpin stable; ends protected) 30--50 0.001--0.05 Competition / coexistence 50--70 0.05 → 0.97 VC_circ (hairpin melting; cohesive ends ligate) &gt; 70 ≈ 1.0 VC_circ only (hairpin fully dissolved) ──────────────────────────────────────────────────────────────────────── T_diverge ≈ 50--60°C (hairpin GC-composition dependent)</div>
+<p>The physical mechanism: at temperatures above T_diverge, DNA hairpin structures stabilising the proto-telomeric ends are thermodynamically melted. The resulting cohesive ends spontaneously circularise via DNA ligase activity, forcing the skew-primitive VC_abstract to branch exclusively into VC_circ (group-like, closed topology). At temperatures below T_diverge, the hairpins remain stable, protecting the ends and enabling the VC_lin_proto topology to persist.</p>
+<p><strong>Ecological evidence (Q_K):</strong> Asgard archaea --- the closest known living relatives of eukaryotes <span class="imath">Zaremba-Niedzwiedzka et al. 2017</span> --- inhabit cold deep-sea sediments at 2--10°C. At this temperature P(melted) ≈ 0; hairpins are maximally stable. This ecological fact is direct evidence that the VC_lin_proto lineage (the ancestor of the eukaryotic nucleus) diverged in a low-temperature niche, consistent with the Q_J model. LUCA, reconstructed at temperatures &gt; 70°C from rRNA analysis, would have been exclusively VC_circ --- the VC_lin_proto branch arose later as life colonised cooler environments.</p>
+<div class="f-finding">
+<div class="f-finding-label">
+<p>Finding 1b (New) --- VC_abstract is Skew-Primitive; Branching is Thermodynamically Gated</p>
+</div>
+<p>At the Digit 3 (genome topology) level, the ancestral genome form VC_abstract is a skew-primitive element (Δ(VC_abstract) = g₁ ⊗ VC_abstract + VC_abstract ⊗ g₂). Its branching into VC_circ (group-like, closed) versus VC_lin_proto (primitive, open) is thermodynamically gated by the melting stability of proto-telomeric DNA hairpins. The thermal divergence temperature T_diverge ≈ 50--60°C is composition-dependent and calculable from standard nearest-neighbour thermodynamics (Santa Lucia 1998).</p>
+<p>Consequence for VC Digit 3: the difference between a circular genome (v₃ encoding circular topology) and a linear genome (v₃ encoding linear topology) is not merely a topological label but a record of the temperature at which the ancestral organism colonised a new niche. Circular genomes are thermophile-default; linear genomes are low-temperature derivatives.</p>
+<p>Revised Ghost Life timeline (consistent with H_RNA v4 §7): LUCA (&gt; 70°C) → VC_circ exclusively; \<sub>3.5 Gya (ocean cooling, cold-niche colonisation) → VC_lin_proto branch possible; Ghost Life (3.5--2.0 Gya) → VC_lin_proto at low density, energetically disadvantaged (see §9); \</sub>2.0 Gya → Σ acquisition, VC_lin_full, eukaryote radiation.</p>
+</div>
+</div>
+<hr/>
+<h2><span class="sec-num">4.</span>Finding 2 --- Digit 4: Topological Inversion as Comodule Orientation Reversal</h2>
+<p>Digit 4 encodes the protein-genome topology: exo-protein (capsid-based, w = 0--4) places the protein exterior and the genome interior; endo-protein (w = 5) places the genome exterior and a histone-fold core interior. What w = 5 encodes is the orientation, not the stoichiometry or the wrap length: the eukaryotic histone octamer and the archaeal histone-fold tetramer are distinct instances of the same endo-protein topology, and both take w = 5 (Mattiroli et al. 2017). Because the digit encodes orientation alone, it is independent of genome topology: archaeal histone-based chromatin on a circular genome with no envelope takes v₄ = 5 together with v₃ = 2 and v₅ = 0, a code distinct from that of the eukaryotic nucleus (v₃ = 3, v₅ = 2). The coalgebraic reading reveals why this distinction is categorically fundamental. The validation table of this revision includes one such row --- archaeal histone-based chromatin on a circular genome with no envelope (v₄ = 5 with v₃ = 2 and v₅ = 0); §7.1 lists it and §7.3 reports the counts with it. Including it changes no rule, no layer definition and no orthogonality relation: the digit still encodes orientation only, the filtration conditions of §6.2 are untouched, and cod remains non-injective (30 &lt; 35).</p>
+<p>For capsid-based packaging (w = 0--4), the natural comodule map reads:</p>
+<div class="mathblock">ρ_exo: Entity → Protein_shell ⊗ Genome_inside <span class="imath">Left comodule: protein acts from the left</span></div>
+<p>For the histone-nucleosome system (w = 5), the orientation is reversed:</p>
+<div class="mathblock">ρ_endo: Entity → Genome_outside ⊗ Protein_core <span class="imath">Right comodule: genome acts from the left</span></div>
+<div class="f-finding">
+<div class="f-finding-label">
+<p>Finding 2 --- Digit 4 Inversion = Comodule Orientation Reversal (Unchanged)</p>
+</div>
+<p>The distinction between exo-protein packaging (w = 0--4) and endo-protein packaging (w = 5) corresponds precisely to the distinction between a left comodule and a right comodule. The "topological inversion" of Paper I is a reversal of comodule orientation --- a swap of the two factors in the comultiplication tensor product. The assignment of a distinct Digit 4 value to w = 5 is a categorical necessity: left and right comodules cannot be identified without additional structure. The nuclear envelope is the biological realisation of the comodule dual of a viral capsid.</p>
+</div>
+<div class="f-diagram">
+<p><span class="sm">EXOGENOUS PROTEIN TOPOLOGY (w = 0--4)</span><br/><br/>ρ_exo: Entity <span class="ar">→</span> <span class="hl">Protein_shell</span> ⊗ Genome_inside     <span class="imath">Left comodule</span><br/><br/><br/><br/><span class="sm">ENDOGENOUS PROTEIN TOPOLOGY (w = 5)</span><br/><br/>ρ_endo: Entity <span class="ar">→</span> Genome_outside ⊗ <span class="hl">Protein_core</span>     <span class="imath">Right comodule = opposite of w=0--4</span><br/><br/><br/><br/><span class="sm">The two structures are comodule duals. Digit 4 = 5 is categorically forced to be separate from Digit 4 = 0--4.</span></p>
+</div>
+<hr/>
+<h2><span class="sec-num">5.</span>Finding 3 --- Digit 6: Replication Autonomy as a Filtered Coalgebra</h2>
+<p>Digit 6 assigns values v₆ ∈ {0, 1, 2, 3} encoding non-autonomous, satellite, autonomous, and super-autonomous replication respectively. These values define a natural filtration on the VC space:</p>
+<div class="mathblock">F₀ ⊂ F₁ ⊂ F₂ ⊂ F₃ = 𝒱 F_n = k-span{e ∈ VC : v₆(e) ≤ n}</div>
+<div class="f-finding">
+<div class="f-finding-label">
+<p>Finding 3 --- The Dependence Hierarchy is a Coalgebra Filtration Theorem (Unchanged)</p>
+</div>
+<p>The replication autonomy levels v₆ = 0, 1, 2, 3 define a filtered coalgebra on the VC space. An entity of autonomy level n cannot be factored (in the comultiplication sense) into sub-entities of total level strictly less than n. A satellite virus (v₆ = 1) requires a helper entity of level ≥ 1: this is a theorem of the filtration structure, not an additional biological assumption.</p>
+</div>
+<p>  v₆   Category                Filtration Level   Comultiplication Type           Biological Example<br/>  ---- ----------------------- ------------------ ------------------------------- ----------------------------------------------------------------------------------<br/>  0    Non-autonomous          F₀                 Requires F₁ factor              HDV (needs HBV); Sputnik; Viroid (PSTVd)<br/>  1    Satellite / Dependent   F₁                 Skew-primitive over F₁ helper   AAV, LINE-1; <strong>Obelisk-like RNA replicons</strong> (encodes oblin; host RdRp-dependent)<br/>  2    Autonomous              F₂                 Group-like (Δ = e⊗e)            SARS-CoV-2, HIV-1<br/>  3    Super-autonomous        F₃                 Group-like; maximal             Eukaryotic nucleus, Mimivirus</p>
+<p>Table 2. The Digit 6 filtered coalgebra structure. Obelisk-like RNA replicons (Zheludev et al. 2024) occupy v₆ = 1 (F₁) owing to their single encoded protein (oblin), distinguishing them from protein-encoding viroids (v₆ = 0; F₀) while remaining below the autonomous replication threshold (F₂). Their VC codes are 2.2.2.0.0.1.0 (genomic) and 2.2.2.0.0.1.6 (ribozyme-active; IC-O coupled).</p>
+<hr/>
+<h2><span class="sec-num">6.</span>Finding 4 --- RNA World Entities are the Ground Layer of VC Space</h2>
+<h3>6.1 The Coradical Filtration (Background)</h3>
+<p>The <em>coradical</em> C₀ of a coalgebra C is the sum of all simple (irreducible) subcoalgebras --- the most elementary part of C from which all other structure is built by the coradical filtration C₀ ⊂ C₁ ⊂ ... ⊂ C. Every pointed coalgebra admits a canonical coradical filtration, and the associated graded coalgebra reveals the "layers" of complexity above the ground state.</p>
+<h3>6.2 Identifying the Ground Layer</h3>
+<p>The ground layer of the structural filtration is spanned by the structurally simplest entities in the space --- those with minimal structural complexity in all dimensions simultaneously. Examining the VC validation table (Paper I, Tables 9--10), these are:</p>
+<div class="mathblock">C₀ = k-span{e ∈ VC : v₄=0 (naked), v₅=0 (non-enveloped), v₆=0 (obligate helper-dependent)}</div>
+<p>The prototypical element is the viroid-adjacent circular RNA with catalytic activity: VC 2.2.2.0.0.0.6 --- the structural signature shared by the hammerhead ribozyme (both the cis genomic form and an engineered trans-acting variant), the HDV ribozyme, and a group I self-splicing intron. These are naked ssRNA entities requiring no packaging, no envelope, and no helper for catalytic activity. They are group-like under Δ_diag --- as is every entity in 𝒱, so group-likeness does not distinguish them, which is why the filtration used below is the structural one. What they share is the code, not the fold: the hammerhead, HDV and group I architectures are distinct, and §7.4 treats them as one fibre precisely because the code cannot separate them.</p>
+<p><strong>Obelisk-like RNA replicons and the first filtration layer above the ground layer.</strong> Recently characterised obelisk-like RNA replicons (Zheludev et al. 2024) occupy the minimal extension of the ground layer: they share all ground-layer attributes (v₁=2 RNA, v₄=0 naked, v₅=0 non-enveloped, circular topology) but carry v₆ = 1 (dependent; F₁) owing to their encoded oblin protein. They thus constitute the simplest known biological occupation of the first structural filtration layer C₁ \ C₀. Obelisk variants retaining a hammerhead-type ribozyme motif further carry k_role = 6, yielding VC 2.2.2.0.0.1.6 --- the first confirmed coordinate in VC space with simultaneously F₁ autonomy and IC-O coupling (k_role = 6). The algebraic interpretation is that obelisks are group-like (RNA) entities that have just crossed the ground-layer boundary via one additional coalgebraic generator (oblin), making them the biologically realised first step out of the RNA World toward the protein-coding replicator.</p>
+<p>The filtration used here is a <strong>structural</strong> filtration, not the coradical filtration of the coalgebra. For x ∈ 𝒱,</p>
+<div class="mathblock">F_n := span{ x : s(x) ≤ n } ,    s(x) = max{ n : x satisfies the condition of C_n }
+C₀ : v₄=v₅=v₆=0 ;  C₁ : v₆=1 ;  C₂ : v₄≥1 or v₆=2 ;  C₃ : v₅∈{1,2} or v₄=5 or v₆=3</div>
+<p>F₀ ⊂ F₁ ⊂ F₂ ⊂ F₃ = 𝒱 holds by construction, and the four conditions are exhaustive over (v₄, v₅, v₆) when C₃ is read with <strong>or</strong>. The coradical filtration is a different object. For the diagonal comultiplication Δ<sub>diag</sub>(e) = e⊗e every entity is group-like, so the coradical is all of 𝒱 and no four-layer structure exists; for the interval comultiplication Δ<sub>inc</sub> the layers classify intervals rather than entities; and Δ<sub>dim</sub> is a map to VC(6) ⊗ K, not a comultiplication on 𝒱 (Section 3). The layers used below are therefore generated by the structural axes --- enclosure (v₄ capsid, v₅ envelope) and replication autonomy (v₆) --- and are <strong>not</strong> claimed to be the coradical filtration for any of the three comultiplications. Note also that v₁ (nucleic-acid chemistry) is deliberately absent from C₀: the RNA World reading of Finding 4 is the empirical fact that every naked, non-enveloped, obligate helper-dependent entity in the validation table is RNA (v₁=2), not a definitional stipulation.</p>
+<p>Note the terminological alignment with H_RNA v4's C₀/C₁/C₂ decomposition: the ground layer of VC space (RNA World ribozymes, F₀ in the structural filtration) corresponds to the C₂ component of H_RNA v4 at its most primitive layer --- these are the ancestral elements of the C₂ (nucleic acid) domain, the smallest irreducible entities in the space. The H_RNA v4 C₀ (ribosome/translation apparatus) occupies a different level: it is the coradical of the IC-O space, not the VC space. The two usages of "C₀" refer to coradicals of different coalgebras.</p>
+<div class="f-finding">
+<div class="f-finding-label">
+<p>Finding 4 --- RNA World Entities are the Ground Layer of VC Space</p>
+</div>
+<p>The ground layer F₀ = span{e : v₄ = v₅ = v₆ = 0} contains naked, non-enveloped, obligate helper-dependent entities --- in the validation table, RNA ribozymes, viroids and the ribosomal peptidyl transferase centre. Catalytic self-cleavage is a property of the ribozyme members only: viroids and the peptidyl transferase centre share the structural description (no packaging, no envelope, no autonomous replication) without self-cleaving. Every member of F₀ in the table is RNA (v₁ = 2).</p>
+<p>The RNA World hypothesis states that these entities are evolutionarily primary. In the structural filtration they are also minimal: every other entity in the table meets the condition of a higher layer (an enclosure or an autonomy level, C₁–C₃), so none of them lies in F₀. Evolutionary primacy and structural minimality therefore coincide. This is an empirical correspondence in the validation table, not a theorem about the comultiplication; the coradical question is left open.</p>
+<p><strong>Revised connection to Finding 1:</strong> The fact that RNA is the unique group-like element of the Digit 1 Hopf algebra and simultaneously generates the ground layer F₀ is not a coincidence. Both facts reflect the same underlying algebraic truth: RNA is the self-symmetric ground state of nucleic acid biochemistry, and everything else --- DNA (primitive), RT-intermediates (skew-primitive), packaged viruses, the eukaryotic nucleus --- is derived from this ground state by progressive algebraic elaboration.</p>
+</div>
+<div class="f-diagram">
+<p><span class="sm">STRUCTURAL FILTRATION OF VC SPACE</span><br/><br/><br/><br/>C₀   <span class="ar">⊂</span>   C₁   <span class="ar">⊂</span>   C₂   <span class="ar">⊂</span>   C₃ = 𝒱<br/><br/><br/><br/><span class="hl">RNA ribozymes/viroids</span>  <span class="hl">Obelisk-like</span>    Simple viruses / plasmids    Enveloped viruses / transposons     <span class="hl">Eukaryotic nucleus</span><br/><br/><span class="sm">VC 2.2.2.0.0.0.6  VC 2.2.2.0.0.1.6  VC \_.\_.\_.1.0.\_.0   VC \_.\_.\_.\_.1.\_.0     VC 1.1.3.5.2.3.0</span><br/><br/><span class="sm">Ground layer (F₀)    First layer (F₁) </span><br/><br/><span class="sm">RNA (group-like ground state)                             DNA (primitive; highest complexity)</span><br/><br/><br/><br/><span class="ar">Evolutionary time runs left to right; algebraic complexity matches evolutionary complexity.</span></p>
+</div>
+<hr/>
+<h2><span class="sec-num">7.</span>Readout Information: What the VC Code Does Not Retain</h2>
+<p>The findings of Sections 3--6 describe the algebraic structure of the classification. This section asks a<br/>different, deliberately narrower question: when an entity is read out <strong>through its VC code alone</strong>,<br/>how much of the entity is retained, and how much is discarded? The answer is a two-term decomposition<br/>of a finite information budget. We state it as an application of the chain rule to the verification<br/>table of Paper I, not as a new theorem, and we do not identify the resulting quantity with any<br/>physical notion of information cost.</p>
+<h3>7.1 The map that is actually computed</h3>
+<p>Write <em>S</em> for the set of entities in the validation table of Paper I: the 35 rows are the 27 entries of<br/>Paper I's Table 9, the six catalytic-RNA entries of its Table 10, the single obelisk-like replicon that<br/>appears only in Paper I's Table 3 (§6.2), and the archaeal histone-based chromatin row added in this<br/>revision (§4). Write</p>
+<div class="mathblock">cod : S → VC_codes ,   cod(x) = the (corrected) seven-digit VC code of x</div>
+<p>for the map that this section computes. The name cod is deliberately undecorated: it is <em>not</em> the<br/>coalgebra <em>C</em> of §6, <em>not</em> its coradical C₀ and <em>not</em> the layers C₀--C₃ of the structural filtration.<br/>Two further cautions. First, cod is not the primitive-element map R₁ : VC → EC-O of the companion<br/>analysis (RW-09; EC-O is the entity-centric code space used there): cod maps the entity set <em>to</em><br/>codes, whereas R₁ maps one code space to another, and we use neither structure here. Second, cod is<br/>not a physical readout: nothing here says how a laboratory would measure a code. All of these<br/>identifications would be extra assumptions, and we do not make them.</p>
+<p>Two codes in the printed table of Paper I are incorrect (the v₂ digit of HPV-16, and the v₂/v₃ digits<br/>of parvovirus B19). All numbers below use the corrected codes, which give 30 distinct codes over the<br/>35 rows, with fibre multiplicities {1:28, 3:1, 4:1}. The uncorrected table gives 28 codes and is<br/>reported only as a historical value.</p>
+<h3>7.2 A chain-rule decomposition</h3>
+<p>Put a uniform prior on the 35 rows and let <em>X</em> be the random entity, so that the prior mass of a class is<br/>p(c) := |cod⁻¹(c)| / 35. For a fibre cod⁻¹(c) of size n_c, define the two pointwise quantities</p>
+<div class="mathblock">ΔI_cls(x) := −log₂ p(cod(x)) = log₂(35/n_c) ,      ΔI_intra(x) := log₂ n_c .</div>
+<p>Their sum is independent of <em>x</em>:</p>
+<div class="mathblock">ΔI_cls(x) + ΔI_intra(x) = log₂(35/n_c) + log₂ n_c = log₂ 35 = 5.129283 bits</div>
+<p>for every one of the 35 rows. Consequently the decomposition is an exact, pointwise identity, and its<br/>expectation</p>
+<div class="mathblock">E[ΔI_cls] + E[ΔI_intra] = H(cod(X)) + H(X | cod(X)) = H(X)</div>
+<p>is the chain rule for Shannon entropy. We therefore make no claim of novelty for the identity itself.<br/>What the decomposition contributes is a reading of the two terms for this classification: the first is<br/>the information a code-level readout <em>does</em> resolve (which code class the entity falls in), the second<br/>is the part the classification <em>does not</em> resolve (which member of the fibre it is).</p>
+<h3>7.3 Values for the verification table</h3>
+<div class="mathblock">H(X) = 5.129283 ,   H(cod(X)) = 4.764858 ,   H(X | cod(X)) = 0.364425 bits</div>
+<p>so under the uniform prior used here the code-level readout retains 4.764858/5.129283 ≈ 92.90% of the<br/>table's total information and leaves 0.364425 bits per entity unresolved. Two caveats belong in the same paragraph as the numbers. The figures depend on<br/>the prior: a uniform prior over the 30 classes gives 4.906891 bits, and the uncorrected 28-code table<br/>gives H(cod) = 4.629004 and H(X|cod) = 0.500279 bits (fibre multiplicities {1:25, 3:2, 4:1}). These are properties of the table and of the chosen<br/>prior, not constants of nature, and they change if the table is rebuilt.</p>
+<h3>7.4 Non-injectivity: the code is a coarse-graining, not an identifier</h3>
+<p>Because 30 &lt; 35, cod is not injective, and the fibre of the code 2.2.2.0.0.0.6 contains four entities — the four rows of Tables 9--10 that carry<br/>this code: the genomic (cis) hammerhead ribozyme, an engineered trans-acting hammerhead, the HDV<br/>ribozyme, and a group I self-splicing intron. A readout that sees only the code assigns all four the same ΔI_cls and<br/>the same ΔI_intra; they are indistinguishable <em>through that channel</em>.</p>
+<p>It is worth being explicit about what this does and does not say, because the stronger reading is<br/>tempting and false. It does <strong>not</strong> say that ΔI_cls cannot be computed from the code: on the contrary,<br/>ΔI_cls(x) = log₂ 35 − log₂ n_c is a function of the code (equivalently, of the fibre size), and the<br/>total ΔI = log₂ 35 is a constant function of the code. What fails is <em>identification</em>: a function of<br/>the code cannot separate two entities that share a code, however many digits the function is given.<br/>Distinguishing the four ribozymes requires a further coordinate or a different observation channel<br/>altogether. The code's coordinates are v₁–v₆ and k_role (§6.1); any attribute outside that list —<br/>molecule length, sequence, or the self-referentiality coordinate σ_selfref of the enzyme framework in<br/>Paper II — is not supplied by the code, and this section does not construct it.</p>
+<h3>7.5 Layer counts do not order the decomposition</h3>
+<p>The finding of §6.2 groups the entities into layers by a structural filtration s(x) ∈ {0,1,2,3}. The<br/>number of distinct codes per layer is 4, 1, 14, 11: not monotone. This is a statement about <em>counts</em>,<br/>and it should not be read as a statement about ΔI_cls. Two quantities are easily confused here: how<br/>many codes a layer contains, and how large the fibres in that layer are. The second is what ΔI_cls sees.<br/>Within s = 0 the fibre sizes are 1 and 4; within s = 2 they are 1 and 3. Hence ΔI_cls is not a function<br/>of the layer alone. Conversely, the cumulative code counts are monotone — 4, 5, 19, 30, where M_s denotes the number of distinct codes<br/>in layers 0 through s — and do yield a layer-level surrogate log₂ M_{s(x)}, but that surrogate cannot<br/>separate entities inside a layer, for the reason given in §7.4.</p>
+<h3>7.6 Readout channels and decodability</h3>
+<p>The decomposition above is silent about whether a <em>physical</em> readout can actually resolve a fibre. To<br/>say something quantitative we must fix a channel. We use the simplest one: a read is a contiguous<br/>substring of length k, and its start position is drawn uniformly over the admissible windows of the<br/>sample (uniform over windows, not first over molecules); successive reads are conditionally independent<br/>given the sample. For a channel Y define δ := I(X ; Y) [bits per read], where X is the hypothesis under test: the entity<br/>over the 35 rows of §7.3 when the question is which entity, and the pair of string models {intact,<br/>split}, equiprobable, when the question is which model. The four-entity example below writes X₄ for its<br/>own entity, so no symbol is asked to do two jobs.</p>
+<p>As a worked case, take the ASBVd molecule (249 nt) and compare two <em>string-level</em> models of it: intact<br/>(one molecule) and split (the same string cut at one position t into two molecules, with no residue<br/>lost), with the two models equiprobable. Write L = 249. A window of length k crosses the cut when it<br/>starts in [t−k+1, t−1] ∩ [0, L−k], so the number of crossing windows is k−1 only for <em>interior</em> cuts,<br/>by which we mean k−1 ≤ t ≤ L−k+1; cuts closer to either end have fewer (a cut at t = 1 has one). Note<br/>that t is a position on the string and is unrelated to the filtration index s(x) of §6.2. For<br/>interior cuts, such a window cannot occur in the split model unless its string recurs on one of the two<br/>pieces — the condition is recurrence within the pieces, not uniqueness in the whole molecule. At k = 25<br/>the ASBVd string gives 24 crossing windows of 225, none of which recurs on either piece (0 of 24,<br/>rechecked on both strands at all 202 interior cuts), so δ(intact;split) = h₂(12/225) − ½·h₂(24/225) =<br/>0.055502 bits per read, where h₂(x) := −x log₂ x −<br/>(1−x) log₂ (1−x) is the binary entropy and 12/225 = ½·(24/225) is half the hit rate (the two models are<br/>equiprobable), and the count is 24 for all 202<br/>interior cut positions t = 24, …, 225. If the intact molecule is instead fully cut, the two samples<br/>contain the same multiset of molecules and the same channel gives δ = 0 exactly.</p>
+<p>These two numbers belong to the two-string model and are not a measurement of the four-entity fibre.<br/>For the four-entity class one can add them as an extra model: take a uniform prior over the four<br/>entities, assume the other two entities are fully separated from the hammerhead pair, and let f ∈ [0,1] be<br/>the fraction of the cis hammerhead's own reads that come from the uncut sample. The channel sees the<br/>window string only, with no channel label: a read whose window spans the junction is therefore cis by<br/>construction, while a read with a common window is ambiguous between cis and trans. Then<br/>δ = 2 − P_c·h₂(P_cis) with P_c = ½ − f p/4 and P_cis = (1 − f p)/(2 − f p), p = 24/225; the constant 2 is<br/>log₂ 4, the conditional entropy of that four-row fibre, and δ is increasing in f: it ranges from<br/>1.500000 bits per read (f = 0, every read from the cut sample) to 1.527751 bits per read (f = 1). These<br/>are properties of that four-assumption model, quoted to six decimals only to match the tables; they do<br/>not measure how much of the fibre's cost a real experiment recovers. Note also that the fibre's conditional<br/>entropy, log₂ 4 = 2.0 bits, is conditional on those four rows and is a different quantity from the<br/>table-wide H(X|cod) = 0.364425 bits of §7.3; the two are not interchangeable. f is a modelling<br/>assumption, not a quantity this section measures.</p>
+<p>A remark bounds what any code-based channel can do. If X → cod → Y is a Markov chain — that is, if the<br/>readout sees the code and nothing else — then the data processing inequality gives I(X;Y) ≤ I(X;cod) =<br/>H(cod) = 4.764858 bits. Equality holds exactly when the read determines the class, H(cod|Y) = 0 (for<br/>instance when Y = cod, or when Y carries cod plus anything computable from cod); a channel that loses<br/>part of the class falls strictly below the bound. The<br/>missing 0.364425 bits are not recoverable downstream of the code; they require a channel that reaches<br/>the entity itself. Section 6.2 describes <em>which</em> entities form the ground layer of the structural filtration, and states<br/>explicitly that this filtration is <strong>not</strong> identified with the coradical filtration of the coalgebra.<br/>The decomposition here gives a floor, not a total: under the same Markov condition<br/>H(X|Y) = H(X|cod) + H(cod|Y) ≥ H(X|cod), so 0.364425 bits is the least a code-level reading of such a<br/>layer can lose, and a channel that loses part of the class loses more. The two statements<br/>are independent: neither implies the other, and no claim about the coradical is made on the strength of<br/>the bound above.</p>
+<h3>7.7 What is not claimed</h3>
+<p>Four limits are load-bearing and we state them plainly.</p>
+<p>(i) The string-level models in §7.6 are not real constructs. Nothing here shows that a trans-acting<br/>hammerhead behaves as the split string does, that a natural cis ribozyme is fully cut in a preparation,<br/>or that δ for an actual construct takes either of the tabulated values. A real construct may carry extra<br/>sequence, and adding windows can change the per-read hit probability and the weights of existing<br/>windows, so δ need not increase.</p>
+<p>(ii) Self-referential cleavage (σ_selfref) is not recovered from sequence by anything in this section.<br/>One candidate channel does exist: self-cleavage leaves a 2′,3′-cyclic phosphate, and cyclic-phosphate<br/>ends can be captured selectively by cP-RNA-seq-type methods (Honda et al., 2015, 2016). We did not<br/>compute end distributions and we do not claim that such a channel identifies σ_selfref. We also note<br/>that PARE/degradome protocols target 5′-monophosphate ends and are not the appropriate citation for<br/>cyclic-phosphate capture.</p>
+<p>(iii) The resource cost of a measurement is not the thermodynamic quantity ΔM. In the companion<br/>formulation ΔM is an entropy increase measured in units of Boltzmann's constant k_B (the constant, not<br/>the read length k used above), i.e. ΔM = ΔS/k_B with ΔS the entropy change of the medium. Costs measured<br/>in reads, nanograms, or assay steps are resource costs; converting a resource slope into an efficiency<br/>ratio with respect to k_B T ln 2 (T the device temperature) requires a correspondence that we do not<br/>establish, and the Landauer bound k_B T ln 2 concerns erasure of a symmetric memory, not an arbitrary<br/>readout. The bound is quoted here as a reference value at the erasure boundary, not as a lower bound on<br/>the cost of a readout.</p>
+<p>(iv) This section makes no statement for or against the information-homeostasis inequality<br/>ΔI·ΔM ≥ κ, with κ the device- and medium-dependent constant of that formulation and ΔI the<br/>extracted-information quantity defined there. That ΔI is a different object from the table quantity<br/>written ΔI_cls + ΔI_intra above — the two share a letter, not a definition — and no identification<br/>between them is asserted. The decomposition above quantifies what the classification retains and discards, and it exhibits<br/>one channel on one string; neither of those two things is a test of that inequality.</p>
+<p>The decomposition does, however, settle a descriptive question that §6.2 answers only qualitatively:<br/>the seven-digit code is a coarse-graining with a measurable loss, and the loss is 0.364425 bits per<br/>entity on this table.</p>
+<h2><span class="sec-num">8.</span>The Distance Metric as the Natural Dual Pairing</h2>
+<p>Paper I defines a weighted Euclidean distance d_VC(E₁, E₂) = √<span class="imath">Σᵢ (wᵢ·δᵢ)²</span> with weight vector w = (3.0, 2.0, 2.5, 2.0, 1.0, 1.5, 2.5) that Ver1 validated by correlation with structural similarity (r = 0.83); <strong>Ver2: この r=0.83 は入力消失のため再現不能。根拠に使わない</strong>（§Ver2-6-7）.</p>
+<p>The incidence coalgebra on the VC partial order admits a natural dual algebra: the <em>incidence algebra</em> of functions f: VC × VC → k_role. The squared distance d_VC² is precisely the natural pairing between the incidence coalgebra and its dual algebra when f is taken to be the weighted coordinate difference function f(x,y) = Σᵢ (wᵢ·δᵢ)² = Σᵢ wᵢ²(vᵢ(y) − vᵢ(x))² (weights squared), so that d_VC(x,y) = √f(x,y). <strong>Ver2 訂正（2026-12-21）:</strong> 距離 d_VC = √[Σᵢ (wᵢ·δᵢ)²] は平方根付きで、二次式のペアリング値 f = d_VC² = Σᵢ (wᵢ·δᵢ)² とは同一視しない。重みは二乗で入る（wᵢ=3、δᵢ=1 の1軸で f=9、d_VC=3）。2軸で wᵢ=δᵢ=1 とすると f=2 に対し d_VC=√2。 The high empirical correlation (r = 0.83) was, in Ver1, taken as evidence that the biological world respects this natural pairing; <strong>Ver2: 入力消失で再現不能のため根拠にしない</strong>. Ver2 では、この経験的裏づけを根拠にせず、節ごとの重み層を dual pairing の派生として置く。</p>
+<div class="f-corollary">
+<div class="f-cor-label">
+<p>Corollary 7.1 --- 撤回（Ver2、2026-12-17）</p>
+</div>
+<p>Ver2 では重みが節ごとに計算し直され、全体 1 組の重みは固定されない。したがって「w=(3.0, 2.0, 2.5, 2.0, 1.0, 1.5, 2.5) が最適」という無条件の主張は Ver2 の枠組みでは成り立たない。本条の最適性は撤回する。条件付きの形は Lean で証明できたときにだけ載せる（D2 の既定 = 撤回）。Ver1 の w は「節に依らない手設定の重み」として残し、節ごとの w-v0 と並べて比較する（§Ver2-4）。</p>
+</div>
+<hr/>
+<h2><span class="sec-num">9.</span>Finding 5 (New) --- Q_C: VC_lin_proto Carries a 32% ATP Cost Premium</h2>
+<div class="f-new-content">
+<div class="f-new-label">
+<p>New Finding from H_RNA v4 Q_C Analysis</p>
+</div>
+<h3>9.1 The Original Claim and Its Failure</h3>
+<p>Earlier framings of the VC_lin_proto topology --- including the original coVC companion analysis --- assumed or implied that linear genomes offer an energetic advantage over circular genomes by permitting free rotation at chromosome ends, eliminating the need for gyrase/topoisomerase at those regions. This assumed advantage was quantified by H_RNA v3 as approximately 84% reduction in DNA maintenance cost.</p>
+<p>The H_RNA v4 Q_C analysis (TheoreticalNotes_HRNA_v4.md §5) demonstrates that this claim is incorrect for all biologically relevant genome sizes. The critical insight is macromolecular crowding: the cell interior is not a dilute solution but a dense medium filled with proteins, RNA, ribosomes, and metabolites. In this crowded environment, the end-rotation relaxation time of a linear DNA molecule scales as the cube of genome length:</p>
+<div class="mathblock">τ_rot(L) ≈ τ_rot(1 kb) × (L / 1 kb)³ <span class="imath">reptation theory; crowded medium</span> τ_rot(1 kb) ≈ 1 ms <span class="imath">measured in cytoplasm-like conditions</span> t_between = 10 ms <span class="imath">supercoil generation interval at 1000 bp/sec fork, 10 bp/supercoil</span> Critical genome size where free-rotation advantage disappears: L_crit = 1 kb × (10 ms / 1 ms)^(1/3) ≈ 2.2 kb</div>
+<p>For any genome larger than 2.2 kb, the end-rotation time exceeds the supercoil generation interval. The linear genome's ends cannot relax fast enough to provide any gyrase-cost savings.</p>
+<h3>9.2 Full ATP Cost Comparison at 1 Mb Genome Scale</h3>
+<p>  Cost Element                         VC_circ (ATP/div/Mb)   VC_lin_proto (ATP/div/Mb)<br/>  ------------------------------------ ---------------------- ----------------------------<br/>  Gyrase / topoisomerase               2.00 × 10⁵             1.99 × 10⁵ (0.43% savings)<br/>  TERT (telomere NTP, 16 kb total)     ---                    1.60 × 10⁴<br/>  Shelterin synthesis (20% turnover)   ---                    4.80 × 10⁴<br/>  <strong>Total</strong>                            <strong>2.00 × 10⁵</strong>         <strong>2.63 × 10⁵ (+32%)</strong></p>
+<p>The 32% cost premium at 1 Mb is dominated by shelterin synthesis (48,000 ATP/div, constituting 18% of the total VC_lin_proto budget). The gyrase saving from linear ends (0.43%) is negligible at this scale. The "84% cost reduction" claimed in v3 is only valid for genomes below ~2.2 kb --- well below any known biologically autonomous genome.</p>
+<div class="f-finding">
+<div class="f-finding-label">
+<p>Finding 5 (New) --- VC_lin_proto Carries a 32% ATP Cost Premium (Q_C)</p>
+</div>
+<p>At ecologically relevant genome sizes (≥ 2.2 kb), the VC_lin_proto topology is energetically <em>more expensive</em> than VC_circ by approximately 32% (at 1 Mb scale). The free-rotation advantage of linear ends --- the only mechanism by which linear genomes could have lower DNA maintenance costs --- is completely eliminated by macromolecular crowding for L &gt; 2.2 kb. Shelterin synthesis costs (4.8 × 10⁴ ATP/division/Mb) add a further structural overhead with no VC_circ analogue.</p>
+<p><strong>Revised interpretation of the Ghost Life period (3.5--2.0 Gya):</strong> VC_lin_proto persisted during the Ghost Life period not because it was energetically advantaged but <em>despite</em> being energetically disadvantaged. Its low density during this period is now explained as a natural consequence of competing against the energetically cheaper VC_circ in the same ecological space. VC_lin_proto's persistence was maintained by its exclusive occupation of the low-temperature niche (Q_J; T &lt; T_diverge ≈ 50°C, where VC_circ is thermodynamically disfavoured), not by competitive energetic fitness.</p>
+<p><strong>The "payoff" of Ghost Life:</strong> The eventual survival of VC_lin_proto is explained not by any inherent energetic advantage but by the acquisition of Σ (TR-TL decoupling, ΔΦ\<em>(Σ) = 1.0 in the normalised Φ-staircase) --- the dominant energetic barrier in all of molecular evolutionary history. After Σ acquisition (~2.0 Gya), the VC_lin_full trajectory yielded ΔΦ\</em> ≫ +32%, overwhelming the cost disadvantage and enabling eukaryotic radiation. The 1.8 Gyr wait is explained by the sheer magnitude of ΔΦ*(Σ): a coincidental encounter of sufficient rarity that it occurred only once in the history of life.</p>
+</div>
+</div>
+<hr/>
+<h2><span class="sec-num">10.</span>New Predictions from the Coalgebraic Structure</h2>
+<h3>10.1 XNA-Based Bridge Chemistries (From Finding 1)</h3>
+<p>Finding 1 (revised) predicts: any biology in which a third polymer chemistry x₃ (e.g., XNA, TNA, HNA) achieves group-like status must also contain skew-primitive bridge chemistries connecting x₃ to DNA (primitive) and to RNA (group-like). The prediction is sharpened by the revised framework: the bridge must specifically connect the new group-like x₃ to the existing group-like (RNA) and/or to the primitive (DNA), forming (RNA, 1)- or (1, DNA)-type skew-primitive hybrids. Laboratory-evolved XNA polymerases copying RNA → XNA or DNA → XNA are nascent skew-primitive entities predicted by this structure.</p>
+<h3>10.2 Coradical Prediction: RNA World Oxidoreductases</h3>
+<p>Finding 4 identifies the ground layer F₀ as the RNA World ground state. Paper I and Paper III note that the r = 0 (oxidoreduction) row of RC-O space is empty --- no oxidoreductive ribozymes are known. The coradical structure adds precision: oxidoreductive ribozymes, if they existed, would occupy C₀ of the VC space (naked circular RNA, k_role = 6). Their absence from C₀ is an absence from the coradical itself --- the deepest possible level. Extinction of a coradical-level entity is categorical, not merely numerical: entities at the coradical level leave no higher-order "residues" in C₁, C₂, ... when they are lost. The total absence of r = 0 ribozymes from all extant biology is the predicted consequence of coradical-level extinction.</p>
+<h3>10.3 Temperature-Ecology Prediction for Digit 3 (From Finding 1b / Q_J)</h3>
+<p>Finding 1b predicts a specific ecological pattern for Digit 3: entities with v₃ encoding linear topology (including the eukaryotic nucleus, VC 1.1.3.5.2.3.0) should have a disproportionate evolutionary link to low-temperature environments (T &lt; T_diverge ≈ 50°C). This is testable via molecular clock analysis combined with paleoclimate records: the first appearance of VC_lin_proto lineages should correlate with ocean cooling events or deep-sea colonisation events in the Archean. The Asgard archaea (cold deep-sea sediments, 2--10°C) already satisfy this prediction as the closest extant relatives of eukaryotes.</p>
+<h3>10.4 Cost-Genome Size Prediction (From Finding 5 / Q_C)</h3>
+<p>Finding 5 predicts that the ATP cost premium of VC_lin_proto relative to VC_circ scales with genome size. At the crossover point (~10 kb), the cost premium is only +11%; below 2.2 kb, VC_lin_proto is actually cheaper. This generates a testable prediction: if any extant organism with a very small linear genome (2--10 kb linear chromosomes) could be identified and characterised, its maintenance energetics should show reduced or absent shelterin equivalents compared to organisms with larger linear genomes. This prediction distinguishes the Q_C model from models based solely on topological considerations.</p>
+<hr/>
+<h2><span class="sec-num">11.</span>Discussion</h2>
+<p>The revised coVC analysis demonstrates that the correction of a single foundational error --- the algebraic character of DNA --- cascades into a substantially revised understanding of nucleic acid evolution. By recognising DNA as a primitive element (not group-like), we sharpen the coalgebraic portrait of the RNA World: RNA is not merely "one of two" ancestral chemistries but the <em>unique</em> self-symmetric ground state from which everything else derives. DNA is a derived form --- primitive in the algebraic sense, occupying the sub-coalgebra generated above the RNA coradical.</p>
+<p>The addition of VC_abstract as a skew-primitive at the Digit 3 level (Finding 1b) connects the abstract algebra to measurable physical chemistry. The divergence temperature T_diverge ≈ 50--60°C is not a parameter of the theory but a prediction derived from standard DNA nearest-neighbour thermodynamics. Its consistency with the ecological distribution of Asgard archaea constitutes independent evidence for the Q_J mechanism.</p>
+<p>The Q_C finding (Finding 5) is perhaps the most practically significant revision. The claim that linear genomes are energetically advantaged relative to circular genomes has been used to explain the dominance of linear chromosomes in eukaryotes --- as if natural selection drove the transition from circular to linear precisely because linear is cheaper. The Q_C analysis shows this narrative is false: linear genomes are more expensive, not cheaper. The correct explanation is ecological (cold-niche occupation via Q_J) combined with eventual energetic payoff through Σ acquisition --- a much more contingent story that better explains why eukaryogenesis happened only once.</p>
+<p>The most conceptually important finding remains Finding 4: the ground layer of the structural filtration is the RNA World. The RNA World hypothesis states that these entities are evolutionarily primary; the ground-layer finding states that they are also algebraically minimal. In the revised framework, this primacy is anchored in the group-like character of RNA: because RNA is the unique group-like element of the Digit 1 Hopf algebra, it is necessarily also the ground state of the coradical filtration. The evolutionary and the algebraic converge on the same primitive: RNA.</p>
+<p>The recent characterisation of obelisk-like RNA replicons (Zheludev et al. 2024 <span class="imath">14</span>) provides unexpected empirical support for the ground-layer filtration structure. These ~1 kb circular ssRNA elements encoding a single protein (oblin) satisfy the algebraic description of the minimal extension of the ground layer: group-like chemistry (RNA), circular topology, naked packaging, no envelope --- identical to the coradical elements in all Digit 1--5 attributes --- but v₆ = 1 (dependent; F₁) due to oblin. They are not the RNA World itself, but they are the nearest presently known living approximation to it above the coradical boundary. If the ribozyme-active obelisk variants (VC 2.2.2.0.0.1.6) are confirmed to use self-cleavage for replication cycle processing, they would constitute the first IC-O-coupled F₁ entities --- bridging the coradical RNA World and the protein- coding replicator in a way the filtration structure predicts must be algebraically continuous.</p>
+<hr/>
+<h2><span class="sec-num">12.</span>Conclusions</h2>
+<p>We have developed coVC (revised), a coalgebraic companion to the VC nucleic acid classification system incorporating findings from the H_RNA v4 framework. Five structural results are derived or revised:</p>
+<p>(1) <strong>DNA is primitive; RNA is the unique group-like element</strong> of the Digit 1 Hopf algebra. The original coVC's identification of DNA as group-like is corrected; the 5'→3' directionality of DNA synthesis is the physical source of its primitivity. RT-chemistries remain skew-primitive bridges.</p>
+<p>(2) <strong>VC_abstract is a skew-primitive element</strong> at the Digit 3 level, with branching into VC_circ (group-like) or VC_lin_proto (primitive) thermodynamically gated at T_diverge ≈ 50--60°C. The circular genome is the thermophile default; the linear genome is a cold-niche derivative.</p>
+<p>(3) <strong>Digit 4 comodule reversal</strong>: the exo/endo-protein topology inversion is a left/right comodule orientation reversal. (Unchanged.)</p>
+<p>(4) <strong>Digit 6 filtration</strong>: replication autonomy levels define a filtered coalgebra. (Unchanged.)</p>
+<p>(5) <strong>VC_lin_proto carries a 32% ATP cost premium</strong> at biologically relevant genome sizes (≥ 2.2 kb). Ghost Life (3.5--2.0 Gya) is reinterpreted as energetically disadvantaged persistence in a low-temperature niche, not competitive fitness. The 1.8 Gyr wait before eukaryogenesis reflects the singular difficulty of Σ acquisition, not an accumulation of incremental energetic advantage.</p>
+<p>Together, these revised findings suggest that the VC coordinate space encodes, in its algebraic structure, the history of nucleic acid life: RNA as the group-like coradical, DNA as the primitive derivative, and the linear genome as a cold-niche exception that succeeded against the odds through the unique once-in-three-billion-years event of Σ acquisition.</p>
+<hr/>
+<hr/>
+<h2>Software and Data Availability</h2>
+<p><strong>Ver2 注記:</strong> 以下の src/rna_coordinates/ は原稿執筆時のリポジトリ内パスで、本 Ver2 配布パッケージ（~/papers/）には含まれない。配布物からたどれるのは各パッケージの papers/・lean/・tools/・record/ である。</p>
+<p>The coalgebraic analyses described in this paper are implemented as open-source Python code in the <em>rna-world-coordinates</em> repository (<a href="https://github.com/pommephile/rna-world-coordinates">https://github.com/pommephile/rna-world-coordinates</a>; MIT License, 2026). Modules directly relevant to Paper IV:</p>
+<p class="li">• src/rna_coordinates/hopf/algebra.py --- comultiplication maps Δ; group-like/primitive/skew-primitive classification of VC elements</p>
+<p class="li">• src/rna_coordinates/vc/coordinate.py, vc/dimensions.py --- VC coordinate definitions</p>
+<p class="li">• src/rna_coordinates/thermo/q_j.py --- Q_J: T<sub>diverge</sub> ≈ 50--60°C gate (Finding 1b)</p>
+<p class="li">• src/rna_coordinates/thermo/q_c.py --- Q_C: VC_lin_proto +32% ATP cost (Finding 5)</p>
+<p>No data beyond the published literature was generated; all values are analytically derived.</p>
+<hr/>
+<h2 id="author-contributions" style="font-size:14px; color:#555; font-weight:700; border-bottom:1px solid #ccc; padding-bottom:4px; margin-top:32px;">Author Contributions</h2>
+<p><span class="imath">Withheld for review</span></p>
+<hr/>
+<h2 id="competing-interests" style="font-size:14px; color:#555; font-weight:700; border-bottom:1px solid #ccc; padding-bottom:4px; margin-top:32px;">Competing Interests</h2>
+<p>The authors declare no competing interests.</p>
+<hr/>
+<h2 id="funding" style="font-size:14px; color:#555; font-weight:700; border-bottom:1px solid #ccc; padding-bottom:4px; margin-top:32px;">Funding</h2>
+<p><span class="imath">Withheld for review</span></p>
+<hr/>
+<h2 id="acknowledgments" style="font-size:14px; color:#555; font-weight:700; border-bottom:1px solid #ccc; padding-bottom:4px; margin-top:32px;">Acknowledgments</h2>
+<p><span class="imath">Withheld for review</span></p>
+<hr/>
+<h2><span class="sec-num">Ver2</span>重み付きの見え方（Ver2、2026-12-17）</h2>
+<p><strong>この章は Ver1 の上に追加する第 2 層である。</strong> 座標コード（タプル）と Ver1 の完備性・非冗長性・拡張性の定理は変えない。変えたのは、節（木のノード）ごとに分布から計算する重み層 w-v0 を加えたこと、距離を L1（重み付きハミング）にそろえたこと、Ver1 の固定重みを「節に依らない手設定の重み」として位置づけ直したことである。数はすべて record/v1/ の出力から写し、[PN-xxx] は record/v1/paper_numbers.tsv の行を指す。</p>
+<h3>Ver2-1 定義（式 w-v0）</h3>
+<p class="li">• 軸 a の値の集合 D_a は<strong>宣言表</strong> data/domains_v1.json で固定する（観測値の種類数ではない）。VMR 側の 5 軸は 向き（+ / − / ± / 該当なし / 不明）、宿主のドメイン（Bacteria / Archaea / Eukaryota / Bacteria+Eukaryota / Archaea+Eukaryota / unknown）、核酸（DNA / RNA）、逆転写（yes / no）、鎖（ss / ds / 部分二本鎖）。</p>
+<p class="li">• 節 v の件数表 C_v から、H_v(a) = −Σ p log2 p、h_v(a) = H_v(a)/log2|D_a|、軸を h の降順（同点は宣言順）に並べ、w_a(v) = max(0, H_v(a) − max_{b が a より前} I_v(a;b)) / log2|D_a|。</p>
+<p class="li">• 距離は L1: d_w(x,y) = Σ_a w_a · 1[x_a ≠ y_a]（Lean WT.wdist）。</p>
+<p class="li">• n_v &lt; 8 の節は計算せず親の重みを継承し、記録に status=inherited と inherited_from を残す。</p>
+<p class="li">• 記録: record/v1/vmr_record.json（rank, order, H/h/I/w, micro 整数、入力 sha256）。2 回計算で時刻以外バイト一致を verify.log で確認。</p>
+<h3>Ver2-2 w = 0 の意味（B-2 の正しい言い方）</h3>
+<p>w_a(v)=0 は、(1) 軸 a が節の中で一色（H=0）、または (2) 軸 a がそれより前の軸 b で決まる（各 b の列で非零の a が高々 1 つ、I=H）のどちらかである。<strong>「w=0＝その節で一定」ではない。</strong> 母集団 S_v の中では (2) の軸の区別は失われない（Lean WT.determined_axis_no_loss、公理なし）。母集団の外（直積の観測されていない升目）では零類が広がる（WT.zero_class_larger_outside_population、propext のみ）。</p>
+<p>VMR の computed 節 [PN-016] の全軸（computed 699 節 × 5 軸）を件数表だけで判定すると、w=0 は一色 [PN-012]・前の軸で決まる [PN-013]・w&gt;0 [PN-014] だった（record/v1/zero_types_summary.json）。全 [PN-015] 節×軸の判定を Lean lean/VC/VMRZero.lean が isConstBool/isDeterminedBool と decide で検査し、生成物に手打ちの数は無い。</p>
+<h3>Ver2-3 VMR での実測</h3>
+<p>VMR MSL41（19,271 行、sha256 9d516980…b4a2）の 5 軸で、computed 節の rank 内訳は [PN-017]。全体節の w-v0 は <strong>[PN-001]</strong>。</p>
+<div class="tablewrap"><table><thead><tr><th>節</th><th>n</th><th>重み（w-v0、非零のみ; 出典）</th></tr></thead><tbody><tr><td>Realm Riboviria</td><td style="text-align:right">8456</td><td>向き 0.577 / 宿主のドメイン 0.381 / 核酸 0.041 / 逆転写 0.175 [PN-002]</td></tr><tr><td>Realm Duplodnaviria</td><td style="text-align:right">6545</td><td>宿主のドメイン 0.091 [PN-003]</td></tr><tr><td>Realm Floreoviria</td><td style="text-align:right">2829</td><td>向き 0.629 / 宿主のドメイン 0.157 [PN-004]</td></tr><tr><td>Realm Varidnaviria</td><td style="text-align:right">544</td><td>宿主のドメイン 0.166 / 鎖 0.007 [PN-005]</td></tr><tr><td>Phylum Uroviricota</td><td style="text-align:right">6412</td><td>宿主のドメイン 0.037 [PN-006]</td></tr><tr><td>Phylum Lenarviricota</td><td style="text-align:right">2857</td><td>宿主のドメイン 0.502 [PN-007]</td></tr><tr><td>Phylum Negarnaviricota</td><td style="text-align:right">2002</td><td>向き 0.257 / 宿主のドメイン 0.035 [PN-008]</td></tr><tr><td>Phylum Pisuviricota</td><td style="text-align:right">1855</td><td>宿主のドメイン 0.031 / 鎖 0.244 [PN-009]</td></tr><tr><td>Phylum Cressdnaviricota</td><td style="text-align:right">1838</td><td>向き 0.155 / 宿主のドメイン 0.239 [PN-010]</td></tr></tbody></table></div>
+<p><strong>読み方</strong>: 節が深くなると Genome 由来の軸は一色になってつぶれる（VMR の属の中では Genome 型がほぼ共通）。全体では 鎖 が 0 になるのは、向き（5 値、二本鎖は「該当なし」）が 鎖 を決めるからである（一色ではない）。これは検査 VMRZero.lean で isDeterminedBool によって確かめられている。</p>
+<h3>Ver2-4 Ver1 の固定重みとの比較</h3>
+<p>Ver1 の固定 w=(3.0, 2.0, 2.5, 2.0, 1.0, 1.5, 2.5) は<strong>節に依らない手設定の重み</strong>であり、w-v0 の特殊例ではない（値域も 0〜1 と 1.0〜3.5 で一致しない）。対応する軸は v1↔核酸、v2↔鎖 の 2 本だけで、v3〜v7 に対応する VMR 軸は無い（対応なし）。この 2 軸だけでの順位相関は [PN-011]（n=2 で意味は限定的）。核酸は Ver1・w-v0 とも上位だが、鎖は Ver1 で 4.5 位、w-v0 では 0（向きに決まる）である。</p>
+<h3>Ver2-5 重みで分類は変わるか（Stage 1W）</h3>
+<p>軸の値と重みだけから木を 2 通り作った（ICTV の札は答え合わせだけに使う）: (i) 各節で重みの一番大きい軸で割る貪欲木（n&lt;8 で止める）、(ii) 重み付き L1 距離の平均連結クラスタ（同じ座標は件数を重みにまとめ、ICTV のその階級の数で切る）。重みは 等重み / w-v0（全体の節の値）/ w-v0（節ごとに再計算、(i) のみ）。</p>
+<p><strong>A. VMR 19,271 行・5 軸（ICTV の界・門・科との調整ランド指数 ARI）</strong></p>
+<div class="tablewrap"><table><thead><tr><th>木</th><th>重み</th><th>界</th><th>門</th><th>科</th></tr></thead><tbody><tr><td>greedy</td><td>equal</td><td>0.543 [PN-018]</td><td>0.847 [PN-019]</td><td>0.179 [PN-020]</td></tr><tr><td>greedy</td><td>root</td><td>0.543 [PN-021]</td><td>0.847 [PN-022]</td><td>0.179 [PN-023]</td></tr><tr><td>greedy</td><td>node</td><td>0.543 [PN-024]</td><td>0.847 [PN-025]</td><td>0.179 [PN-026]</td></tr><tr><td>avg</td><td>equal</td><td>0.619 [PN-027]</td><td>0.839 [PN-028]</td><td>0.179 [PN-029]</td></tr><tr><td>avg</td><td>root</td><td>0.628 [PN-030]</td><td>0.838 [PN-031]</td><td>0.179 [PN-032]</td></tr></tbody></table></div>
+<p><strong>B. ウイルス 50 属・9 軸（形態 4 軸の出典を確認できた 12 属。未確認 38 属は主な表から外した）</strong></p>
+<div class="tablewrap"><table><thead><tr><th>尾</th><th>木</th><th>重み</th><th>界</th><th>門</th><th>科</th></tr></thead><tbody><tr><td>tail</td><td>greedy</td><td>equal</td><td>0.574 [PN-033]</td><td>0.178 [PN-034]</td><td>0.000 [PN-035]</td></tr><tr><td>tail</td><td>greedy</td><td>root</td><td>0.574 [PN-036]</td><td>0.178 [PN-037]</td><td>0.000 [PN-038]</td></tr><tr><td>tail</td><td>greedy</td><td>node</td><td>0.574 [PN-039]</td><td>0.178 [PN-040]</td><td>0.000 [PN-041]</td></tr><tr><td>tail</td><td>avg</td><td>equal</td><td>0.446 [PN-042]</td><td>0.443 [PN-043]</td><td>0.000 [PN-044]</td></tr><tr><td>tail</td><td>avg</td><td>root</td><td>0.694 [PN-045]</td><td>0.739 [PN-046]</td><td>0.000 [PN-047]</td></tr><tr><td>no_tail</td><td>greedy</td><td>equal</td><td>0.574 [PN-048]</td><td>0.178 [PN-049]</td><td>0.000 [PN-050]</td></tr><tr><td>no_tail</td><td>greedy</td><td>root</td><td>0.574 [PN-051]</td><td>0.178 [PN-052]</td><td>0.000 [PN-053]</td></tr><tr><td>no_tail</td><td>greedy</td><td>node</td><td>0.574 [PN-054]</td><td>0.178 [PN-055]</td><td>0.000 [PN-056]</td></tr><tr><td>no_tail</td><td>avg</td><td>equal</td><td>0.323 [PN-057]</td><td>0.443 [PN-058]</td><td>0.000 [PN-059]</td></tr><tr><td>no_tail</td><td>avg</td><td>root</td><td>0.191 [PN-060]</td><td>0.739 [PN-061]</td><td>0.000 [PN-062]</td></tr></tbody></table></div>
+<p>補足（未確認 38 属を含む全 50 属・参考）:</p>
+<div class="tablewrap"><table><thead><tr><th>尾</th><th>木</th><th>重み</th><th>界</th><th>門</th><th>科</th></tr></thead><tbody><tr><td>tail</td><td>greedy</td><td>equal</td><td>0.214 [PN-063]</td><td>0.443 [PN-064]</td><td>0.078 [PN-065]</td></tr><tr><td>tail</td><td>avg</td><td>root</td><td>0.507 [PN-066]</td><td>0.788 [PN-067]</td><td>0.114 [PN-068]</td></tr><tr><td>no_tail</td><td>greedy</td><td>equal</td><td>0.379 [PN-069]</td><td>0.782 [PN-070]</td><td>0.062 [PN-071]</td></tr><tr><td>no_tail</td><td>avg</td><td>root</td><td>0.277 [PN-072]</td><td>0.752 [PN-073]</td><td>0.067 [PN-074]</td></tr></tbody></table></div>
+<p><strong>結果</strong>: VMR の貪欲木は重み 3 通りで ARI が変わらなかった（界 0.543・門 0.847・科 0.179）。平均連結では全体重みで界 0.628（等重み 0.619）、門 0.838（同 0.839）と差は小さい。科の水準は 0.179 と低く、重みで分類が「当たるようになる」とは言えない。50 属では、検証 12 属の平均連結・全体重みで尾を入れると界 0.694・門 0.739、尾を抜くと界 0.191・門 0.739 になり、尾の有無で界の一致が変わる。ただし検証 12 属は小さく、科は 0.0 である。<strong>悪い結果もそのまま書く。</strong> 式に系統の手がかりを足すかは Shin の判断（D-TS3）。</p>
+<h3>Ver2-6 限界（Ver2）</h3>
+<p class="li">1. <strong>ばらつきは系統ではない</strong>: 重みは節の中の分布のばらつきで、外部の系統の正しさではない。ICTV の科水準の ARI は低く、重み付き木を分類器として使う主張はしていない。</p>
+<p class="li">2. <strong>宣言表で重みが変わる</strong>: data/domains_v1.json で鎖に「部分二本鎖」を足したため |D_鎖| が 2→3 になり、VMR の鎖の h と並べ順が変わった。値の集合は先に宣言し、版で管理する。</p>
+<p class="li">3. <strong>並べ順と同点</strong>: 軸の順序（h 降順、同点は宣言順）を変えると、重複する軸のどちらが 0 かが入れ替わる。</p>
+<p class="li">4. <strong>母集団の外では区別が失われる</strong>: w=0 の軸は母集団の中では区別を失わないが、直積の未観測の升目では零類が広がる。</p>
+<p class="li">5. <strong>VMR の 5 軸は VC の 7 桁ではない</strong>: v3〜v7（トポロジー・パッケージング・エンベロープ・複製自律性・k_role）は VMR に無いため「未計算」である。v1..v3 の 7 桁の元データ ictv_props.tsv は消失している。</p>
+<p class="li">6. <strong>観測データの欠け</strong>: 50 属のうち形態 4 軸の出典を確認できたのは 12 属で、38 属は未確認として主な表から外した。残りは出典確認後に再実行する。</p>
+<p class="li">7. <strong>r=0.83 は再現不能（入力消失）</strong>: Ver1 の r=0.83 は入力 ictv_props.tsv・vc_build.py が失われており再計算できない。Ver2 では根拠に使わない。</p>
+<p class="li">8. <strong>固定重みの最適性は撤回</strong>: 節ごとに重みが変わるため、全体 1 組の重みの最適性（Ver1 の Cor. 7.1）は成り立たない。無条件の最適性は撤回し、条件付きの形は Lean で証明できたときにだけ載せる（D2 の既定 = 撤回）。</p>
+<h3>Ver2-7 再現</h3>
+<pre class="codeblock"><code>cd ~/papers/vc-ver2
+/usr/bin/python3 tools/mk_vmr_v1.py
+/usr/bin/python3 tools/cross_impl_check_v1.py
+/usr/bin/python3 tools/compare_ictv.py
+/usr/bin/python3 tools/gen_lean_zero_types.py
+LEAN_PATH=lean/WT ~/.elan/bin/lean lean/VC/VCWeighted.lean
+LEAN_PATH=lean/WT ~/.elan/bin/lean lean/VC/VMRZero.lean
+bash verify.sh</code></pre>
+<h2 class="sec-num">[References]</h2>
+<div class="f-references">
+<p><span class="imath">1</span> <span class="imath">VC --- Paper I of this trilogy</span> VC: A Seven-Dimensional Physicochemical Coordinate System for Nucleic Acid Entity Classification. (2026); revised April 2026 (RNA_World_Trilogy_Revised.html).</p>
+<p><span class="imath">2</span> <span class="imath">IC-O --- Paper III of this trilogy</span> An Informational-Catalytic Orthogonal Coordinate System for Universal Biocatalyst Classification. (2026).</p>
+<p><span class="imath">3</span> <span class="imath">H_RNA v4</span> TheoreticalNotes_HRNA_v4.md --- 批判的統合・定量化改訂版 (2026-04-07).</p>
+<p><span class="imath">4</span> Sweedler, M. E. (1969). <em>Hopf Algebras.</em> W. A. Benjamin.</p>
+<p><span class="imath">5</span> Montgomery, S. (1993). <em>Hopf Algebras and Their Actions on Rings.</em> AMS.</p>
+<p><span class="imath">6</span> Milnor, J. W., &amp; Moore, J. C. (1965). On the structure of Hopf algebras. <em>Annals of Mathematics</em>, 81(2), 211--264.</p>
+<p><span class="imath">7</span> Connes, A., &amp; Kreimer, D. (1999). Hopf algebras, renormalization and noncommutative geometry. <em>Communications in Mathematical Physics</em>, 199(1), 203--242.</p>
+<p><span class="imath">8</span> Joni, S. A., &amp; Rota, G.-C. (1979). Coalgebras and bialgebras in combinatorics. <em>Studies in Applied Mathematics</em>, 61(2), 93--139.</p>
+<p><span class="imath">9</span> Baltimore, D. (1971). Expression of animal virus genomes. <em>Bacteriological Reviews</em>, 35(3), 235--241.</p>
+<p><span class="imath">10</span> Zaremba-Niedzwiedzka, K. et al. (2017). Asgard archaea illuminate the origin of eukaryotic cellular complexity. <em>Nature</em>, 541, 353--358.</p>
+<p><span class="imath">11</span> Santa Lucia, J. (1998). A unified view of polymer, dumbbell, and oligonucleotide DNA nearest-neighbor thermodynamics. <em>PNAS</em>, 95, 1460--1465.</p>
+<p><span class="imath">12</span> Nissen, P. et al. (2000). The structural basis of ribosome activity in peptide bond synthesis. <em>Science</em>, 289(5481), 920--930.</p>
+<p><span class="imath">13</span> Lafontaine, D. L. J. et al. (2021). The nucleolus as a multiphase liquid condensate. <em>Nat Rev Mol Cell Biol</em>, 22, 165--182.</p>
+<p><span class="imath">14</span> Zheludev, I. N. et al. (2024). Viroid-like colonists of human microbiomes. <em>Cell</em>, 187(23), 6521--6536. <span class="imath">Obelisks: \~1 kb circular ssRNA replicons encoding oblin; VC(6) = 2.2.2.0.0.1; VC(7) = 2.2.2.0.0.1.0 / 2.2.2.0.0.1.6; first F₁ entities with confirmed IC-O coupling potential</span></p>
+<p><span class="imath">15</span> Mattiroli, F., Bhattacharyya, S., Dyer, P. N. et al. (2017). Structure of histone-based chromatin in Archaea. <em>Science</em>, 357(6351), 609--612. <span class="imath">Archaeal histone-fold proteins assemble as tetramers and polymerise into extended hypernucleosomes; the wrap differs from the eukaryotic octamer while the protein-genome orientation does not.</span></p>
+</div>
+</div>
+<div class="footer" style="font-family:Arial,sans-serif;font-size:11px;color:#999;text-align:center;margin-top:40px;padding-top:16px;border-top:1px solid #eee;">
+<p>Paper IV (coVC) · RNA World Series (Papers I--VII) · Revised April 2026 · bioRxiv Preprint<br/><br/>Series: RW-01 VC · RW-02 EC-O · RW-03 IC-O · RW-04 coVC · RW-05 coEC-O · RW-06 coIC-O · RW-07 H_RNA · RW-08 Phase · RW-09 Life · IF-01 ICOB</p>
+</div>
+</div><section class="figures" id="figures">
+<h2>Figures</h2>
+<figure class="fig" id="fig-FIG-RW04-1">
+<a href="../figures/FIG-RW04-1_three-comultiplications.svg"><img src="../figures/FIG-RW04-1_three-comultiplications.png" alt="Three illustrative coproduct types: diagonal, dimensional, and interval." width="2240" height="1260"></a>
+<figcaption>
+<span class="figen">Three illustrative coproduct types: diagonal, dimensional, and interval.</span>
+<span class="figja" lang="ja">coVC の3つの余積：対角 Δ_diag、次元分解 Δ_dim、区間分割 Δ_inc。</span>
+<span class="figid">FIG-RW04-1 · <a href="../figures/FIG-RW04-1_three-comultiplications.png">PNG</a> · <a href="../figures/FIG-RW04-1_three-comultiplications.svg">SVG</a> · <a href="../figures/index.html">figure index</a></span>
+</figcaption></figure>
+<figure class="fig" id="fig-FIG-RW04-2">
+<a href="../figures/FIG-RW04-2_digit1-hopf.svg"><img src="../figures/FIG-RW04-2_digit1-hopf.png" alt="Proposed Digit 1 group-like and primitive assignments and RT bridge classifications." width="2240" height="1260"></a>
+<figcaption>
+<span class="figen">Proposed Digit 1 group-like and primitive assignments and RT bridge classifications.</span>
+<span class="figja" lang="ja">Digit 1 の Hopf 代数：RNA は群様元、DNA は原始元、DNA-RT と RNA-RT が橋渡し。</span>
+<span class="fignote">NOTE: The Ver2 synthesis flags the printed RNA-RT coproduct as inconsistent with the stated counit; no unqualified theorem or replication mechanism is implied.</span>
+<span class="figid">FIG-RW04-2 · <a href="../figures/FIG-RW04-2_digit1-hopf.png">PNG</a> · <a href="../figures/FIG-RW04-2_digit1-hopf.svg">SVG</a> · <a href="../figures/index.html">figure index</a></span>
+</figcaption></figure>
+<figure class="fig" id="fig-FIG-RW04-3">
+<a href="../figures/FIG-RW04-3_vc-ground-filtration.svg"><img src="../figures/FIG-RW04-3_vc-ground-filtration.png" alt="Schematic structural filtration with the F₀ layer at the base." width="2240" height="1260"></a>
+<figcaption>
+<span class="figen">Schematic structural filtration with the F₀ layer at the base.</span>
+<span class="figja" lang="ja">Finding 4：RNA World の実体が VC 空間の基底層（余根基）をなす。</span>
+<span class="fignote">NOTE: The strata above F₀ are qualitative icons, not an enumerated filtration. F₀ is a structural layer; avoid conflating it with the distinct H_RNA translation coradical.</span>
+<span class="figid">FIG-RW04-3 · <a href="../figures/FIG-RW04-3_vc-ground-filtration.png">PNG</a> · <a href="../figures/FIG-RW04-3_vc-ground-filtration.svg">SVG</a> · <a href="../figures/index.html">figure index</a></span>
+</figcaption></figure>
+<figure class="fig" id="fig-FIG-RW04-4">
+<a href="../figures/FIG-RW04-4_qj-thermodynamic-gate.svg"><img src="../figures/FIG-RW04-4_qj-thermodynamic-gate.png" alt="Proposed skew-primitive ancestor, with high-temperature circularisation and low-temperature hairpin persistence." width="2240" height="1260"></a>
+<figcaption>
+<span class="figen">Proposed skew-primitive ancestor, with high-temperature circularisation and low-temperature hairpin persistence.</span>
+<span class="figja" lang="ja">VC_abstract は Digit 3 の skew-primitive 余元で、環状・線状への分岐は Q_J のゲートを受ける。</span>
+<span class="fignote">NOTE: Temperature is model-dependent; diagram does not assert spontaneous ligation or an empirically proven ancestor.</span>
+<span class="figid">FIG-RW04-4 · <a href="../figures/FIG-RW04-4_qj-thermodynamic-gate.png">PNG</a> · <a href="../figures/FIG-RW04-4_qj-thermodynamic-gate.svg">SVG</a> · <a href="../figures/index.html">figure index</a></span>
+</figcaption></figure>
+</section>
+</body></html>

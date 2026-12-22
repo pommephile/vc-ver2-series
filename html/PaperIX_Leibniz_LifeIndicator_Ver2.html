@@ -1,0 +1,478 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Paper IX: 2-Leibniz Invariants and the Life Indicator Theorem</title><style>
+:root{--fg:#1c1c1c;--mut:#666;--line:#dedede;--bg:#fff;--acc:#8a5a2b;--soft:#faf8f3}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);overflow-wrap:anywhere;word-break:break-word;
+     font:16px/1.8 -apple-system,BlinkMacSystemFont,"Hiragino Sans","Noto Sans JP",sans-serif}
+.wrap{max-width:900px;margin:0 auto;padding:44px 24px 96px}
+h1{font-size:30px;line-height:1.45;margin:0 0 10px;letter-spacing:.01em}
+h2{font-size:22px;margin:2.2em 0 .7em;padding-bottom:.25em;border-bottom:1px solid #e8e8e8}
+h3{font-size:18px;margin:1.8em 0 .5em}
+h4{font-size:16px;margin:1.4em 0 .4em}
+p{margin:.9em 0}
+a{color:#2b6cb0;text-decoration:none} a:hover{text-decoration:underline}
+code{font-family:"SF Mono",Menlo,Consolas,monospace;font-size:.86em;background:#f4f4f4;padding:.1em .35em;border-radius:4px}
+pre{white-space:pre-wrap;overflow-wrap:anywhere}
+.tablewrap{overflow-x:auto;margin:1em 0}
+table{border-collapse:collapse;width:100%;font-size:14px;line-height:1.6}
+th,td{border:1px solid #e2e2e2;padding:7px 9px;text-align:left;vertical-align:top}
+th{background:#fafafa;font-weight:600}
+blockquote{margin:1em 0;padding:.3em 1em;border-left:3px solid #d8d8d8;color:#444;background:#fcfcfc}
+blockquote p{margin:.4em 0}
+hr{border:0;border-top:1px solid #e5e5e5;margin:2em 0}
+ul,ol{padding-left:1.4em}
+.li{margin:.3em 0}
+.imath{font-family:"Cambria Math","STIX Two Math","Hiragino Mincho ProN",serif;font-style:normal}
+sub,sup{font-size:.78em}
+.mathblock{background:#fbfaf7;border-left:3px solid #cdbb96;padding:10px 14px;margin:.9em 0;
+  font-family:"Cambria Math","STIX Two Math","Hiragino Mincho ProN",serif;font-size:15.5px;line-height:1.9;white-space:pre-wrap}
+.codeblock{background:#f7f7f7;border:1px solid #eee;padding:10px 12px;margin:.9em 0;overflow-x:auto;
+  font-family:"SF Mono",Menlo,Consolas,monospace;font-size:13px;line-height:1.6;white-space:pre-wrap}
+.f-thm,.f-theorem,.f-definition,.f-defn,.f-finding,.f-corollary,.f-remark,.f-open-problem,.f-proof,.f-formula{
+  border-left:3px solid #bfa77a;background:#fbf8f2;padding:8px 14px;margin:.9em 0}
+.f-remark{background:#fafafa;border-left-color:#c9c9c9}
+.f-finding{border-left-color:#c28a3d;background:#fdf6ea}
+.f-proof{background:#fafafa;border-left-color:#c9c9c9}
+.f-abstract,.f-abstract-box{background:#f8f8f8;border-left:3px solid #aaa;padding:10px 14px;margin:1em 0}
+.f-flabel,.f-finding-label,.f-thm-label,.f-env-label,.f-box-label,.f-result-label,.f-d-label,.f-f-label,
+.f-abstract-label,.f-new-label,.f-article-label,.f-ax-label,.f-series-label,.f-label,.f-paper-number{
+  font-size:13.5px;color:#666;font-weight:600}
+.f-finding-title,.f-thm-title,.f-box-hdr,.f-cell-title,.f-diagram-title{font-weight:700}
+.f-paper-title-block,.f-paper-head{text-align:center;margin:1.6em 0 1.2em}
+.f-paper-subtitle{font-style:italic;color:#444;margin:.6em 0 1em}
+.f-paper-meta,.f-byline,.f-meta,.f-footer{color:#666;font-size:14px}
+.f-series-header{color:#666;font-size:13.5px;border-top:1px solid #eee;border-bottom:1px solid #eee;padding:8px 0}
+.f-pull-quote{font-style:italic;border-left:3px solid #d8c9a8;padding:6px 14px;margin:1em 0;color:#333}
+.f-new-content{border-top:2px dashed #e2d6bd;margin-top:1.4em;padding-top:.6em}
+.f-correction{background:#fff8e1;border:1px solid #f1d48a;padding:8px 12px;margin:.9em 0}
+.f-footer,.f-references,.f-ref-group{font-size:14px}
+.f-keywords{font-size:14.5px;background:#fafafa;padding:8px 12px;border:1px solid #eee}
+.f-tbl-wrap{margin:1em 0}
+.f-page{display:block}
+.f-highlight-box,.f-info-box,.f-central-box{border:1px solid #e5dcc6;background:#fcfaf4;padding:10px 14px;margin:1em 0}
+.f-mb{margin:1em 0}
+.small{font-size:13px;color:#666}
+.hl{background:#fff3b0;padding:0 .2em}
+.secnum{font-weight:600;margin-right:.35em}
+.jname,.journal-name{font-style:italic}
+.badge{display:inline-block;font-size:11px;padding:1px 7px;border:1px solid var(--line);border-radius:10px;color:var(--mut)}
+.note{font-size:13.5px;color:#666;line-height:1.7;max-width:820px}
+</style><style id="figcss">
+.figures{margin:2.2em 0 2.6em;padding:0}
+.figures h2{font-size:1.25em;margin:0 0 .8em}
+figure.fig{margin:0 0 1.6em;padding:0}
+figure.fig img{display:block;width:100%;height:auto;border:1px solid rgba(0,0,0,.12);background:#fff}
+figure.fig figcaption{margin-top:.55em;font-size:.88em;line-height:1.65}
+.figen{display:block;font-weight:600}
+.figja{display:block;opacity:.8}
+.fignote{display:block;font-size:.88em;opacity:.65;margin-top:.25em}
+.figid{display:block;font-size:.8em;opacity:.55;margin-top:.25em}
+</style>
+</head><body><div class="wrap">
+<blockquote><p><strong>Ver2 注記（2026-12-18）</strong> — 原本 PaperIX_Leibniz_LifeIndicator_v2.md（sha256 a6868da6bf2ac749…）の複製に Ver2 の節を追加した。本論文の定義・定理・証明・命名は Ver1 のまま。Ver2 の重み層（w-v0・L1）は同じ台の上の見え方で、Δ・m・φ・R には入れない。固定重みの最適性・r=0.83/r=0.87・「重みで一致が上がる」の一般化は撤回既定。Lean は有限座標の Lemma 1・三不変量の Boolean 代数・R の抽象作用のみ検証し、本論文の定理全体を証明しない。<br/><strong>RW-09</strong> · Life · RNA World Series · 2026-04 · current</p></blockquote>
+<div class="f-series-header">
+<p>RNA World Mathematical Framework · Paper IX of IX (Series Capstone) · April 2026<br/><br/><span class="small">Prerequisite: Papers I--VIII (especially Papers IV--VI: IC-O Fiber Bundle Parts A--C) · Harness v27.9</span></p>
+</div>
+<h1>Paper IX: 2-Leibniz Invariants and the Life Indicator Theorem</h1>
+<h2 id="the-algebraic-signature-of-the-rna-world-and-its-descendants" style="border:none; margin-top:0.2em; font-size:1.1em; color:#555; font-weight:normal;">The Algebraic Signature of the RNA World and Its Descendants</h2>
+<div class="f-meta">
+<p>Manuscript Type: Mathematical Framework · April 2026 (revised from March 2026; Harness v27.9)<br/><br/>Position: Capstone of IC-O Trilogy · Unifies Papers I--VIII under invariant-theoretic framework<br/><br/>Primary Contribution: Life Indicator Theorem via 2-Leibniz bracket structure<br/><br/><strong>Paper Number Map (Unified):</strong> I=VC · II=EC-O · III=IC-O · IV=coVC · V=coEC-O · VI=coIC-O · VII=H_RNA · VIII=Phase Transition · IX=Leibniz (this paper)</p>
+</div>
+<div class="f-abstract">
+<h3>Abstract</h3>
+<p>We identify two qualitatively distinct Leibniz bracket structures within the VC viral classification coalgebra (Paper I): the <strong>Type-I information bracket</strong> β<sub>info</sub> arising from the v₂ (strand architecture) dimension, encoding Watson--Crick self-complementarity; and the <strong>Type-II catalytic bracket</strong> β<sub>cat</sub> arising from the k_role (Digit 7) dimension, encoding ribozyme catalytic capacity. An element x ∈ VC is called <strong>2-Leibniz</strong> if both brackets are simultaneously non-trivial.</p>
+<p>Our main results are: <strong>Lemma 1</strong> (RNA World Entities are 2-Leibniz): within the ground layer F₀ of the VC space (Paper IV, coVC Finding 4), the 2-Leibniz elements are precisely the RNA World entities (v₁=2, v₂=ss, v₄=0, v₅=0, v₆=0, k_role=6). <strong>Theorem 1</strong> (R Preserves Leibniz Structure): the canonical map R: VC →<sub>k_role</sub> EC-O, restricted to Bridge<sub>sub</sub>, is the unique coalgebra morphism that maps β<sub>cat</sub>(k_role=6,7) ↦ β<sub>cat</sub>(σ_selfref=2) while annihilating β<sub>info</sub>; this map is equivalent in three formulations to Axiom C (the cocycle condition of the IC-O fiber bundle, Paper IV Theorem 5.1). <strong>Theorem 2</strong> (Life Indicator Theorem): a chemical system S is a <em>living system</em> in the RNA World framework if and only if it satisfies the three-invariant condition {β<sub>info</sub>≠0 or Hol=e, β<sub>cat</sub>≠0, Hol→e}. The RNA-to-Protein irreversibility is derived as a corollary: after the World Transition (completed at t* ≈ 2.0 Gya, following the Ghost Life period of \<sub>1.5 Gyr from f₁ ≈ 3.5 Gya; Paper VI, Theorem 16.1), β</sub>info~ is elevated from the molecular level to the systemic level, and the flattening Hol=e is permanently encoded.</p>
+</div>
+<div class="f-toc">
+<h3>Contents</h3>
+<p class="li">1. Introduction: The Two-Layer RNA Duality</p>
+<p class="li">2. Leibniz Bracket Structures on the VC Coalgebra</p>
+<p class="li">3. The 2-Leibniz Characterization: Lemma 1</p>
+<p class="li">4. The R-Map as Leibniz Morphism: Theorem 1</p>
+<p class="li">5. The IC-O Fibered Product as Leibniz Layer Intersection</p>
+<p class="li">6. The Life Indicator Theorem: Theorem 2</p>
+<p class="li">7. The RNA-to-Protein Irreversibility: Corollary 2</p>
+<p class="li">8. The λ--Leibniz--Hol Correspondence</p>
+<p class="li">9. Empirical Verification and Biochemical Alignment</p>
+<p class="li">10. Summary and Connections to the IC-O Trilogy</p>
+<p class="li">11. BioRxiv Standard Sections</p>
+<p class="li">12. References and Cross-Paper Citations</p>
+</div>
+<h2>1. Introduction: The Two-Layer RNA Duality</h2>
+<p>The central puzzle of the RNA World hypothesis is that RNA simultaneously serves two roles that in modern organisms are separated between distinct molecular classes: RNA is both <em>information carrier</em> (like DNA) and <em>catalyst</em> (like protein). This duality is not accidental --- it is the <em>algebraic</em> property that defines the RNA World transition and distinguishes living systems from mere chemistry.</p>
+<p>In previous papers (Paper II: VC; Paper IV: coVC; Paper III: IC-O; Papers IV--VI: IC-O Fiber Bundle Parts A--C; companion paper FC), two algebraic structures were independently identified within the VC coalgebra:</p>
+<p class="li">• <strong>The v₂ Leibniz bracket</strong> (Paper IV: coVC implicit; companion paper FC explicit via <span class="imath">ρ~rad~,ρ~rad~</span>≠0 paradigm): the bracket β<sub>info</sub>(ss, ss) = ds, arising from Watson--Crick base pairing. This is a <em>symmetric</em> Leibniz bracket (<span class="imath">a,a</span>≠0), not achievable in a Lie algebra.</p>
+<p class="li">• <strong>The k_role-dimension Leibniz bracket</strong> (Paper IV: coVC Finding 4; IC-O Fiber Bundle Axiom C): the bracket β<sub>cat</sub>(k_role=6, x) ≠ 0, encoding ribozyme catalytic action. This is an <em>asymmetric</em> derivation-type bracket.</p>
+<p>The discovery of Paper IX is that these two brackets are <em>structurally independent</em> (occupying distinct algebraic positions in P(VC)) yet <em>simultaneously realizable</em> only in a single class of entities: the RNA World entities of the ground layer F₀(VC). This simultaneous realization is the algebraic definition of what it means to be in the RNA World. The present paper formalizes this observation into three theorems of increasing generality, culminating in the <strong>Life Indicator Theorem</strong>: the triplet {β<sub>info</sub>, β<sub>cat</sub>, Hol} constitutes the minimal sufficient invariant set to distinguish living systems from chemistry.</p>
+<div class="f-highlight-box">
+<p>The two-layer duality is not a biological metaphor --- it is a theorem: RNA World entities are precisely the 2-Leibniz elements of the VC coalgebra (Paper II, Paper IV).</p>
+</div>
+<h2>2. Leibniz Bracket Structures on the VC Coalgebra</h2>
+<h3>2.1 Recap: P(VC) as Leibniz Algebra</h3>
+<p>By the Milnor--Moore theorem (applied to the VC Hopf algebra H<sub>RNA</sub> = C₁⊕C₂⊕C₀; see Paper VII, Hopf algebra extension, in preparation; foundational construction in Papers I--VI), the space of primitive elements P(VC) carries a natural algebra structure. In Paper I (VC) and Paper IV (coVC), the primitive elements of VC correspond to the seven coordinate dimensions (v₁, v₂, v₃, v₄, v₅, v₆, k_role). In the companion FC paper, the analogous structure P(FC) was shown to be a <em>Leibniz algebra</em> (not a Lie algebra) precisely because the radical-generating primitive ρ<sub>rad</sub> satisfies <span class="imath">ρ~rad~, ρ~rad~</span> = σ_selfref<sub>CC</sub> ≠ 0. The same structure persists in VC via two independent generators.</p>
+<div class="f-definition">
+<p><span class="label">Definition 2.1 --- Leibniz Algebra P(VC)</span> Let H<sub>RNA</sub> be the Hopf algebra of the RNA World Mathematical Framework, and let VC ⊂ H<sub>RNA</sub> be the viral classification subcoalgebra (Paper I). The <strong>primitive element space</strong></p>
+<div style="text-align:center; margin: 10px 0;">
+<p>P(VC) = {x ∈ VC : Δ(x) = x ⊗ 1 + 1 ⊗ x}</p>
+</div>
+<p>is equipped with a <strong>Leibniz bracket</strong> <span class="imath">·,·</span> : P(VC) × P(VC) → P(VC) satisfying the Leibniz identity:</p>
+<div style="text-align:center; margin: 10px 0;">
+<p><span class="imath">x, [y, z]</span> = <span class="imath">[x,y], z</span> + <span class="imath">y, [x,z]</span> ∀ x,y,z ∈ P(VC)</p>
+</div>
+<p>but <em>not</em> necessarily antisymmetric (i.e., <span class="imath">x,x</span> = 0 is not assumed). The structure P(VC) = L(VC) ⊕ B(VC), where L(VC) is the Lie subalgebra and B(VC) = k-span{generators with <span class="imath">p,p</span>≠0}, parallels the FC decomposition P(FC) = L(FC) ⊕ B(FC).</p>
+</div>
+<div class="f-definition">
+<p><span class="label">Definition 2.2 --- Type-I Information Bracket β~info~</span> The <strong>information bracket</strong> is the Leibniz bracket component arising from the v₂ (strand architecture) dimension of VC (Paper I):</p>
+<div style="text-align:center; margin: 10px 0;">
+<p>β<sub>info</sub> : P<sub>v₂</sub>(VC) × P<sub>v₂</sub>(VC) → P<sub>v₂</sub>(VC)</p>
+</div>
+<p>defined on basis elements by:</p>
+<pre class="codeblock"><code>β_info(ss, ss) = ds <span class="imath">Watson-Crick strand pairing</span> β_info(ds, ss) = 0 <span class="imath">duplex cannot initiate further pairing as primitive</span> β_info(ds, ds) = 0 <span class="imath">duplex-duplex has no self-complementary bracket in P(VC)</span></code></pre>
+<p>The key property is <strong>symmetry</strong>: β<sub>info</sub>(ss, ss) = ds ≠ 0, which makes this a Leibniz (not Lie) bracket, since <span class="imath">ss, ss</span> ≠ 0 in Leibniz but <span class="imath">ss, ss</span> = 0 in any Lie algebra. Biologically: two single-stranded RNA molecules self-pair to form a double-stranded RNA --- this is Watson--Crick information templating, the basis of genetic replication.</p>
+<p><strong>Internal closure for RNA (v₁=2):</strong> β<sub>info</sub> is algebraically closed within the v₁=2 (RNA) subspace: the template (ssRNA) and the copy (ssRNA → dsRNA) are both RNA molecules. For DNA (v₁=1), self-complementarity requires external RNA primers (v₁=2 elements) via the primase mechanism --- the bracket exits the v₁=1 subspace and is therefore <em>not internally closed</em>. This algebraic distinction is the RNA World's defining molecular property.</p>
+</div>
+<div class="f-definition">
+<p><span class="label">Definition 2.3 --- Type-II Catalytic Bracket β~cat~</span> The <strong>catalytic bracket</strong> is the Leibniz bracket component arising from the k_role (Digit 7) dimension of VC (Paper II; ground-layer analysis in Paper IV, coVC Finding 4):</p>
+<div style="text-align:center; margin: 10px 0;">
+<p>β<sub>cat</sub> : P<sub>k_role</sub>(VC) × P(VC) → P(VC)</p>
+</div>
+<p>defined on basis elements by:</p>
+<pre class="codeblock"><code>β_cat(k_role=6, x) ≠ 0 for appropriate substrate elements x β_cat(k_role=6, k_role=6) ≠ 0 <span class="imath">ribozyme self-splicing / Group I intron self-catalysis</span> β_cat(k_role≠6, x) = 0 for k_role ∈ {0,1,2,3,4,5,8} (non-ribozyme VC positions) β_cat(k_role=7, x) ≠ 0 <span class="imath">reverse transcriptase: k_role=7 ↔ nucleic-acid--directed polymerase</span></code></pre>
+<p>The key property is <strong>asymmetry</strong>: β<sub>cat</sub> is a derivation-type action of k_role=6 on the VC space, not symmetric. Biologically: a ribozyme (k_role=6) acts on substrates (including itself --- Group I intron self-splicing). The bracket β<sub>cat</sub>(k_role=6, k_role=6) ≠ 0 corresponds to ribozyme-catalyzed RNA replication --- the cornerstone of the RNA World.</p>
+<p><strong>Note on k_role=7:</strong> Reverse transcriptase (k_role=7) also has a non-trivial catalytic bracket, but it operates on k_role=7 entities that require v₄≠0 (protein packaging) --- therefore k_role=7 elements lie outside the ground layer F₀ (Paper IV, coVC Finding 4). Within F₀, only k_role=6 contributes to β<sub>cat</sub>.</p>
+</div>
+<div class="f-proposition">
+<p><span class="label">Proposition 2.4 --- Independence of β~info~ and β~cat~</span> The brackets β<sub>info</sub> and β<sub>cat</sub> are <strong>structurally independent</strong>: they occupy distinct algebraic positions in P(VC) and neither is derivable from the other.</p>
+<div class="proof-block" style="margin-top:12px;">
+<p><strong>Proof.</strong> β<sub>info</sub> acts on P<sub>v₂</sub>(VC), the v₂-component of the primitive space. β<sub>cat</sub> acts on P<sub>k_role</sub>(VC), the k_role-component. By Paper IV (coVC Finding 4): the k_role-dimension decomposes VC as VC = VC(6) × K, where K carries the k_role-bracket independently of the v₁--v₆ dimensions. Since v₂ ∈ {v₁,...,v₆} and k_role ∈ K, the two components of P(VC) are orthogonal in the Leibniz algebra structure: <span class="imath">P~v₂~(VC), P~k_role~(VC)</span> = 0 (cross-bracket vanishes). Therefore β<sub>info</sub> and β<sub>cat</sub> act on orthogonal subspaces of P(VC), establishing their independence. <span class="qed">□</span></p>
+</div>
+</div>
+<div class="f-remark">
+<p><span class="label">Remark 2.5 --- Connection to FC Companion Paper</span> In the FC (Functional Coalgebra) companion paper, the analogous situation is P(FC) = L(FC) ⊕ B(FC) where B(FC) = k-span{ρ<sub>rad</sub>} with <span class="imath">ρ~rad~,ρ~rad~</span> ≠ 0. In VC: B(VC) contains (at least) two generators: the v₂-generator (symmetric type, β<sub>info</sub>) and the k_role-generator (asymmetric type, β<sub>cat</sub>). The FC paper showed that the Leibniz property --- rather than Lie --- is the algebraically natural structure for coalgebras encoding chemical reaction capacity. Paper IX extends this from the molecular (FC) to the organismal (VC) level.</p>
+</div>
+<h2>3. The 2-Leibniz Characterization: Lemma 1</h2>
+<div class="f-definition">
+<p><span class="label">Definition 3.1 --- 2-Leibniz Element</span> An element x ∈ VC is called <strong>2-Leibniz</strong> if it simultaneously participates in non-trivial instances of both the information bracket and the catalytic bracket:</p>
+<p class="li">1. β<sub>info</sub>(π<sub>v₂</sub>(x), π<sub>v₂</sub>(x)) ≠ 0, where π<sub>v₂</sub> is the projection onto the v₂ component; and</p>
+<p class="li">2. ∃ y ∈ VC such that β<sub>cat</sub>(π<sub>k_role</sub>(x), y) ≠ 0, where π<sub>k_role</sub> is the projection onto the k_role-component.</p>
+<p>The set of 2-Leibniz elements in VC is denoted VC<sup>2L</sup>.</p>
+</div>
+<div class="f-theorem">
+<p><span class="label">Lemma 1 (RNA World Entities Are 2-Leibniz) --- Theorem 3.2</span> Within the ground layer F₀(VC) = {e : v₄=v₅=v₆=0} of the structural filtration (the RNA World stratum; see Paper IV, coVC Finding 4, and Paper VII, Hopf algebra extension in preparation), the following are equivalent:</p>
+<p>i.  x is an <strong>RNA World entity</strong>: x = (v₁=2, v₂=ss, v₃=*, v₄=0, v₅=0, v₆=0, k_role=6)<br/>ii. x is <strong>2-Leibniz</strong>: β<sub>info</sub>(x,x)≠0 and β<sub>cat</sub>(x,y)≠0 for some y</p>
+<p>In particular, VC<sup>2L</sup> ∩ F₀ is precisely the RNA World stratum (for each topology v₃).<br/><br/><br/></p>
+<div class="f-proof-block">
+<p><strong>Proof (i ⟹ ii).</strong> Let x be an RNA World entity. We verify both bracket conditions:</p>
+<p class="li">• <em>β<sub>info</sub> condition:</em> v₂=ss gives π<sub>v₂</sub>(x)=ss. By Definition 2.2: β<sub>info</sub>(ss,ss) = ds ≠ 0. ✓</p>
+<p class="li">• <em>β<sub>cat</sub> condition:</em> k_role=6 gives π<sub>k_role</sub>(x)=6. By Definition 2.3: β<sub>cat</sub>(6,6) ≠ 0 (ribozyme self-catalysis, Group I/II intron self-splicing). ✓</p>
+<p>Therefore x ∈ VC<sup>2L</sup>.<br/><br/><br/><br/><strong>Proof (ii ⟹ i).</strong> We show that within VC(6), the 2-Leibniz conditions force each coordinate uniquely.</p>
+<p class="li">• <em>β<sub>info</sub>≠0 forces v₁=2 and v₂=ss:</em> The β<sub>info</sub> bracket is internally closed only within v₁=2 (RNA): for v₁=1 (DNA), self-complementarity requires external RNA primers (v₁=2 elements via primase), so the bracket exits v₁=1 and is not a primitive-element bracket on VC(6). Thus β<sub>info</sub>≠0 within VC(6) forces v₁=2. Given v₁=2: β<sub>info</sub>(π<sub>v₂</sub>(x), π<sub>v₂</sub>(x))≠0 requires π<sub>v₂</sub>(x)=ss, since β<sub>info</sub>(ds,ds)=0 (Definition 2.2).</p>
+<p class="li">• <em>β<sub>cat</sub>≠0 within F₀ forces k_role=6:</em> F₀ fixes v₄=v₅=v₆=0 but places <strong>no</strong> restriction on k_role, so k_role has to be forced by the bracket itself. By Definition 2.3, β<sub>cat</sub>(k_role, x) = 0 for k_role ∈ {0,1,2,3,4,5,8}; k_role=7 gives a non-zero bracket but requires v₄≠0 and therefore lies outside F₀ (see the note on k_role=7 above). Hence β<sub>cat</sub>(x, y) ≠ 0 for some y forces k_role=6.</p>
+<p class="li">• <em>v₄=v₅=v₆=0:</em> These are the defining conditions of F₀, already enforced by x ∈ F₀.</p>
+<p>The topology v₃ is unconstrained by either bracket (β<sub>info</sub> and β<sub>cat</sub> are independent of v₃), hence v₃ = * (free). Neither step uses more than v₄=v₅=v₆=0 from the definition of the ground layer: v₁=2 is forced by the closure of β<sub>info</sub> and k_role=6 by β<sub>cat</sub> (with k_role=7 excluded by v₄≠0, and k_role=0--5, 8 giving a trivial bracket). Widening F₀ to include viroids, the peptidyl transferase centre and hypothetical naked DNA therefore leaves the equivalence unchanged — those entities satisfy neither (ii) nor (i). This completes the proof. <span class="qed">□</span></p>
+</div>
+</div>
+<div class="f-corollary">
+<p><span class="label">Corollary 3.3 --- Uniqueness of the 2-Leibniz Stratum</span> The 2-Leibniz condition is the <strong>minimal algebraic criterion</strong> that selects the RNA World stratum within VC: no weaker Leibniz condition (1-Leibniz or 0-Leibniz) suffices to distinguish RNA World entities from other VC elements.</p>
+<div class="proof-block" style="margin-top:12px;">
+<p><strong>Proof sketch.</strong> 1-Leibniz (β<sub>info</sub>≠0 only): identifies ssRNA entities of all k_role-values, including viroids (k_role=1), satellite RNAs (k_role=2), and RNA viruses (k_role=3,4) --- these are not RNA World entities. 1-Leibniz (β<sub>cat</sub>≠0 only): identifies ribozyme entities of all v₁,v₂ values, but no natural ssDNA ribozyme (v₁=1,k_role=6) or dsRNA ribozyme (v₂=ds,k_role=6) exists in VC(6). Neither condition alone selects the RNA World stratum; both are required. <span class="qed">□</span></p>
+</div>
+</div>
+<div class="f-remark">
+<p><span class="label">Remark 3.4 --- Biological Content of Lemma 1</span> Lemma 1 is the algebraic translation of a deep biochemical fact:</p>
+<p class="li">• <em>β<sub>info</sub>≠0</em>: RNA can serve as its own template (RNA→RNA replication), the defining property of a genetic molecule.</p>
+<p class="li">• <em>β<sub>cat</sub>≠0</em>: RNA can catalyze phosphoryl transfer reactions (ribozyme), the defining property of a catalyst.</p>
+<p class="li">• <em>Simultaneous</em>: Only in the RNA World do single molecules hold both capacities. In contemporary life, these roles are split: DNA (information, β<sub>info</sub>≠0, β<sub>cat</sub>=0) and protein (catalyst, β<sub>info</sub>=0, β<sub>cat</sub>≠0 via EC-O structure, Paper I).</p>
+</div>
+<h2>4. The R-Map as Leibniz Morphism: Theorem 1</h2>
+<h3>4.1 Setup: The Bridge Leibniz Correspondence</h3>
+<p>The canonical map R: VC →<sub>k_role</sub> EC-O (the genetic code morphism assigning enzyme classes to nucleic acid entities) was defined in Paper III (IC-O) and reformulated geometrically in Papers IV--VI (IC-O Fiber Bundle Parts A--C) as the structure underlying the Bridge<sub>sub</sub> = (r,l,e,σ_selfref) sub-coalgebra. We now analyze how R interacts with the two Leibniz brackets.</p>
+<p>Recall from Paper IV (coVC, IC-O Fiber Bundle Part A): the restriction R<sub>Bridge</sub> = R|<sub>Bridge</sub>sub~~ is the transition function g<sub>βγ</sub> : U<sub>β</sub>∩U<sub>γ</sub> → G (from the VC×<sub>k_role</sub>RC-O chart to the Ω<sup>bridge</sup> chart). The Cocycle Condition (Axiom C) reads: g<sub>αβ</sub>·g<sub>βγ</sub> = g<sub>αγ</sub>, equivalent to φ<sub>βγ</sub> = R<sub>Bridge</sub>.</p>
+<p>The k_role-dimension of VC and the σ_selfref-dimension of EC-O are related by R. Specifically, by the k_role--σ_selfref identification established in the Papers III--VI preamble:</p>
+<div class="f-definition">
+<p><span class="label">Definition 4.1 --- k_role--σ_selfref Identification via R</span> The map R<sub>Bridge</sub>: P<sub>k_role</sub>(VC) → P<sub>σ_selfref</sub>(EC-O) is defined by:</p>
+<pre class="codeblock"><code>R_Bridge(k_role=6) = σ_selfref=2 <span class="imath">ribozyme → self-referential enzyme</span> R_Bridge(k_role=7) = σ_selfref=1 <span class="imath">RT → partially self-referential enzyme</span> R_Bridge(k_role=0) = σ_selfref=0 <span class="imath">non-functional → non-self-referential enzyme</span></code></pre>
+<p>The k_role-dimension Leibniz generator (k_role=6, unique by Paper IV, coVC Finding 4) maps to the σ_selfref-dimension Leibniz generator (σ_selfref=2, the unique self-referential EC-O position, Paper I). Both occupy the <strong>same algebraic position</strong> --- the unique non-Lie generator --- in their respective Leibniz algebras P<sub>k_role</sub>(VC) and P<sub>σ_selfref</sub>(EC-O).</p>
+</div>
+<h3>4.2 Main Theorem: Three Equivalent Formulations</h3>
+<div class="f-theorem">
+<p><span class="label">Theorem 1 (R Preserves Leibniz Structure) --- Three Equivalent Formulations</span> The following three statements are equivalent:<br/><br/><br/></p>
+<div class="f-equiv-table">
+<div class="f-equiv-row">
+<div class="f-tag">
+<p>(i) Geometric</p>
+</div>
+<div>
+<p><strong>Axiom C (Cocycle Condition):</strong><br/><br/>g<sub>αβ</sub>·g<sub>βγ</sub> = g<sub>αγ</sub> in G = Aut<sub>coal</sub>(Bridge<sub>sub</sub>)</p>
+</div>
+<div>
+<p>The IC-O fiber bundle 𝔅<sub>IC-O</sub> is well-defined (its transition functions are consistent). <span class="imath">Paper IV, Theorem 5.1</span></p>
+</div>
+</div>
+<div class="f-equiv-row">
+<div class="f-tag">
+<p>(ii) Algebraic</p>
+</div>
+<div>
+<p><strong>Bridge<sub>sub</sub> commutation:</strong><br/><br/>The two natural embeddings of Bridge<sub>sub</sub> into IC-O --- from the EC-O side (via g<sub>αβ</sub>) and from the RC-O side (via g<sub>βγ</sub>) --- agree on Bridge<sub>sub</sub>.</p>
+</div>
+<div>
+<p>Equivalently: the Paper VI (coIC-O) Finding 3 commutation condition holds: R<sub>Bridge</sub> is a coalgebra morphism on Bridge<sub>sub</sub>.</p>
+<div class="f-partial-note">
+<p>⚠ Partial: Full proof of RC-O → EC-O coradical morphism is pending (Paper VI, Q2). The statement holds for the Bridge<sub>sub</sub> restriction. <strong>Ver2 注記:</strong> 本論文内でも未証明のまま（Paper VI Q2）。</p>
+</div>
+</div>
+</div>
+<div class="f-equiv-row">
+<div class="f-tag">
+<p>(iii) Leibniz</p>
+</div>
+<div>
+<p><strong>β<sub>cat</sub> preservation:</strong><br/><br/>R<sub>Bridge</sub>(<span class="imath">k_role,k_role</span><sub>VC</sub>) = <span class="imath">σ_selfref,σ_selfref</span><sub>EC-O</sub> on Bridge<sub>sub</sub>.</p>
+</div>
+<div>
+<p>Specifically: R<sub>Bridge</sub>(β<sub>cat</sub>(k_role=6,k_role=6)) = β<sub>cat</sub>(σ_selfref=2,σ_selfref=2) ≠ 0, and R<sub>Bridge</sub>(β<sub>info</sub>(ss,ss)) = 0 (proteins have no self-complementarity).</p>
+</div>
+</div>
+</div>
+<p>Furthermore, the <strong>annihilation</strong> of β<sub>info</sub> by R is an independent (non-equivalent) result:</p>
+<pre class="codeblock"><code>R(β_info) = 0: R maps ssRNA Watson-Crick bracket → proteins (σ_selfref=0), which have NO self-complementary information bracket.</code></pre>
+<div class="proof-block" style="margin-top:16px;">
+<p><strong>Proof: (i) ↔ (ii).</strong> This equivalence was established in Paper IV (coVC, IC-O Fiber Bundle Part A, Theorem 5.1): the cocycle condition g<sub>αβ</sub>·g<sub>βγ</sub>=g<sub>αγ</sub> is equivalent to φ<sub>βγ</sub> = R<sub>Bridge</sub>, which is the statement that R<sub>Bridge</sub> is a coalgebra morphism on Bridge<sub>sub</sub> (the algebraic commutation condition of Paper VI, coIC-O Finding 3).<br/><br/><br/><br/><strong>Proof: (ii) ↔ (iii).</strong> The Paper VI (coIC-O) Finding 3 commutation condition states that R<sub>Bridge</sub>: Bridge<sub>sub</sub>(RC-O side) → Bridge<sub>sub</sub>(EC-O side) is a coalgebra isomorphism. Since Bridge<sub>sub</sub> = (r,l,e,σ_selfref) carries the σ_selfref-Leibniz bracket from EC-O and the k_role-Leibniz bracket from RC-O, a coalgebra isomorphism on Bridge<sub>sub</sub> is precisely a Leibniz bracket-preserving map: it must map the k_role-generator (k_role=6) to the σ_selfref-generator (σ_selfref=2), i.e., R<sub>Bridge</sub>(<span class="imath">k_role,k_role</span>) = <span class="imath">σ_selfref,σ_selfref</span>. Conversely, any Leibniz-preserving coalgebra map on Bridge<sub>sub</sub> that fixes (r,l,e) is a coalgebra isomorphism (by the uniqueness of the Leibniz generator in each algebra). This establishes (ii) ↔ (iii).<br/><br/><br/><br/><strong>Proof: R(β<sub>info</sub>) = 0.</strong> The map R assigns enzyme classes in EC-O to nucleic acid entities. The product of RNA strand-pairing, dsRNA, maps under R to the enzyme classes acting on double-stranded nucleic acids --- but proteins do not form Watson--Crick pairs with themselves (they lack the 2'-OH + nucleobase complementarity). Therefore R(dsRNA) corresponds to protein enzymes with σ_selfref=0 (non-self-referential), i.e., R(β<sub>info</sub>(ss,ss)) = R(ds) ∈ EC-O with σ_selfref=0, where β<sub>cat</sub>(σ_selfref=0,·) arises from standard protein catalysis (not self-referential). Hence R(β<sub>info</sub>) = 0 as a bracket on P<sub>σ_selfref</sub>(EC-O). <span class="qed">□</span></p>
+</div>
+</div>
+<div class="f-remark">
+<p><span class="label">Remark 4.2 --- Biological Interpretation of Theorem 1</span> The three-way equivalence in Theorem 1 is the algebraic expression of a profound biological fact:</p>
+<p class="li">• <em>(i) Geometric</em>: the IC-O fiber bundle is consistent --- the genetic code is well-defined and universal (Paper IV, IC-O Fiber Bundle Part A).</p>
+<p class="li">• <em>(ii) Algebraic</em>: the Bridge<sub>sub</sub> sub-coalgebra connects the ribosomal (RC-O) and enzymatic (EC-O) worlds consistently --- the ribosome correctly reads the genetic code (Paper VI, coIC-O).</p>
+<p class="li">• <em>(iii) Leibniz</em>: ribozymes (k_role=6) catalyze the formation of self-referential enzymes (σ_selfref=2 proteins like AARSs) --- the RNA World transition is bracket-preserving at the catalytic level (Paper V, coEC-O).</p>
+<p>The annihilation R(β<sub>info</sub>)=0 expresses the RNA→Protein information transfer: proteins inherit catalytic capacity (β<sub>cat</sub>) from RNA, but NOT informational capacity (β<sub>info</sub>). This is the algebraic Central Dogma.</p>
+</div>
+<h2>5. The IC-O Fibered Product as Leibniz Layer Intersection</h2>
+<div class="f-theorem">
+<p><span class="label">Theorem 5.1 --- IC-O Fibered Product = 2-Leibniz Intersection</span> The IC-O fibered product VC ×<sub>k_role</sub> RC-O (Paper III, IC-O) is the algebraic intersection of the two Leibniz layers over the shared k_role-dimension:</p>
+<div style="text-align:center; margin: 14px 0; font-style: italic;">
+<p>VC ×<sub>k_role</sub> RC-O = {(x, y) ∈ VC × RC-O : π<sub>k_role</sub>(x) = π<sub>k_role</sub>(y), β<sub>cat</sub>(k_role,·) well-defined on both}</p>
+</div>
+<p>Under the identification k_role = σ_selfref|<sub>Bridge</sub>sub~~ (Definition 4.1), this fibered product precisely selects the pairs where:</p>
+<p class="li">1. x ∈ VC contributes β<sub>info</sub> (from v₂) and β<sub>cat</sub> (from k_role=6)</p>
+<p class="li">2. y ∈ RC-O contributes the corresponding σ_selfref-bracket (from σ_selfref=2)</p>
+<p class="li">3. The k_role-value is shared, ensuring the two Leibniz layers are "over the same point"</p>
+<div class="proof-block" style="margin-top:12px;">
+<p><strong>Proof.</strong> By definition, VC ×<sub>k_role</sub> RC-O = {(x,y): π<sub>k_role</sub>(x) = π<sub>k_role</sub>(y)}, the fiber product over the k_role-dimension. The k_role-dimension in VC carries β<sub>cat</sub> (VC side), and the corresponding k_role-dimension in RC-O carries β<sub>cat</sub>(σ_selfref) (RC-O side, where σ_selfref ∈ {0,1,2} encodes self-referentiality). The condition π<sub>k_role</sub>(x)=π<sub>k_role</sub>(y) ensures that both Leibniz brackets β<sub>cat</sub>(k_role, VC) and β<sub>cat</sub>(k_role, RC-O) are defined at the same k_role-value, i.e., they are layers over the same algebraic point. The β<sub>info</sub> layer on VC (from v₂) is automatically included for x ∈ VC. Hence the fibered product is exactly the intersection where both Leibniz layers coexist. <span class="qed">□</span></p>
+</div>
+</div>
+<div class="f-corollary">
+<p><span class="label">Corollary 5.2 --- The RNA World is the Fiber over k_role=6</span> The RNA World stratum corresponds precisely to the fiber of VC ×<sub>k_role</sub> RC-O over k_role=6:</p>
+<div style="text-align:center; margin: 12px 0;">
+<p>RNA World = (VC ×<sub>k_role</sub> RC-O)|<sub>k_role=6</sub> = VC<sup>2L</sup> ×<sub>{k_role=6}</sub> RC-O<sup>2L</sup></p>
+</div>
+<p>where RC-O<sup>2L</sup> denotes the ribozyme-class elements of RC-O with non-trivial σ_selfref-bracket.</p>
+</div>
+<h2>6. The Life Indicator Theorem: Theorem 2</h2>
+<h3>6.1 Motivation: Two Epochs of Life</h3>
+<p>Paper IX addresses two distinct epochs: <em>primordial life</em> (the RNA World, λ=7, from f₁ ≈ 3.5 Gya to t\<em> ≈ 2.0 Gya --- a Ghost Life period of ~1.5 Gyr) and </em>contemporary life<em> (free-living cells and above, λ=6, from t\</em> ≈ 2.0 Gya to present). These differ in which Leibniz brackets are active at the <em>molecular</em> level versus the <em>systemic</em> level. The Life Indicator Theorem captures both epochs in a unified framework. Physical timeline data from Paper VI (coIC-O, IC-O Fiber Bundle Part C, Theorem 16.1): f₁ ≈ 3.5 Gya, t\<em> ≈ 2.0 Gya, Ghost Life ≈ 1.5 Gyr, ΔΦ\</em>(Σ) = 1.0, Q_C = +32% (Paper V, coEC-O Finding 3).</p>
+<div class="f-definition">
+<p><span class="label">Definition 6.1 --- Living System (RNA World Framework)</span> A chemical system S is a <strong>living system</strong> if it is equipped with:</p>
+<p class="li">• A set V<sub>S</sub> ⊆ VC of nucleic acid entities constituting S</p>
+<p class="li">• A set E<sub>S</sub> ⊆ EC-O of enzyme entities constituting S</p>
+<p class="li">• A canonical assignment R<sub>S</sub>: V<sub>S</sub> → E<sub>S</sub></p>
+<p class="li">• An associated IC-O fiber bundle 𝔅<sub>IC-O</sub>(S) with holonomy Hol(S)</p>
+<p>and the system has <em>life degree</em> λ(S) ≥ 1 (Paper V, coEC-O / IC-O Fiber Bundle Part B, Definition 12.1; to be axiomatically grounded in the forthcoming Paper VII).</p>
+</div>
+<div class="f-theorem">
+<p><span class="label">Theorem 2 (Life Indicator Theorem)</span> Let S be a chemical system in the sense of Definition 6.1. S is a living system if and only if it satisfies the <strong>three-invariant condition</strong>:<br/><br/><br/></p>
+<div class="f-duality-box">
+<p><span class="title">Life Indicator Triplet {L₁, L₂, L₃}</span> <strong>L₁ (Information Capacity):</strong> ∃ x ∈ V<sub>S</sub> with β<sub>info</sub>(x) ≠ 0   <em>--- or ---</em>   Hol(S) = e (genetic code universality encodes information at systemic level)<br/><br/><br/><br/><strong>L₂ (Catalytic Capacity):</strong> ∃ y ∈ V<sub>S</sub> ∪ E<sub>S</sub> with β<sub>cat</sub>(y) ≠ 0<br/><br/><br/><br/><strong>L₃ (Historical Continuity):</strong> Hol(S) = e   <em>--- or ---</em>   Hol(S) → e (Hol is evolving toward the universal genetic code, as during the Ghost Life period f₁ ≈ 3.5 Gya → t* ≈ 2.0 Gya)</p>
+</div>
+<p>The condition is <strong>minimal</strong>: removing any single invariant yields chemical systems that satisfy the remaining two but are not living systems.<br/><br/><br/></p>
+<div class="f-proof-block">
+<p><strong>Proof of necessity (living system ⟹ {L₁,L₂,L₃}).</strong><br/><br/><em>L₁:</em> A living system must encode heritable genetic information. If β<sub>info</sub>=0 at the molecular level for all x ∈ V<sub>S</sub>, then nucleic acid molecules cannot self-replicate (no Watson--Crick self-complementarity). In this case, information must be encoded at the systemic level, which requires Hol(S)=e (the genetic code is universal, encoding information in the genetic code table rather than in individual molecules). If neither holds, S cannot maintain heritable variation under selection --- a necessary condition for life (by the evolutionary argument; see Paper V, IC-O Fiber Bundle Part B — §12.5 は現行版に該当節なし). Hence L₁ holds.<br/><br/><br/><br/><em>L₂:</em> A living system must maintain thermodynamic non-equilibrium. This requires catalysis (to transduce energy). If β<sub>cat</sub>=0 for all entities in S, the system cannot accelerate reactions beyond the uncatalyzed rate, cannot build complex molecules against thermodynamic gradients, and decays to equilibrium --- incompatible with life. Hence L₂ holds.<br/><br/><br/><br/><em>L₃:</em> By Paper V (coEC-O, IC-O Fiber Bundle Part B, Flat IC-O Theorem, Theorem 9.1), a contemporary living system has Hol(S)=e (universality of genetic code). For a primordial system (RNA World), Hol(S)→e is the condition that the genetic code is in the process of fixing during the Ghost Life period (f₁ ≈ 3.5 Gya → t\<em> ≈ 2.0 Gya, \<sub>1.5 Gyr; Phase Transition Flatness Theorem, Paper VI, coIC-O, IC-O Fiber Bundle Part C, Theorem 16.1). In either case, L₃ holds.<br/><br/><br/><br/><strong>Proof of sufficiency ({L₁,L₂,L₃} ⟹ living system).</strong><br/><br/>L₁ provides heritable information (genetic material, either RNA-based or genetically coded). L₂ provides catalytic capacity (metabolism). L₃ provides the historical marker of common ancestry (universal genetic code) or its evolutionary precursor. Together these are the minimal components that define a living system in the RNA World framework (compare Paper V, Definition 12.1, λ≥1). A system satisfying {L₁,L₂,L₃} has λ(S)≥1 by the life degree criterion (autonomous engagement with R: VC→EC-O at some level). <span class="qed">□</span><br/><br/><br/><br/><strong>Proof of minimality (each condition necessary).</strong><br/><br/></em>Without L₁:<em> Clay minerals (Cairns-Smith hypothesis) and ice crystals can template further crystal growth (L₃ analog via physical law, L₂ via catalytic surfaces) but have β</sub>info<sub>=0 (no nucleobase complementarity) and Hol undefined. They are not living.<br/><br/></em>Without L₂:<em> A hypothetical genetic polymer (β</sub>info<sub>≠0) in thermodynamic equilibrium with no catalysis cannot maintain non-equilibrium structures or replicate efficiently. It degrades without producing organized complexity.<br/><br/></em>Without L₃:<em> A system with β</sub>info<sub>≠0 and β</sub>cat~≠0 but with multiple independent genetic codes (Hol≠e, Hol↛e) represents multiple </em>independent* origins of life --- not a unified living system but multiple chemical systems. The L₃ condition unifies them under a single historical lineage. <span class="qed">□</span></p>
+</div>
+</div>
+<div class="f-corollary">
+<p><span class="label">Corollary 6.2 --- Life Degree as Leibniz Bracket Level</span> The life degree λ (Paper V, IC-O Fiber Bundle Part B, Definition 12.1) refines the Life Indicator Theorem:<br/></p>
+<p>  -----------------------------------------------------------------------------------------------------------------------------------------------------------------<br/>  λ           Description                       β<sub>info</sub>                           β<sub>cat</sub>                     Hol              Physical Timeline<br/>  ----------- --------------------------------- --------------------------------- -------------------------- ---------------- -------------------------------------<br/>  7           RNA World (primordial)            ≠ 0 (molecular)                   ≠ 0 (molecular)            → e (evolving)   f₁ ≈ 3.5 Gya → t\<em> ≈ 2.0 Gya<br/><br/>                                                                                                                              </em>Ghost Life ≈ 1.5 Gyr*</p>
+<p>  6           Free-living cell (contemporary)   0 (molecular); systemic           ≠ 0 (molecular)            = e              t* ≈ 2.0 Gya → present</p>
+<p>  5           Auxotrophic bacteria              0 (molecular); partial systemic   ≠ 0 (subset)               = e              t* ≈ 2.0 Gya → present</p>
+<p>  4           Organelle (mitochondria)          0 (molecular); delegated          ≠ 0 (restricted)           = e              ~1.5 Gya (endosymbiosis) → present</p>
+<p>  3           Obligate intracellular parasite   0 (molecular)                     ≠ 0 (partial)              = e              t* ≈ 2.0 Gya → present</p>
+<p>  2           Virus                             0 (molecular)                     ≠ 0 (k_role=6 ribozyme types)   = e              t* ≈ 2.0 Gya → present</p>
+<p>  1           Viroid                            ≠ 0 (molecular, v₂=ss)            0 (k_role≠6)                    = e              t* ≈ 2.0 Gya → present<br/><br/>                                                                                                                              (molecular fossil candidate)</p>
+<p>  0           Inorganic chemistry               0                                 0                          undefined        ---<br/>  -----------------------------------------------------------------------------------------------------------------------------------------------------------------</p>
+<p><em>Note:</em> λ=7 (RNA World) is the unique level with β<sub>info</sub>≠0 AND β<sub>cat</sub>≠0 simultaneously at the molecular level --- this is Lemma 1. The λ=1 (viroid) case has β<sub>info</sub>≠0 but β<sub>cat</sub>=0 (viroids have ssRNA with Watson-Crick pairing capacity but no ribozyme function): they are "informational parasites" lacking the catalytic layer. The mitochondrial codon reassignment (n_mc=4) is noted; its full coalgebraic structure proof is pending (Paper VI, Q4). <span style="color:#888; font-size:0.88em;"><span class="imath">partial</span></span></p>
+</div>
+<h2>7. The RNA-to-Protein Irreversibility: Corollary 2</h2>
+<div class="f-theorem">
+<p><span class="label">Corollary 2 (RNA World Transition is Irreversible --- Theorem 7.1)</span> The RNA-to-Protein World transition --- the historical process by which λ=7 (RNA World, Hol→e, f₁ ≈ 3.5 Gya → t\<em> ≈ 2.0 Gya) became λ=6 (contemporary life, Hol=e, t\</em> ≈ 2.0 Gya → present) --- is <strong>algebraically irreversible</strong> in the following sense:</p>
+<p>i.  <strong>β<sub>info</sub> elevation:</strong> After the transition at t* ≈ 2.0 Gya (Ghost Life ≈ 1.5 Gyr), the information bracket β<sub>info</sub> is no longer active at the molecular level within V<sub>S</sub> (proteins cannot form Watson--Crick pairs). It is "elevated" to the systemic level, encoded in Hol(S)=e (the universal genetic code table).<br/>ii. <strong>β<sub>cat</sub> preservation:</strong> The catalytic bracket β<sub>cat</sub> is preserved through R: proteins inherit catalytic capacity (β<sub>cat</sub>≠0 via EC-O, Paper I), but this is now the protein-catalytic bracket <span class="imath">σ_selfref,σ_selfref</span><sub>EC-O</sub>, not the ribozyme bracket <span class="imath">k_role,k_role</span><sub>VC</sub>. (Theorem 1(iii)).<br/>iii. <strong>Irreversibility:</strong> The transition VC<sup>2L</sup> → (VC<sup>1L</sup> × EC-O<sup>1L</sup>) cannot be reversed: once β<sub>info</sub> is elevated to the systemic level (encoded in Hol=e), there is no algebraic mechanism to re-activate β<sub>info</sub> at the molecular level without destroying the Hol=e condition (and thereby undoing the universal genetic code).</p>
+<div class="proof-block" style="margin-top:12px;">
+<p><strong>Proof of (i) and (ii).</strong> By Theorem 1: R(β<sub>info</sub>)=0 (proteins have no self-complementarity bracket). After the transition at t*, V<sub>S</sub> is dominated by DNA (v₁=1, no self-complementary ribozyme bracket) and E<sub>S</sub> by proteins (EC-O, σ_selfref-bracket instead of k_role-bracket). The information encoding migrates to the genetic code table (the coradical C₀ of H<sub>RNA</sub>), which is exactly what Hol=e encodes (Paper V, coEC-O, IC-O Fiber Bundle Part B, Corollary 9.4). This proves (i). (ii) follows directly from Theorem 1(iii).<br/><br/><br/><br/><strong>Proof of (iii): Irreversibility.</strong> Suppose for contradiction that β<sub>info</sub> could be re-activated at the molecular level after Hol=e is established. This would require introducing new RNA molecules with ssRNA self-complementarity (v₁=2,v₂=ss) into a system already encoding information at the Hol=e level. But introducing new ssRNA self-replicators would generate competing genetic codes (the new RNA replicator's code versus the existing DNA/Protein code), violating Hol=e. The only self-consistent resolution is that the ssRNA remains non-autonomous (v₆=0, i.e., it depends on the existing molecular machinery) --- but then it is a viroid or RNA virus (λ=1 or 2), not a restoration of the RNA World (λ=7). Therefore the transition is irreversible. <span class="qed">□</span></p>
+</div>
+</div>
+<div class="f-highlight-box">
+<p><strong>The Algebraic Central Dogma:</strong> Theorem 7.1 provides an algebraic formulation of the Central Dogma of molecular biology (Crick 1958): information flows from DNA → RNA → Protein irreversibly. In the Leibniz bracket language: the information bracket β<sub>info</sub> is active at the molecular level only in the RNA World (λ=7, f₁ ≈ 3.5 Gya to t\<em> ≈ 2.0 Gya). After the transition at t\</em> ≈ 2.0 Gya, it is encoded at the systemic level (Hol=e), and the flow DNA→RNA→Protein is the one-directional traversal of this encoding. The irreversibility of Theorem 7.1 is the algebraic shadow of the Central Dogma.</p>
+</div>
+<h2>8. The λ--Leibniz--Hol Correspondence</h2>
+<p>We now assemble the complete correspondence table between the life degree λ (Paper V, IC-O Fiber Bundle Part B), the Leibniz bracket structure (Paper IX), and the holonomy Hol (Papers V--VI). This table represents the full unification of the RNA World Mathematical Framework under the Life Indicator Theorem.</p>
+<p>  Property                        RNA World (λ=7)                      Free-Living Cell (λ=6)             Virus (λ=2)                     Inorganic (λ=0)<br/>  ------------------------------- ------------------------------------ ---------------------------------- ------------------------------- -----------------<br/>  <strong>β<sub>info</sub> (molecular)</strong>         ≠ 0                                  = 0 (elevated)                     = 0                             = 0<br/>  <strong>β<sub>cat</sub> (molecular)</strong>          ≠ 0 (ribozyme)                       ≠ 0 (protein)                      ≠ 0 (subset)                    = 0<br/>  <strong>β<sub>info</sub> (systemic)</strong>          evolving (Ghost Life \<sub>1.5 Gyr)      = Hol=e                            inherited (= Hol=e)             undefined<br/>  <strong>Hol</strong>                         → e (f₁ ≈ 3.5 Gya → t\<em> ≈ 2.0 Gya)   = e (since t\</em> ≈ 2.0 Gya)          = e (inherited)                 undefined<br/>  <strong>2-Leibniz</strong>                   <strong>YES (unique)</strong>                     NO (1-Leibniz: cat only)           NO (1-Leibniz: cat only)        NO (0-Leibniz)<br/>  <strong>Bundle 𝔅</sub>IC-O~</strong>              non-flat (Hol≠e)                     flat (Hol=e)                       flat (inherited)                undefined<br/>  <strong>Life Indicator {L₁,L₂,L₃}</strong>   {L₁ (mol.), L₂, L₃ (→e)}             {L₁ (sys.), L₂, L₃ (=e)}           {L₁ (inh.), L₂ (partial), L₃}   None<br/>  <strong>Paper</strong>                       II, IV, V, IX                        III, V (Thm 9.1), VII (in prep.)   II, V                           ---</p>
+<div class="f-remark">
+<p><span class="label">Remark 8.1 --- Viroids (λ=1) as Anomaly</span> Viroids (λ=1) represent an interesting case: they have β<sub>info</sub>≠0 (ssRNA, Watson-Crick self-complementarity) but β<sub>cat</sub>=0 (no ribozyme function in most viroids; some have hammerhead ribozyme activity placing them at the λ=1/2 boundary). They are thus "informational relics" --- systems with the information bracket but lacking the catalytic layer. This supports the RNA World hypothesis: viroids may represent surviving molecular fossils of pre-catalytic RNA replicators from the Ghost Life period (f₁ ≈ 3.5 Gya to t* ≈ 2.0 Gya), systems that possessed β<sub>info</sub> before β<sub>cat</sub> was coupled to it.</p>
+</div>
+<div class="f-remark">
+<p><span class="label">Remark 8.2 --- Wobble Symmetry and Open Problem (Paper VI, Q3)</span> The Wobble group W ⊆ G acts on the codon table and constrains Hol convergence. Minor mitochondrial codon reassignments (n_mc=4) lie within W (Paper V, coEC-O Finding 13.1--13.2; Paper VI, Q4). The complete classification of W is partially established (Paper V Finding 13.2; full classification references Paper VIII Theorem 4.2, in preparation). The λ-table above treats these as boundary cases at λ=4 (organelle). <span style="color:#888; font-size:0.88em;"><span class="imath">partial</span></span></p>
+</div>
+<h2>9. Empirical Verification and Biochemical Alignment</h2>
+<p>The three invariants {β<sub>info</sub>, β<sub>cat</sub>, Hol} are not merely abstract --- each has direct empirical correlates in the biochemical record:</p>
+<h3>9.1 β<sub>info</sub> Invariant</h3>
+<p>  Prediction                                                                 Biochemical Evidence                                                                                                                                       Source<br/>  -------------------------------------------------------------------------- ---------------------------------------------------------------------------------------------------------------------------------------------------------- -------------------------------------------------------<br/>  ssRNA self-complementarity is unique to RNA (β<sub>info</sub> closed within v₁=2)   DNA replication requires RNA primers (Okazaki fragments); no ssDNA ribozyme discovered                                                                     Okazaki et al. 1968; PDB ribozyme catalog<br/>  dsRNA (β<sub>info</sub>(ss,ss)=ds) has distinct functional role                     dsRNA triggers innate immune response (RIG-I, MDA5) --- recognized as "foreign" by cellular machinery, confirming dsRNA is a distinct functional class   Yoneyama et al. 2004; BRENDA<br/>  β<sub>info</sub>=0 for proteins (R(β<sub>info</sub>)=0)                                      No protein forms Watson-Crick pairs; protein-nucleic acid recognition is non-self-complementary                                                            Protein Data Bank (PDB); structural biology consensus</p>
+<h3>9.2 β<sub>cat</sub> Invariant</h3>
+<p>  Prediction                                                       Biochemical Evidence                                                                                                                              Source<br/>  ---------------------------------------------------------------- ------------------------------------------------------------------------------------------------------------------------------------------------- ----------------------------------------------------<br/>  k_role=6 (ribozyme) elements have non-trivial β<sub>cat</sub>                  All known natural ribozymes catalyze phosphoryl transfer; PTC (peptidyl transferase center) of ribosome is pure RNA (no protein at active site)   Nissen et al. 2000 (Science); BRENDA ribozyme data<br/>  RC-O r=0,4,5 gap (no oxidoreductase/lyase/isomerase ribozymes)   No natural ribozyme performs redox, lyase, or isomerase reactions; all natural ribozymes = phosphoryl transfer (r=1,2,3) or ligase (r=6)          Ferre-D'Amare &amp; Scott 2010; Doudna &amp; Cech 2002<br/>  β<sub>cat</sub>(k_role=6,k_role=6) ≠ 0 (self-catalysis)                             Group I and Group II introns catalyze their own splicing; hammerhead ribozymes are self-cleaving                                                  Cech et al. 1981; Guerrier-Takada et al. 1983</p>
+<h3>9.3 Hol Invariant</h3>
+<p>  Prediction                                                                 Biochemical Evidence                                                                                                                                                            Source<br/>  -------------------------------------------------------------------------- ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- ------------------------------------------------------------<br/>  Hol=e ↔ universal genetic code (established at t\<em> ≈ 2.0 Gya)              Standard genetic code is universal across all living domains; minor mitochondrial variants confined to W⊆G (wobble freedom). Code fixing consistent with t\</em> ≈ 2.0 Gya dating   NCBI genetic code table; Osawa et al. 1992; Doolittle 2000<br/>  AARSs (triple overlap U<sub>α</sub>∩U<sub>β</sub>∩U<sub>γ</sub>) are universally conserved            All 20 canonical AARSs are present in all living organisms; AARS phylogeny predates LUCA (\<sub>3.5--3.8 Gya, consistent with f₁ ≈ 3.5 Gya)                                         Wolf &amp; Koonin 2007; BRENDA enzyme database<br/>  Cocycle condition (Axiom C) ↔ Hol=e (Theorem 1(i), Paper IV Theorem 5.1)   The ribosomal PTC (the "triple overlap" φ</sub>βγ<sub>=R</sub>Bridge~) is the point of genetic code universality; PTC RNA structure is absolutely conserved across all domains of life      Nissen et al. 2000; Cech 2000</p>
+<h2>10. Summary and Connections to the IC-O Trilogy</h2>
+<div class="f-central-box">
+<p><strong>Paper IX Summary: The Life Indicator Theorem</strong><br/><br/><br/><br/>An entity in the RNA World Mathematical Framework is a <strong>living system</strong><br/><br/>if and only if it satisfies the three-invariant condition:<br/><br/><br/><br/>L₁: ∃ molecular β<sub>info</sub>≠0  <em>or</em>  systemic Hol=e<br/><br/>L₂: ∃ molecular or enzymatic β<sub>cat</sub>≠0<br/><br/>L₃: Hol=e  <em>or</em>  Hol→e (historical continuity; Ghost Life f₁≈3.5 Gya → t*≈2.0 Gya)<br/><br/><br/><br/>The RNA World (λ=7) uniquely satisfies <strong>all three at the molecular level</strong><br/><br/>and is the unique 2-Leibniz stratum of VC(6) (Paper IV, coVC Finding 4).</p>
+</div>
+<h3>10.1 Position in the IC-O Trilogy (Papers III--VI)</h3>
+<p>  Paper                          Core Contribution                                                              Key Theorem                                                                             Paper IX Connection<br/>  ------------------------------ ------------------------------------------------------------------------------ --------------------------------------------------------------------------------------- ------------------------------------------------------------------------------------------------<br/>  <strong><span class="imath">III</span> IC-O</strong>               IC-O fibered product construction; R map definition                            IC-O = EC-O ⊕ (VC×<sub>k_role</sub>RC-O) ⊕ Ω<sup>bridge</sup>                                                  Theorem 5.1: fibered product as 2-Leibniz intersection<br/>  <strong><span class="imath">IV</span> coVC / Bundle-A</strong>     IC-O Fiber Bundle construction; Axiom C; Coradical exclusion                   Theorem 5.1: Axiom C ↔ algebraic commutation; Finding 4: k_role=6 coradical                  Theorem 1(i)↔(ii): geometric form of Leibniz preservation; Lemma 1: 2-Leibniz characterization<br/>  <strong><span class="imath">V</span> coEC-O / Bundle-B</strong>    Holonomy; Flat IC-O Theorem; Life degree λ; AARS constraint; Wobble symmetry   Theorem 9.1: 5 flatness equivalences; Corollary 9.4: λ=flatness; Definition 12.1: λ     Corollary 6.2: Hol column of λ--Leibniz--Hol table; L₃ in Theorem 2<br/>  <strong><span class="imath">VI</span> coIC-O / Bundle-C</strong>   Time-dependent bundle; Phase Transition; Development bundle 𝔅<sub>cell</sub>            Theorem 16.1: t_freeze = t\<em> ≈ 2.0 Gya (bundle flattening); Theorem 19.2: cell bundle   Corollary 2: irreversibility of RNA World transition at t\</em>; Ghost Life period<br/>  <strong><span class="imath">IX</span> this paper</strong>          Leibniz invariants; Life Indicator Theorem                                     Lemma 1, Theorem 1, Theorem 2, Corollary 2                                              Unifies I--VIII under invariant-theoretic framework</p>
+<h3>10.2 Preview: Papers X--XI</h3>
+<p>Paper IX establishes the <em>static</em> invariant characterization of living systems. The remaining papers of the extended series address:</p>
+<p class="li">• <strong>Paper X</strong> (Anticipated): <em>Dynamic Leibniz Evolution</em> --- how the two-layer Leibniz structure evolves over time, including the kinetics of β<sub>info</sub> elevation (RNA→DNA transition), the evolution of β<sub>cat</sub> from ribozyme to protein, and the rate of Hol convergence to e. This will connect to Paper VI (Phase Transition Flatness Theorem, Theorem 16.1; f₁ ≈ 3.5 Gya → t* ≈ 2.0 Gya) and the forthcoming Paper VIII (Phase Transition · Wobble symmetry full treatment).</p>
+<p class="li">• <strong>Paper XI</strong> (Anticipated): <em>Multicellular Life and Leibniz Stratification</em> --- the extension of the Life Indicator Theorem to multicellular organisms (λ≥6 at cellular level, λ≥7 at organismal level under a suitable definition). The cell-version Axiom C<sub>cell</sub> (Paper VI, Theorem 19.2) will play the role of Hol=e for multicellular life.</p>
+<h3>10.3 The Three-Layer Equivalence: Final Statement</h3>
+<div class="f-duality-box">
+<p><span class="title">Grand Unification: Three Formulations of the Same Truth</span> The following three statements are mathematically equivalent and each expresses the same biological fact --- the RNA World is the origin of life:<br/><br/><br/><br/><strong><span class="imath">Geometric</span></strong>    g<sub>αβ</sub>·g<sub>βγ</sub> = g<sub>αγ</sub> (Axiom C, Paper IV Theorem 5.1)<br/><br/>⟺  <strong><span class="imath">Algebraic</span></strong>    Bridge<sub>sub</sub> commutation: R<sub>Bridge</sub> is a coalgebra morphism (Paper VI Finding 3)<br/><br/>⟺  <strong><span class="imath">Leibniz</span></strong>    R<sub>Bridge</sub>(<span class="imath">k_role,k_role</span><sub>VC</sub>) = <span class="imath">σ_selfref,σ_selfref</span><sub>EC-O</sub> (Theorem 1(iii) above)<br/><br/><br/><br/>And the RNA World uniqueness:<br/><br/><strong><span class="imath">Ground layer</span></strong>    VC<sup>2L</sup> ∩ F₀(VC) = RNA World stratum (Lemma 1; Paper IV Finding 4)<br/><br/><strong><span class="imath">Historical</span></strong>    RNA World (λ=7, f₁ ≈ 3.5 Gya) → Contemporary Life (λ=6, t* ≈ 2.0 Gya) is irreversible<br/><br/>                  Ghost Life ≈ 1.5 Gyr (Corollary 2; Paper VI Theorem 16.1)<br/><br/><strong><span class="imath">Invariant</span></strong>    {β<sub>info</sub>, β<sub>cat</sub>, Hol} is the minimal life indicator set (Theorem 2)</p>
+</div>
+<h2><span class="sec-num">Ver2</span> Ver2 の位置づけ（2026-12-18）</h2>
+<p><strong>Ver2 は本論文の定義・定理・証明・命名を変更しない。</strong> 追加するのは、Ver2 の重み層との関係、検証範囲、未証明フラグの状態、現在の系列位置、限界の注記である。</p>
+<h3>Ver2-1 重み層との関係</h3>
+<p class="li">• 本論文は VC の原始元空間 P(VC) の Leibniz 代数、2-Leibniz 条件、R 写像、Life Indicator Theorem を扱う。Ver2 の重み層（節ごとに分布から計算する w-v0 と L1 距離）は同じ台の上の見え方だけを変え、<strong>Δ・m・φ・R の構成には重みを入れない</strong>。固定重みの最適性・r=0.83/r=0.87・「重みで一致が上がる」の一般化は撤回済み（VER2_JUDGEMENT.md）。</p>
+<p class="li">• 本論文の「life degree λ」（Paper V）と、Paper VII の連続 λ<sub>c</sub> は別の量である。両者を同じ数として扱わない。</p>
+<h3>Ver2-2 検証範囲（Lean との関係）</h3>
+<p class="li">• 追加した lean/Life.lean が検証するのは次の有限・論理的な部分のみ:</p>
+<p class="li">• Lemma 1（Theorem 3.2）の F₀ 内での座標的真偽表: v₁=2 ∧ v₂=ss ∧ v₄=v₅=v₆=0 ∧ k_role=6 ⇔ 2-Leibniz（v₃ は自由）。lemma1_f0_iff・topology_free。</p>
+<p class="li">• 三不変量条件の Boolean 代数（lifeCond）と 16 行の真理表、各節の非冗長性の証人。life_implies_cat・life_truth_table など。</p>
+<p class="li">• R の抽象的作用（β<sub>info</sub> ↦ 0、β<sub>cat</sub> を保つ）の rAction による表現。</p>
+<p class="li">• 依存公理は propext のみ（life_truth_table・lemma1_f0_iff は公理なし）。</p>
+<p class="li">• <strong>Lean で証明していないもの</strong>: Milnor--Moore による P(VC) の構成、Axiom C・コサイクル条件と R の三つ巴の同値（Theorem 1）、R の一意性、Life Indicator Theorem の「生化学的な iff」としての経験的妥当性、Paper V/VI のタイムライン値。lifeCond は Definition 6.1 の条件を Boolean 化したものであり、「living の定義そのもの」を証明したものではない。</p>
+<h3>Ver2-3 未証明フラグと当時の状態</h3>
+<p class="li">• 本論文内の ⚠ Partial はそのまま残す。RC-O → EC-O の余ラディカル写像の完全証明は Paper VI Q2 の未解決事項のまま（本論文 §4.2）。n<sub>mc</sub> = 4 のミトコンドリア再割当の完全な余代数証明も保留（§6.1 注、§8.2）。W の完全分類も partial（§8.2）。</p>
+<p class="li">• 「Paper IX of IX (Series Capstone)」「Paper X/XI anticipated」「Paper VIII in preparation」は執筆時点（2026-04）の記述。現行は本体系 RW-01〜09 が揃い、Paper VIII は RW-08 として存在する。Paper X/XI は未作成。</p>
+<p class="li">• PaperIX_Code.md（コード集）と旧 PaperIX_Leibniz_LifeIndicator.md は本 Ver2 の対象外（異版として ~/papers/vc-ver2-archive/variants/ にアーカイブ済み、2026-12-20）。正規原本にコード付録は無く、本文への統合も行っていない。</p>
+<h3>Ver2-4 限界と残る未検証</h3>
+<p class="li">• 経験値（f₁ ≈ 3.5 Gya、t\<em> ≈ 2.0 Gya、Ghost Life ≈ 1.5 Gyr、Q_C = +32%、ΔΦ\</em>(Σ) = 1.0）は本論文・Paper V/VI の引用値で、独立再計算・一次文献照合は未実施。</p>
+<p class="li">• 「Life Indicator」の生物学的分類としての予測力は、本論文の枠内の定義・条件の整理であり、外部データによる検証は未実施。λ は順序的な段階（1〜7）で、比率尺度として扱わない。</p>
+<p class="li">• 本文の文献・年代・数値は 2026-04 時点のもの。</p>
+<h3>Ver2-5 再現</h3>
+<p class="li">• 原本: originals/PaperIX_Leibniz_LifeIndicator_v2.md（sha256 a6868da6bf2ac7498d1b908e63f5d441a8a3ee4f5dc167d8fbefcf4e3efc5e5c、変更なし）。</p>
+<p class="li">• 生成: python3 tools/build_rw09_ver2.py、検査: bash verify.sh（原本 SHA・再生成バイト一致・必須マーカー・Lean コンパイル/公理検査）。</p>
+<p class="li">• 関連: Ver2 I §Ver2-1〜§Ver2-7、Ver2 III §Ver2-3〜§Ver2-5、Ver2 V/VI §Ver2-1、VER2_JUDGEMENT.md、~/papers/vc-ver2-xc/LEAN_COVERAGE.md。</p>
+<h2>11. BioRxiv Standard Sections</h2>
+<div class="f-bioarxiv-section">
+<h3>Author Contributions</h3>
+<p>S.H. conceived the 2-Leibniz framework and the Life Indicator Theorem, developed the algebraic proofs (Lemma 1, Theorems 1--2, Corollaries 1--2), and wrote the manuscript. All theoretical derivations and biological interpretations were performed by S.H. in the context of the RNA World Mathematical Framework series (Papers I--IX).</p>
+</div>
+<div class="f-bioarxiv-section">
+<h3>Competing Interests</h3>
+<p>The author declares no competing interests.</p>
+</div>
+<div class="f-bioarxiv-section">
+<h3>Funding</h3>
+<p>This work was supported by independent research funds. No external funding bodies had any role in study design, data collection and analysis, decision to publish, or preparation of the manuscript.</p>
+</div>
+<div class="f-bioarxiv-section">
+<h3>Acknowledgments</h3>
+<p>The author thanks the broader RNA World mathematical biology community for foundational work on ribozyme biochemistry, genetic code evolution, and coalgebraic methods in biology. Specific acknowledgment is due to the IC-O Fiber Bundle series (Papers IV--VI), whose holonomy and phase transition results (Theorems 9.1, 16.1) are essential prerequisites for the Life Indicator Theorem proved here.</p>
+</div>
+<div class="f-bioarxiv-section">
+<h3>Software Availability</h3>
+<p>Interactive Python implementations of the 2-Leibniz bracket structures, the Life Indicator Triplet evaluation, and the λ--Leibniz--Hol correspondence table are available in the companion code files: ICO_PartA_Code.html (coordinates, cocycle verification), ICO_PartB_Code.html (holonomy, life degree λ, AARS constraint), and ICO_PartC_Code.html (time evolution, phase transition, Ghost Life analysis). All code runs in-browser via Pyodide v0.25.0. Source available at the RNA World Mathematical Framework GitHub repository.</p>
+</div>
+<h2>12. References and Cross-Paper Citations</h2>
+<p>+----------------------------------------------------------------------------+---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+</p>
+<div class="tablewrap"><table><tbody><tr><td>Citation</td><td>Content</td></tr></tbody></table></div>
+<p>+============================================================================+=======================================================================================================================================================================================================================================================================================================================================================================================+</p>
+<div class="tablewrap"><table><tbody><tr><td><span class="imath">I</span> Paper I (VC)</td><td>VC = (v₁,...,v₆,k_role); 190,512 points; Completeness, Non-Redundancy, Extensibility axioms</td></tr></tbody></table></div>
+<p>+----------------------------------------------------------------------------+---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+</p>
+<div class="tablewrap"><table><tbody><tr><td><span class="imath">II</span> Paper II (EC-O)</td><td>EC-O enzyme classification algebra; 46,656 points; σ_selfref ∈ {0,1,2} self-referentiality dimension</td></tr></tbody></table></div>
+<p>+----------------------------------------------------------------------------+---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+</p>
+<div class="tablewrap"><table><tbody><tr><td><span class="imath">III</span> Paper III (IC-O)</td><td>IC-O = EC-O ⊕ (VC×<sub>k_role</sub>RC-O) ⊕ Ω<sup>bridge</sup>; canonical map R: VC→EC-O definition</td></tr></tbody></table></div>
+<p>+----------------------------------------------------------------------------+---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+</p>
+<div class="tablewrap"><table><tbody><tr><td><span class="imath">IV</span> Paper IV (coVC)</td><td>4 coalgebraic structures; VC(6)/Digit-7 split; naked/helper-dependent ground layer F₀ (Finding 4; v₄=v₅=v₆=0); 3 charts; Axiom C; Theorem 5.1; Coradical Exclusion</td></tr></tbody></table></div>
+<p>+----------------------------------------------------------------------------+---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+</p>
+<div class="tablewrap"><table><tbody><tr><td><span class="imath">V</span> Paper V (coEC-O)</td><td>coEC-O余代数; Holonomy Hol; Flat IC-O Theorem (Theorem 9.1); life degree λ; AARS constraint; Wobble symmetry group W; Q_C = +32%</td></tr></tbody></table></div>
+<p>+----------------------------------------------------------------------------+---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+</p>
+<div class="tablewrap"><table><tbody><tr><td><span class="imath">VI</span> Paper VI (coIC-O)</td><td>coIC-O余代数; Bridge<sub>sub</sub> commutation; IC-O(t); Phase Transition Flatness Theorem (Theorem 16.1): t\<em>=t_freeze ≈ 2.0 Gya; Ghost Life ≈ 1.5 Gyr; ΔΦ\</em>(Σ) = 1.0</td></tr></tbody></table></div>
+<p>+----------------------------------------------------------------------------+---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+</p>
+<div class="tablewrap"><table><tbody><tr><td><span class="imath">VII</span> Paper VII (H_RNA)</td><td>Hopf algebra H<sub>RNA</sub> = C₁⊕C₂⊕C₀; Milnor--Moore theorem; Coradical Exclusion Theorem; continuous life degree λ_c; VC_circ/VC_lin decomposition; open questions Q1–Q6</td></tr></tbody></table></div>
+<p>+----------------------------------------------------------------------------+---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+</p>
+<div class="tablewrap"><table><tbody><tr><td><span class="imath">VIII</span> Paper VIII (Phase Transition)</td><td>Q1 resolution (t\<em> uniqueness); Q3 refinement (t\</em>, t_full, t_freeze); Partial Code Instability Lemma; Wobble symmetry group; Q4 partial uniqueness theorem</td></tr></tbody></table></div>
+<p>+----------------------------------------------------------------------------+---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+</p>
+<div class="tablewrap"><table><tbody><tr><td><span class="imath">FC</span> Companion FC Paper</td><td>Functional Coalgebra; P(FC) = Leibniz algebra; <span class="imath">ρ~rad~,ρ~rad~</span> = σ_selfref<sub>CC</sub> ≠ 0; L(FC) ⊕ B(FC) decomposition</td></tr></tbody></table></div>
+<p>+----------------------------------------------------------------------------+---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+</p>
+<div class="tablewrap"><table><tbody><tr><td>External Literature</td></tr></tbody></table></div>
+<p>+----------------------------------------------------------------------------+---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+</p>
+<div class="tablewrap"><table><tbody><tr><td><span class="imath">Nissen 2000</span></td><td>Ribosomal PTC is pure RNA; peptide bond formation is RNA-catalyzed. Science 289:920--930.</td></tr></tbody></table></div>
+<p>+----------------------------------------------------------------------------+---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+</p>
+<div class="tablewrap"><table><tbody><tr><td><span class="imath">Cech 1981</span></td><td>Group I intron self-splicing discovery (Nobel Prize 1989). Cell 27:487--496.</td></tr></tbody></table></div>
+<p>+----------------------------------------------------------------------------+---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+</p>
+<div class="tablewrap"><table><tbody><tr><td><span class="imath">Guerrier-Takada 1983</span></td><td>RNase P is a ribozyme; RNA has catalytic activity. Cell 35:849--857.</td></tr></tbody></table></div>
+<p>+----------------------------------------------------------------------------+---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+</p>
+<div class="tablewrap"><table><tbody><tr><td><span class="imath">Wolf &amp; Koonin 2007</span></td><td>AARS universality; phylogenetic evidence for LUCA. Genome Biol. 8:R235.</td></tr></tbody></table></div>
+<p>+----------------------------------------------------------------------------+---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+</p>
+<div class="tablewrap"><table><tbody><tr><td><span class="imath">Osawa et al. 1992</span></td><td>Standard genetic code universality; mitochondrial variant catalogue. Microbiol. Rev. 56:229--264.</td></tr></tbody></table></div>
+<p>+----------------------------------------------------------------------------+---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+</p>
+<div class="tablewrap"><table><tbody><tr><td><span class="imath">Doolittle 2000</span></td><td>Horizontal gene transfer and genetic code universality constraints. Nature 405:715--716.</td></tr></tbody></table></div>
+<p>+----------------------------------------------------------------------------+---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+</p>
+<div class="tablewrap"><table><tbody><tr><td><span class="imath">Crick 1958</span></td><td>Central Dogma of molecular biology. Symp. Soc. Exp. Biol. 12:138--163.</td></tr></tbody></table></div>
+<p>+----------------------------------------------------------------------------+---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+</p>
+<div class="f-nav-bottom">
+<div>
+<p>← <a href="Paper_VI_coICO_Ver2.html">Paper VI: IC-O Fiber Bundle Part C (coIC-O)</a></p>
+</div>
+<div style="text-align:center; color:#888; font-size:0.85em;">
+<p>RNA World Mathematical Framework · Paper IX<br/><br/>2-Leibniz Invariants and the Life Indicator Theorem · April 2026</p>
+</div>
+<div>
+<p>Paper X: Dynamic Leibniz Evolution →</p>
+</div>
+</div>
+</div><section class="figures" id="figures">
+<h2>Figures</h2>
+<figure class="fig" id="fig-FIG-RW09-1">
+<a href="../figures/FIG-RW09-1_leibniz-life-indicator.svg"><img src="../figures/FIG-RW09-1_leibniz-life-indicator.png" alt="The paper&#x27;s triplet of life indicators, with the Leibniz identity and primitive-space decomposition." width="2240" height="1260"></a>
+<figcaption>
+<span class="figen">The paper&#x27;s triplet of life indicators, with the Leibniz identity and primitive-space decomposition.</span>
+<span class="figja" lang="ja">2-Leibniz 不変量と生命指標。VC 空間の点集合の上で定義される。</span>
+<span class="fignote">NOTE: The biological interpretation and theorem are within the stated model; the icons are conceptual.</span>
+<span class="figid">FIG-RW09-1 · <a href="../figures/FIG-RW09-1_leibniz-life-indicator.png">PNG</a> · <a href="../figures/FIG-RW09-1_leibniz-life-indicator.svg">SVG</a> · <a href="../figures/index.html">figure index</a></span>
+</figcaption></figure>
+<figure class="fig" id="fig-FIG-RW09-2">
+<a href="../figures/FIG-RW09-2_r-map-three-formulations.svg"><img src="../figures/FIG-RW09-2_r-map-three-formulations.png" alt="The geometric, algebraic and Leibniz formulations of Theorem 1 restricted to Bridge_sub." width="2240" height="1260"></a>
+<figcaption>
+<span class="figen">The geometric, algebraic and Leibniz formulations of Theorem 1 restricted to Bridge_sub.</span>
+<span class="figja" lang="ja">定理1：R 写像は Leibniz 射であり、3つの等価な定式化を持つ。</span>
+<span class="fignote">NOTE: The original brief generalises R: C2→C1; Ver2 states the full morphism proof remains pending.</span>
+<span class="figid">FIG-RW09-2 · <a href="../figures/FIG-RW09-2_r-map-three-formulations.png">PNG</a> · <a href="../figures/FIG-RW09-2_r-map-three-formulations.svg">SVG</a> · <a href="../figures/index.html">figure index</a></span>
+</figcaption></figure>
+<figure class="fig" id="fig-FIG-RW09-3">
+<a href="../figures/FIG-RW09-3_leibniz-layer.svg"><img src="../figures/FIG-RW09-3_leibniz-layer.png" alt="Matching on a shared k_role with a well-defined catalytic bracket on each side." width="2240" height="1260"></a>
+<figcaption>
+<span class="figen">Matching on a shared k_role with a well-defined catalytic bracket on each side.</span>
+<span class="figja" lang="ja">IC-O のファイバー積を Leibniz 層として読む。</span>
+<span class="fignote">NOTE: The paper’s formula is a fibre product of VC and RC-O, not a direct sum of EC-O and RC-O.</span>
+<span class="figid">FIG-RW09-3 · <a href="../figures/FIG-RW09-3_leibniz-layer.png">PNG</a> · <a href="../figures/FIG-RW09-3_leibniz-layer.svg">SVG</a> · <a href="../figures/index.html">figure index</a></span>
+</figcaption></figure>
+<figure class="fig" id="fig-FIG-RW09-4">
+<a href="../figures/FIG-RW09-4_rna-protein-irreversibility.svg"><img src="../figures/FIG-RW09-4_rna-protein-irreversibility.png" alt="Information and catalysis take different roles across the proposed transition; the reverse is excluded within the model." width="2240" height="1260"></a>
+<figcaption>
+<span class="figen">Information and catalysis take different roles across the proposed transition; the reverse is excluded within the model.</span>
+<span class="figja" lang="ja">RNA 層からタンパク質層への方向は可逆ではない（系）。</span>
+<span class="fignote">NOTE: Not a statement about reverse translation of molecules or universal thermodynamic irreversibility.</span>
+<span class="figid">FIG-RW09-4 · <a href="../figures/FIG-RW09-4_rna-protein-irreversibility.png">PNG</a> · <a href="../figures/FIG-RW09-4_rna-protein-irreversibility.svg">SVG</a> · <a href="../figures/index.html">figure index</a></span>
+</figcaption></figure>
+</section>
+</body></html>

@@ -1,0 +1,3 @@
+JA: BEC の制約部分多様体 M：許容される酵素集合だけを残す。
+EN: Illustration of a necessary inclusion rule filtering candidate signatures in the historical BEC framework.
+NOTE: The example follows Table 1 but candidate sets are symbolic. The old BEC is superseded by the updated VC/IC-O treatment.

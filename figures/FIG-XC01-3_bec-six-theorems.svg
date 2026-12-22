@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2240" height="1260" viewBox="0 0 2240 1260">
+<rect x="0" y="0" width="2240" height="1260" rx="0" fill="#FFFFFF" stroke="none" stroke-width="2"/>
+<text x="80" y="88.68" fill="#172A30" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="52" font-weight="700" text-anchor="start">Historical BEC: six theorem statements and verification scope</text>
+<text x="82" y="140.2" fill="#51656A" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="30" font-weight="400" text-anchor="start">The old BEC draft combines a constrained total space, coordinate orthogonality, fibre growth and proposed complexity thresholds.</text>
+<line x1="82" y1="166" x2="2158" y2="166" stroke="#9CAEB1" stroke-width="2" stroke-linecap="round"/>
+<rect x="95" y="260" width="650" height="343" rx="13" fill="#FFFFFF" stroke="#9CAEB1" stroke-width="2"/>
+<text x="130" y="314.4" fill="#006B65" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="35" font-weight="700" text-anchor="start">1</text>
+<text x="420" y="315.56" fill="#006B65" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="34" font-weight="700" text-anchor="middle">Constraint subset</text>
+<circle cx="295" cy="437" r="24" fill="#078F84" stroke="#9CAEB1" stroke-width="2"/>
+<circle cx="358" cy="437" r="24" fill="#FFFFFF" stroke="#9CAEB1" stroke-width="2"/>
+<circle cx="421" cy="437" r="24" fill="#078F84" stroke="#9CAEB1" stroke-width="2"/>
+<circle cx="484" cy="437" r="24" fill="#FFFFFF" stroke="#9CAEB1" stroke-width="2"/>
+<circle cx="547" cy="437" r="24" fill="#078F84" stroke="#9CAEB1" stroke-width="2"/>
+<text x="420" y="574.36" fill="#51656A" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="29" font-weight="700" text-anchor="middle">admissible pairs only</text>
+<rect x="785" y="260" width="650" height="343" rx="13" fill="#FFFFFF" stroke="#9CAEB1" stroke-width="2"/>
+<text x="820" y="314.4" fill="#006B65" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="35" font-weight="700" text-anchor="start">2</text>
+<text x="1110" y="315.56" fill="#006B65" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="34" font-weight="700" text-anchor="middle">Orthogonality</text>
+<line x1="1035" y1="502" x2="1035" y2="367" stroke="#006B65" stroke-width="4" stroke-linecap="round"/>
+<polygon points="1035,367 1028.76,380.0 1041.24,380.0" fill="#006B65"/>
+<line x1="1035" y1="502" x2="1190" y2="502" stroke="#006B65" stroke-width="4" stroke-linecap="round"/>
+<polygon points="1190,502 1174.0,494.32 1174.0,509.68" fill="#006B65"/>
+<text x="1110" y="574.36" fill="#51656A" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="29" font-weight="700" text-anchor="middle">independent coordinates</text>
+<rect x="1475" y="260" width="650" height="343" rx="13" fill="#FFFFFF" stroke="#9CAEB1" stroke-width="2"/>
+<text x="1510" y="314.4" fill="#006B65" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="35" font-weight="700" text-anchor="start">3</text>
+<text x="1800" y="315.56" fill="#006B65" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="34" font-weight="700" text-anchor="middle">Monotone expansion</text>
+<rect x="1670" y="462" width="72" height="35" rx="5" fill="#078F84" stroke="none" stroke-width="2"/>
+<rect x="1770" y="427" width="72" height="70" rx="5" fill="#078F84" stroke="none" stroke-width="2"/>
+<rect x="1870" y="392" width="72" height="105" rx="5" fill="#078F84" stroke="none" stroke-width="2"/>
+<text x="1800" y="574.36" fill="#51656A" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="29" font-weight="700" text-anchor="middle">increasing fibre</text>
+<rect x="95" y="635" width="650" height="343" rx="13" fill="#FFFFFF" stroke="#9CAEB1" stroke-width="2"/>
+<text x="130" y="689.4" fill="#006B65" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="35" font-weight="700" text-anchor="start">4</text>
+<text x="420" y="690.56" fill="#006B65" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="34" font-weight="700" text-anchor="middle">Complexity growth</text>
+<polyline points="290,872 380,857 460,812 550,742" fill="none" stroke="#E07028" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="420" y="949.36" fill="#51656A" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="29" font-weight="700" text-anchor="middle">claimed bound</text>
+<rect x="785" y="635" width="650" height="343" rx="13" fill="#FFFFFF" stroke="#9CAEB1" stroke-width="2"/>
+<text x="820" y="689.4" fill="#006B65" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="35" font-weight="700" text-anchor="start">5</text>
+<text x="1110" y="690.56" fill="#006B65" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="34" font-weight="700" text-anchor="middle">Universality threshold</text>
+<line x1="980" y1="872" x2="1110" y2="872" stroke="#9CAEB1" stroke-width="5" stroke-linecap="round"/>
+<line x1="1110" y1="872" x2="1110" y2="757" stroke="#E07028" stroke-width="6" stroke-linecap="round"/>
+<line x1="1110" y1="757" x2="1240" y2="757" stroke="#E07028" stroke-width="6" stroke-linecap="round"/>
+<text x="1110" y="949.36" fill="#51656A" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="29" font-weight="700" text-anchor="middle">claimed transition</text>
+<rect x="1475" y="635" width="650" height="343" rx="13" fill="#FFFFFF" stroke="#9CAEB1" stroke-width="2"/>
+<text x="1510" y="689.4" fill="#006B65" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="35" font-weight="700" text-anchor="start">6</text>
+<text x="1800" y="690.56" fill="#006B65" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="34" font-weight="700" text-anchor="middle">Ribosomal boundary</text>
+<rect x="1735.2" y="807.68" width="129.6" height="54.0" rx="25" fill="#326083" stroke="none" stroke-width="2"/>
+<rect x="1719.36" y="752.96" width="161.28" height="54.72" rx="27" fill="#078F84" stroke="none" stroke-width="2"/>
+<polyline points="1712.16,808.4 1715.688,809.6156008019317 1719.2160000000001,810.7963007205655 1722.7440000000001,811.9082009052223 1726.2720000000002,812.919377801293 1729.8000000000002,813.8007997013393 1733.328,814.5271602689218 1736.856,815.0776051040095 1740.384,815.4363304896909 1743.912,815.5930371296824 1747.44,815.5432258494642 1750.968,815.2883267712235 1754.496,814.835658253889 1758.0240000000001,814.19821677712 1761.5520000000001,813.3943038018522 1765.0800000000002,812.4470003205353 1768.6080000000002,811.3835041831517 1772.1360000000002,810.2343492249204 1775.664,809.0325286151653 1779.192,807.8125475967092 1782.72,806.609432812413 1786.248,805.4577266618983 1789.776,804.390495561285 1793.304,803.438380579611 1796.832,802.6287177089297 1800.3600000000001,801.9847530258437 1803.8880000000001,801.5249752778242 1807.4160000000002,801.2625850562995 1810.944,801.2051157969877 1814.4720000000002,801.3542174888565 1818.0,801.7056093016046 1821.528,802.249202491765 1825.056,802.9693900587 1828.584,803.8454948342255 1832.112,804.8523631408523 1835.64,805.9610869742339 1839.1680000000001,807.139833975378 1842.6960000000001,808.354761363448 1846.2240000000002,809.5709875894031 1849.7520000000002,810.7535938135155 1853.2800000000002,811.8686264535323 1856.808,812.8840720195144 1860.336,813.7707762470541 1863.864,814.5032811398125 1867.392,815.0605558892081 1870.92,815.426600685959 1874.448,815.5909060875633 1877.976,815.5487547529026 1881.5040000000001,815.3013568809251 1885.0320000000002,814.8558154648537 1888.5600000000002,814.2249223594996" fill="none" stroke="#E07028" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="1800" y="949.36" fill="#51656A" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="29" font-weight="700" text-anchor="middle">claimed phase transition</text>
+<rect x="82" y="1142" width="2076" height="72" rx="12" fill="#EAF5F3" stroke="none" stroke-width="2"/>
+<text x="1120" y="1185.36" fill="#006B65" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="29" font-weight="700" text-anchor="middle">Ver2 checks printed arithmetic and theorem count only, not the six mathematical claims or the historical BEC’s biological validity.</text>
+</svg>

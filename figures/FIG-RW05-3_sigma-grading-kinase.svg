@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2240" height="1260" viewBox="0 0 2240 1260">
+<rect x="0" y="0" width="2240" height="1260" rx="0" fill="#FFFFFF" stroke="none" stroke-width="2"/>
+<text x="80" y="88.68" fill="#172A30" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="52" font-weight="700" text-anchor="start">Self-reference grading and the skew-primitive kinase</text>
+<text x="82" y="140.2" fill="#51656A" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="30" font-weight="400" text-anchor="start">The proposed grading assigns algebraic types to modes of catalysis; the kinase bridges two stable states.</text>
+<line x1="82" y1="166" x2="2158" y2="166" stroke="#9CAEB1" stroke-width="2" stroke-linecap="round"/>
+<text x="100" y="263.56" fill="#006B65" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="34" font-weight="700" text-anchor="start">σ_selfref grading</text>
+<circle cx="177" cy="396" r="44" fill="#326083" stroke="none" stroke-width="2"/>
+<text x="177" y="406.6" fill="#FFFFFF" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="40" font-weight="700" text-anchor="middle">0</text>
+<polygon points="313.0,430.0 298.6,385.2 333.0,338.8 377.0,346.8 411.4,334.0 429.0,380.4 395.4,398.8 417.0,435.6 361.0,449.2 334.6,418.0" fill="#326083"/>
+<polyline points="313.0,430.0 298.6,385.2 333.0,338.8 377.0,346.8 411.4,334.0 429.0,380.4 395.4,398.8 417.0,435.6 361.0,449.2 334.6,418.0 313.0,430.0" fill="none" stroke="#172A30" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="560" y="396.88" fill="#172A30" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="32" font-weight="700" text-anchor="middle">primitive</text>
+<line x1="100" y1="501" x2="730" y2="501" stroke="#9CAEB1" stroke-width="2" stroke-linecap="round"/>
+<circle cx="177" cy="616" r="44" fill="#078F84" stroke="none" stroke-width="2"/>
+<text x="177" y="626.6" fill="#FFFFFF" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="40" font-weight="700" text-anchor="middle">1</text>
+<polygon points="313.0,650.0 298.6,605.2 333.0,558.8 377.0,566.8 411.4,554.0 429.0,600.4 395.4,618.8 417.0,655.6 361.0,669.2 334.6,638.0" fill="#078F84"/>
+<polyline points="313.0,650.0 298.6,605.2 333.0,558.8 377.0,566.8 411.4,554.0 429.0,600.4 395.4,618.8 417.0,655.6 361.0,669.2 334.6,638.0 313.0,650.0" fill="none" stroke="#172A30" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="560" y="616.88" fill="#172A30" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="32" font-weight="700" text-anchor="middle">group-like</text>
+<line x1="100" y1="721" x2="730" y2="721" stroke="#9CAEB1" stroke-width="2" stroke-linecap="round"/>
+<circle cx="177" cy="836" r="44" fill="#E07028" stroke="none" stroke-width="2"/>
+<text x="177" y="846.6" fill="#FFFFFF" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="40" font-weight="700" text-anchor="middle">2</text>
+<polygon points="313.0,870.0 298.6,825.2 333.0,778.8 377.0,786.8 411.4,774.0 429.0,820.4 395.4,838.8 417.0,875.6 361.0,889.2 334.6,858.0" fill="#E07028"/>
+<polyline points="313.0,870.0 298.6,825.2 333.0,778.8 377.0,786.8 411.4,774.0 429.0,820.4 395.4,838.8 417.0,875.6 361.0,889.2 334.6,858.0 313.0,870.0" fill="none" stroke="#172A30" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="560" y="836.88" fill="#172A30" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="32" font-weight="700" text-anchor="middle">skew-primitive</text>
+<line x1="100" y1="941" x2="730" y2="941" stroke="#9CAEB1" stroke-width="2" stroke-linecap="round"/>
+<line x1="810" y1="205" x2="810" y2="1100" stroke="#9CAEB1" stroke-width="2" stroke-linecap="round"/>
+<text x="875" y="263.56" fill="#006B65" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="34" font-weight="700" text-anchor="start">σ = 2 · transition between states</text>
+<polygon points="1035.0,470.0 1017.0,414.0 1060.0,356.0 1115.0,366.0 1158.0,350.0 1180.0,408.0 1138.0,431.0 1165.0,477.0 1095.0,494.0 1062.0,455.0" fill="#326083"/>
+<polyline points="1035.0,470.0 1017.0,414.0 1060.0,356.0 1115.0,366.0 1158.0,350.0 1180.0,408.0 1138.0,431.0 1165.0,477.0 1095.0,494.0 1062.0,455.0 1035.0,470.0" fill="none" stroke="#172A30" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="1445.0,470.0 1427.0,414.0 1470.0,356.0 1525.0,366.0 1568.0,350.0 1590.0,408.0 1548.0,431.0 1575.0,477.0 1505.0,494.0 1472.0,455.0" fill="#E07028"/>
+<polyline points="1445.0,470.0 1427.0,414.0 1470.0,356.0 1525.0,366.0 1568.0,350.0 1590.0,408.0 1548.0,431.0 1575.0,477.0 1505.0,494.0 1472.0,455.0 1445.0,470.0" fill="none" stroke="#172A30" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="1855.0,470.0 1837.0,414.0 1880.0,356.0 1935.0,366.0 1978.0,350.0 2000.0,408.0 1958.0,431.0 1985.0,477.0 1915.0,494.0 1882.0,455.0" fill="#078F84"/>
+<polyline points="1855.0,470.0 1837.0,414.0 1880.0,356.0 1935.0,366.0 1978.0,350.0 2000.0,408.0 1958.0,431.0 1985.0,477.0 1915.0,494.0 1882.0,455.0 1855.0,470.0" fill="none" stroke="#172A30" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<line x1="1210" y1="425" x2="1380" y2="425" stroke="#006B65" stroke-width="4" stroke-linecap="round"/>
+<polygon points="1380,425 1364.0,417.32 1364.0,432.68" fill="#006B65"/>
+<line x1="1620" y1="425" x2="1790" y2="425" stroke="#006B65" stroke-width="4" stroke-linecap="round"/>
+<polygon points="1790,425 1774.0,417.32 1774.0,432.68" fill="#006B65"/>
+<text x="1100" y="580.2" fill="#172A30" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="30" font-weight="700" text-anchor="middle">g_inactive</text>
+<text x="1510" y="583.56" fill="#172A30" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="34" font-weight="700" text-anchor="middle">x</text>
+<text x="1920" y="580.2" fill="#172A30" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="30" font-weight="700" text-anchor="middle">g_active</text>
+<text x="1510" y="721.76" fill="#172A30" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="39" font-weight="700" text-anchor="middle">Δ(x) = g_inactive ⊗ x + x ⊗ g_active</text>
+<text x="1510" y="817.72" fill="#006B65" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="33" font-weight="700" text-anchor="middle">Hopf identity</text>
+<text x="1510" y="884.44" fill="#172A30" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="41" font-weight="700" text-anchor="middle">m(S ⊗ id)Δ = ηε</text>
+<rect x="82" y="1142" width="2076" height="72" rx="12" fill="#EAF5F3" stroke="none" stroke-width="2"/>
+<text x="1120" y="1185.36" fill="#006B65" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="29" font-weight="700" text-anchor="middle">These algebraic types are model assignments; the grading does not independently prove a biological necessity.</text>
+</svg>

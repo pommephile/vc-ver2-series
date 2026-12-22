@@ -1,0 +1,2 @@
+JA: 別版：ファイバー束の平坦性（ホロノミー = 0°）。
+EN: Parallel transport around a loop with no net rotation at its start.

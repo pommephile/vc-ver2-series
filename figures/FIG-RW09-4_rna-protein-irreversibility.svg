@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2240" height="1260" viewBox="0 0 2240 1260">
+<rect x="0" y="0" width="2240" height="1260" rx="0" fill="#FFFFFF" stroke="none" stroke-width="2"/>
+<text x="80" y="88.68" fill="#172A30" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="52" font-weight="700" text-anchor="start">The proposed RNA-to-protein transition is irreversible in the model</text>
+<text x="82" y="140.2" fill="#51656A" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="30" font-weight="400" text-anchor="start">The information bracket is elevated to the systemic code; catalytic capacity is preserved in the protein layer.</text>
+<line x1="82" y1="166" x2="2158" y2="166" stroke="#9CAEB1" stroke-width="2" stroke-linecap="round"/>
+<text x="110" y="273.56" fill="#006B65" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="34" font-weight="700" text-anchor="start">RNA World · two molecular brackets</text>
+<rect x="100" y="350" width="780" height="570" rx="15" fill="#EAF5F3" stroke="#006B65" stroke-width="3"/>
+<polyline points="325.0,612.75 391.0,612.75 448.75,555.0 448.75,447.75 490.0,406.5 532.9,447.75 532.9,563.25 584.05,612.75 655.0,612.75" fill="none" stroke="#078F84" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+<line x1="448.75" y1="535.2" x2="532.9" y2="535.2" stroke="#9CAEB1" stroke-width="3" stroke-linecap="round"/>
+<line x1="448.75" y1="508.8" x2="532.9" y2="508.8" stroke="#9CAEB1" stroke-width="3" stroke-linecap="round"/>
+<line x1="448.75" y1="482.4" x2="532.9" y2="482.4" stroke="#9CAEB1" stroke-width="3" stroke-linecap="round"/>
+<text x="490" y="751.12" fill="#172A30" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="43" font-weight="700" text-anchor="middle">β_info + β_cat</text>
+<text x="490" y="816.04" fill="#51656A" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="31" font-weight="700" text-anchor="middle">same molecular layer</text>
+<text x="1390" y="273.56" fill="#006B65" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="34" font-weight="700" text-anchor="start">Protein world · two layers</text>
+<rect x="1360" y="350" width="780" height="230" rx="14" fill="#EAF5F3" stroke="#9CAEB1" stroke-width="2"/>
+<rect x="1410" y="392" width="22" height="22" rx="3" fill="#078F84" stroke="#9CAEB1" stroke-width="1"/>
+<rect x="1437" y="392" width="22" height="22" rx="3" fill="#078F84" stroke="#9CAEB1" stroke-width="1"/>
+<rect x="1464" y="392" width="22" height="22" rx="3" fill="#078F84" stroke="#9CAEB1" stroke-width="1"/>
+<rect x="1491" y="392" width="22" height="22" rx="3" fill="#078F84" stroke="#9CAEB1" stroke-width="1"/>
+<rect x="1518" y="392" width="22" height="22" rx="3" fill="#078F84" stroke="#9CAEB1" stroke-width="1"/>
+<rect x="1545" y="392" width="22" height="22" rx="3" fill="#078F84" stroke="#9CAEB1" stroke-width="1"/>
+<rect x="1572" y="392" width="22" height="22" rx="3" fill="#078F84" stroke="#9CAEB1" stroke-width="1"/>
+<rect x="1599" y="392" width="22" height="22" rx="3" fill="#078F84" stroke="#9CAEB1" stroke-width="1"/>
+<rect x="1410" y="419" width="22" height="22" rx="3" fill="#078F84" stroke="#9CAEB1" stroke-width="1"/>
+<rect x="1437" y="419" width="22" height="22" rx="3" fill="#078F84" stroke="#9CAEB1" stroke-width="1"/>
+<rect x="1464" y="419" width="22" height="22" rx="3" fill="#078F84" stroke="#9CAEB1" stroke-width="1"/>
+<rect x="1491" y="419" width="22" height="22" rx="3" fill="#078F84" stroke="#9CAEB1" stroke-width="1"/>
+<rect x="1518" y="419" width="22" height="22" rx="3" fill="#078F84" stroke="#9CAEB1" stroke-width="1"/>
+<rect x="1545" y="419" width="22" height="22" rx="3" fill="#078F84" stroke="#9CAEB1" stroke-width="1"/>
+<rect x="1572" y="419" width="22" height="22" rx="3" fill="#078F84" stroke="#9CAEB1" stroke-width="1"/>
+<rect x="1599" y="419" width="22" height="22" rx="3" fill="#078F84" stroke="#9CAEB1" stroke-width="1"/>
+<rect x="1410" y="446" width="22" height="22" rx="3" fill="#078F84" stroke="#9CAEB1" stroke-width="1"/>
+<rect x="1437" y="446" width="22" height="22" rx="3" fill="#078F84" stroke="#9CAEB1" stroke-width="1"/>
+<rect x="1464" y="446" width="22" height="22" rx="3" fill="#078F84" stroke="#9CAEB1" stroke-width="1"/>
+<rect x="1491" y="446" width="22" height="22" rx="3" fill="#078F84" stroke="#9CAEB1" stroke-width="1"/>
+<rect x="1518" y="446" width="22" height="22" rx="3" fill="#078F84" stroke="#9CAEB1" stroke-width="1"/>
+<rect x="1545" y="446" width="22" height="22" rx="3" fill="#078F84" stroke="#9CAEB1" stroke-width="1"/>
+<rect x="1572" y="446" width="22" height="22" rx="3" fill="#078F84" stroke="#9CAEB1" stroke-width="1"/>
+<rect x="1599" y="446" width="22" height="22" rx="3" fill="#078F84" stroke="#9CAEB1" stroke-width="1"/>
+<rect x="1410" y="473" width="22" height="22" rx="3" fill="#078F84" stroke="#9CAEB1" stroke-width="1"/>
+<rect x="1437" y="473" width="22" height="22" rx="3" fill="#078F84" stroke="#9CAEB1" stroke-width="1"/>
+<rect x="1464" y="473" width="22" height="22" rx="3" fill="#078F84" stroke="#9CAEB1" stroke-width="1"/>
+<rect x="1491" y="473" width="22" height="22" rx="3" fill="#078F84" stroke="#9CAEB1" stroke-width="1"/>
+<rect x="1518" y="473" width="22" height="22" rx="3" fill="#078F84" stroke="#9CAEB1" stroke-width="1"/>
+<rect x="1545" y="473" width="22" height="22" rx="3" fill="#078F84" stroke="#9CAEB1" stroke-width="1"/>
+<rect x="1572" y="473" width="22" height="22" rx="3" fill="#078F84" stroke="#9CAEB1" stroke-width="1"/>
+<rect x="1599" y="473" width="22" height="22" rx="3" fill="#078F84" stroke="#9CAEB1" stroke-width="1"/>
+<text x="1835" y="466.4" fill="#172A30" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="35" font-weight="700" text-anchor="middle">systemic code</text>
+<text x="1835" y="521.04" fill="#51656A" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="31" font-weight="700" text-anchor="middle">Hol(S)=e</text>
+<rect x="1360" y="635" width="780" height="285" rx="14" fill="#FFFFFF" stroke="#9CAEB1" stroke-width="2"/>
+<polygon points="1448.75,832.25 1426.25,762.25 1480.0,689.75 1548.75,702.25 1602.5,682.25 1630.0,754.75 1577.5,783.5 1611.25,841.0 1523.75,862.25 1482.5,813.5" fill="#326083"/>
+<polyline points="1448.75,832.25 1426.25,762.25 1480.0,689.75 1548.75,702.25 1602.5,682.25 1630.0,754.75 1577.5,783.5 1611.25,841.0 1523.75,862.25 1482.5,813.5 1448.75,832.25" fill="none" stroke="#172A30" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="1835" y="762.4" fill="#172A30" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="35" font-weight="700" text-anchor="middle">β_cat preserved</text>
+<text x="1835" y="816.04" fill="#51656A" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="31" font-weight="700" text-anchor="middle">protein catalysis</text>
+<line x1="900" y1="525" x2="1340" y2="480" stroke="#006B65" stroke-width="5" stroke-linecap="round"/>
+<polygon points="1340,480 1320.1707072899665,472.86042363863174 1322.0264816510442,491.0057729469467" fill="#006B65"/>
+<line x1="900" y1="770" x2="1340" y2="780" stroke="#006B65" stroke-width="5" stroke-linecap="round"/>
+<polygon points="1340,780 1321.212124341468,770.4506477581175 1320.797685907824,788.6859388384572" fill="#006B65"/>
+<line x1="1340.0" y1="1000.0" x2="1324.0" y2="1000.0" stroke="#E07028" stroke-width="4" stroke-linecap="round"/>
+<line x1="1308.0" y1="1000.0" x2="1292.0" y2="1000.0" stroke="#E07028" stroke-width="4" stroke-linecap="round"/>
+<line x1="1276.0" y1="1000.0" x2="1260.0" y2="1000.0" stroke="#E07028" stroke-width="4" stroke-linecap="round"/>
+<line x1="1244.0" y1="1000.0" x2="1228.0" y2="1000.0" stroke="#E07028" stroke-width="4" stroke-linecap="round"/>
+<line x1="1212.0" y1="1000.0" x2="1196.0" y2="1000.0" stroke="#E07028" stroke-width="4" stroke-linecap="round"/>
+<line x1="1180.0" y1="1000.0" x2="1164.0" y2="1000.0" stroke="#E07028" stroke-width="4" stroke-linecap="round"/>
+<line x1="1148.0" y1="1000.0" x2="1132.0" y2="1000.0" stroke="#E07028" stroke-width="4" stroke-linecap="round"/>
+<line x1="1116.0" y1="1000.0" x2="1100.0" y2="1000.0" stroke="#E07028" stroke-width="4" stroke-linecap="round"/>
+<line x1="1084.0" y1="1000.0" x2="1068.0" y2="1000.0" stroke="#E07028" stroke-width="4" stroke-linecap="round"/>
+<line x1="1052.0" y1="1000.0" x2="1036.0" y2="1000.0" stroke="#E07028" stroke-width="4" stroke-linecap="round"/>
+<line x1="1020.0" y1="1000.0" x2="1004.0" y2="1000.0" stroke="#E07028" stroke-width="4" stroke-linecap="round"/>
+<line x1="988.0" y1="1000.0" x2="972.0" y2="1000.0" stroke="#E07028" stroke-width="4" stroke-linecap="round"/>
+<line x1="956.0" y1="1000.0" x2="940.0" y2="1000.0" stroke="#E07028" stroke-width="4" stroke-linecap="round"/>
+<line x1="924.0" y1="1000.0" x2="908.0" y2="1000.0" stroke="#E07028" stroke-width="4" stroke-linecap="round"/>
+<line x1="1110" y1="991" x2="1127" y2="1008" stroke="#E07028" stroke-width="3.5" stroke-linecap="round"/>
+<line x1="1127" y1="991" x2="1110" y2="1008" stroke="#E07028" stroke-width="3.5" stroke-linecap="round"/>
+<text x="1120" y="1057.68" fill="#E07028" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="27" font-weight="700" text-anchor="middle">no reverse under model condition</text>
+<rect x="82" y="1142" width="2076" height="72" rx="12" fill="#EAF5F3" stroke="none" stroke-width="2"/>
+<text x="1120" y="1185.36" fill="#006B65" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="29" font-weight="700" text-anchor="middle">Corollary 2 concerns algebraic irreversibility under the model’s Hol=e condition, not an impossibility of laboratory RNA catalysis.</text>
+</svg>

@@ -1,0 +1,3 @@
+JA: ICOB の実証指標 SDC と CSIC。数値は本文、元データは本コーパスに含まれない。
+EN: Difference between variance explained by grouping and information required for functional states.
+NOTE: No invented numerical SDC/CSIC values; these are not Noether quantities or thermodynamic energy.

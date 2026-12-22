@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FC・BEC・M-FES の Ver2 構造追補</title><style>
+:root{--fg:#1c1c1c;--mut:#666;--line:#dedede;--bg:#fff;--acc:#8a5a2b;--soft:#faf8f3}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);overflow-wrap:anywhere;word-break:break-word;
+     font:16px/1.8 -apple-system,BlinkMacSystemFont,"Hiragino Sans","Noto Sans JP",sans-serif}
+.wrap{max-width:900px;margin:0 auto;padding:44px 24px 96px}
+h1{font-size:30px;line-height:1.45;margin:0 0 10px;letter-spacing:.01em}
+h2{font-size:22px;margin:2.2em 0 .7em;padding-bottom:.25em;border-bottom:1px solid #e8e8e8}
+h3{font-size:18px;margin:1.8em 0 .5em}
+h4{font-size:16px;margin:1.4em 0 .4em}
+p{margin:.9em 0}
+a{color:#2b6cb0;text-decoration:none} a:hover{text-decoration:underline}
+code{font-family:"SF Mono",Menlo,Consolas,monospace;font-size:.86em;background:#f4f4f4;padding:.1em .35em;border-radius:4px}
+pre{white-space:pre-wrap;overflow-wrap:anywhere}
+.tablewrap{overflow-x:auto;margin:1em 0}
+table{border-collapse:collapse;width:100%;font-size:14px;line-height:1.6}
+th,td{border:1px solid #e2e2e2;padding:7px 9px;text-align:left;vertical-align:top}
+th{background:#fafafa;font-weight:600}
+blockquote{margin:1em 0;padding:.3em 1em;border-left:3px solid #d8d8d8;color:#444;background:#fcfcfc}
+blockquote p{margin:.4em 0}
+hr{border:0;border-top:1px solid #e5e5e5;margin:2em 0}
+ul,ol{padding-left:1.4em}
+.li{margin:.3em 0}
+.imath{font-family:"Cambria Math","STIX Two Math","Hiragino Mincho ProN",serif;font-style:normal}
+sub,sup{font-size:.78em}
+.mathblock{background:#fbfaf7;border-left:3px solid #cdbb96;padding:10px 14px;margin:.9em 0;
+  font-family:"Cambria Math","STIX Two Math","Hiragino Mincho ProN",serif;font-size:15.5px;line-height:1.9;white-space:pre-wrap}
+.codeblock{background:#f7f7f7;border:1px solid #eee;padding:10px 12px;margin:.9em 0;overflow-x:auto;
+  font-family:"SF Mono",Menlo,Consolas,monospace;font-size:13px;line-height:1.6;white-space:pre-wrap}
+.f-thm,.f-theorem,.f-definition,.f-defn,.f-finding,.f-corollary,.f-remark,.f-open-problem,.f-proof,.f-formula{
+  border-left:3px solid #bfa77a;background:#fbf8f2;padding:8px 14px;margin:.9em 0}
+.f-remark{background:#fafafa;border-left-color:#c9c9c9}
+.f-finding{border-left-color:#c28a3d;background:#fdf6ea}
+.f-proof{background:#fafafa;border-left-color:#c9c9c9}
+.f-abstract,.f-abstract-box{background:#f8f8f8;border-left:3px solid #aaa;padding:10px 14px;margin:1em 0}
+.f-flabel,.f-finding-label,.f-thm-label,.f-env-label,.f-box-label,.f-result-label,.f-d-label,.f-f-label,
+.f-abstract-label,.f-new-label,.f-article-label,.f-ax-label,.f-series-label,.f-label,.f-paper-number{
+  font-size:13.5px;color:#666;font-weight:600}
+.f-finding-title,.f-thm-title,.f-box-hdr,.f-cell-title,.f-diagram-title{font-weight:700}
+.f-paper-title-block,.f-paper-head{text-align:center;margin:1.6em 0 1.2em}
+.f-paper-subtitle{font-style:italic;color:#444;margin:.6em 0 1em}
+.f-paper-meta,.f-byline,.f-meta,.f-footer{color:#666;font-size:14px}
+.f-series-header{color:#666;font-size:13.5px;border-top:1px solid #eee;border-bottom:1px solid #eee;padding:8px 0}
+.f-pull-quote{font-style:italic;border-left:3px solid #d8c9a8;padding:6px 14px;margin:1em 0;color:#333}
+.f-new-content{border-top:2px dashed #e2d6bd;margin-top:1.4em;padding-top:.6em}
+.f-correction{background:#fff8e1;border:1px solid #f1d48a;padding:8px 12px;margin:.9em 0}
+.f-footer,.f-references,.f-ref-group{font-size:14px}
+.f-keywords{font-size:14.5px;background:#fafafa;padding:8px 12px;border:1px solid #eee}
+.f-tbl-wrap{margin:1em 0}
+.f-page{display:block}
+.f-highlight-box,.f-info-box,.f-central-box{border:1px solid #e5dcc6;background:#fcfaf4;padding:10px 14px;margin:1em 0}
+.f-mb{margin:1em 0}
+.small{font-size:13px;color:#666}
+.hl{background:#fff3b0;padding:0 .2em}
+.secnum{font-weight:600;margin-right:.35em}
+.jname,.journal-name{font-style:italic}
+.badge{display:inline-block;font-size:11px;padding:1px 7px;border:1px solid var(--line);border-radius:10px;color:var(--mut)}
+.note{font-size:13.5px;color:#666;line-height:1.7;max-width:820px}
+</style><style id="figcss">
+.figures{margin:2.2em 0 2.6em;padding:0}
+.figures h2{font-size:1.25em;margin:0 0 .8em}
+figure.fig{margin:0 0 1.6em;padding:0}
+figure.fig img{display:block;width:100%;height:auto;border:1px solid rgba(0,0,0,.12);background:#fff}
+figure.fig figcaption{margin-top:.55em;font-size:.88em;line-height:1.65}
+.figen{display:block;font-weight:600}
+.figja{display:block;opacity:.8}
+.fignote{display:block;font-size:.88em;opacity:.65;margin-top:.25em}
+.figid{display:block;font-size:.8em;opacity:.55;margin-top:.25em}
+</style>
+</head><body><div class="wrap">
+<h1>FC・BEC・M-FES の Ver2 構造追補</h1>
+<p>2026-12-18</p>
+<h2>FC（OC-03）</h2>
+<p>原論文 §6.1 の FC 座標は、二値ベクトル r、離散極性 e、補完元 s、実数値 c/k、SC 由来の λ、離散 σ を混在させる。§6.2 は代表例の表で、7軸とも定量値の揃った反応母集団を提供していない。§6.1 の e は離散ラベルとして宣言され、その直後に比率式でも説明される。離散的な w-v0 の入力には、有理数値を元の離散ラベルへ写す規約か、別の離散観測写像を明示する必要がある。</p>
+<p>比較用の離散表を作る場合は、元の観測値と根拠を残し、各軸の区切り、条件、単位および欠測の扱いを宣言する。実数 c/k の値を勝手に補完しない。Lean の Connections.fc_binning_collapse は、離散観測への写像が同じ結果を返す元データ同士の重み付き距離がゼロであることを示す。反応データの母集団重みは未計算。</p>
+<h2>BEC（XC-01）</h2>
+<p>原論文 §§2–4 の底空間、ファイバー候補と許容条件を分ける。原論文の旧 VC 空間の点数を、現行 Ver2 I の190,512点やその21,168点のスライスへ無条件に移さない。Ver2 の重みは、明示した比較座標に対する付加構造。許容集合の定義は独立とする。</p>
+<p>底とファイバーがそれぞれ有限座標で表現できる場合、両側に固定した重み付き L1 の和を使える。Lean の Connections.bec_distance_triangle が三角不等式、Connections.bec_fixed_fiber_distance がファイバー一定時の底への還元を検査する。この定式化はファイバーの表現と比較する範囲を仮定する。旧 BEC の現物を集計した重み記録や全生物の許容条件を与えるものではない。</p>
+<h2>M-FES（XC-02）と UC-O</h2>
+<p>原論文の OU に由来する λ と、座標の周辺分布・相互情報量を使う w-v0 を区別する。λ(節,形質) への拡張は、節ごとのデータ・採用モデル・推定値を記録してから比較する。UC-O の γ₄ 閾値と、M-FES の λ 閾値、起源論の Φ*、IC-O の渡り罰則 λ の間に数値の変換式は置かない。</p>
+<p>橋渡し論文の Ver2（ver2-extension/papers/MFES_UCO_Bridge_Ver2.html）では、真核生物内で実際に変わる γ₃ と γ₄ の扱いを修正した。型と観測写像を明示した場合の構造結果を Connections.projected_distance_triangle と Connections.projected_distance_zero_iff で検査する。新しい OU 推定値は未計算。</p>
+<p>統合索引（ver2-extension/VER2_INDEX.md） · Lean（ver2-extension/lean/Connections.lean）</p>
+</div><section class="figures" id="figures">
+<h2>図</h2>
+<figure class="fig" id="fig-FIG-FCBEC-1">
+<a href="../figures/FIG-FCBEC-1_three-structural-supplements.svg"><img src="../figures/FIG-FCBEC-1_three-structural-supplements.png" alt="FC discretisation, independent BEC admissibility, and separate M-FES signal and Ver2 weights." width="2240" height="1260"></a>
+<figcaption>
+<span class="figen" lang="ja">Ver2 構造追補：FC・BEC・M-FES の3本。</span>
+<span class="figid">FIG-FCBEC-1 · <a href="../figures/FIG-FCBEC-1_three-structural-supplements.png">PNG</a> · <a href="../figures/FIG-FCBEC-1_three-structural-supplements.svg">SVG</a> · <a href="../figures/index.html">figure index</a></span>
+</figcaption></figure>
+</section>
+</body></html>

@@ -1,0 +1,3 @@
+JA: 中級：重み付き L1 距離。母集団の内外で零距離の扱いが変わる。
+EN: A zero-weight coordinate can give zero distance between distinct full-space points; injectivity may survive on a restricted population.
+NOTE: Illustrative two-coordinate categorical example; the population condition is conditional, not generally guaranteed.

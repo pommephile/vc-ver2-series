@@ -1,0 +1,3 @@
+JA: BEC：底空間 V（21,168点）の上に、各点の酵素部分集合 2^L をファイバーとして載せた束。
+EN: Historical BEC: base VC space, enzyme-subset fibres and constraints.
+NOTE: Illustrative candidate subsets and admissibility marks, not actual enzyme sets.

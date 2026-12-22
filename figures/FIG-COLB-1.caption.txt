@@ -1,0 +1,2 @@
+JA: 初学者コラム：「あいう」はどこで切れる？順番を保った4通りの切り方。
+EN: Four possible cuts of the ordered string a-i-u. Both end cuts have an empty part.

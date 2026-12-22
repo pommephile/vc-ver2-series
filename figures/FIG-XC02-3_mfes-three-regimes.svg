@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2240" height="1260" viewBox="0 0 2240 1260">
+<rect x="0" y="0" width="2240" height="1260" rx="0" fill="#FFFFFF" stroke="none" stroke-width="2"/>
+<text x="80" y="88.68" fill="#172A30" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="52" font-weight="700" text-anchor="start">Phylogenetic signal separates three M-FES regimes</text>
+<text x="82" y="140.2" fill="#51656A" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="30" font-weight="400" text-anchor="start">High λ retains phylogenetic signal, intermediate values mix regimes, and low λ highlights selection or convergence.</text>
+<line x1="82" y1="166" x2="2158" y2="166" stroke="#9CAEB1" stroke-width="2" stroke-linecap="round"/>
+<text x="405" y="268.6" fill="#006B65" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="40" font-weight="700" text-anchor="middle">M-FES1</text>
+<text x="405" y="326.72" fill="#078F84" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="33" font-weight="700" text-anchor="middle">λ_j &gt; 0.55</text>
+<line x1="240.0" y1="505.0" x2="330.0" y2="505.0" stroke="#9CAEB1" stroke-width="7.5" stroke-linecap="round"/>
+<line x1="330.0" y1="407.5" x2="330.0" y2="602.5" stroke="#9CAEB1" stroke-width="7.5" stroke-linecap="round"/>
+<line x1="330.0" y1="602.5" x2="570.0" y2="602.5" stroke="#9CAEB1" stroke-width="7.5" stroke-linecap="round"/>
+<line x1="330.0" y1="407.5" x2="450.0" y2="407.5" stroke="#9CAEB1" stroke-width="7.5" stroke-linecap="round"/>
+<line x1="450.0" y1="355.0" x2="450.0" y2="460.0" stroke="#9CAEB1" stroke-width="7.5" stroke-linecap="round"/>
+<line x1="450.0" y1="355.0" x2="570.0" y2="355.0" stroke="#9CAEB1" stroke-width="7.5" stroke-linecap="round"/>
+<line x1="450.0" y1="460.0" x2="570.0" y2="460.0" stroke="#9CAEB1" stroke-width="7.5" stroke-linecap="round"/>
+<circle cx="570.0" cy="602.5" r="12.0" fill="#9CAEB1" stroke="none" stroke-width="2"/>
+<circle cx="570.0" cy="355.0" r="12.0" fill="#9CAEB1" stroke="none" stroke-width="2"/>
+<circle cx="570.0" cy="460.0" r="12.0" fill="#9CAEB1" stroke="none" stroke-width="2"/>
+<circle cx="570" cy="355" r="24" fill="#078F84" stroke="#172A30" stroke-width="2"/>
+<circle cx="570" cy="460" r="24" fill="#078F84" stroke="#172A30" stroke-width="2"/>
+<circle cx="570" cy="602.5" r="24" fill="#E07028" stroke="#172A30" stroke-width="2"/>
+<rect x="235" y="760" width="340" height="55" rx="8" fill="#F3F6F6" stroke="#9CAEB1" stroke-width="2"/>
+<rect x="235" y="760" width="275" height="55" rx="8" fill="#078F84" stroke="none" stroke-width="2"/>
+<text x="405" y="891.2" fill="#172A30" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="30" font-weight="700" text-anchor="middle">phylogeny-reflecting</text>
+<line x1="763" y1="205" x2="763" y2="1100" stroke="#9CAEB1" stroke-width="2" stroke-linecap="round"/>
+<text x="1120" y="268.6" fill="#006B65" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="40" font-weight="700" text-anchor="middle">Intermediate</text>
+<text x="1120" y="326.72" fill="#E9B62E" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="33" font-weight="700" text-anchor="middle">0.45 ≤ λ_j ≤ 0.55</text>
+<line x1="955.0" y1="505.0" x2="1045.0" y2="505.0" stroke="#9CAEB1" stroke-width="7.5" stroke-linecap="round"/>
+<line x1="1045.0" y1="407.5" x2="1045.0" y2="602.5" stroke="#9CAEB1" stroke-width="7.5" stroke-linecap="round"/>
+<line x1="1045.0" y1="602.5" x2="1285.0" y2="602.5" stroke="#9CAEB1" stroke-width="7.5" stroke-linecap="round"/>
+<line x1="1045.0" y1="407.5" x2="1165.0" y2="407.5" stroke="#9CAEB1" stroke-width="7.5" stroke-linecap="round"/>
+<line x1="1165.0" y1="355.0" x2="1165.0" y2="460.0" stroke="#9CAEB1" stroke-width="7.5" stroke-linecap="round"/>
+<line x1="1165.0" y1="355.0" x2="1285.0" y2="355.0" stroke="#9CAEB1" stroke-width="7.5" stroke-linecap="round"/>
+<line x1="1165.0" y1="460.0" x2="1285.0" y2="460.0" stroke="#9CAEB1" stroke-width="7.5" stroke-linecap="round"/>
+<circle cx="1285.0" cy="602.5" r="12.0" fill="#9CAEB1" stroke="none" stroke-width="2"/>
+<circle cx="1285.0" cy="355.0" r="12.0" fill="#9CAEB1" stroke="none" stroke-width="2"/>
+<circle cx="1285.0" cy="460.0" r="12.0" fill="#9CAEB1" stroke="none" stroke-width="2"/>
+<circle cx="1285" cy="355" r="24" fill="#078F84" stroke="#172A30" stroke-width="2"/>
+<circle cx="1285" cy="460" r="24" fill="#E9B62E" stroke="#172A30" stroke-width="2"/>
+<circle cx="1285" cy="602.5" r="24" fill="#E07028" stroke="#172A30" stroke-width="2"/>
+<rect x="950" y="760" width="340" height="55" rx="8" fill="#F3F6F6" stroke="#9CAEB1" stroke-width="2"/>
+<rect x="950" y="760" width="170" height="55" rx="8" fill="#E9B62E" stroke="none" stroke-width="2"/>
+<text x="1120" y="891.2" fill="#172A30" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="30" font-weight="700" text-anchor="middle">mixed regime</text>
+<line x1="1478" y1="205" x2="1478" y2="1100" stroke="#9CAEB1" stroke-width="2" stroke-linecap="round"/>
+<text x="1835" y="268.6" fill="#006B65" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="40" font-weight="700" text-anchor="middle">M-FES2</text>
+<text x="1835" y="326.72" fill="#E07028" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="33" font-weight="700" text-anchor="middle">λ_j &lt; 0.45</text>
+<line x1="1670.0" y1="505.0" x2="1760.0" y2="505.0" stroke="#9CAEB1" stroke-width="7.5" stroke-linecap="round"/>
+<line x1="1760.0" y1="407.5" x2="1760.0" y2="602.5" stroke="#9CAEB1" stroke-width="7.5" stroke-linecap="round"/>
+<line x1="1760.0" y1="602.5" x2="2000.0" y2="602.5" stroke="#9CAEB1" stroke-width="7.5" stroke-linecap="round"/>
+<line x1="1760.0" y1="407.5" x2="1880.0" y2="407.5" stroke="#9CAEB1" stroke-width="7.5" stroke-linecap="round"/>
+<line x1="1880.0" y1="355.0" x2="1880.0" y2="460.0" stroke="#9CAEB1" stroke-width="7.5" stroke-linecap="round"/>
+<line x1="1880.0" y1="355.0" x2="2000.0" y2="355.0" stroke="#9CAEB1" stroke-width="7.5" stroke-linecap="round"/>
+<line x1="1880.0" y1="460.0" x2="2000.0" y2="460.0" stroke="#9CAEB1" stroke-width="7.5" stroke-linecap="round"/>
+<circle cx="2000.0" cy="602.5" r="12.0" fill="#9CAEB1" stroke="none" stroke-width="2"/>
+<circle cx="2000.0" cy="355.0" r="12.0" fill="#9CAEB1" stroke="none" stroke-width="2"/>
+<circle cx="2000.0" cy="460.0" r="12.0" fill="#9CAEB1" stroke="none" stroke-width="2"/>
+<circle cx="2000" cy="355" r="24" fill="#078F84" stroke="#172A30" stroke-width="2"/>
+<circle cx="2000" cy="460" r="24" fill="#E07028" stroke="#172A30" stroke-width="2"/>
+<circle cx="2000" cy="602.5" r="24" fill="#078F84" stroke="#172A30" stroke-width="2"/>
+<rect x="1665" y="760" width="340" height="55" rx="8" fill="#F3F6F6" stroke="#9CAEB1" stroke-width="2"/>
+<rect x="1665" y="760" width="65" height="55" rx="8" fill="#E07028" stroke="none" stroke-width="2"/>
+<text x="1835" y="891.2" fill="#172A30" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="30" font-weight="700" text-anchor="middle">convergence-dominated</text>
+<rect x="82" y="1142" width="2076" height="72" rx="12" fill="#EAF5F3" stroke="none" stroke-width="2"/>
+<text x="1120" y="1185.36" fill="#006B65" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="29" font-weight="700" text-anchor="middle">Qualitative signal bars, not fitted λ values. The cutoffs are the draft’s regime convention (not w-v0).</text>
+</svg>

@@ -1,0 +1,2 @@
+JA: 上級：Lean の検証範囲（印字算術・有限表・抽象核）と、未検証の範囲。
+EN: Lean-checked arithmetic, finite tables, and abstract logical cores are separated from unformalised constructions and empirical inputs.

@@ -1,0 +1,3 @@
+JA: IC-O のファイバー積を Leibniz 層として読む。
+EN: Matching on a shared k_role with a well-defined catalytic bracket on each side.
+NOTE: The paper’s formula is a fibre product of VC and RC-O, not a direct sum of EC-O and RC-O.

@@ -1,0 +1,3 @@
+JA: Finding 4：RNA World の実体が VC 空間の基底層（余根基）をなす。
+EN: Schematic structural filtration with the F₀ layer at the base.
+NOTE: The strata above F₀ are qualitative icons, not an enumerated filtration. F₀ is a structural layer; avoid conflating it with the distinct H_RNA translation coradical.

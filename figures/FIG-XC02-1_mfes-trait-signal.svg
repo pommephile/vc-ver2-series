@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2240" height="1260" viewBox="0 0 2240 1260">
+<rect x="0" y="0" width="2240" height="1260" rx="0" fill="#FFFFFF" stroke="none" stroke-width="2"/>
+<text x="80" y="88.68" fill="#172A30" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="52" font-weight="700" text-anchor="start">M-FES: phylogeny and trait-dependent evolutionary signal</text>
+<text x="82" y="140.2" fill="#51656A" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="30" font-weight="400" text-anchor="start">An OU model links the evolutionary tree to trait-specific signals λ_j. This weighting has a different meaning from Ver2’s w-v0.</text>
+<line x1="82" y1="166" x2="2158" y2="166" stroke="#9CAEB1" stroke-width="2" stroke-linecap="round"/>
+<text x="105" y="258.56" fill="#006B65" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="34" font-weight="700" text-anchor="start">Phylogenetic tree</text>
+<line x1="160" y1="670" x2="300" y2="670" stroke="#9CAEB1" stroke-width="5" stroke-linecap="round"/>
+<line x1="300" y1="460" x2="300" y2="875" stroke="#9CAEB1" stroke-width="5" stroke-linecap="round"/>
+<line x1="300" y1="875" x2="595" y2="875" stroke="#9CAEB1" stroke-width="5" stroke-linecap="round"/>
+<line x1="300" y1="460" x2="430" y2="460" stroke="#9CAEB1" stroke-width="5" stroke-linecap="round"/>
+<line x1="430" y1="325" x2="430" y2="600" stroke="#9CAEB1" stroke-width="5" stroke-linecap="round"/>
+<line x1="430" y1="325" x2="595" y2="325" stroke="#9CAEB1" stroke-width="5" stroke-linecap="round"/>
+<line x1="430" y1="600" x2="595" y2="600" stroke="#9CAEB1" stroke-width="5" stroke-linecap="round"/>
+<circle cx="605" cy="325" r="19" fill="#006B65" stroke="none" stroke-width="2"/>
+<circle cx="605" cy="600" r="19" fill="#006B65" stroke="none" stroke-width="2"/>
+<circle cx="605" cy="875" r="19" fill="#006B65" stroke="none" stroke-width="2"/>
+<circle cx="685" cy="325" r="17" fill="#078F84" stroke="#9CAEB1" stroke-width="2"/>
+<circle cx="742" cy="325" r="17" fill="#EAF5F3" stroke="#9CAEB1" stroke-width="2"/>
+<circle cx="799" cy="325" r="17" fill="#EAF5F3" stroke="#9CAEB1" stroke-width="2"/>
+<circle cx="685" cy="600" r="17" fill="#E07028" stroke="#9CAEB1" stroke-width="2"/>
+<circle cx="742" cy="600" r="17" fill="#EAF5F3" stroke="#9CAEB1" stroke-width="2"/>
+<circle cx="799" cy="600" r="17" fill="#EAF5F3" stroke="#9CAEB1" stroke-width="2"/>
+<circle cx="685" cy="875" r="17" fill="#326083" stroke="#9CAEB1" stroke-width="2"/>
+<circle cx="742" cy="875" r="17" fill="#EAF5F3" stroke="#9CAEB1" stroke-width="2"/>
+<circle cx="799" cy="875" r="17" fill="#EAF5F3" stroke="#9CAEB1" stroke-width="2"/>
+<line x1="845" y1="600" x2="1040" y2="600" stroke="#006B65" stroke-width="4" stroke-linecap="round"/>
+<polygon points="1040,600 1024.0,592.32 1024.0,607.68" fill="#006B65"/>
+<text x="935" y="538.56" fill="#006B65" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="34" font-weight="700" text-anchor="middle">OU model</text>
+<line x1="1080" y1="205" x2="1080" y2="1100" stroke="#9CAEB1" stroke-width="2" stroke-linecap="round"/>
+<text x="1150" y="258.56" fill="#006B65" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="34" font-weight="700" text-anchor="start">Trait axes · λ per trait</text>
+<text x="1150" y="343.04" fill="#172A30" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="31" font-weight="700" text-anchor="start">Trait A: tree-correlated</text>
+<circle cx="1190" cy="418" r="27" fill="#078F84" stroke="#172A30" stroke-width="2"/>
+<circle cx="1258" cy="418" r="27" fill="#078F84" stroke="#172A30" stroke-width="2"/>
+<circle cx="1326" cy="418" r="27" fill="#E07028" stroke="#172A30" stroke-width="2"/>
+<rect x="1500" y="397" width="465" height="42" rx="8" fill="#F3F6F6" stroke="#9CAEB1" stroke-width="1"/>
+<rect x="1500" y="397" width="385" height="42" rx="8" fill="#078F84" stroke="none" stroke-width="2"/>
+<text x="2040" y="423.56" fill="#172A30" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="34" font-weight="700" text-anchor="middle">λ_j</text>
+<text x="1150" y="583.04" fill="#172A30" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="31" font-weight="700" text-anchor="start">Trait B: convergence</text>
+<circle cx="1190" cy="658" r="27" fill="#078F84" stroke="#172A30" stroke-width="2"/>
+<circle cx="1258" cy="658" r="27" fill="#E07028" stroke="#172A30" stroke-width="2"/>
+<circle cx="1326" cy="658" r="27" fill="#078F84" stroke="#172A30" stroke-width="2"/>
+<rect x="1500" y="637" width="465" height="42" rx="8" fill="#F3F6F6" stroke="#9CAEB1" stroke-width="1"/>
+<rect x="1500" y="637" width="95" height="42" rx="8" fill="#078F84" stroke="none" stroke-width="2"/>
+<text x="2040" y="663.56" fill="#172A30" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="34" font-weight="700" text-anchor="middle">λ_j</text>
+<text x="1150" y="823.04" fill="#172A30" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="31" font-weight="700" text-anchor="start">Trait C: intermediate</text>
+<circle cx="1190" cy="898" r="27" fill="#078F84" stroke="#172A30" stroke-width="2"/>
+<circle cx="1258" cy="898" r="27" fill="#E9B62E" stroke="#172A30" stroke-width="2"/>
+<circle cx="1326" cy="898" r="27" fill="#326083" stroke="#172A30" stroke-width="2"/>
+<rect x="1500" y="877" width="465" height="42" rx="8" fill="#F3F6F6" stroke="#9CAEB1" stroke-width="1"/>
+<rect x="1500" y="877" width="240" height="42" rx="8" fill="#078F84" stroke="none" stroke-width="2"/>
+<text x="2040" y="903.56" fill="#172A30" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="34" font-weight="700" text-anchor="middle">λ_j</text>
+<rect x="82" y="1142" width="2076" height="72" rx="12" fill="#EAF5F3" stroke="none" stroke-width="2"/>
+<text x="1120" y="1185.36" fill="#006B65" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="29" font-weight="700" text-anchor="middle">Illustrative relative signals only. OU-derived λ_j and distribution-derived classification weights w-v0 are distinct quantities.</text>
+</svg>

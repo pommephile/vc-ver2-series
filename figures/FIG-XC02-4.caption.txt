@@ -1,0 +1,3 @@
+JA: 最終モデル tM-FES_λ：時間で変わる系統シグナルを統合する。
+EN: Three time slices illustrate the dimension-specific time-varying λ model.
+NOTE: Illustrative bar lengths show qualitative change; no data points or time calibration claimed.

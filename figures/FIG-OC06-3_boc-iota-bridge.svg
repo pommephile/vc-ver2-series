@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2240" height="1260" viewBox="0 0 2240 1260">
+<rect x="0" y="0" width="2240" height="1260" rx="0" fill="#FFFFFF" stroke="none" stroke-width="2"/>
+<text x="80" y="88.68" fill="#172A30" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="52" font-weight="700" text-anchor="start">Bridge to life: add an information primitive to organic chemistry</text>
+<text x="82" y="140.2" fill="#51656A" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="30" font-weight="400" text-anchor="start">The proposal extends a structure–mechanism–function bundle with ι, a sequence-sensitive information-preserving event.</text>
+<line x1="82" y1="166" x2="2158" y2="166" stroke="#9CAEB1" stroke-width="2" stroke-linecap="round"/>
+<text x="95" y="263.56" fill="#006B65" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="34" font-weight="700" text-anchor="start">B_OC · organic bundle</text>
+<line x1="150" y1="790" x2="825" y2="790" stroke="#172A30" stroke-width="5" stroke-linecap="round"/>
+<line x1="220" y1="790" x2="220" y2="435" stroke="#9CAEB1" stroke-width="3" stroke-linecap="round"/>
+<circle cx="220" cy="530" r="28" fill="#078F84" stroke="none" stroke-width="2"/>
+<circle cx="220" cy="705" r="15" fill="#FFFFFF" stroke="#9CAEB1" stroke-width="2"/>
+<line x1="390" y1="790" x2="390" y2="435" stroke="#9CAEB1" stroke-width="3" stroke-linecap="round"/>
+<circle cx="390" cy="625" r="28" fill="#078F84" stroke="none" stroke-width="2"/>
+<circle cx="390" cy="705" r="15" fill="#FFFFFF" stroke="#9CAEB1" stroke-width="2"/>
+<line x1="560" y1="790" x2="560" y2="435" stroke="#9CAEB1" stroke-width="3" stroke-linecap="round"/>
+<circle cx="560" cy="530" r="28" fill="#078F84" stroke="none" stroke-width="2"/>
+<circle cx="560" cy="705" r="15" fill="#FFFFFF" stroke="#9CAEB1" stroke-width="2"/>
+<line x1="730" y1="790" x2="730" y2="435" stroke="#9CAEB1" stroke-width="3" stroke-linecap="round"/>
+<circle cx="730" cy="625" r="28" fill="#078F84" stroke="none" stroke-width="2"/>
+<circle cx="730" cy="705" r="15" fill="#FFFFFF" stroke="#9CAEB1" stroke-width="2"/>
+<polyline points="220,530 390,625 560,530 730,625" fill="none" stroke="#006B65" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="485" y="894.88" fill="#172A30" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="32" font-weight="700" text-anchor="middle">structure ↔ function</text>
+<line x1="902" y1="610" x2="938" y2="610" stroke="#E07028" stroke-width="5" stroke-linecap="round"/>
+<line x1="920" y1="592" x2="920" y2="628" stroke="#E07028" stroke-width="5" stroke-linecap="round"/>
+<text x="1000" y="263.56" fill="#006B65" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="34" font-weight="700" text-anchor="start">ι · information</text>
+<polyline points="1035.0,559.0 1091.0,559.0 1140.0,510.0 1140.0,419.0 1175.0,384.0 1211.4,419.0 1211.4,517.0 1254.8,559.0 1315.0,559.0" fill="none" stroke="#E07028" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+<line x1="1140.0" y1="493.2" x2="1211.4" y2="493.2" stroke="#9CAEB1" stroke-width="3" stroke-linecap="round"/>
+<line x1="1140.0" y1="470.8" x2="1211.4" y2="470.8" stroke="#9CAEB1" stroke-width="3" stroke-linecap="round"/>
+<line x1="1140.0" y1="448.4" x2="1211.4" y2="448.4" stroke="#9CAEB1" stroke-width="3" stroke-linecap="round"/>
+<text x="1175" y="735.2" fill="#172A30" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="30" font-weight="700" text-anchor="middle">sequence-sensitive</text>
+<text x="1175" y="787.2" fill="#172A30" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="30" font-weight="700" text-anchor="middle">self-reference</text>
+<line x1="1370" y1="610" x2="1535" y2="610" stroke="#E07028" stroke-width="4" stroke-linecap="round"/>
+<polygon points="1535,610 1519.0,602.32 1519.0,617.68" fill="#E07028"/>
+<text x="1570" y="263.56" fill="#006B65" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="34" font-weight="700" text-anchor="start">IC-O · life framework</text>
+<polyline points="1634.0,530.1 1668.4,530.1 1698.5,500.0 1698.5,444.1 1720.0,422.6 1742.36,444.1 1742.36,504.3 1769.02,530.1 1806.0,530.1" fill="none" stroke="#078F84" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+<line x1="1698.5" y1="489.68" x2="1742.36" y2="489.68" stroke="#9CAEB1" stroke-width="3" stroke-linecap="round"/>
+<line x1="1698.5" y1="475.92" x2="1742.36" y2="475.92" stroke="#9CAEB1" stroke-width="3" stroke-linecap="round"/>
+<line x1="1698.5" y1="462.16" x2="1742.36" y2="462.16" stroke="#9CAEB1" stroke-width="3" stroke-linecap="round"/>
+<polygon points="1951.5,540.5 1935.3,490.1 1974.0,437.9 2023.5,446.9 2062.2,432.5 2082.0,484.7 2044.2,505.4 2068.5,546.8 2005.5,562.1 1975.8,527.0" fill="#326083"/>
+<polyline points="1951.5,540.5 1935.3,490.1 1974.0,437.9 2023.5,446.9 2062.2,432.5 2082.0,484.7 2044.2,505.4 2068.5,546.8 2005.5,562.1 1975.8,527.0 1951.5,540.5" fill="none" stroke="#172A30" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="1779.0" y="699.6" width="162.0" height="67.5" rx="32" fill="#326083" stroke="none" stroke-width="2"/>
+<rect x="1759.2" y="631.2" width="201.6" height="68.4" rx="34" fill="#078F84" stroke="none" stroke-width="2"/>
+<polyline points="1750.2,700.5 1754.6100000000001,702.0195010024146 1759.02,703.4953759007069 1763.43,704.885251131528 1767.8400000000001,706.1492222516163 1772.25,707.2509996266741 1776.66,708.1589503361522 1781.07,708.847006380012 1785.48,709.2954131121137 1789.89,709.4912964121031 1794.3,709.4290323118303 1798.71,709.1104084640294 1803.1200000000001,708.5445728173614 1807.53,707.7477709714001 1811.94,706.7428797523153 1816.3500000000001,705.5587504006692 1820.76,704.2293802289396 1825.17,702.7929365311504 1829.58,701.2906607689567 1833.99,699.7656844958866 1838.4,698.2617910155163 1842.81,696.8221583273729 1847.22,695.4881194516063 1851.63,694.2979757245139 1856.04,693.2858971361621 1860.45,692.4809412823047 1864.8600000000001,691.9062190972802 1869.27,691.5782313203745 1873.68,691.5063947462347 1878.0900000000001,691.6927718610707 1882.5,692.1320116270058 1886.91,692.8115031147064 1891.3200000000002,693.7117375733751 1895.73,694.8068685427819 1900.14,696.0654539260654 1904.55,697.4513587177923 1908.96,698.9247924692226 1913.3700000000001,700.44345170431 1917.78,701.963734486754 1922.19,703.4419922668944 1926.6000000000001,704.8357830669155 1931.01,706.105090024393 1935.42,707.2134703088176 1939.83,708.1291014247657 1944.24,708.8256948615101 1948.65,709.2832508574487 1953.06,709.4886326094542 1957.47,709.4359434411283 1961.88,709.1266961011564 1966.29,708.5697693310672 1970.7,707.7811529493745" fill="none" stroke="#E07028" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+<line x1="1780" y1="560" x2="1840" y2="625" stroke="#006B65" stroke-width="3" stroke-linecap="round"/>
+<polygon points="1840,625 1835.7675321589459,611.2150873787883 1826.5971851699946,619.680023060897" fill="#006B65"/>
+<line x1="1950" y1="560" x2="1890" y2="625" stroke="#006B65" stroke-width="3" stroke-linecap="round"/>
+<polygon points="1890,625 1903.4028148300056,619.680023060897 1894.2324678410544,611.2150873787883" fill="#006B65"/>
+<text x="1860" y="898.56" fill="#172A30" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="34" font-weight="700" text-anchor="middle">information + catalysis</text>
+<rect x="82" y="1142" width="2076" height="72" rx="12" fill="#EAF5F3" stroke="none" stroke-width="2"/>
+<text x="1120" y="1185.36" fill="#006B65" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="29" font-weight="700" text-anchor="middle">B_OC + ι = IC-O is the bridge paper’s conceptual identification, not a literal numerical equation or established biological theorem.</text>
+</svg>

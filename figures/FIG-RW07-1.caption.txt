@@ -1,0 +1,3 @@
+JA: H_RNA は C1・C2・C0 の3成分。リボソームは C0 に属し C2 から排除される。
+EN: Three-component synthesis and the ribosome exclusion.
+NOTE: T1 and T2 are model statements, with T2 requiring additional assumptions.

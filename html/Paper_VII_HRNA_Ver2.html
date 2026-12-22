@@ -1,0 +1,556 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>H_RNA: The RNA World Hopf Algebra (Synthesis)</title><style>
+:root{--fg:#1c1c1c;--mut:#666;--line:#dedede;--bg:#fff;--acc:#8a5a2b;--soft:#faf8f3}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);overflow-wrap:anywhere;word-break:break-word;
+     font:16px/1.8 -apple-system,BlinkMacSystemFont,"Hiragino Sans","Noto Sans JP",sans-serif}
+.wrap{max-width:900px;margin:0 auto;padding:44px 24px 96px}
+h1{font-size:30px;line-height:1.45;margin:0 0 10px;letter-spacing:.01em}
+h2{font-size:22px;margin:2.2em 0 .7em;padding-bottom:.25em;border-bottom:1px solid #e8e8e8}
+h3{font-size:18px;margin:1.8em 0 .5em}
+h4{font-size:16px;margin:1.4em 0 .4em}
+p{margin:.9em 0}
+a{color:#2b6cb0;text-decoration:none} a:hover{text-decoration:underline}
+code{font-family:"SF Mono",Menlo,Consolas,monospace;font-size:.86em;background:#f4f4f4;padding:.1em .35em;border-radius:4px}
+pre{white-space:pre-wrap;overflow-wrap:anywhere}
+.tablewrap{overflow-x:auto;margin:1em 0}
+table{border-collapse:collapse;width:100%;font-size:14px;line-height:1.6}
+th,td{border:1px solid #e2e2e2;padding:7px 9px;text-align:left;vertical-align:top}
+th{background:#fafafa;font-weight:600}
+blockquote{margin:1em 0;padding:.3em 1em;border-left:3px solid #d8d8d8;color:#444;background:#fcfcfc}
+blockquote p{margin:.4em 0}
+hr{border:0;border-top:1px solid #e5e5e5;margin:2em 0}
+ul,ol{padding-left:1.4em}
+.li{margin:.3em 0}
+.imath{font-family:"Cambria Math","STIX Two Math","Hiragino Mincho ProN",serif;font-style:normal}
+sub,sup{font-size:.78em}
+.mathblock{background:#fbfaf7;border-left:3px solid #cdbb96;padding:10px 14px;margin:.9em 0;
+  font-family:"Cambria Math","STIX Two Math","Hiragino Mincho ProN",serif;font-size:15.5px;line-height:1.9;white-space:pre-wrap}
+.codeblock{background:#f7f7f7;border:1px solid #eee;padding:10px 12px;margin:.9em 0;overflow-x:auto;
+  font-family:"SF Mono",Menlo,Consolas,monospace;font-size:13px;line-height:1.6;white-space:pre-wrap}
+.f-thm,.f-theorem,.f-definition,.f-defn,.f-finding,.f-corollary,.f-remark,.f-open-problem,.f-proof,.f-formula{
+  border-left:3px solid #bfa77a;background:#fbf8f2;padding:8px 14px;margin:.9em 0}
+.f-remark{background:#fafafa;border-left-color:#c9c9c9}
+.f-finding{border-left-color:#c28a3d;background:#fdf6ea}
+.f-proof{background:#fafafa;border-left-color:#c9c9c9}
+.f-abstract,.f-abstract-box{background:#f8f8f8;border-left:3px solid #aaa;padding:10px 14px;margin:1em 0}
+.f-flabel,.f-finding-label,.f-thm-label,.f-env-label,.f-box-label,.f-result-label,.f-d-label,.f-f-label,
+.f-abstract-label,.f-new-label,.f-article-label,.f-ax-label,.f-series-label,.f-label,.f-paper-number{
+  font-size:13.5px;color:#666;font-weight:600}
+.f-finding-title,.f-thm-title,.f-box-hdr,.f-cell-title,.f-diagram-title{font-weight:700}
+.f-paper-title-block,.f-paper-head{text-align:center;margin:1.6em 0 1.2em}
+.f-paper-subtitle{font-style:italic;color:#444;margin:.6em 0 1em}
+.f-paper-meta,.f-byline,.f-meta,.f-footer{color:#666;font-size:14px}
+.f-series-header{color:#666;font-size:13.5px;border-top:1px solid #eee;border-bottom:1px solid #eee;padding:8px 0}
+.f-pull-quote{font-style:italic;border-left:3px solid #d8c9a8;padding:6px 14px;margin:1em 0;color:#333}
+.f-new-content{border-top:2px dashed #e2d6bd;margin-top:1.4em;padding-top:.6em}
+.f-correction{background:#fff8e1;border:1px solid #f1d48a;padding:8px 12px;margin:.9em 0}
+.f-footer,.f-references,.f-ref-group{font-size:14px}
+.f-keywords{font-size:14.5px;background:#fafafa;padding:8px 12px;border:1px solid #eee}
+.f-tbl-wrap{margin:1em 0}
+.f-page{display:block}
+.f-highlight-box,.f-info-box,.f-central-box{border:1px solid #e5dcc6;background:#fcfaf4;padding:10px 14px;margin:1em 0}
+.f-mb{margin:1em 0}
+.small{font-size:13px;color:#666}
+.hl{background:#fff3b0;padding:0 .2em}
+.secnum{font-weight:600;margin-right:.35em}
+.jname,.journal-name{font-style:italic}
+.badge{display:inline-block;font-size:11px;padding:1px 7px;border:1px solid var(--line);border-radius:10px;color:var(--mut)}
+.note{font-size:13.5px;color:#666;line-height:1.7;max-width:820px}
+</style><style id="figcss">
+.figures{margin:2.2em 0 2.6em;padding:0}
+.figures h2{font-size:1.25em;margin:0 0 .8em}
+figure.fig{margin:0 0 1.6em;padding:0}
+figure.fig img{display:block;width:100%;height:auto;border:1px solid rgba(0,0,0,.12);background:#fff}
+figure.fig figcaption{margin-top:.55em;font-size:.88em;line-height:1.65}
+.figen{display:block;font-weight:600}
+.figja{display:block;opacity:.8}
+.fignote{display:block;font-size:.88em;opacity:.65;margin-top:.25em}
+.figid{display:block;font-size:.8em;opacity:.55;margin-top:.25em}
+</style>
+</head><body><div class="wrap">
+<blockquote><p><strong>Ver2 注記（2026-12-18）</strong> — 原本 Paper_VII_HRNA_BioRxiv.md（sha256 ab999adc412a8c6b…）の複製に Ver2 の節を追加した。H_RNA の台の代数・定理・座標・命名は Ver1 のまま。Ver2 の重み層（w-v0・L1）は同じ台の上の見え方で、Δ・m・φ には入れない。固定重みの最適性・r=0.83/r=0.87・「重みで一致が上がる」の一般化は撤回既定。Lean は T1–T3 の集合論的な核と閾値計算のみ検証し、本論文の数学的議論全体を検証したわけではない。<br/><strong>RW-07</strong> · H_RNA · RNA World Series · 2026-04 · current<br/><strong>RW-07</strong> · H_RNA · RNA World Series · 2026-04 · current</p></blockquote>
+<div style="background:#fff8e1; border:1px solid #f9c74f; padding:10px 18px; margin-bottom:18px; font-family:Arial,sans-serif; font-size:12px; color:#555; text-align:center;">
+<p><strong>bioRxiv Preprint</strong> --- This article is a preprint and has not been peer-reviewed. It reports new research that has not yet been certified by peer review.</p>
+</div>
+<div class="f-page">
+<div class="f-series-label">
+<p>RNA World Mathematical Framework · Paper VII · Synthesis (Revised)</p>
+</div>
+<div class="f-paper-number">
+<p>Synthesis of the RNA World Series (Papers I--VI) --- April 2026 · bioRxiv Preprint</p>
+</div>
+<h1 id="hrna-the-rna-world-hopf-algebra" class="paper-title">H<sub>RNA</sub>: The RNA World Hopf Algebra</h1>
+<div class="f-paper-subtitle">
+<p>Coradical Exclusion, the Continuous Life Degree, the Topology of VC, and the Origin of the Nucleus as Open Problems</p>
+</div>
+<div class="f-paper-meta">
+<p>Manuscript type: Mathematical Biology / Synthesis  ·  Revised April 2026 (original March 2026)<br/><br/>Prerequisite papers: VC (I), EC-O (II), IC-O (III), coVC (IV), coEC-O (V), coIC-O (VI)<br/><br/>Primary new results: Coradical Exclusion Theorem (T1--T3); Continuous life degree λ<sub>c</sub> = Φ; VC<sub>circ</sub>/VC<sub>lin</sub> decomposition (H<sub>topology</sub>); T1' (Nuclear Coradical Exclusion); Mitosis as domesticated viral release; Phase Transition Problem (Q1--Q6)</p>
+</div>
+<div class="f-abstract">
+<div class="f-abstract-label">
+<p>Abstract</p>
+</div>
+<p>The RNA World Trilogy (Papers I--III) constructed three orthogonal coordinate systems --- VC, EC-O, and IC-O --- for the classification of nucleic acid entities, protein enzymes, and biocatalysts. The Coalgebraic Companion Series (Papers IV--VI) showed that these coordinate systems carry natural Hopf algebra structures, and that the Trilogy's empirical findings re-emerge as theorems within those structures. The present paper collects the mathematics arising at the intersection of all six preceding papers, and develops four principal results. <strong>Ver2 注記:</strong> ここでの「six preceding papers」は執筆時点（Paper I–VI、2026-04）の系列を指す。現行の本体系は RW-01〜09 に拡張されている。</p>
+<p>The <strong>Coradical Exclusion Theorem</strong> (T1--T3) establishes that no nucleic acid entity can contain the ribosome (T1), the ribosome cannot self-replicate (T2), both following from the single identity C₀ ∩ C₂ = ∅. A <strong>continuous life degree</strong> λ<sub>c</sub>(x) = Φ(x) is introduced, where Φ is the autonomous cycle-closure fraction of the VC→R→EC-O loop; the discrete scale λ ∈ {0,...,7} is recovered as a threshold coarsening of this continuous measure, and intermediate organisms --- obligate intracellular parasites, organelles --- are placed at specific λ<sub>c</sub> values. A <strong>topological decomposition</strong> VC = VC<sub>circ</sub> ⊕ VC<sub>lin</sub> is proposed: the unique phase transition at t\<em> produced a single abstract ribosomal morphism R<sub>abstract</sub> (the genetic code), whose two physical realizations R<sub>circ</sub> (70S, prokaryotic) and R<sub>lin</sub> (80S, eukaryotic) constitute the deepest biological divergence. The <strong>eukaryotic nucleus</strong>, evaluated under λ<sub>c</sub>, occupies the same structural position as a virus (r = 0, λ<sub>c</sub> = ε·γ): it holds VC but borrows R --- leading to T1' (Nuclear Coradical Exclusion) and the interpretation of open mitosis as a partially domesticated viral replication cycle, with ESCRT-III as the molecular fossil of this origin. The paper concludes with six formally stated open questions (Q1--Q6), of which Q3 (code-freezing simultaneity with t\</em>) and Q6 (algebraic irreversibility of VC<sub>circ</sub> → VC<sub>lin</sub>) are identified as the central open problems.</p>
+<p><em>Keywords: Hopf algebra, RNA World, ribosome, coradical, coalgebra morphism, continuous life degree, VC topology, circular genome, ASGARD archaea, viral origin of nucleus, ESCRT-III, open mitosis, genetic code, IC-O(t), phase transition</em></p>
+</div>
+<h2>1. Introduction: From Coordinate Systems to a Single Algebra</h2>
+<p>The RNA World Trilogy arrived in March 2026 with three coordinate systems assembled from first principles. Paper I (VC) classified nucleic acid entities in a seven-dimensional direct product space V<sub>1</sub>×...×V<sub>6</sub>×K with 190,512 combinatorial positions. Paper II (EC-O) classified protein enzyme function in a seven-dimensional orthogonal coordinate space (r,s,c,l,e,g,σ_selfref) with 46,656 positions. Paper III (IC-O) unified both via the fibered product VC×<sub>k_fold</sub>RC-O and introduced the bridge space Ω<sup>bridge</sup> to accommodate entities --- principally the ribosome --- that span both classification poles simultaneously.</p>
+<p>The Coalgebraic Companion Series re-read each paper by reversing its arrows. Where the Trilogy asked "what is this entity?", the companions asked "how does this entity decompose?" In each case, the biological observations the Trilogy presents as empirical findings re-emerged as theorems in the Hopf algebraic reading. RNA's functional universality became the group-like condition. The VC(6)/Digit-7 architectural split became the unique maximal subcoalgebra decomposition. The ribosome's anomalous position became the coradical identity. The Ribosome Paradox of EC-O Section 8.4 dissolved when the ribosome was recognized as a coalgebra morphism R: VC → EC-O rather than an element of either space.</p>
+<p>Behind both series stands a third, running in the opposite direction. The Organic Reconstruction Series (OC-01--OC-06) builds the same machinery for organic chemistry itself, and its closing paper --- <em>ι</em>, the information primitive --- supplies the boundary condition that H<sub>RNA</sub> takes for granted. Let ι ∈ P(MC), not P(FC), be defined by three simultaneous conditions: the self-Leibniz condition [ι, ι]<sub>MC</sub> ≠ 0; information preservation, in that the structural dimension of [ι, ι] is exactly twice that of ι; and sequence specificity, in that ι<sub>i</sub> pairs only with its complement ῑ<sub>i</sub>. Then ι ≠ 0 if and only if the molecule belongs to the class of nucleobase-containing informational polymers, while carboxylic acids, amino acids, and polysaccharides all have ι = 0. This is the algebraic content of the restriction the Trilogy made implicitly when it took nucleic-acid entities as its carrier set: the underlying space of H<sub>RNA</sub> is exactly the class on which ι is non-zero, and the origin of life is the algebraic phase transition at which ι first becomes non-zero in 𝔅<sub>OC</sub>.</p>
+<p>The present paper has four purposes: to prove the Coradical Exclusion Theorem; to ground the life degree λ in a continuous algebraic measure; to ask what the topology of VC reveals about the deepest divergence of life; and to ask what happens when a VC entity --- in particular, a large DNA virus --- becomes permanently integrated into a cell that already possesses R. The last question leads to the nucleus.</p>
+<div class="f-pull-quote">
+<p>"Six papers built the machinery. This paper asks what the machinery, taken whole, is trying to say --- and what it predicts should exist but has not yet been found."</p>
+</div>
+<hr/>
+<h2>2. Construction of H<sub>RNA</sub></h2>
+<h3>2.1 The underlying vector space</h3>
+<div class="f-defn">
+<div class="f-env-label">
+<p>Definition 2.1 --- RNA World Hopf Algebra</p>
+</div>
+<p>Let k be a field of characteristic zero. Define the RNA World Hopf algebra as the graded k_fold-algebra:</p>
+<div class="mathblock">H_RNA = IC-O_coal = C₁ ⊕ C₂ ⊕ C₀ C₁ = k-span(EC-O) <span class="imath">protein enzyme coalgebra</span> C₂ = k-span(VC ×_role RC-O) <span class="imath">nucleic acid--ribozyme cotensor product</span> C₀ = k-span(Ω^bridge) <span class="imath">bridge coalgebra = IC-O coradical</span></div>
+<p>with algebra structure μ: H<sub>RNA</sub>⊗H<sub>RNA</sub> → H<sub>RNA</sub> encoding functional composition, coalgebra structure Δ: H<sub>RNA</sub> → H<sub>RNA</sub>⊗H<sub>RNA</sub> encoding functional decomposition, counit ε: H<sub>RNA</sub> → k_fold, and antipode S: H<sub>RNA</sub> → H<sub>RNA</sub> encoding evolutionary time-reversal.</p>
+</div>
+<p>The three summands C₀, C₁, C₂ are pairwise orthogonal: C₀∩C₁ = C₀∩C₂ = ∅, and C₁∩C₂ = Bridge<sub>sub</sub>. This orthogonality is the structural fact from which all principal results of this paper flow.</p>
+<h3>2.2 Element-type classification</h3>
+<p>+--------------------+-----------------------------------------------------------------+-----------------------------------------------------------------+-----------------------------------------------------------------+</p>
+<div class="tablewrap"><table><tbody><tr><td>Space</td><td>Group-like   Δ(g) = g⊗g</td><td>Primitive   Δ(p) = p⊗1 + 1⊗p</td><td>Skew-primitive   Δ(x) = g₁⊗x + x⊗g₂</td></tr></tbody></table></div>
+<p>+====================+=================================================================+=================================================================+=================================================================+</p>
+<div class="tablewrap"><table><tbody><tr><td><strong>C₂ (VC)</strong></td><td>RNA (all k_role-values)</td><td>DNA (k_fold=0,1)</td><td>DNA-RT, RNA-RT</td></tr></tbody></table></div>
+<p>+--------------------+-----------------------------------------------------------------+-----------------------------------------------------------------+-----------------------------------------------------------------+</p>
+<div class="tablewrap"><table><tbody><tr><td><strong>C₁ (EC-O)</strong></td><td>Inteins (σ_selfref=1)</td><td>Trans-acting enzymes (σ_selfref=0)</td><td>Auto-activating kinases (σ_selfref=2)</td></tr></tbody></table></div>
+<p>+--------------------+-----------------------------------------------------------------+-----------------------------------------------------------------+-----------------------------------------------------------------+</p>
+<div class="tablewrap"><table><tbody><tr><td><strong>C₀ (Ω<sup>bridge</sup>)</strong></td><td>The ribosome R: neither group-like nor primitive. A coalgebra morphism R: C₂|<sub>VC</sub> → C₁. Membership in C₀ is defined by the inability to be expressed as elements of either C₁ or C₂ alone.</td></tr></tbody></table></div>
+<p>+--------------------+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+</p>
+<h3>2.3 The antipode as evolutionary time-reversal</h3>
+<p>The antipode S satisfies the Hopf identity m∘(S⊗id)∘Δ = η∘ε and is biologically interpreted as the ancestral reconstruction map: S(x) is the RNA World precursor from which x descended.</p>
+<div class="mathblock">S(RNA) = RNA <span class="imath">fixed point --- no more ancient precursor</span> S(DNA) = proto-RNA <span class="imath">DNA is descended from RNA</span> S(protein) = ribozyme <span class="imath">the ancestral catalyst</span> S(ribosome) = RNA World unified state = VC ⊕ₖ RC-O <span class="imath">the pushout</span></div>
+<h3>2.4 The RNA World state as the categorical dual</h3>
+<p>The modern biocatalyst framework is the fibered product (limit) VC×<sub>k_fold</sub>RC-O. The RNA World is the categorical dual --- the pushout (colimit) VC⊕<sub>k_fold</sub>RC-O. The unique canonical morphism f: VC⊕<sub>k_fold</sub>RC-O → VC×<sub>k_fold</sub>RC-O encodes biological evolution: the RNA World differentiated into the modern world along the only path the mathematics allowed.</p>
+<hr/>
+<h2>3. The Coradical Exclusion Theorem</h2>
+<p>The paper's central theorem unifies two apparently distinct biological facts --- the ribosome's inability to self-replicate and the virus's inability to encode a ribosome --- as consequences of the single algebraic identity C₀ ∩ C₂ = ∅.</p>
+<div class="f-thm">
+<div class="f-env-label">
+<p>Theorem 3.1 --- Coradical Exclusion Theorem</p>
+</div>
+<p>In H<sub>RNA</sub>, let R ∈ C₀ be the ribosome. Then:</p>
+<p><strong>(T1) Virus Theorem.</strong> For any virus v ∈ C₂, R ∉ Sub<sub>coal</sub>(v). No nucleic acid entity contains the ribosome as a coalgebraic sub-element.</p>
+<p><strong>(T2) Non-Self-Replication Theorem.</strong> Δ<sub>H</sub>(R) ≠ R⊗R. The ribosome is not group-like.</p>
+<p><strong>(T3) Common Cause.</strong> Both follow from: C₀ ∩ C₂ = ∅ and Im(R) ⊄ GLE(C₁).</p>
+</div>
+<div class="f-prop">
+<div class="f-env-label">
+<p>Proof of T1</p>
+</div>
+<p>Suppose R ∈ Sub<sub>coal</sub>(v) for some v ∈ C₂. Since C₂ is a sub-coalgebra, Δ(C₂) ⊂ C₂⊗C₂, so Sub<sub>coal</sub>(v) ⊂ C₂, hence R ∈ C₂. But R ∈ C₀ and C₀ ∩ C₂ = ∅. Contradiction. ∎</p>
+</div>
+<div class="f-prop">
+<div class="f-env-label">
+<p>Proof of T2</p>
+</div>
+<p>If Δ<sub>H</sub>(R) = R⊗R, then the morphism condition forces Im(R) ⊂ GLE(C₁). But R is the universal genetic code morphism; Im(R) spans all of EC-O, including primitive elements (σ_selfref=0 trans-acting enzymes). Hence Im(R) ⊄ GLE(C₁). Contradiction. ∎</p>
+</div>
+<p><em>Remark.</em> T1 uses only C₀ ∩ C₂ = ∅. No assumption is made about viral complexity. T2 turns on the universality of R: a ribosome producing only inteins could in principle be group-like; the fact that ribosomes produce σ_selfref=0 enzymes --- the overwhelming majority --- is what makes self-replication algebraically impossible.</p>
+<div class="f-corollary">
+<div class="f-env-label">
+<p>Corollary 3.3 --- Temporal Asymmetry</p>
+</div>
+<p>T1 and T2 are the spatial and temporal expressions of the same constraint. T1: in the spatial sense, the ribosome cannot be inside any VC entity. T2: in the temporal sense, the ribosome cannot produce copies of itself within any VC entity. The identity C₀ ∩ C₂ = ∅ generates both impossibilities simultaneously.</p>
+</div>
+<hr/>
+<h2>4. Life as a Graded Coalgebraic Property</h2>
+<h3>4.1 The classical problem</h3>
+<p>The question "is a virus alive?" has no satisfactory answer in classical biology. Standard criteria for life classify viruses inconsistently: they reproduce (with host machinery) but do not metabolize; they respond to chemical environments but have no cellular organization. The Coradical Exclusion Theorem suggests that the inconsistency is not empirical but conceptual: the question presupposes a binary property where the underlying mathematics defines a graded one.</p>
+<h3>4.2 Definition: the R-engagement degree</h3>
+<p>For entity x, we require three auxiliary quantities. The <strong>R-possession indicator</strong> r(x) ∈ {0,1} is 1 if x autonomously possesses functional ribosomes, 0 otherwise. The <strong>autonomous cycle-closure fraction</strong> Φ(x) ∈ <span class="imath">0,1</span> measures what fraction of the VC→R→EC-O loop x can close without external assistance:</p>
+<div class="mathblock">Φ(x) = (protein species x produces via its own R from its own VC, that are essential for x's continued existence) ÷ (total protein species essential for x's continued existence)</div>
+<p>The <strong>VC-possession index</strong> γ(x) ∈ <span class="imath">0,1</span> is the fraction of a reference proteome covered by x's genome. We define:</p>
+<div class="f-defn">
+<div class="f-env-label">
+<p>Definition 4.1 --- Life Degree</p>
+</div>
+<p>The <em>continuous life degree</em> is:</p>
+<div class="mathblock">⎧ Φ(x) if r(x) = 1 <span class="imath">x possesses R</span> λ_c(x) = ⎨ ε · γ(x) if r(x) = 0, γ(x) &gt; 0 <span class="imath">VC without R</span> ε ≈ 0.01 ⎩ 0 if r(x) = 0, γ(x) = 0</div>
+<p>The <em>discrete life degree</em> λ(x) ∈ {0,1,...,7} is recovered as a threshold coarsening of λ<sub>c</sub>:</p>
+<div class="mathblock">λ = 0 : λ_c = 0 <span class="imath">minerals --- no VC, no R</span> λ = 1 : λ_c ∈ (0, 0.0001) <span class="imath">viroids --- non-protein-coding VC only</span> λ = 2 : λ_c ∈ [0.0001, 0.01) [viruses --- protein-coding VC, no R] λ = 3 : λ_c ∈ [0.01, 0.28) [obligate intracellular parasites] λ = 4 : λ_c ∈ [0.28, 0.60) [organelles --- permanent R, integrated] λ = 5 : λ_c ∈ [0.60, 0.92) [auxotrophic / minimal-genome free-livers] λ = 6 : λ_c ∈ [0.92, 1.0] [metabolically self-sufficient free-livers] λ = 7 : λ_c undefined (special case) [RNA World --- IS R]</div>
+<p>Threshold values are not algebraically determined; they are conventional parameters. The existence and monotonicity of the spectrum are derived from the definition of Φ.</p>
+</div>
+<blockquote><p><strong>Ver2 注記（2026-12-20、λ = 7 と Lean の全関数）:</strong> 本文の <strong>λ = 7 は λ<sub>c</sub> が未定義の特例（RNA World）</strong>であり、連続値の範囲ではない。lean/HRNA.lean の threshold は Nat 上の全関数で、尺度上限 x &gt; 10<sup>8 の入力には既定値として 7 を返すが、これは「未定義」を表現したものではない。<strong>表 4.3 の 11 行はこの x &gt; 10</sup>8 の分岐を通らない</strong>（threshold_branch7_unused）。</p></blockquote>
+<h3>4.3 Verification across twelve entities</h3>
+<p>  Entity                        r   Φ / ε·γ    λ<sub>c</sub>      Discrete λ<br/>  ----------------------------- --- ---------- --------- ------------<br/>  Granite                       0   ---        0         0<br/>  PSTVd (viroid)                0   γ ≈ 0      ~0       1<br/>  TMV (4 genes)                 0   ε·0.001    0.00001   2<br/>  T4 phage (289 genes)          0   ε·0.067    0.00067   2<br/>  Mimivirus (1018 genes)        0   ε·0.237    0.0024    2<br/>  <em>Rickettsia prowazekii</em>       1   Φ ≈ 0.22   0.22      3<br/>  <em>Chlamydia trachomatis</em>       1   Φ ≈ 0.15   0.15      3<br/>  Human mitochondria            1   Φ ≈ 0.30   0.30      4<br/>  Chloroplast (<em>Arabidopsis</em>)   1   Φ ≈ 0.40   0.40      4<br/>  <em>Mycoplasma genitalium</em>       1   Φ ≈ 0.72   0.72      5<br/>  <em>E. coli</em>                     1   Φ ≈ 0.98   0.98      6</p>
+<div class="f-finding">
+<div class="f-env-label">
+<p>Remark 4.1 --- On the Path to Definition 4.1</p>
+</div>
+<p>The formulation λ<sub>c</sub>(x) = Φ(x) was not the first continuous extension considered. An earlier proposal, λ<sub>c</sub> = α(x)·β(x) --- where α is genome size relative to a reference proteome and β is the fraction of ribosomal components encoded by x's own genome --- was evaluated against the twelve entities in Table 4.3 and rejected. It produces three classes of failure: the collapse of all β = 0 entities (viroids, viruses, and minerals) to a single value λ<sub>c</sub> = 0; order reversals at the λ = 3/4 boundary (<em>Rickettsia</em> scoring above chloroplasts); and order reversals at the λ = 3/5 boundary (<em>Rickettsia</em> scoring above <em>Mycoplasma genitalium</em>). The root cause is that genome size (α) is orthogonal to λ's intended meaning: obligate intracellular parasites retain large genomes from their free-living ancestors while losing metabolic autonomy, and the product formula rewards this retention inappropriately. Supplemental Note S1 documents the α·β analysis in full, including the data that prompted the revision to the Φ-based definition.</p>
+</div>
+<div class="f-thm">
+<div class="f-env-label">
+<p>Theorem 4.2 --- Properties of λ<sub>c</sub></p>
+</div>
+<p><strong>(i)</strong> λ<sub>c</sub> defines an approximate total preorder consistent with the IC-O filtration depth, subject to measurement uncertainty in Φ. The discrete scale λ ∈ {0,...,7} is a total preorder by construction.</p>
+<p><strong>(ii)</strong> λ = 7 is historically realized only at t ≤ t* and is not achievable by any modern entity, by T2.</p>
+<p><strong>(iii)</strong> λ<sub>c</sub> is non-increasing along <em>parasitic</em> evolutionary trajectories (λ = 6 → 5 → 3 → 2 → 1). The endosymbiotic integration trajectory (obligate parasite → organelle) is a distinct trajectory along which λ<sub>c</sub> increases: <em>Rickettsia</em>-type λ<sub>c</sub> ≈ 0.22 → chloroplast-type λ<sub>c</sub> ≈ 0.40.</p>
+</div>
+<h3>4.4 Resolution of the virus paradox</h3>
+<div class="f-corollary">
+<div class="f-env-label">
+<p>Corollary 4.3</p>
+</div>
+<p>"Is a virus alive?" is equivalent to asking for a threshold θ on λ<sub>c</sub>. Viruses occupy λ<sub>c</sub> ∈ <span class="imath">10⁻⁵, 0.003</span> --- non-zero but well below entities with R. Whether λ<sub>c</sub> ≥ θ counts as "alive" is a definitional choice, not a scientific discovery. The classical paradox arises from seeking a binary answer for a continuously graded quantity. λ<sub>c</sub> provides not a resolution but a dissolution: the paradox disappears once the question is posed correctly.</p>
+</div>
+<div class="f-diagram">
+<div class="f-d-label">
+<p>The λ<sub>c</sub> Spectrum --- Continuous Life Degree</p>
+</div>
+<p><span class="hl">λ_c = undefined</span> RNA World (IS R) --- historical only<br/><br/><span class="hl">λ_c ≈ 0.98</span> <em>E. coli</em> · free-living cells λ = 6<br/><br/><span class="hl">λ_c ≈ 0.72</span> <em>Mycoplasma genitalium</em> λ = 5<br/><br/><span class="hl2">λ_c ≈ 0.40</span> Chloroplast λ = 4<br/><br/><span class="hl2">λ_c ≈ 0.30</span> Human mitochondria λ = 4<br/><br/><span class="hl3">λ_c ≈ 0.22</span> <em>Rickettsia prowazekii</em> λ = 3<br/><br/><span class="hl3">λ_c ≈ 0.15</span> <em>Chlamydia trachomatis</em> λ = 3<br/><br/><span class="dim">λ_c ≈ 0.0024</span> Mimivirus (1018 genes) λ = 2<br/><br/><span class="dim">λ_c ≈ 0</span> Viroids, small RNA viruses λ = 1--2<br/><br/><span class="dim">λ_c = 0</span> Minerals · non-biological matter λ = 0</p>
+</div>
+<hr/>
+<h2>5. The Topology of VC: Circular and Linear Genomes</h2>
+<p>The Coradical Exclusion Theorem characterizes R in terms of what it is not (C₀ ∩ C₂ = ∅). The continuous life degree characterizes entities in terms of how fully they engage R. A third question now presents itself: is the VC space homogeneous, or does it carry internal structure that the preceding analysis has not yet resolved?</p>
+<h3>5.1 VC<sub>circ</sub> / VC<sub>lin</sub> decomposition</h3>
+<p>Every cellular genome belongs to one of two topological classes: circular (no free ends) or linear (free ends requiring telomeric protection). This distinction is not cosmetic. The replication, transcription, and ribosome-loading machinery of any given lineage is calibrated to one topology. Conversion between them is not merely difficult; there is no known natural example of a circular-genome lineage spontaneously acquiring linear chromosomes, or of a linear-genome lineage reverting to circularity.</p>
+<div class="f-defn">
+<div class="f-env-label">
+<p>Definition 5.1 --- Topological VC Decomposition</p>
+</div>
+<div class="mathblock">VC = VC_circ ⊕ VC_lin VC_circ : circular-genome nucleic acid entities --- no terminal group-like elements <span class="imath">bacteria, archaea, organellar genomes, most plasmids</span> VC_lin : linear-genome nucleic acid entities --- possesses terminal group-like elements g_tel (telomeres) <span class="imath">eukaryotic chromosomes</span></div>
+<p>The ribosomal morphism R correspondingly has two physical realizations that share a common abstract structure:</p>
+<div class="mathblock">R_abstract : the codon→amino acid mapping (the genetic code) --- unique, generated at t*, shared by all life R_circ : 70S-type implementation, operating on VC_circ <span class="imath">bacterial and archaeal ribosomes</span> R_lin : 80S-type implementation, operating on VC_lin <span class="imath">eukaryotic cytoplasmic ribosomes</span> Identity: R_circ|_code = R_lin|_code = R_abstract</div>
+</div>
+<h3>5.2 The single phase transition and the dual realization</h3>
+<div class="f-hyp">
+<div class="f-env-label">
+<p>Hypothesis H<sub>topology</sub> --- Dual Realization of R</p>
+</div>
+<p><span class="env-title">The universal genetic code and the deep ribosomal divergence are compatible because they operate at different levels of abstraction.</span></p>
+<p>The phase transition at t* produced a unique R<sub>abstract</sub> --- the genetic code --- consistent with Q3 (Section 8). The subsequent early divergence of the archaeobacterial lineage produced two physical realizations: R<sub>circ</sub> in the ancestor of bacteria and archaea, and R<sub>lin</sub> in the eukaryotic lineage. The ASGARD superphylum (Lokiarchaeota, Heimdallarchaeota et al., discovered 2015--2017 from deep-sea metagenomics) represents VC<sub>circ</sub> entities in which ribosomal protein composition has partially migrated toward the R<sub>lin</sub>-type while genome topology and ribosome size remain closer to the R<sub>circ</sub> state --- an observed intermediate that is consistent with eukaryotes having emerged from within the ASGARD archaeal lineage.</p>
+</div>
+<div class="f-diagram">
+<div class="f-d-label">
+<p>R Bifurcation Following t*</p>
+</div>
+<p><span class="hl2">t\* → R_abstract (genetic code --- unique, shared by all life)</span><br/><br/><span class="dim">↓ early divergence</span><br/><br/><span class="hl">R_circ (70S)</span> VC_circ --- bacteria, archaea, organelles<br/><br/><span class="hl">R_lin (80S)</span> VC_lin --- eukaryotic cytoplasm<br/><br/><br/><br/><span class="hl2">ASGARD archaea: VC_circ × 70S-size × R_lin-type proteins</span><br/><br/><span class="note">(intermediate state: genome topology lags behind protein evolution)</span></p>
+</div>
+<h3>5.3 Topological invariance under parasitic reduction</h3>
+<p>Every known reduced genome --- obligate intracellular parasites (<em>Rickettsia</em>, <em>Chlamydia</em>, <em>Tropheryma</em>), mitochondrial genomes, plastid genomes --- maintains circular topology despite massive gene loss ranging from 90% to 99.7% of the free-living ancestor's gene content. None has undergone spontaneous linearization in over a billion years of independent evolution.</p>
+<p>The algebraic interpretation: R<sub>circ</sub> is structurally adapted to VC<sub>circ</sub>. The VC<sub>circ</sub> → VC<sub>lin</sub> transition requires simultaneously evolving terminal group-like elements (telomere-equivalent structures) and converting circular replication origins --- a coordinate change in the coalgebra that cannot be performed while maintaining translational viability under R<sub>circ</sub>.</p>
+<div class="f-conj">
+<div class="f-env-label">
+<p>Conjecture T4 --- Topological Irreversibility</p>
+</div>
+<p>For any lineage that has established R<sub>circ</sub> on VC<sub>circ</sub>, the transition VC<sub>circ</sub> → VC<sub>lin</sub> is irreversible: R<sub>circ</sub> cannot extend to a coalgebra morphism on VC<sub>lin</sub> while maintaining counit compatibility. No cellular process can convert VC<sub>circ</sub> to VC<sub>lin</sub> while preserving translational viability under R<sub>circ</sub>.</p>
+<p><em>Status</em>: conjectural. A formal proof requires characterizing VC<sub>circ</sub> and VC<sub>lin</sub> as non-isomorphic sub-coalgebras and showing that R<sub>circ</sub>: VC<sub>circ</sub> → EC-O cannot be extended to VC<sub>lin</sub> without restructuring the counit compatibility condition. This is the algebraic content of Open Question Q6.</p>
+</div>
+<h3>5.4 Predictions from H<sub>topology</sub></h3>
+<div class="f-pred">
+<div class="f-env-label">
+<p>Prediction P1 --- Missing Cellular Type</p>
+</div>
+<p><span class="env-title">A cellular organism with VC~circ~ × R~lin~ × no nuclear envelope should exist.</span></p>
+<p>If linearization of VC, shift to 80S ribosomes, and nuclear envelope formation were three independent evolutionary innovations, an organism with circular genome and 80S-type ribosomes but no nuclear envelope should exist (or have existed). This would demonstrate the separability of these innovations and represent the true phylogenetic missing link between ASGARD archaea and eukaryotes. Search priority: deep-sea and anaerobic sediment metagenomics in ASGARD-harboring environments.</p>
+</div>
+<div class="f-pred">
+<div class="f-env-label">
+<p>Prediction P4 --- ASGARD-Proximal Third Lineage</p>
+</div>
+<p><span class="env-title">A VC~circ~ lineage with fully R~lin~-type ribosomes but no nuclear envelope should be discoverable near Heimdallarchaeota.</span></p>
+<p>Heimdallarchaeota are currently the closest known relatives of eukaryotes. A further-derived ASGARD lineage in which ribosomal protein composition has fully shifted to the 80S-type, while VC<sub>circ</sub> and no nuclear envelope are retained, would confirm H<sub>topology</sub> and make the three-domain model unnecessary. This is the organism whose theoretical existence the present framework predicts and whose search it motivates.</p>
+</div>
+<hr/>
+<h2>6. The Nucleus as a Domesticated VC Entity</h2>
+<p>The topological decomposition of VC prompts a reanalysis of the eukaryotic cell nucleus. The nucleus contains VC (the genome) but has no ribosomes: translation occurs in the cytoplasm, not in the nuclear compartment. This means the nucleus, evaluated under Definition 4.1, occupies the same structural position as a virus.</p>
+<h3>6.1 The nucleus under λ<sub>c</sub> analysis</h3>
+<div class="f-diagram">
+<div class="f-d-label">
+<p>Cell Nucleus --- λ<sub>c</sub> Analysis</p>
+</div>
+<p><span class="hl">Possesses DNA (VC): ✓ → γ &gt; 0</span><br/><br/><span class="hl3">Possesses ribosomes (R): ✗ → r = 0</span><br/><br/><span class="dim">Translation: entirely dependent on cytoplasmic R (borrowed R)</span><br/><br/><br/><br/><span class="hl2">λ_c(nucleus, isolated) = ε · γ ∈ λ = 2 range</span><br/><br/><span class="note">Structurally identical to a large DNA virus in the H_RNA framework</span></p>
+</div>
+<p>The nucleus holds VC but borrows R --- the defining property of λ = 2 entities. This is the primary algebraic evidence for the viral origin of the nucleus, a hypothesis with independent support from molecular phylogenetics. <strong>Ver2 注記:</strong> T1' は形式的主張であり、核のウイルス起源・開放分裂・ESCRT-III の説明は経験的証拠に依存する歴史的仮説で、本論文の定理ではない。</p>
+<div class="f-thm">
+<div class="f-env-label">
+<p>Theorem T1' --- Nuclear Coradical Exclusion</p>
+</div>
+<p>The eukaryotic cell nucleus does not contain R. Any nuclear compartment that does contain functional ribosomes is not the nucleus but an organelle (λ<sub>c</sub> ≥ 0.28, r = 1) --- a mitochondrion, plastid, or equivalent endosymbiotic derivative.</p>
+<p><em>Derivation.</em> T1' follows from T1 applied to the nucleus as a VC entity (r = 0): since the nucleus belongs to C₂ (it is a VC entity), and R ∈ C₀ with C₀ ∩ C₂ = ∅, R cannot be contained within the nucleus. ∎</p>
+<p><em>Status</em>: T1' is empirically universal across all known eukaryotes. No exception has been reported in any cellular lineage.</p>
+</div>
+<h3>6.2 NCLDV as proto-nuclear candidates</h3>
+<p>Nucleocytoplasmic large DNA viruses (NCLDVs) are the most structurally plausible precursors of the eukaryotic nucleus. They encode their own RNA polymerase, DNA repair enzymes, and topoisomerases --- all functions performed by the modern nucleus --- while strictly lacking ribosomes (T1 compliant). Mimivirus (≈1.2 Mb, ≈911 genes) achieves λ<sub>c</sub> ≈ 0.0024; Pandoravirus (up to 2.5 Mb, ≈2500 genes) reaches the upper end of the λ = 2 range and forms a membrane-bounded cytoplasmic "viral factory" morphologically reminiscent of the nucleus.</p>
+<p>If such a factory were stabilized within an archaeal host as a permanent cytoplasmic resident --- not a lytic agent but an integrated VC entity --- the functional precursor of the nuclear compartment would be achieved without R, satisfying T1' by construction.</p>
+<div class="f-pred">
+<div class="f-env-label">
+<p>Prediction P2 --- Non-Lethal NCLDV Integration</p>
+</div>
+<p><span class="env-title">Stable, non-lethal NCLDV--archaeal co-existence states should be discoverable.</span></p>
+<p>If NCLDVs are proto-nuclear candidates, contemporary environments should harbor NCLDV--archaeal associations in which the virus is non-lytic and establishes a stable cytoplasmic presence. These would represent the nuclear integration process in progress. Candidate environments: hydrothermal vents, deep subsurface sediments.</p>
+</div>
+<h3>6.3 Mitosis as a domesticated viral replication cycle</h3>
+<p>If the nucleus is a domesticated VC entity of viral origin, the cell cycle behavior of the nucleus --- particularly open mitosis --- constitutes a partially retained viral replication program.</p>
+<div class="f-diagram">
+<div class="f-d-label">
+<p>Open Mitosis Reinterpreted</p>
+</div>
+<p><span class="hl">① Nuclear envelope breakdown</span> <span class="dim">← viral capsid dissolution / genome release</span><br/><br/><span class="hl">② Chromosome condensation</span> <span class="dim">← genome compaction for packaging</span><br/><br/><span class="hl">③ Spindle-mediated segregation</span> <span class="dim">← genome distribution to daughter compartments</span><br/><br/><span class="hl">④ Nuclear envelope reformation</span> <span class="dim">← daughter capsid / envelope assembly</span><br/><br/><span class="hl">⑤ Cytokinesis</span> <span class="dim">← daughter virion budding from host cell</span><br/><br/><br/><br/><span class="hl2">Unique difference from true viral budding:</span><br/><br/><span class="hl2">the daughter \"virions\" (nuclei) do not escape ---</span><br/><br/><span class="hl2">this is the domestication event: λ=2 → λ=4 incorporation</span></p>
+</div>
+<h3>6.4 ESCRT-III: the molecular fossil</h3>
+<div class="f-finding">
+<div class="f-env-label">
+<p>Finding 6.1 --- ESCRT-III Triple Function</p>
+</div>
+<p><span class="env-title">One molecular machine mediates three membrane-remodeling events spanning the viral--cellular boundary.</span></p>
+<p><strong>Function 1 (ancestral)</strong>: Enveloped virus budding --- ESCRT-III mediates membrane scission releasing the daughter virion from the host cell. This is the original viral function.</p>
+<p><strong>Function 2 (cellular adaptation)</strong>: Cytokinesis abscission --- ESCRT-III mediates the final scission separating daughter cells. The same machine that releases virions now separates daughter cells.</p>
+<p><strong>Function 3 (domesticated)</strong>: Nuclear envelope sealing at mitosis completion --- ESCRT-III re-seals the nuclear envelope around the reforming nucleus after chromosome segregation. This is the domesticated viral-capsid-closure function.</p>
+<p>Critically, ESCRT components have been identified in ASGARD archaeal genomes (Lokiarchaeota, Heimdallarchaeota), demonstrating that this machinery predates eukaryogenesis and was available at the moment of nuclear origin. The triple function is not convergence; it is a single ancestral mechanism expressed in three contexts that the viral-origin hypothesis predicts to be phylogenetically continuous.</p>
+</div>
+<h3>6.5 Open vs. closed mitosis as a domestication gradient</h3>
+<p>If open mitosis retains more viral-origin behavior than closed mitosis, a domestication gradient is predicted across eukaryotic lineages. Define the <em>viral-origin retention index</em> V(x) = 1 − (degree of nuclear envelope integrity maintained during division). Phylogenetically deeper eukaryotes should show higher V; derived lineages lower V.</p>
+<div class="f-diagram">
+<div class="f-d-label">
+<p>Mitotic Openness as V(x)</p>
+</div>
+<p><span class="hl">Open mitosis</span> animals, plants V → 1 <span class="dim"><span class="imath">more viral-like</span></span><br/><br/><span class="hl2">Semi-open</span> many fungi, protists V ≈ 0.5<br/><br/><span class="hl3">Closed mitosis</span> <em>S. cerevisiae</em> V → 0 <span class="dim"><span class="imath">more organelle-like</span></span></p>
+</div>
+<div class="f-pred">
+<div class="f-env-label">
+<p>Prediction P5 --- Mitotic Openness and Phylogenetic Depth</p>
+</div>
+<p><span class="env-title">Open mitosis should correlate with proximity to the eukaryotic root.</span></p>
+<p>Specifically: (1) nucleoporin structural homology with NCLDV capsid proteins should be detectable in open-mitosis lineages; (2) ESCRT-III phylogenetic analysis should place the viral budding function as ancestral to all three; (3) T1' universality (no nuclear ribosomes in any living eukaryote) should hold without exception.</p>
+</div>
+<p>The nuclear pore complex (NPC) reinforces this interpretation: nucleoporin structural homology with COPII vesicle-coat proteins places NPC in the same membrane-curvature family as viral budding machinery. The NPC is the fossilized interface between the VC entity (nucleus) and its host cytoplasm --- encoding "do not let the host fully control the VC, but do not escape either."</p>
+<hr/>
+<h2>7. IC-O(t): A Time-Filtered Classification Framework</h2>
+<h3>7.1 Motivation</h3>
+<p>The six preceding papers are atemporal: they classify entities by their current properties, not their evolutionary history. The life degree λ introduced a temporal element (λ = 7 is historical only), but IC-O itself has no time coordinate. The Phase Transition Problem requires a framework in which the IC-O coalgebra structure changes over time. We introduce IC-O(t) for this purpose.</p>
+<div class="f-defn">
+<div class="f-env-label">
+<p>Definition 7.1 --- Time-Filtered IC-O Coalgebra</p>
+</div>
+<p>Define IC-O(t) as the family of filtered coalgebras parameterized by t ∈ ℝ<sub>≥0</sub> (geological time in units of 10⁸ years before present, decreasing), with filtration:</p>
+<div class="mathblock">F(0, t) = Ω^bridge(t) <span class="imath">bridge entities at time t</span> F(1, t) = F(0,t) ⊕ VC×_roleRC-O(t) <span class="imath">+ ribozymes active at time t</span> F(2, t) = IC-O(t) <span class="imath">+ protein enzymes present at time t</span> Boundary conditions: F(0, 0) = {ribosome} <span class="imath">modern world: unique bridge entity</span> lim_{t → ∞} IC-O(t) = VC ⊕ₖ RC-O <span class="imath">RNA World limit</span></div>
+</div>
+<h3>7.2 The proto-PTC ribozyme in IC-O(t)</h3>
+<p>At times t &gt;&gt; t*, the proto-PTC ribozyme x(t) is a skew-primitive element in F(1, t) \ F(0, t):</p>
+<div class="mathblock">Δ(x(t)) = g_cleavage ⊗ x(t) + x(t) ⊗ g_aminoacyl where: g_cleavage = self-cleaving ribozyme (group-like at t &gt; t*) g_aminoacyl = aminoacyl-transfer ribozyme (group-like at t &gt; t*)</div>
+<p>The Milnor-Moore theorem guarantees x(t)'s existence: whenever two distinct group-like elements coexist in a connected graded Hopf algebra, a skew-primitive element bridging them must exist. The proto-PTC is this bridge --- its existence in the pre-ribosomal RNA World is a theorem, not a hypothesis.</p>
+<h3>7.3 The phase transition at t*</h3>
+<div class="f-defn">
+<div class="f-env-label">
+<p>Definition 7.2 --- Ribosomal Phase Transition</p>
+</div>
+<div class="mathblock">t* = inf { t ≥ 0 : Im(x(t)) ∩ EC-O ≠ ∅ } = the first moment at which the proto-PTC produces an EC-O entity</div>
+</div>
+<div class="f-thm">
+<div class="f-env-label">
+<p>Theorem 7.3 --- Irreversibility of the Phase Transition</p>
+</div>
+<p>The phase transition at t\<em> is irreversible: once R ∈ F(0, t\</em>), R ∈ F(0, t) for all t &lt; t*. No evolutionary process can return R from Ω<sup>bridge</sup> to the ribozyme layer F(1) \ F(0).</p>
+<p><em>Proof sketch.</em> Return to F(1)\F(0) would require Im(R) ⊂ RC-O. But Im(R) ⊂ EC-O (since R: VC → EC-O), and restricting Im(R) ⊂ Bridge<sub>sub</sub> while maintaining counit compatibility forces all translated proteins to be "bridge-like," eliminating σ_selfref=0 (primitive) enzymes. No cell survives without σ_selfref=0 enzymes. ∎</p>
+</div>
+<div class="f-diagram">
+<div class="f-d-label">
+<p>IC-O(t) --- Filtration Trajectory of the Ribosome</p>
+</div>
+<p>t &gt;&gt; t\<em> <span class="dim">RNA World (VC ⊕ₖ RC-O): λ = 7, R = unified state</span><br/><br/><span class="hl">x(t) ∈ F(1)\\F(0): proto-PTC is skew-primitive in RC-O</span><br/><br/><span class="dim">Δ(x(t)) = g_cleavage ⊗ x(t) + x(t) ⊗ g_aminoacyl</span><br/><br/><br/><br/><span class="hl2">↓↓↓ Phase transition at t\*: first peptide bond ↓↓↓</span><br/><br/><span class="hl2">x(t\*) enters F(0) --- Irreversible by Theorem 7.3</span><br/><br/><br/><br/>t &lt; t\</em> <span class="dim">Modern world (VC ×_role RC-O): λ = 6 for cells, λ = 2 for viruses</span><br/><br/><span class="hl">R ∈ F(0): coradical, morphism R: VC → EC-O</span><br/><br/><span class="dim">R_circ (70S) and R_lin (80S) diverge --- H_topology applies</span></p>
+</div>
+<hr/>
+<h2>8. Open Questions: The Phase Transition Problem and Beyond</h2>
+<p>The preceding sections leave six formally stated open questions. Q1--Q4 concern the phase transition at t*. Q5--Q6 concern the topological structure of VC and the algebraic origin of the nuclear compartment --- questions that the λ<sub>c</sub> analysis and H<sub>topology</sub> have made formally precise for the first time.</p>
+<div class="f-openq">
+<div class="f-env-label">
+<p>Open Question Q1 --- Transition Condition</p>
+</div>
+<p><span class="env-title">What is the algebraic necessary and sufficient condition for the phase transition at t\*?</span></p>
+<p>The transition time t\<em> is defined as the first moment Im(x(t)) ∩ EC-O ≠ ∅. But this is a semantic definition --- it describes what happens, not why. What property of x(t) changes at t\</em> that forces Im(x(t)) to exit RC-O and enter EC-O? Does the phase transition have a critical exponent in the sense of statistical mechanics --- a parameter whose value at t\<em> is determined by the Hopf algebra structure --- or is t\</em> a contingent historical accident?</p>
+</div>
+<div class="f-openq">
+<div class="f-env-label">
+<p>Open Question Q2 --- Uniqueness</p>
+</div>
+<p><span class="env-title">Is the ribosomal morphism R uniquely determined by the phase transition, or could different proto-PTC trajectories have produced different ribosomes?</span></p>
+<p>Corollary 3.3 of coEC-O states that R is the unique coalgebra morphism satisfying universality, near-injectivity, and counit compatibility. Q2 asks a prior question: is R the unique outcome of the phase transition? For fixed g<sub>cleavage</sub> and g<sub>aminoacyl</sub>, is the skew-primitive x(t) unique up to isomorphism, and does this uniqueness propagate through t* to uniquely determine R? H<sub>topology</sub> adds a sub-question: if R is unique as R<sub>abstract</sub>, what determines the early divergence into R<sub>circ</sub> and R<sub>lin</sub>?</p>
+</div>
+<div class="f-openq">
+<div class="f-env-label">
+<p>Open Question Q3 --- Genetic Code Freezing (Central Problem)</p>
+</div>
+<p><span class="env-title">Is the phase transition at t\* simultaneous with the freezing of the genetic code?</span></p>
+<p>This is the central open problem. The "frozen accident" hypothesis (Crick 1968) proposes that the code fixed by historical contingency when any change became lethal. The present framework offers an alternative: the code froze <em>because</em> R entered the coradical at t\<em>, after which T2 and T1 took effect. Formally: is t<sub>freeze</sub> = t\</em>? If so, the near-universality of the genetic code is a theorem. If not --- if t<sub>freeze</sub> &gt; t\<em> --- then a period of coexisting codes must be explained separately. H<sub>topology</sub> adds precision: even if t<sub>freeze</sub> = t\</em> for R<sub>abstract</sub>, the divergence of R<sub>circ</sub> and R<sub>lin</sub> may have occurred at t<sub>freeze</sub> &lt; t<sub>div</sub>, explaining why ribosomal protein sequences diverged deeply while the genetic code remained shared.</p>
+</div>
+<div class="f-openq">
+<div class="f-env-label">
+<p>Open Question Q4 --- Observable Traces</p>
+</div>
+<p><span class="env-title">Are there detectable coalgebraic invariants of the phase transition in the modern ribosome?</span></p>
+<p>The modern ribosome R ∈ F(0) carries the memory of its origin in x(t*) ∈ F(1). The associated graded algebra gr(H) = ⊕ F<sub>n</sub>/F<sub>n-1</sub> encodes the "shape" of the filtration boundary. Does the peptidyl transferase center's architecture exhibit a "filtration boundary signature" at the junction between the skew-primitive layer and the coradical? The dual activity of the modern PTC --- performing both cleavage (transpeptidation involves P-site ester bond cleavage) and transfer (peptide bond formation) in a single catalytic cycle --- may be the structural fossil of its skew-primitive origin, where Δ(x) = g<sub>cleavage</sub> ⊗ x + x ⊗ g<sub>aminoacyl</sub>.</p>
+</div>
+<div class="f-openq">
+<div class="f-env-label">
+<p>Open Question Q5 --- The Algebraic Origin of Mitosis</p>
+</div>
+<p><span class="env-title">Can open mitosis be represented as a periodic dissolution and re-establishment of F(0) in IC-O(t)?</span></p>
+<p>The nuclear envelope breakdown in open mitosis temporarily removes the boundary between the VC-containing nuclear space and the R-containing cytoplasm --- a transient "mixing" of C₁ and C₂ components. If this can be expressed as a periodic perturbation of the filtration --- a temporary collapse of the bridge layer boundary --- then open mitosis has a precise algebraic meaning within IC-O(t): the periodic dissolution and re-establishment of the bridge space in the eukaryotic cell cycle. Closed mitosis (S. cerevisiae and other fungi) maintains F(0) continuously. The difference between open and closed mitosis would then be algebraically equivalent to the difference between periodic and non-periodic F(0) boundary conditions. ESCRT-III's triple function (viral budding, cytokinesis, nuclear envelope sealing) is the molecular evidence that these three events share a common algebraic origin.</p>
+</div>
+<div class="f-openq">
+<div class="f-env-label">
+<p>Open Question Q6 --- Algebraic Character of VC Topological Transition</p>
+</div>
+<p><span class="env-title">Is VC~circ~ → VC~lin~ algebraically forbidden except at eukaryogenesis?</span></p>
+<p>T4 (conjectural) claims this transition is irreversible. The algebraic content: VC<sub>circ</sub> and VC<sub>lin</sub> are non-isomorphic sub-coalgebras of VC, and R<sub>circ</sub>: VC<sub>circ</sub> → EC-O cannot be extended to a morphism R': VC<sub>lin</sub> → EC-O without restructuring the counit compatibility ε<sub>EC-O</sub>∘R' = ε<sub>VC</sub>. If T4 holds, then the VC<sub>circ</sub> → VC<sub>lin</sub> transition (eukaryogenesis) is not merely historically rare but algebraically prohibited except via the specific mechanism H<sub>topology</sub> proposes: acquisition of VC<sub>lin</sub>-type structure from outside the VC<sub>circ</sub> lineage, i.e., via NCLDV integration. The formal proof of T4 is the primary algebraic open question of the present revision.</p>
+</div>
+<hr/>
+<h2>9. Synthesis: What the Six Papers --- and Their Consequences --- Together Show</h2>
+<p>Six papers and one synthesis can be compressed to a hierarchy of observations. The RNA World Trilogy built three classification systems. The Coalgebraic Companion Series showed those systems are Hopf algebras. The present paper shows that the Hopf algebra structure, taken as a whole, yields results that no individual paper could reach.</p>
+<p><strong>First</strong>, a proof that two of the most puzzling facts in molecular biology --- the ribosome's non-self-replication and the virus's non-possession of a ribosome --- are the same mathematical statement (T1 and T2 of Theorem 3.1), following from the single algebraic identity C₀ ∩ C₂ = ∅.</p>
+<p><strong>Second</strong>, a graded definition of life as the degree of autonomous engagement with R: VC → EC-O. The classical paradox of viral classification was a category error --- it demanded a binary answer for a continuously graded property. The continuous life degree λ<sub>c</sub>(x) = Φ(x) places every known biological entity on a measurable spectrum, and intermediate organisms (parasites, organelles) at specific λ<sub>c</sub> values that reflect their evolutionary history.</p>
+<p><strong>Third</strong>, the observation that VC is not homogeneous: it decomposes into VC<sub>circ</sub> and VC<sub>lin</sub>, corresponding to circular and linear genome architectures. This decomposition explains why the universal genetic code (shared R<sub>abstract</sub>, established at t*) coexists with deeply diverged ribosomal architectures (R<sub>circ</sub> vs. R<sub>lin</sub>), and it predicts a missing cellular type --- VC<sub>circ</sub> × R<sub>lin</sub> × no nuclear envelope --- whose discovery would resolve the question of whether eukaryogenesis required one, two, or three independent innovations.</p>
+<p><strong>Fourth</strong>, the recognition that the eukaryotic nucleus, analyzed under λ<sub>c</sub>, occupies the λ = 2 structural position: it possesses VC and borrows R. This leads to T1' (the nucleus never contains R) as a theorem, and to the interpretation of open mitosis as a domesticated viral release cycle --- with ESCRT-III as the molecular machine that performs viral budding, cell division, and nuclear envelope reformation through the same ancestral mechanism. The nucleus is not merely analogous to a virus; within H<sub>RNA</sub>, it <em>is</em> a virus that never completed its replication cycle.</p>
+<div class="f-pull-quote">
+<p>"The Trilogy told us what biology is.<br/><br/>The Companion Series told us why it must be that way.<br/><br/>This paper tells us what it still does not explain:<br/><br/>what happened at t*, what the VC<sub>circ</sub>/VC<sub>lin</sub> split cost,<br/><br/>and what a virus that stayed behind became."</p>
+</div>
+<hr/>
+<h2>10. Conclusion</h2>
+<p>We have constructed the RNA World Hopf algebra H<sub>RNA</sub> as the unified mathematical object underlying all six papers of the RNA World Trilogy and its Coalgebraic Companion Series. Within this structure, we have proved the Coradical Exclusion Theorem (T1--T3); introduced the continuous life degree λ<sub>c</sub> = Φ as a graded resolution of the viral classification paradox; proposed the topological decomposition VC = VC<sub>circ</sub> ⊕ VC<sub>lin</sub> with the dual realization R<sub>abstract</sub> → {R<sub>circ</sub>, R<sub>lin</sub>}; derived T1' (Nuclear Coradical Exclusion) and the interpretation of open mitosis as a partially retained viral replication cycle; proposed IC-O(t) as a time-filtered extension; and formally stated six open questions (Q1--Q6).</p>
+<p>The question that remains most open is Q3: whether the phase transition at t\<em> is simultaneous with the freezing of the genetic code. If t<sub>freeze</sub> = t\</em>, the near-universality of the genetic code is a theorem. If not, a period of code coexistence must be explained. H<sub>topology</sub> adds precision to this question: even if the abstract code was frozen at t\<em>, the divergence of R<sub>circ</sub> and R<sub>lin</sub> --- which produced the 70S/80S split --- occurred after t\</em> and before the last common ancestor of all three living domains. The exact timing, and whether it constitutes a second phase transition in IC-O(t), is not resolved by the present framework.</p>
+<p>The question opened by T1' and Section 6 is perhaps the most unexpected: if the nucleus is a domesticated VC entity of viral origin, and if open mitosis is the periodic re-expression of the original viral replication cycle, then eukaryogenesis --- the event that produced all complex life --- involved not merely the fusion of two prokaryotes (the endosymbiotic origin of mitochondria) but the permanent integration of a viral VC entity that supplied VC<sub>lin</sub> topology while the archaeal host supplied R<sub>circ</sub>, producing the hybrid VC<sub>lin</sub> × R<sub>lin</sub> cell we call a eukaryote.</p>
+<p>This cannot be answered by any technique currently available. It requires either a paleobiological discovery --- an organism whose genome and ribosome combination is consistent with the predicted intermediate state P1 --- or a mathematical proof that T4 (VC<sub>circ</sub> → VC<sub>lin</sub> topological irreversibility) and Q6 (its algebraic character) are theorems within H<sub>RNA</sub>. The latter, if successful, would derive not only the uniqueness of the ribosome but the uniqueness of the eukaryotic cell from a single algebraic requirement: that VC<sub>lin</sub> structure can only enter a VC<sub>circ</sub> world from outside it --- carried by a virus that never left.</p>
+<div class="f-closing">
+<p><span class="c-label">Closing --- The Question That Remains</span> The Coradical Exclusion Theorem tells us what the ribosome cannot do and why.<br/><br/>It cannot replicate itself. Nothing can contain it.<br/><br/>What it can do --- and what it alone does --- is translate.<br/><br/><br/><br/>A virus arrived in a world of circular genomes.<br/><br/>It carried linear DNA and all the machinery of a nucleus.<br/><br/>It never left.<br/><br/><br/><br/>Every time a eukaryotic cell divides,<br/><br/>the nuclear envelope dissolves and reforms ---<br/><br/>a capsid opening, then closing again,<br/><br/>the memory of a replication cycle that never completed.<br/><br/><br/><br/><em>What translated the translator?<br/><br/>And what domesticated the virus that became the self?</em></p>
+</div>
+<hr/>
+<div class="f-footnote">
+<p><strong>Papers I--VI of this series:</strong> Paper I (VC): Nucleic Acid Entity Classification. Paper II (EC-O): Enzyme Classification. Paper III (IC-O): Universal Biocatalyst Classification. Paper IV (coVC): Coalgebraic Companion to VC. Paper V (coEC-O): Coalgebraic Companion to EC-O. Paper VI (coIC-O): Coalgebraic Companion to IC-O.</p>
+<p><strong>Mathematical prerequisites:</strong> Hopf algebras and coalgebras (Sweedler 1969; Montgomery 1993); Milnor-Moore theorem (Milnor &amp; Moore 1965); coradical filtration (Radford 2011); cotensor product and comodule theory (Takeuchi 1977); universal properties of limits and colimits (Mac Lane, <em>Categories for the Working Mathematician</em>).</p>
+<p><strong>Key references for Sections 5--6:</strong> ASGARD archaea: Zaremba-Niedzwiedzka et al. (2017) <em>Nature</em>; Imachi et al. (2020) <em>Nature</em> (first cultivation). Viral origin of nucleus: Bell (2001) <em>J Mol Evol</em>; Forterre (2006) <em>Curr Opin Microbiol</em>. ESCRT-III triple function: Hurley &amp; Hanson (2010) <em>Nat Rev Mol Cell Biol</em>; Vietri et al. (2020) <em>Nat Rev Mol Cell Biol</em>. NCLDVs: Raoult et al. (2004) <em>Science</em> (Mimivirus); Philippe et al. (2013) <em>Science</em> (Pandoravirus). NPC-COPII homology: Devos et al. (2004) <em>PLoS Biol</em>.</p>
+<p><strong>Note on Q3 and H<sub>topology</sub>:</strong> Q3 (t<sub>freeze</sub> = t\<em>?) and H<sub>topology</sub> (R<sub>abstract</sub> bifurcates into R<sub>circ</sub>/R<sub>lin</sub>) are compatible but independent claims. Q3 concerns the moment of code fixation; H<sub>topology</sub> concerns the subsequent divergence of physical ribosome architecture. If both hold, the genetic code froze at t\</em> and then the two ribosomal lineages diverged while preserving the frozen code --- a two-stage process within a single algebraic framework.</p>
+<p><strong>Note on Φ operationalization:</strong> The λ<sub>c</sub> values in Section 4.3 (e.g., Φ(mitochondria) ≈ 0.30) are functional estimates weighted by the metabolic essentiality of self-translated proteins and the permanence of the ribosomal integration. They carry substantial uncertainty; only their ordinal ranking is robustly derived. λ<sub>c</sub> is an ordinal ranking instrument, not a ratio-scale measurement.</p>
+</div>
+<hr/>
+<h2><span class="sec-num">Ver2</span> Ver2 の位置づけ（2026-12-18）</h2>
+<p><strong>Ver2 は本論文の定理・定義・座標コード・命名を変更しない。</strong> 追加するのは、Ver2 の重み層（節ごとに分布から計算する w-v0 と L1 距離）との関係、検証範囲、および現在の系列位置の注記である。</p>
+<h3>Ver2-1 重み層との関係</h3>
+<p class="li">• 本論文は H<sub>RNA</sub> の台の代数（Hopf 代数・余代数・余ラディカル・Δ・m・φ・λ<sub>c</sub>）を扱う。Ver2 の重み層は同じ台の上の距離の見え方だけを変え、<strong>Δ・m・φ の構成には重みを入れない</strong>（Ver2 III §Ver2-3・§Ver2-5 と監査追補）。</p>
+<p class="li">• 距離 0 の類が φ を守る条件は、k_fold か k_role に重みがあるとき成立する（両方が 0 なら反例がある。AuditPhiAddendum.lean）。本論文の代数的結果はこの条件に依存しない。</p>
+<p class="li">• 固定重みの最適性・r=0.83/r=0.87・「重みで分類の一致が上がる」の一般化は Ver2 判定表で撤回済み。本論文には固定重みやその相関の主張は無い。</p>
+<h3>Ver2-2 検証範囲（Lean との関係）</h3>
+<p class="li">• <strong>本論文の定理全体を形式化した Lean ファイルは無い。</strong> 追加した lean/HRNA.lean は T1–T3 の集合論的な核と表 4.3 の閾値区分の有限計算のみを検証する（後述の TMV・PSTVd の不一致を検出）。既存の Ver2 の Lean は Core、VCWeighted、VMRZero、VC7Zero_n8/n5、RCO7Zero_n8/n5、ECO7Zero_n8/n5、PhiWeight、AuditPhiAddendum、CrossDist、AuditCrossTriangle などで、有限座標・重み 0 の意味・距離 0 の類の条件・L-1 の三角不等式の条件などを検証する。</p>
+<p class="li">• 本論文の <strong>Coradical Exclusion Theorem（T1–T3）、λ<sub>c</sub> = Φ、VC<sub>circ</sub>/VC<sub>lin</sub> 分解、T1'、IC-O(t)</strong> は論文内の定義・証明・議論であり、<strong>Lean で機械検証済みとは扱わない</strong>。Ver2 で「証明済み」の範囲を Lean の範囲に読み替えない。</p>
+<p class="li">• 追加した Lean 検査（lean/HRNA.lean）は、T1–T3 の集合論的な核と、表 4.3 の閾値区分の有限計算のみを扱う。<strong>表 4.3 の見出しは「twelve entities」だが、実表は 11 行（Granite〜E. coli、S1.3 の 12 実体から HIV を除く）</strong>。<strong>TMV（λ<sub>c</sub> ≈ 0.00001）は閾値定義では λ = 1 だが、表は λ = 2 と印刷しており 1 行の不一致を Lean が検出した</strong>（tmv_threshold_mismatch）。<strong>PSTVd は印字が「<sub>0」で、離散 λ = 1 と一致するのは 0 &lt; λ</sub>c<sub> &lt; 0.0001 の正の小さい値（例: 10⁻⁸、scaled 1〜9999）と読んだ場合</strong>（other_rows_match はその読みに依存する。threshold 2 = 1 も確認: pstvd_any_small_positive）。印字「</sub>0」を文字どおり 0 と読むと PSTVd も不一致になり、一致は 9/11（table_with_pstvd_zero、pstvd_tilde0_reading）。threshold 1000 = 1、tableLambda = [0,1,2,2,2,3,3,4,4,5,6]。閾値の境界を直すか表の値を直すかは未決。</p>
+<h3>Ver2-3 現在の系列位置</h3>
+<p class="li">• 本論文は <strong>RW-07</strong>。本文の「six preceding papers」「all six papers」は執筆時点（Paper I–VI）の系列を指す。現行索引では RW-01〜09（本体9本）、IF-01、OC-01〜06、SP/XC/CL へ拡張され、総説・コラムの Ver2 は ~/papers/vc-ver2-xc/、拡張は ~/Downloads/ver2-extension/ にある。</p>
+<p class="li">• 有機化学系列（OC-01〜06）や ι に関する言及は本文どおり。現在の索引 ID と旧論文番号の対応は ~/papers/vc-ver2-xc/COVERAGE_64.md を参照。</p>
+<h3>Ver2-4 限界と残る未検証</h3>
+<p class="li">• λ<sub>c</sub> の Φ 値は順位のみが robust であり、比率尺度ではない（本文脚注どおり）。核のウイルス起源・開放分裂・ESCRT-III の説明は経験的証拠に依存する歴史的仮説で、T1' はその形式的部分である。</p>
+<p class="li">• T1–T3 は本論文内の証明であり、独立の外部査読・別実装での機械検証・反例探索は未実施。</p>
+<p class="li">• 本文の文献・年代・数値は 2026-04 時点のもの。Ver2 で新しい経験的検証を追加したわけではない。</p>
+<h3>Ver2-5 再現</h3>
+<p class="li">• 原本: originals/Paper_VII_HRNA_BioRxiv.md（sha256 ab999adc412a8c6b25ec15c5709b9d622c11143132d796e6f38b4c8ddbe19ad3、変更なし）。</p>
+<p class="li">• 生成: python3 tools/build_rw07_ver2.py、検査: bash verify.sh。</p>
+<p class="li">• 関連: Ver2 I §Ver2-1〜§Ver2-7、Ver2 II §Ver2-1、Ver2 III §Ver2-3〜§Ver2-5、Ver2 V/VI §Ver2-1、VER2_JUDGEMENT.md。</p>
+<h2 class="sec-num">[Software and Data Availability]</h2>
+<p><strong>Ver2 注記:</strong> 以下の src/rna_coordinates/ は原稿執筆時のリポジトリ内パスで、本 Ver2 配布パッケージ（~/papers/）には含まれない。配布物からたどれるのは各パッケージの papers/・lean/・tools/・record/ である。</p>
+<p>The H<sub>RNA</sub> framework described in this paper is implemented in its entirety as open-source Python code in the <em>rna-world-coordinates</em> repository (<a href="https://github.com/pommephile/rna-world-coordinates">https://github.com/pommephile/rna-world-coordinates</a>; MIT License, 2026). This repository is the computational companion to all seven papers in this series.</p>
+<p class="li">• src/rna_coordinates/hopf/algebra.py --- H<sub>RNA</sub> Hopf algebra: comultiplication Δ, counit ε, antipode S (evolutionary time-reversal); group-like/primitive/skew-primitive element classification; Coradical Exclusion Theorem (T1--T3) verification</p>
+<p class="li">• src/rna_coordinates/vc/ --- VC nucleic acid coordinate system (Paper I); VC<sub>circ</sub>/VC<sub>lin</sub> decomposition (H<sub>topology</sub>)</p>
+<p class="li">• src/rna_coordinates/eco/ --- EC-O enzyme coordinate system (Paper II); σ_selfref-dimension Hopf structure</p>
+<p class="li">• src/rna_coordinates/ico/ --- IC-O biocatalyst coordinate system; fibered product VC ×<sub>k_fold</sub> RC-O; IC-O(t) time-filtered extension (Paper III)</p>
+<p class="li">• src/rna_coordinates/thermo/q_j.py, q_c.py --- Q_J thermodynamic gate, Q_C ATP cost corrections, Q_G ROS defence analysis underlying the Φ-staircase (Section 6)</p>
+<p class="li">• tests/ --- Verification tests for C1--C3 order-preservation constraints on λ<sub>c</sub> (Supplemental Note S1), T1--T3 (Coradical Exclusion), and Φ-staircase normalization</p>
+<p>No data beyond the published literature was generated. The λ<sub>c</sub> values in Section 4.3 are functional estimates; only their ordinal ranking is robustly derived (see Supplemental Note S1, §S1.6).</p>
+<hr/>
+<h2 id="author-contributions" style="font-size:14px; color:#555; font-weight:700; border-bottom:1px solid #ccc; padding-bottom:4px; margin-top:32px;">Author Contributions</h2>
+<p><span class="imath">Withheld for review</span></p>
+<hr/>
+<h2 id="competing-interests" style="font-size:14px; color:#555; font-weight:700; border-bottom:1px solid #ccc; padding-bottom:4px; margin-top:32px;">Competing Interests</h2>
+<p>The authors declare no competing interests.</p>
+<hr/>
+<h2 id="funding" style="font-size:14px; color:#555; font-weight:700; border-bottom:1px solid #ccc; padding-bottom:4px; margin-top:32px;">Funding</h2>
+<p><span class="imath">Withheld for review</span></p>
+<hr/>
+<h2 id="acknowledgments" style="font-size:14px; color:#555; font-weight:700; border-bottom:1px solid #ccc; padding-bottom:4px; margin-top:32px;">Acknowledgments</h2>
+<p><span class="imath">Withheld for review</span></p>
+<hr/>
+<h2 id="supplemental-note-s1-the-path-to-λc-from-discrete-classification-to-continuous-measure" style="color:#6a3a0a; border-bottom-color:#d0a870;">Supplemental Note S1 --- The Path to λ<sub>c</sub>: From Discrete Classification to Continuous Measure</h2>
+<p>This note documents the development of the continuous life degree λ<sub>c</sub>: the expressive limits of the original discrete scale that motivated a continuous extension, the first continuous proposal (λ<sub>c</sub> = α·β) and its quantitative rejection, and the reasoning that led to the Φ-based Definition 4.1. It is included for transparency and to make explicit the constraints that any valid continuous life degree must satisfy.</p>
+<h3>S1.1 Starting point: the discrete scale and its expressive limits</h3>
+<p>The life degree λ(x) ∈ {0, 1, ..., 7} introduced in Section 4 of the original paper provides a total preorder on biological entities that is coherent and empirically grounded. It correctly orders all major categories of life --- minerals, viroids, viruses, obligate parasites, organelles, auxotrophs, free-living cells, and the historical RNA World state --- and resolves the classical paradox of viral classification without introducing extraneous criteria. These properties are preserved in the revised paper.</p>
+<p>Three limitations, however, motivated a continuous extension. <strong>First, non-uniqueness within grades</strong>: two organisms assigned the same discrete λ may have qualitatively different R-engagement profiles. <em>Rickettsia prowazekii</em> and <em>Chlamydia trachomatis</em> are both λ = 3, yet <em>Chlamydia</em> is substantially more host-dependent in energy metabolism, a distinction the discrete scale cannot express. <strong>Second, inability to represent intermediate organisms</strong>: a parasite evolving toward organellar integration passes through states that fall strictly between λ = 3 and λ = 4; the discrete scale assigns each organism to one grade or the other with no intermediate representation. <em>Paulinella chromatophora</em>, a contemporary organism mid-way through endosymbiosis, illustrates this gap. <strong>Third, the scale is phenomenological, not algebraically derived</strong>: the seven grade boundaries are not computed from the structure of H<sub>RNA</sub>; they are post-hoc descriptions of observed biological categories. A continuous extension grounded in the definition of R as a coalgebra morphism would give the scale algebraic substance rather than merely taxonomic convenience.</p>
+<p>These three limitations do not invalidate the discrete scale; they explain why a continuous extension was sought. The discrete λ remains the primary classification; λ<sub>c</sub> is its continuous refinement.</p>
+<h3>S1.2 The α·β proposal</h3>
+<p>Following recognition of these limits, a continuous extension was constructed. The first candidate was:</p>
+<div class="mathblock">λ_c(x) = α(x) · β(x) α(x) = protein-coding gene count of x ÷ reference proteome size (E. coli: ~4300 genes) ∈ <span class="imath">0,1</span> β(x) = fraction of ribosomal components (rRNA + proteins) encoded autonomously by x's own genome ∈ <span class="imath">0,1</span></div>
+<p>The intuition behind this product: λ should be high only when x has both substantial genetic content (α) and substantial ribosomal self-sufficiency (β). Entities lacking either should score low. The formula is formally in <span class="imath">0,1</span>, naturally assigns λ<sub>c</sub> = 0 to minerals, and assigns λ<sub>c</sub> = 1 to <em>E. coli</em>. It appeared structurally sound.</p>
+<h3>S1.3 Quantitative failure across twelve entities</h3>
+<p>Evaluation against a test set of twelve entities spanning all discrete λ levels reveals three independent classes of failure.</p>
+<p>  Entity                         α       β       λ<sub>c</sub> = α·β     Discrete λ   Verdict<br/>  ------------------------------ ------- ------- -------------- ------------ ---------------------------------------------<br/>  Granite                        0       0       0              0            ✓<br/>  PSTVd (viroid)                 \<sub>0     0       \</sub>0            1            ✓ (marginal)<br/>  TMV (4 genes)                  0.001   0       <strong>0</strong>          2            ✗ --- equals λ=0<br/>  HIV (9 genes)                  0.002   0       <strong>0</strong>          2            ✗ --- equals λ=0<br/>  T4 phage (289 genes)           0.067   0       <strong>0</strong>          2            ✗ --- equals λ=0<br/>  Mimivirus (1018 genes)         0.237   0       <strong>0</strong>          2            ✗ --- equals λ=0<br/>  <em>Rickettsia prowazekii</em>        0.194   1.0     0.194          3            ✓<br/>  <em>Chlamydia trachomatis</em>        0.208   1.0     0.208          3            ✓<br/>  Human mitochondria\<em>           0.003   0.024   <strong>7.2×10⁻⁵</strong>   4            ✗ --- Rickettsia 0.194 &gt; mito 7.2×10⁻⁵<br/>  Chloroplast (</em>Arabidopsis<em>)†   0.020   0.58    <strong>0.012</strong>      4            ✗ --- Rickettsia 0.194 &gt; chloroplast 0.012<br/>  </em>Mycoplasma genitalium<em>        0.112   1.0     <strong>0.112</strong>      5            ✗ --- Rickettsia 0.194 &gt; Mycoplasma 0.112<br/>  </em>E. coli*                      1.00    1.0     1.00           6            ✓</p>
+<p>*Mammalian mitochondria: mtDNA encodes 2 rRNAs; all \<sub>80 ribosomal proteins are nuclear-encoded. β ≈ 2/82 ≈ 0.024.   †Chloroplast plastome encodes 4 rRNAs + \</sub>30 ribosomal proteins out of ~59 total components. β ≈ 34/59 ≈ 0.58.</p>
+<p><strong>Failure class I (β = 0 collapse)</strong>: Every entity lacking autonomous ribosomes --- PSTVd, TMV, HIV, T4 phage, Mimivirus --- receives λ<sub>c</sub> = 0, identical to granite. The formula cannot distinguish λ = 1 from λ = 2 from λ = 0 for any entity with β = 0. T4 phage with 289 protein-coding genes and Mimivirus with 1018 genes are placed at the same point as inorganic matter.</p>
+<p><strong>Failure class II (λ=3 / λ=4 order reversal)</strong>: <em>Rickettsia prowazekii</em> (λ=3, λ<sub>c</sub> = 0.194) scores higher than both the chloroplast (λ=4, λ<sub>c</sub> = 0.012) and the human mitochondrion (λ=4, λ<sub>c</sub> = 7.2×10⁻⁵). Entities at discrete level 3 should score below entities at level 4; the formula reverses this.</p>
+<p><strong>Failure class III (λ=3 / λ=5 order reversal)</strong>: <em>Rickettsia</em> (λ=3, λ<sub>c</sub> = 0.194) scores higher than <em>Mycoplasma genitalium</em> (λ=5, λ<sub>c</sub> = 0.112). <em>Mycoplasma</em> is a free-living bacterium (λ=5); <em>Rickettsia</em> is an obligate intracellular parasite (λ=3). The formula places the parasite above the free-liver.</p>
+<h3>S1.4 Root cause analysis</h3>
+<p>All three failure classes trace to the same root cause: genome size (α) is orthogonal to λ's intended meaning.</p>
+<p><em>Rickettsia</em> has ~834 protein-coding genes because it diverged from a free-living ancestor with a large genome and subsequently lost autonomy while retaining many genes. Its high α reflects evolutionary history, not current R-engagement quality. Organelles (mitochondria, chloroplasts) have very small genomes (α ≈ 0.003--0.020) because they underwent extreme genome reduction after endosymbiosis --- yet they are classified at λ = 4 (above λ = 3 parasites) precisely because their R-relationship is more permanently integrated into the host cell. <em>Mycoplasma genitalium</em> deliberately evolved toward minimal genome size (α ≈ 0.112) through the elimination of non-essential genes, yet it retains complete translational autonomy (λ = 5).</p>
+<p>The product formula α·β rewards large-genome obligate parasites and penalizes genome-reduced organelles and minimal-genome free-livers. This is the inverse of what the discrete λ scale encodes.</p>
+<p>More precisely: Definition 4.1's λ scale conflates two independent axes, and α·β captures only a distorted projection of one of them:</p>
+<div class="mathblock">Axis I --- Form of R-relationship: none → borrow → partial possession → full possession → IS R (this is what the discrete λ primarily tracks) Axis II --- Degree of autonomous VC→R→EC-O cycle closure: 0% ············································ 100% (this is what Φ measures) α·β captures: genome size (α) × ribosome component fraction (β) = a distorted proxy for neither axis individually</div>
+<h3>S1.5 Constraints on any valid continuous extension</h3>
+<p>The failure of α·β establishes that any valid continuous extension λ<sub>c</sub> must satisfy at minimum:</p>
+<p><strong>C1 (non-collapse)</strong>: Entities at different discrete λ levels must be distinguishable. In particular, entities at λ = 1 and λ = 2 must receive different λ<sub>c</sub> values, and all must differ from λ = 0.</p>
+<p><strong>C2 (order preservation)</strong>: If λ(x) &lt; λ(y), then λ<sub>c</sub>(x) &lt; λ<sub>c</sub>(y) must hold across the full test set, including the λ = 3/4 and λ = 3/5 boundaries.</p>
+<p><strong>C3 (independence from genome size)</strong>: λ<sub>c</sub> must not be monotone in absolute genome size. Entities with smaller genomes can have higher λ<sub>c</sub> if their cycle-closure quality (Φ) is higher.</p>
+<p>The Φ-based Definition 4.1 in the main text satisfies all three constraints, as verified in Table 4.3. Constraint C1 is satisfied by the ε·γ term for r = 0 entities. Constraint C2 is satisfied because Φ measures permanence and quality of R-integration, not genome size; organelles score Φ ≈ 0.30--0.40 (higher than obligate parasites at Φ ≈ 0.15--0.22) because their ribosomal system is irreversibly integrated into the host cell cycle, not because their genomes are larger. Constraint C3 is built into the Φ definition, which does not reference genome size.</p>
+<h3>S1.6 Residual limitations of the Φ definition</h3>
+<p>Satisfying C1--C3 does not make the Φ definition complete. Three operationalization problems remain, noted here for scientific transparency:</p>
+<p><strong>P1 (denominator ambiguity)</strong>: The denominator in Φ --- "total protein species essential for x's continued existence" --- is context-dependent. For mitochondria, this is either 13 (self-translated proteins only) or \<sub>1500 (all mitochondria-localized proteins including nuclear-encoded imports), producing Φ values from \</sub>100% to ~0.9%. The value Φ ≈ 0.30 in the main text adopts an intermediate functional definition weighted by metabolic essentiality. No algebraic criterion selects this weighting uniquely.</p>
+<p><strong>P2 (transience vs. permanence)</strong>: Distinguishing "permanent" from "temporary" R-engagement is not algebraically automatic. A virus actively hijacking host ribosomes during infection could claim partial r = 1 under a liberal definition. The definition in S1.5 restricts r = 1 to entities that possess ribosomes as a constitutive structural feature, not a transient interaction; but this distinction is operational, not derived.</p>
+<p><strong>P3 (ordinal vs. cardinal)</strong>: The absolute numerical values of Φ estimated in Table 4.3 are not independently measured. Only the ordinal ranking is robustly supported. Statements of the form "λ<sub>c</sub>(mitochondria) = 0.30" should be read as "mitochondria score in the lower range of λ = 4" rather than as a precise ratio-scale measurement.</p>
+<p>These limitations are reasons to treat λ<sub>c</sub> as an ordinal ranking instrument and as a formal framework for further operationalization --- not reasons to revert to the discrete λ scale or to the rejected α·β formula. The discrete λ remains the primary classification; λ<sub>c</sub> = Φ is its best available continuous approximation given current biological data.</p>
+</div>
+<div style="font-family:Arial,sans-serif;font-size:11px;color:#999;text-align:center;margin-top:40px;padding-top:16px;border-top:1px solid #eee;">
+<p>Paper VII (H<sub>RNA</sub>) · RNA World Series (Papers I--VII) · Revised April 2026 · bioRxiv Preprint<br/><br/>Prerequisite papers: Paper I (VC) · Paper II (EC-O) · Paper III (IC-O) · Paper IV (coVC) · Paper V (coEC-O) · Paper VI (coIC-O)</p>
+</div>
+</div><section class="figures" id="figures">
+<h2>Figures</h2>
+<figure class="fig" id="fig-FIG-RW07-1">
+<a href="../figures/FIG-RW07-1_hrna-components.svg"><img src="../figures/FIG-RW07-1_hrna-components.png" alt="Three-component synthesis and the ribosome exclusion." width="2240" height="1260"></a>
+<figcaption>
+<span class="figen">Three-component synthesis and the ribosome exclusion.</span>
+<span class="figja" lang="ja">H_RNA は C1・C2・C0 の3成分。リボソームは C0 に属し C2 から排除される。</span>
+<span class="fignote">NOTE: T1 and T2 are model statements, with T2 requiring additional assumptions.</span>
+<span class="figid">FIG-RW07-1 · <a href="../figures/FIG-RW07-1_hrna-components.png">PNG</a> · <a href="../figures/FIG-RW07-1_hrna-components.svg">SVG</a> · <a href="../figures/index.html">figure index</a></span>
+</figcaption></figure>
+<figure class="fig" id="fig-FIG-RW07-2">
+<a href="../figures/FIG-RW07-2_life-degree-classes.svg"><img src="../figures/FIG-RW07-2_life-degree-classes.png" alt="Continuous life-degree rule and the seven interval classes plus the exceptional RNA World class." width="2240" height="1260"></a>
+<figcaption>
+<span class="figen">Continuous life-degree rule and the seven interval classes plus the exceptional RNA World class.</span>
+<span class="figja" lang="ja">λ_c は連続的生命度であり、R 関与度から離散的な λ へ閾値で区切る。</span>
+<span class="fignote">NOTE: Equal-width category tiles deliberately are not a scaled axis; intervals come from Paper VII. Model, not a measured continuum.</span>
+<span class="figid">FIG-RW07-2 · <a href="../figures/FIG-RW07-2_life-degree-classes.png">PNG</a> · <a href="../figures/FIG-RW07-2_life-degree-classes.svg">SVG</a> · <a href="../figures/index.html">figure index</a></span>
+</figcaption></figure>
+<figure class="fig" id="fig-FIG-RW07-3">
+<a href="../figures/FIG-RW07-3_single-transition-dual-realisation.svg"><img src="../figures/FIG-RW07-3_single-transition-dual-realisation.png" alt="The same genetic-code abstraction with two physical implementations in H_topology." width="2240" height="1260"></a>
+<figcaption>
+<span class="figen">The same genetic-code abstraction with two physical implementations in H_topology.</span>
+<span class="figja" lang="ja">VC の位相：VC_circ/VC_lin の分解と単一の相転移。</span>
+<span class="fignote">NOTE: Avoid implying that circular genomes disappeared after t*; both branches are retained.</span>
+<span class="figid">FIG-RW07-3 · <a href="../figures/FIG-RW07-3_single-transition-dual-realisation.png">PNG</a> · <a href="../figures/FIG-RW07-3_single-transition-dual-realisation.svg">SVG</a> · <a href="../figures/index.html">figure index</a></span>
+</figcaption></figure>
+<figure class="fig" id="fig-FIG-RW07-4">
+<a href="../figures/FIG-RW07-4_antipode-reading.svg"><img src="../figures/FIG-RW07-4_antipode-reading.png" alt="Three proposed assignments for S in Paper VII, visualised as a map toward antecedents." width="2240" height="1260"></a>
+<figcaption>
+<span class="figen">Three proposed assignments for S in Paper VII, visualised as a map toward antecedents.</span>
+<span class="figja" lang="ja">H_RNA の対蹠写像は進化時間の反転として読める。</span>
+<span class="fignote">NOTE: Arrows follow S from descendant toward proposed antecedent, not inverse chemical reactions.</span>
+<span class="figid">FIG-RW07-4 · <a href="../figures/FIG-RW07-4_antipode-reading.png">PNG</a> · <a href="../figures/FIG-RW07-4_antipode-reading.svg">SVG</a> · <a href="../figures/index.html">figure index</a></span>
+</figcaption></figure>
+</section>
+</body></html>

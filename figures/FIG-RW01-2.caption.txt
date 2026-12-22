@@ -1,0 +1,3 @@
+JA: VC Digit 3 の位相：環状ゲノムと線状ゲノムは祖先 VC_abstract から分岐する。
+EN: Circular and open linear topology are distinguished by their fundamental groups; hypothetical ancestral branching.
+NOTE: Topology refers to idealised closed circles and intervals, not all physical DNA shapes.

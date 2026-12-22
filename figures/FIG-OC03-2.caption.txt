@@ -1,0 +1,3 @@
+JA: FC の原始元は電子の矢印。7種の基本 EEE 型が P(FC) の基底になる。
+EN: Seven EEE classes with schematic source/sink symbols and electron-event arrows.
+NOTE: ν_LP and ε_LU are complementary descriptions. Later Paper VI adds PCET; no claim that seven are complete for all chemistry.

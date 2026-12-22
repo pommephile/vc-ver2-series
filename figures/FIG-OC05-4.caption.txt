@@ -1,0 +1,3 @@
+JA: 有機遺伝暗号 μ: SC → FC。Hammett σ スケールが正準代表になる。
+EN: Structural variants in the same wobble orbit map to a shared functional description, with the Hammett scale highlighted.
+NOTE: Structure icons are symbolic, not specific substituents with verified equal constants.

@@ -1,0 +1,3 @@
+JA: coIC-O：ファイバー積 VC ×_role RC-O の上に Δ を置く。
+EN: The admissible matched pairs and the diagonal map on a pair.
+NOTE: Schematic basis pairs and colours; not a claim that an arbitrary Cartesian product is a coalgebra.

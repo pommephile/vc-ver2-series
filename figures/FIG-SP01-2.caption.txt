@@ -1,0 +1,3 @@
+JA: 仮説 EU-6：VC_lin は早期に分岐するが、GOE とミトコンドリア共生まで幽霊生命体状態にとどまる。
+EN: The early branch and later expansion in the Ghost Life hypothesis.
+NOTE: GOE and mitochondrial endosymbiosis are proposed enabling events; chronology and abundance are not measured by the figure.

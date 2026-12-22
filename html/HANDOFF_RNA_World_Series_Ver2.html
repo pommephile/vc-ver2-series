@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RNA World Series HANDOFF</title><style>
+:root{--fg:#1c1c1c;--mut:#666;--line:#dedede;--bg:#fff;--acc:#8a5a2b;--soft:#faf8f3}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);overflow-wrap:anywhere;word-break:break-word;
+     font:16px/1.8 -apple-system,BlinkMacSystemFont,"Hiragino Sans","Noto Sans JP",sans-serif}
+.wrap{max-width:900px;margin:0 auto;padding:44px 24px 96px}
+h1{font-size:30px;line-height:1.45;margin:0 0 10px;letter-spacing:.01em}
+h2{font-size:22px;margin:2.2em 0 .7em;padding-bottom:.25em;border-bottom:1px solid #e8e8e8}
+h3{font-size:18px;margin:1.8em 0 .5em}
+h4{font-size:16px;margin:1.4em 0 .4em}
+p{margin:.9em 0}
+a{color:#2b6cb0;text-decoration:none} a:hover{text-decoration:underline}
+code{font-family:"SF Mono",Menlo,Consolas,monospace;font-size:.86em;background:#f4f4f4;padding:.1em .35em;border-radius:4px}
+pre{white-space:pre-wrap;overflow-wrap:anywhere}
+.tablewrap{overflow-x:auto;margin:1em 0}
+table{border-collapse:collapse;width:100%;font-size:14px;line-height:1.6}
+th,td{border:1px solid #e2e2e2;padding:7px 9px;text-align:left;vertical-align:top}
+th{background:#fafafa;font-weight:600}
+blockquote{margin:1em 0;padding:.3em 1em;border-left:3px solid #d8d8d8;color:#444;background:#fcfcfc}
+blockquote p{margin:.4em 0}
+hr{border:0;border-top:1px solid #e5e5e5;margin:2em 0}
+ul,ol{padding-left:1.4em}
+.li{margin:.3em 0}
+.imath{font-family:"Cambria Math","STIX Two Math","Hiragino Mincho ProN",serif;font-style:normal}
+sub,sup{font-size:.78em}
+.mathblock{background:#fbfaf7;border-left:3px solid #cdbb96;padding:10px 14px;margin:.9em 0;
+  font-family:"Cambria Math","STIX Two Math","Hiragino Mincho ProN",serif;font-size:15.5px;line-height:1.9;white-space:pre-wrap}
+.codeblock{background:#f7f7f7;border:1px solid #eee;padding:10px 12px;margin:.9em 0;overflow-x:auto;
+  font-family:"SF Mono",Menlo,Consolas,monospace;font-size:13px;line-height:1.6;white-space:pre-wrap}
+.f-thm,.f-theorem,.f-definition,.f-defn,.f-finding,.f-corollary,.f-remark,.f-open-problem,.f-proof,.f-formula{
+  border-left:3px solid #bfa77a;background:#fbf8f2;padding:8px 14px;margin:.9em 0}
+.f-remark{background:#fafafa;border-left-color:#c9c9c9}
+.f-finding{border-left-color:#c28a3d;background:#fdf6ea}
+.f-proof{background:#fafafa;border-left-color:#c9c9c9}
+.f-abstract,.f-abstract-box{background:#f8f8f8;border-left:3px solid #aaa;padding:10px 14px;margin:1em 0}
+.f-flabel,.f-finding-label,.f-thm-label,.f-env-label,.f-box-label,.f-result-label,.f-d-label,.f-f-label,
+.f-abstract-label,.f-new-label,.f-article-label,.f-ax-label,.f-series-label,.f-label,.f-paper-number{
+  font-size:13.5px;color:#666;font-weight:600}
+.f-finding-title,.f-thm-title,.f-box-hdr,.f-cell-title,.f-diagram-title{font-weight:700}
+.f-paper-title-block,.f-paper-head{text-align:center;margin:1.6em 0 1.2em}
+.f-paper-subtitle{font-style:italic;color:#444;margin:.6em 0 1em}
+.f-paper-meta,.f-byline,.f-meta,.f-footer{color:#666;font-size:14px}
+.f-series-header{color:#666;font-size:13.5px;border-top:1px solid #eee;border-bottom:1px solid #eee;padding:8px 0}
+.f-pull-quote{font-style:italic;border-left:3px solid #d8c9a8;padding:6px 14px;margin:1em 0;color:#333}
+.f-new-content{border-top:2px dashed #e2d6bd;margin-top:1.4em;padding-top:.6em}
+.f-correction{background:#fff8e1;border:1px solid #f1d48a;padding:8px 12px;margin:.9em 0}
+.f-footer,.f-references,.f-ref-group{font-size:14px}
+.f-keywords{font-size:14.5px;background:#fafafa;padding:8px 12px;border:1px solid #eee}
+.f-tbl-wrap{margin:1em 0}
+.f-page{display:block}
+.f-highlight-box,.f-info-box,.f-central-box{border:1px solid #e5dcc6;background:#fcfaf4;padding:10px 14px;margin:1em 0}
+.f-mb{margin:1em 0}
+.small{font-size:13px;color:#666}
+.hl{background:#fff3b0;padding:0 .2em}
+.secnum{font-weight:600;margin-right:.35em}
+.jname,.journal-name{font-style:italic}
+.badge{display:inline-block;font-size:11px;padding:1px 7px;border:1px solid var(--line);border-radius:10px;color:var(--mut)}
+.note{font-size:13.5px;color:#666;line-height:1.7;max-width:820px}
+</style><style id="figcss">
+.figures{margin:2.2em 0 2.6em;padding:0}
+.figures h2{font-size:1.25em;margin:0 0 .8em}
+figure.fig{margin:0 0 1.6em;padding:0}
+figure.fig img{display:block;width:100%;height:auto;border:1px solid rgba(0,0,0,.12);background:#fff}
+figure.fig figcaption{margin-top:.55em;font-size:.88em;line-height:1.65}
+.figen{display:block;font-weight:600}
+.figja{display:block;opacity:.8}
+.fignote{display:block;font-size:.88em;opacity:.65;margin-top:.25em}
+.figid{display:block;font-size:.8em;opacity:.55;margin-top:.25em}
+</style>
+</head><body><div class="wrap">
+<blockquote><p><strong>Ver2 概説・引き継ぎ版（2026-12-18）</strong> — 原本は変更していません（originals/HANDOFF_RNA_World_Series.md、sha256 4b0c81b75b3a40ecb4456a53f2955acc3501f36f12be18d89f8b4a968770b9e2）。<br/>位置づけ: 2026-04-14 の旧引き継ぎ文書（Paper I–VIII 時点）の Ver2 再整備版。現行の正本は ~/papers/vc-ver2/papers/VER2_INDEX.md。<br/><br/><strong>主な注記</strong><br/>- 当時「Paper IX（未着手）」だった研究は、その後 PaperIX_Leibniz_LifeIndicator_v2.md（RW-09）として作成済み。旧記述の「Paper IX = 代謝閉鎖数 n_mc」は計画時の候補。<br/>- VC/EC-O の旧相関 r=0.83 / r=0.87 は撤回（入力消失・再現不能）。<br/>- Paper I–VIII のファイル名は当時の HTML 保存名で、現行の原稿ファイル名・索引 ID とは一致しない。</p></blockquote>
+<blockquote><p>superseded — 旧版。現行版: XC-03 解説（RNAWorldTrilogy_CoalgebraicCompanion_Complete.md）。本文は当時のまま保存。</p></blockquote>
+<h1>RNA World Mathematical Framework — 引き継ぎドキュメント</h1>
+<p><strong>作成日</strong>: 2026-04-14<br/><strong>対象</strong>: 論文シリーズ Paper I–VIII の全改訂・BioRxiv整形完了後の引き継ぎ</p>
+<hr/>
+<h2>1. プロジェクト概要</h2>
+<p>RNA ワールドの起源を Hopf 代数・余代数の言語で定式化した 8 本の数理生物学論文シリーズ。<br/>GitHub リポジトリ: https://github.com/pommephile/rna-world-coordinates</p>
+<hr/>
+<h2>2. 論文一覧と保存ファイル</h2>
+<div class="tablewrap"><table><thead><tr><th>#</th><th>タイトル</th><th>ファイル名</th><th>行数</th></tr></thead><tbody><tr><td>I</td><td>VC System (核酸座標系)</td><td>Paper_I_VC_BioRxiv.html</td><td>616</td></tr><tr><td>II</td><td>EC-O System (酵素座標系)</td><td>Paper_II_ECO_BioRxiv.html</td><td>542</td></tr><tr><td>III</td><td>IC-O System (統合バイオ触媒)</td><td>Paper_III_ICO_BioRxiv.html</td><td>728</td></tr><tr><td>IV</td><td>coVC (余代数的伴侶 to I)</td><td>Paper_IV_coVC_BioRxiv.html</td><td>937</td></tr><tr><td>V</td><td>coEC-O (余代数的伴侶 to II)</td><td>Paper_V_coECO_BioRxiv.html</td><td>830</td></tr><tr><td>VI</td><td>coIC-O (余代数的伴侶 to III)</td><td>Paper_VI_coICO_BioRxiv.html</td><td>812</td></tr><tr><td>VII</td><td>H_RNA (Hopf 代数統合)</td><td>Paper_VII_HRNA_BioRxiv.html</td><td>941</td></tr><tr><td>VIII</td><td>Phase Transition Problem</td><td>Paper_VIII_PhaseTransition_BioRxiv.html</td><td>931</td></tr></tbody></table></div>
+<p>全ファイルはワークスペースフォルダ RNA-World-Coordinates/ に保存済み。</p>
+<hr/>
+<h2>3. 論文番号の変更（重要）</h2>
+<p>旧表記（プライム記号）→ 新表記（通し番号）への統一を全論文で実施済み。</p>
+<div class="tablewrap"><table><thead><tr><th>旧</th><th>新</th></tr></thead><tbody><tr><td>Paper I' / coVC</td><td><strong>Paper IV</strong> (coVC)</td></tr><tr><td>Paper II' / coEC-O</td><td><strong>Paper V</strong> (coEC-O)</td></tr><tr><td>Paper III' / coIC-O</td><td><strong>Paper VI</strong> (coIC-O)</td></tr><tr><td>Papers I'–III'</td><td><strong>Papers IV–VI</strong></td></tr></tbody></table></div>
+<p>この変更は Papers I–VIII の全テキスト・参照・ラベル・フッターに適用済み。</p>
+<hr/>
+<h2>4. 数理的フレームワーク</h2>
+<h3>4.1 中心的代数構造</h3>
+<pre class="codeblock"><code>H_RNA = C₁ ⊕ C₂ ⊕ C₀</code></pre>
+<p class="li">• <strong>C₀</strong>: 翻訳装置（橋梁/リボソーム）</p>
+<p class="li">• <strong>C₁</strong>: タンパク質酵素 (EC-O 座標系)</p>
+<p class="li">• <strong>C₂</strong>: 核酸 (VC ×_role RC-O)</p>
+<h3>4.2 VC 座標系（Paper I）</h3>
+<p class="li">• 7次元核酸座標系 VC = (v₁, v₂, v₃, v₄, v₅, v₆, k_role)</p>
+<p class="li">• 総位置数: <strong>190,512</strong></p>
+<p class="li">• DNA = primitive element（群様でない）</p>
+<p class="li">• RNA = unique group-like element（RNA ワールドの数学的根拠）</p>
+<h3>4.3 EC-O 座標系（Paper II）</h3>
+<p class="li">• 7次元酵素座標系 (r, s, c, l, e, g, σ)</p>
+<p class="li">• 総位置数: <strong>46,656</strong></p>
+<p class="li">• 次元 e: Z/3 次数付き余代数</p>
+<p class="li">• ATP 消費型 = group-like</p>
+<p class="li">• ATP 中立型 = primitive</p>
+<p class="li">• ATP 産生型 = group-like</p>
+<h3>4.4 IC-O 系（Paper III）</h3>
+<p class="li">• VC ×_role RC-O のファイバー積</p>
+<p class="li">• 対角写像 = 余乗算（comultiplication）</p>
+<h3>4.5 Hopf 代数 H_RNA（Paper VII）</h3>
+<p class="li">• <strong>連結性</strong>: H₀ = k·1（1次元）→ Milnor-Moore 定理が適用可能</p>
+<p class="li">• <strong>余根排除定理（T1–T3）</strong>: C₀ ∩ C₂ = ∅（リボソームは自己複製不可）</p>
+<hr/>
+<h2>5. 物理的タイムライン</h2>
+<div class="tablewrap"><table><thead><tr><th>時点</th><th>出来事</th><th>数値</th></tr></thead><tbody><tr><td>f₁ ≈ 3.5 Gya</td><td>Q_J 熱ゲート / DNA vs RNA 分岐</td><td>T_diverge ≈ 50–60°C</td></tr><tr><td>3.5–2.0 Gya</td><td><strong>Ghost Life 期間</strong>（~1.8 Gyr）</td><td>IC-O = VC ×_role RC-O のみ</td></tr><tr><td>f₂ ≈ 2.0 Gya</td><td><strong>Σ 獲得 = t</strong>*（翻訳装置獲得）</td><td>ΔΦ*(Σ) = 1.0（主要障壁）</td></tr></tbody></table></div>
+<h3>Φ-階段（正規化エネルギー障壁）</h3>
+<p class="li">• ΔΦ*(Σ) = <strong>1.0</strong>（Σ 獲得、支配的障壁）</p>
+<p class="li">• ΔΦ*_photo ≈ <strong>0.13–0.19</strong>（色素体）</p>
+<h3>代謝コスト補正（April 2026 v4 改訂）</h3>
+<p class="li">• <strong>Q_C</strong>: ATP コスト +32%</p>
+<p class="li">• <strong>Q_G</strong>: ROS ≥ 99% of ΔΦ*_photo</p>
+<p class="li">• <strong>Q_J</strong>: T_diverge ≈ 50–60°C</p>
+<hr/>
+<h2>6. Phase Transition Problem（Paper VIII）の未解決問題と解決状況</h2>
+<p>Paper VII が提起した Q1–Q4 に対する Paper VIII の回答：</p>
+<div class="tablewrap"><table><thead><tr><th>問</th><th>内容</th><th>状態</th></tr></thead><tbody><tr><td>Q1</td><td>t* の一意性</td><td><strong>解決済</strong>: H_RNA の連結性 + Theorem 2.2</td></tr><tr><td>Q2</td><td>Proto-PTC の特徴付け</td><td><strong>保留</strong>（今後の研究課題）</td></tr><tr><td>Q3a</td><td>t_freeze = t* か？</td><td><strong>条件付き解決</strong>: Z/3 生体エネルギー不安定性</td></tr><tr><td>Q3b</td><td>t_freeze ≠ t* の場合</td><td><strong>部分解決</strong></td></tr><tr><td>Q4</td><td>R: C₂</td><td>_VC → C₁ の一意性</td><td><strong>部分解決</strong>: wobble 対称群 W = ∏ Sym(wobble_Fᵢⱼ)（Theorem 4.2）</td></tr></tbody></table></div>
+<p><strong>n_mc（代謝閉鎖数）</strong>: Paper VIII で導入された鍵となる経験的量。未計算。</p>
+<hr/>
+<h2>7. 各論文の Key Findings（Finding 番号対照表）</h2>
+<h3>Paper IV (coVC)</h3>
+<p class="li">• Finding 1 / 1b: Q_J 熱ゲート、T_diverge ≈ 50–60°C</p>
+<p class="li">• Finding 3: DNA = primitive element</p>
+<h3>Paper V (coEC-O)</h3>
+<p class="li">• Finding 3: Z/3 生体エネルギー次数付け（ATP 消費/中立/産生）</p>
+<h3>Paper VI (coIC-O)</h3>
+<p class="li">• Finding 4: リボソーム = 余根（coradical）、自己複製不可</p>
+<blockquote><p>⚠️ <strong>注意</strong>: Paper VIII での旧い参照を修正済み<br/>- 旧: Paper II', Finding 2 → 正: <strong>Paper V (coEC-O), Finding 3</strong><br/>- 旧: Paper III', Finding 2 → 正: <strong>Paper VI (coIC-O), Finding 4</strong></p></blockquote>
+<hr/>
+<h2>8. 今回の改訂で実施した主要修正</h2>
+<h3>8.1 論文 I–VI（共通）</h3>
+<p class="li">1. bioRxiv バナー追加</p>
+<p class="li">2. GitHub ソフトウェア可用性セクション追加（各論文対応モジュール明記）</p>
+<p class="li">3. 論文番号をプライム記法から通し番号へ統一</p>
+<p class="li">4. フッター・ラベル・前提論文リスト更新</p>
+<p class="li">5. BioRxiv 標準セクション追加（Author Contributions, Competing Interests, Funding, Acknowledgments）</p>
+<h3>8.2 Paper VII (H_RNA) 特有の修正</h3>
+<p class="li">• "Synthesis of the RNA World Trilogy (Papers I–III) and Coalgebraic Companion Series (Papers I'–III')" → "Synthesis of the RNA World Series (Papers I–VI)"</p>
+<p class="li">• Prerequisite 表記を全面更新</p>
+<h3>8.3 Paper VIII 特有の修正</h3>
+<div class="tablewrap"><table><thead><tr><th>修正箇所</th><th>旧内容</th><th>新内容</th></tr></thead><tbody><tr><td>Q4 の記述</td><td>"Paper VII stated that R is unique"</td><td>"Paper VII posed Q4 as an open question"</td></tr><tr><td>Z/3 帰属</td><td>Paper II', Finding 2</td><td>Paper V (coEC-O), Finding 3</td></tr><tr><td>余根帰属</td><td>Paper III', Finding 2</td><td>Paper VI (coIC-O), Finding 4</td></tr><tr><td>切片余代数帰属</td><td>Paper I', Section 2</td><td>Paper IV (coVC), Section 2</td></tr><tr><td>IC-O(t) 出典</td><td>記載なし</td><td>Paper VII, Section 7</td></tr><tr><td>付加 Remark</td><td>なし</td><td>Corollary 2.3 後に Ghost Life / Φ-階段 物理タイムラインを追加</td></tr><tr><td>日付</td><td>March 2026</td><td>April 2026</td></tr></tbody></table></div>
+<hr/>
+<h2>9. GitHub モジュール対応表</h2>
+<blockquote><p><strong>Ver2 注記:</strong> 下表の src/rna_coordinates/ は原稿執筆時のリポジトリ内パスで、本 Ver2 配布パッケージ（~/papers/）には含まれない。</p></blockquote>
+<div class="tablewrap"><table><thead><tr><th>論文</th><th>モジュール</th></tr></thead><tbody><tr><td>I (VC)</td><td>src/rna_coordinates/vc/coordinate.py, dimensions.py, thermo/q_j.py, thermo/q_c.py</td></tr><tr><td>II (EC-O)</td><td>src/rna_coordinates/eco/coordinate.py, dimensions.py</td></tr><tr><td>III (IC-O)</td><td>src/rna_coordinates/ico/fibered_product.py</td></tr><tr><td>IV (coVC)</td><td>src/rna_coordinates/covc/coalgebra.py, incidence.py</td></tr><tr><td>V (coEC-O)</td><td>src/rna_coordinates/coeco/coalgebra.py, z3_grading.py</td></tr><tr><td>VI (coIC-O)</td><td>src/rna_coordinates/coico/coalgebra.py, coradical.py</td></tr><tr><td>VII (H_RNA)</td><td>src/rna_coordinates/hrna/hopf_algebra.py, connectivity.py</td></tr><tr><td>VIII</td><td>src/rna_coordinates/phase/transition.py, metabolic_closure.py</td></tr></tbody></table></div>
+<hr/>
+<h2>10. 次のタスク候補</h2>
+<h3>Paper IX（当時の計画: 未着手・明示的未依頼）</h3>
+<blockquote><p><strong>Ver2 注記（2026-12-18）:</strong> 当時「未着手」だった Paper IX は、その後 PaperIX_Leibniz_LifeIndicator_v2.md（現行索引 RW-09、2-Leibniz Invariants and the Life Indicator Theorem）として作成済み。旧記述の「Paper IX = 代謝閉鎖数 n_mc」は計画時の候補であり、現行 RW-09 の内容をこの旧文書に遡って読み込まない。Paper I–VIII のファイル名は当時の HTML 保存名で、現行の原稿ファイル名・索引 ID とは一致しない。</p></blockquote>
+<p><strong>テーマ候補</strong>: 代謝閉鎖数 n_mc の計算</p>
+<p class="li">• Z/3 次数付け EC-O 分類から n_mc を数値的に求める</p>
+<p class="li">• Paper VIII Theorem 3.x の経験的検証</p>
+<p class="li">• Ghost Life 期間（~1.8 Gyr）との整合性確認</p>
+<h3>論文全体に対してできる追加作業</h3>
+<p class="li">• PDF 化（各 HTML → PDF 変換）</p>
+<p class="li">• arXiv / bioRxiv 投稿用メタデータ JSON 作成</p>
+<p class="li">• 論文間相互参照の全件チェックスクリプト作成</p>
+<p class="li">• 英文校正（Grammar / Style 統一）</p>
+<hr/>
+<h2>11. 処理スクリプト（セッション内で使用したもの）</h2>
+<p>全スクリプトはセッション作業ディレクトリに存在（セッション終了後は消去される可能性あり）：</p>
+<p class="li">• process_papers.py — Papers I, II, III 処理</p>
+<p class="li">• process_companions.py — Paper IV 処理</p>
+<p class="li">• process_companions2.py — Papers V, VI 処理</p>
+<p class="li">• process_paper7.py — Paper VII 処理</p>
+<p class="li">• revise_paper8.py — Paper VIII 処理（最も複雑、正規表現・新規 Remark 追加含む）</p>
+<p>必要であれば再生成可能。</p>
+<hr/>
+<h2>12. 重要な数値まとめ（クイックリファレンス）</h2>
+<div class="tablewrap"><table><thead><tr><th>値</th><th>内容</th></tr></thead><tbody><tr><td>190,512</td><td>VC 座標系の総位置数</td></tr><tr><td>46,656</td><td>EC-O 座標系の総位置数</td></tr><tr><td>~3.5 Gya</td><td>f₁（Q_J ゲート / RNA-DNA 分岐）</td></tr><tr><td>~2.0 Gya</td><td>f₂ = t*（Σ 獲得 / 翻訳開始）</td></tr><tr><td>~1.8 Gyr</td><td>Ghost Life 期間の長さ</td></tr><tr><td>50–60°C</td><td>T_diverge（Q_J 熱ゲート閾値）</td></tr><tr><td>+32%</td><td>Q_C ATP コスト増（DNA vs RNA）</td></tr><tr><td>≥99%</td><td>Q_G ROS / ΔΦ*_photo</td></tr><tr><td>1.0</td><td>ΔΦ*(Σ)（正規化主要エネルギー障壁）</td></tr><tr><td>0.13–0.19</td><td>ΔΦ*_photo（色素体障壁）</td></tr></tbody></table></div>
+<hr/>
+<p><em>このドキュメントは次のセッションへの完全な引き継ぎを目的として作成。</em><br/><em>論文間の論理一貫性は全 8 本で検証・確保済み（April 2026 v4 基準）。</em></p>
+</div><section class="figures" id="figures">
+<h2>Figures</h2>
+<figure class="fig" id="fig-FIG-HANDOFF-1">
+<a href="../figures/FIG-HANDOFF-1_checkpoint-questions.svg"><img src="../figures/FIG-HANDOFF-1_checkpoint-questions.png" alt="Historical paper sequence alongside Ver2&#x27;s current Q1–Q4 qualifications." width="2240" height="1260"></a>
+<figcaption>
+<span class="figen">Historical paper sequence alongside Ver2&#x27;s current Q1–Q4 qualifications.</span>
+<span class="figja" lang="ja">引き継ぎドキュメント：論文・知見・未解決問題 Q1〜Q4 のチェックポイント。</span>
+<span class="fignote">NOTE: Historical status of Q3a is superseded by current Ver2 synthesis; n_mc unknown.</span>
+<span class="figid">FIG-HANDOFF-1 · <a href="../figures/FIG-HANDOFF-1_checkpoint-questions.png">PNG</a> · <a href="../figures/FIG-HANDOFF-1_checkpoint-questions.svg">SVG</a> · <a href="../figures/index.html">figure index</a></span>
+</figcaption></figure>
+</section>
+</body></html>

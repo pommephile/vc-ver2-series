@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2240" height="1260" viewBox="0 0 2240 1260">
+<rect x="0" y="0" width="2240" height="1260" rx="0" fill="#FFFFFF" stroke="none" stroke-width="2"/>
+<text x="80" y="88.68" fill="#172A30" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="52" font-weight="700" text-anchor="start">Life degree: a continuous measure and conventional classes</text>
+<text x="82" y="140.2" fill="#51656A" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="30" font-weight="400" text-anchor="start">The model assigns λ_c from R-engagement, then maps it into discrete classes. RNA World is a separate undefined special case.</text>
+<line x1="82" y1="166" x2="2158" y2="166" stroke="#9CAEB1" stroke-width="2" stroke-linecap="round"/>
+<rect x="160" y="445" width="1440" height="82" rx="9" fill="#F3F6F6" stroke="#9CAEB1" stroke-width="2"/>
+<rect x="163.0" y="448" width="199.71428571428572" height="76" rx="6" fill="#F3F6F6" stroke="none" stroke-width="2"/>
+<text x="262.8571428571429" y="575.88" fill="#172A30" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="32" font-weight="700" text-anchor="middle">λ = 0</text>
+<text x="262.8571428571429" y="625.0" fill="#51656A" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="25" font-weight="700" text-anchor="middle">= 0</text>
+<rect x="368.7142857142857" y="448" width="199.71428571428572" height="76" rx="6" fill="#D7E6E3" stroke="none" stroke-width="2"/>
+<text x="468.57142857142856" y="575.88" fill="#172A30" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="32" font-weight="700" text-anchor="middle">λ = 1</text>
+<text x="468.57142857142856" y="625.0" fill="#51656A" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="25" font-weight="700" text-anchor="middle">(0, 10⁻⁴)</text>
+<rect x="574.4285714285714" y="448" width="199.71428571428572" height="76" rx="6" fill="#B9DBD5" stroke="none" stroke-width="2"/>
+<text x="674.2857142857143" y="575.88" fill="#172A30" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="32" font-weight="700" text-anchor="middle">λ = 2</text>
+<text x="674.2857142857143" y="625.0" fill="#51656A" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="25" font-weight="700" text-anchor="middle">[10⁻⁴, .01)</text>
+<rect x="780.1428571428571" y="448" width="199.71428571428572" height="76" rx="6" fill="#8BC7BC" stroke="none" stroke-width="2"/>
+<text x="880.0" y="575.88" fill="#172A30" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="32" font-weight="700" text-anchor="middle">λ = 3</text>
+<text x="880.0" y="625.0" fill="#51656A" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="25" font-weight="700" text-anchor="middle">[.01, .28)</text>
+<rect x="985.8571428571429" y="448" width="199.71428571428572" height="76" rx="6" fill="#5AA99D" stroke="none" stroke-width="2"/>
+<text x="1085.7142857142858" y="575.88" fill="#172A30" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="32" font-weight="700" text-anchor="middle">λ = 4</text>
+<text x="1085.7142857142858" y="625.0" fill="#51656A" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="25" font-weight="700" text-anchor="middle">[.28, .60)</text>
+<rect x="1191.5714285714287" y="448" width="199.71428571428572" height="76" rx="6" fill="#078F84" stroke="none" stroke-width="2"/>
+<text x="1291.4285714285716" y="575.88" fill="#172A30" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="32" font-weight="700" text-anchor="middle">λ = 5</text>
+<text x="1291.4285714285716" y="625.0" fill="#51656A" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="25" font-weight="700" text-anchor="middle">[.60, .92)</text>
+<rect x="1397.2857142857142" y="448" width="199.71428571428572" height="76" rx="6" fill="#006B65" stroke="none" stroke-width="2"/>
+<text x="1497.142857142857" y="575.88" fill="#172A30" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="32" font-weight="700" text-anchor="middle">λ = 6</text>
+<text x="1497.142857142857" y="625.0" fill="#51656A" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="25" font-weight="700" text-anchor="middle">[.92, 1]</text>
+<line x1="160" y1="365" x2="1600" y2="365" stroke="#006B65" stroke-width="4" stroke-linecap="round"/>
+<polygon points="1600,365 1584.0,357.32 1584.0,372.68" fill="#006B65"/>
+<text x="880.0" y="340.24" fill="#006B65" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="36" font-weight="700" text-anchor="middle">λ_c continuous scale → thresholds</text>
+<text x="160" y="772.72" fill="#51656A" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="33" font-weight="400" text-anchor="start">Threshold intervals are labelled, but widths here are equal for legibility.</text>
+<rect x="1680" y="310" width="430" height="440" rx="16" fill="#FBE9DA" stroke="#E07028" stroke-width="3"/>
+<polyline points="1783.0,494.2 1827.8,494.2 1867.0,455.0 1867.0,382.2 1895.0,354.2 1924.12,382.2 1924.12,460.6 1958.84,494.2 2007.0,494.2" fill="none" stroke="#E07028" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+<line x1="1867.0" y1="441.56" x2="1924.12" y2="441.56" stroke="#9CAEB1" stroke-width="3" stroke-linecap="round"/>
+<line x1="1867.0" y1="423.64" x2="1924.12" y2="423.64" stroke="#9CAEB1" stroke-width="3" stroke-linecap="round"/>
+<line x1="1867.0" y1="405.72" x2="1924.12" y2="405.72" stroke="#9CAEB1" stroke-width="3" stroke-linecap="round"/>
+<text x="1895" y="621.28" fill="#E07028" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="42" font-weight="700" text-anchor="middle">λ = 7</text>
+<text x="1895" y="668.88" fill="#172A30" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="32" font-weight="700" text-anchor="middle">λ_c undefined</text>
+<line x1="160" y1="885" x2="2100" y2="885" stroke="#9CAEB1" stroke-width="2" stroke-linecap="round"/>
+<text x="1120" y="966.24" fill="#172A30" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="36" font-weight="700" text-anchor="middle">λ_c = Φ with R;  ε·γ for VC without R;  0 without either</text>
+<rect x="82" y="1142" width="2076" height="72" rx="12" fill="#EAF5F3" stroke="none" stroke-width="2"/>
+<text x="1120" y="1185.36" fill="#006B65" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="29" font-weight="700" text-anchor="middle">Thresholds are conventional, not derived constants. λ=7 is not a point above λ_c=1 (Ver2 clarification).</text>
+</svg>

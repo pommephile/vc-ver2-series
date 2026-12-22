@@ -1,0 +1,2 @@
+JA: 中級：座標から結論まで。仮定と結論をセットで読む。
+EN: Object, record, chosen coproduct, assumptions, and a conditional consequence.

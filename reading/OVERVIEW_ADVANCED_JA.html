@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>数学がどこまで届くか — Ver2 研究シリーズ</title>
+<link rel="alternate" hreflang="en" href="OVERVIEW_ADVANCED_EN.html">
+<style>
+:root { color-scheme: light; --paper:#f9f7f0; --panel:#fffdf9; --ink:#232820; --muted:#4c5249; --rule:#d5d6c9; --accent:#31593f; --wash:#e9eee3; }
+body[data-level="history"] { --paper:#fbf7ef; --panel:#fffdf8; --ink:#29261f; --muted:#565244; --rule:#dcd1ba; --accent:#725121; --wash:#f3ead6; }
+body[data-level="intermediate"] { --paper:#f2f6f8; --panel:#fcfeff; --ink:#1b2930; --muted:#42525a; --rule:#c6d6dd; --accent:#18556b; --wash:#e5eff4; }
+body[data-level="advanced"] { --paper:#faf5f0; --panel:#fffdfa; --ink:#2d2420; --muted:#5b4d45; --rule:#ddcec2; --accent:#85462b; --wash:#f3e7dc; }
+* { box-sizing:border-box; }
+body { margin:0; background:var(--paper); color:var(--ink); font:1.09rem/1.72 Georgia, "Hiragino Mincho ProN", "Yu Mincho", serif; overflow-wrap:break-word; }
+:lang(ja) body { line-height:1.95; }
+header.site, main { width:min(calc(100% - 2.25rem), 46rem); margin-inline:auto; }
+header.site { border-bottom:1px solid var(--rule); padding-block:.8rem; }
+header.site nav, .levels, .toc ul { display:flex; flex-wrap:wrap; gap:.25rem 1.1rem; align-items:baseline; margin:0; padding:0; list-style:none; }
+header.site nav, .toc, .kicker, .facts dt, small { font-family:system-ui, "Hiragino Sans", sans-serif; }
+header.site nav { font-size:.86rem; }
+header.site strong { flex:1 0 100%; font-size:.95rem; }
+@media(min-width:42rem) { header.site strong { flex:1 0 auto; } }
+main { padding-block:clamp(2rem, 6vw, 3.6rem) 4rem; }
+a { color:var(--accent); text-underline-offset:.17em; }
+a:focus-visible, summary:focus-visible { outline:2px solid var(--accent); outline-offset:3px; }
+.kicker { color:var(--accent); font-size:.84rem; font-weight:700; margin:0 0 .6rem; }
+h1 { font-size:clamp(2.1rem, 5.7vw, 3.25rem); letter-spacing:-.025em; line-height:1.21; margin:0 0 .6rem; text-wrap:balance; }
+.lead { margin:.9rem 0 1.4rem; font-size:1.19rem; color:var(--muted); }
+.toc { font-size:.84rem; border-block:1px solid var(--rule); padding:.55rem 0; }
+section { margin:2.25rem 0 0; scroll-margin-top:1rem; }
+h2 { font-size:clamp(1.34rem, 3.4vw, 1.78rem); margin:0 0 .55rem; line-height:1.38; text-wrap:balance; }
+p { margin:.65rem 0 .95rem; }
+ul, ol { padding-inline-start:1.3rem; }
+li { margin-block:.22rem; }
+dl.facts { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,2fr); gap:.55rem .8rem; margin:1rem 0; padding:1rem; background:var(--panel); border:1px solid var(--rule); }
+.facts dt { color:var(--accent); font-size:.9rem; font-weight:700; line-height:1.6; }
+.facts dd { margin:0; line-height:1.65; }
+@media(max-width:29rem) { dl.facts { grid-template-columns:1fr; gap:.16rem; } .facts dd + dt { margin-top:.55rem; } }
+figure, .equation, details { margin:1rem 0; padding:.85rem 1rem; background:var(--panel); border:1px solid var(--rule); }
+figcaption, summary { font-weight:700; color:var(--accent); }
+summary { cursor:pointer; }
+.cuts { display:flex; flex-wrap:wrap; gap:.35rem .65rem; list-style:none; padding:0; margin:.5rem 0 0; }
+.cuts li { background:var(--wash); padding:.1rem .45rem; margin:0; }
+.equation { margin-block:1rem; font-family:"Cambria Math","STIX Two Math",serif; line-height:1.65; }
+.equation span { display:inline-block; }
+code { font-size:.86em; overflow-wrap:anywhere; }
+footer { margin-top:3rem; border-top:1px solid var(--rule); padding-top:1rem; }
+footer h2 { font-size:1.12rem; }
+@media print { body { background:#fff; } header.site nav { display:none; } figure, .equation, dl { break-inside:avoid; } }
+</style>
+<style id="figcss">
+.figures{margin:2.2em 0 2.6em;padding:0}
+.figures h2{font-size:1.25em;margin:0 0 .8em}
+figure.fig{margin:0 0 1.6em;padding:0}
+figure.fig img{display:block;width:100%;height:auto;border:1px solid rgba(0,0,0,.12);background:#fff}
+figure.fig figcaption{margin-top:.55em;font-size:.88em;line-height:1.65}
+.figen{display:block;font-weight:600}
+.figja{display:block;opacity:.8}
+.fignote{display:block;font-size:.88em;opacity:.65;margin-top:.25em}
+.figid{display:block;font-size:.8em;opacity:.55;margin-top:.25em}
+</style>
+</head>
+<body data-level="advanced">
+<header class="site"><nav aria-label="シリーズ内の案内">
+<strong>Ver2 研究シリーズ</strong>
+<ul class="levels"><li><a href="OVERVIEW_HISTORY_JA.html">Ver1からVer2へ</a></li>
+<li><a href="OVERVIEW_BEGINNER_JA.html">初級</a></li>
+<li><a href="OVERVIEW_INTERMEDIATE_JA.html">中級</a></li>
+<li><a href="OVERVIEW_ADVANCED_JA.html" aria-current="page">上級</a></li></ul>
+<a lang="en" hreflang="en" href="OVERVIEW_ADVANCED_EN.html">English</a>
+</nav></header>
+<main>
+<article>
+<header>
+<p class="kicker">上級向け総説</p>
+<h1>数学がどこまで届くか</h1>
+<p class="lead">Ver2 研究シリーズを、空間と写像の型を明示したモデルの集まりとして読みます。各論文が扱う空間と写像、仮定から導けること、形式検証と経験的解釈の境界を追います。</p>
+<nav class="toc" aria-label="目次"><ul><li><a href="#typing">対象の空間と写像の型を確かめる</a></li><li><a href="#implications">代数的な主張を仮定の範囲で読む</a></li><li><a href="#metrics">重みが距離を定める範囲を見きわめる</a></li><li><a href="#evidence">シリーズ全体で証拠をたどる</a></li></ul></nav>
+</header>
+<section id="typing">
+<h2>対象の空間と写像の型を確かめる</h2>
+<p>RW-01 は核酸をもつ対象に VC、RW-02 は酵素に EC-O という有限の座標系を与えます。RW-03 は、共通する役割を介して情報側と触媒側のデータを組にします。<i>r</i><sub>I</sub> と <i>r</i><sub>C</sub> が共通の役割集合 <i>R</i> に値を取るなら、ファイバー積は <i>r</i><sub>I</sub>(<i>x</i>) = <i>r</i><sub>C</sub>(<i>y</i>) を満たす組 (<i>x</i>, <i>y</i>) の集合です。比較に使う重みを変えても、この等式は保たれます。役割写像を変えれば、条件を満たす組が変わり得ます。</p>
+<p>体 <i>k</i> 上の余単位付き余代数では、Δ の型は <i>C</i> → <i>C</i> ⊗ <i>C</i>、ε の型は <i>C</i> → <i>k</i> です。<i>C</i><sub>1</sub> ⊗ <i>C</i><sub>2</sub> への座標の分解は二つの因子を明示します。これを <i>C</i> 上の余積として使うには、二つの因子を共通の空間でどう扱うかを指定し、そこで公理を確かめます。Hopf 代数では、余積は積・単位とも両立し、対蹠写像は固有の公理を満たします。余代数の分解を保つ写像 <i>f</i> に対しては、Δ′<i>f</i> = (<i>f</i> ⊗ <i>f</i>)Δ と ε′<i>f</i> = ε の両方を確かめます。<a href="https://www.math.purdue.edu/~otsymbal/MATH%20667%20%28Spring%202018%29/MATH667_LectureNotes/01.%20Lecture%201.pdf#page=1">余代数と余代数の射の定義</a>。</p>
+</section>
+<section id="implications">
+<h2>代数的な主張を仮定の範囲で読む</h2>
+<p>RW-04 §3.2 の橋渡しの議論は、短い計算で内部整合性を確かめられます。<i>g</i> が群様元なら ε(<i>g</i>) = 1 です。印字された式 <i>g</i> ⊗ 1 + <i>g</i> ⊗ <i>x</i> に ε ⊗ id を適用すると 1 + <i>x</i> が得られます。余単位律の要求値は <i>x</i> なので、この元について示された余積式に問題があると分かります。Milnor–Moore の定理は、標数0の体上の連結な次数付き余可換 Hopf 代数を、原始元の普遍包絡代数として記述します。特定の橋渡し元の存在には、モデル固有の構成または定理が必要です。<a href="https://www.sas.rochester.edu/mth/sites/doug-ravenel/otherpapers/Milnor-Moore.pdf">Milnor–Moore 原論文の定理 5.18 と付録</a>。</p>
+<p>RW-07 の余根基による排除の議論は、H<sub>RNA</sub> の成分と写像に基づきます。Lean ファイルには、抽象化した論理の核と閾値の有限計算の一部が形式化されています。RW-08 では証明の射程が三通りに分かれます。Q1 は連結性を仮定し、Q3b は値が未計算の代謝閉包数 <i>n</i><sub>mc</sub> = 64 を条件とします。Q4 は指定の対称性のもとでコドンの家族構造を扱い、個々のアミノ酸割当には追加情報が必要です。Q2 は未解決で、Q3a は経験的な問いとして残ります。RW-09 でも、Lean で検査したブール論理の核と、生命度の指標の生物学的解釈とでは、根拠が異なります。</p>
+</section>
+<section id="metrics">
+<h2>重みが距離を定める範囲を見きわめる</h2>
+<p>非負の重みを固定すると、∑<sub>i</sub> <i>w</i><sub>i</sub> · 1[<i>x</i><sub>i</sub> ≠ <i>y</i><sub>i</sub>] は座標組上の擬距離になります。距離0は、正の重みを持つ座標での一致にあたります。その同値類の上では距離になり、残した軸への射影が単射となる母集団上でも距離になります。より細かい空間からの観測写像 π を介した比較 <i>d</i><sub>w</sub>(π(<i>x</i>), π(<i>y</i>)) では、π が異なる対象を同じ座標に写すことでも区別が失われ得ます。</p>
+<dl class="facts">
+<dt>FC と有機化学の束</dt><dd>OC-03 には離散座標と実数値の座標が混在します。離散的な比較には観測写像や区間分けの規則が必要で、異なる元の値が同じ区間に入ることがあります。OC-05 の FC への写像には、<i>e</i> の意味と値域の整合も必要です。代表例の表だけでは、FC の重みを推定するための反応母集団は得られません。</dd>
+<dt>BEC と許容される組</dt><dd>XC-01 は底空間、候補となるファイバー、許容条件を分けます。底とファイバーの両方を固定した有限座標空間で表せる場合、両者の固定重み付き比較の和は三角不等式を満たします。ファイバー座標を固定すると底での比較に帰着します。何が許容されるかはモデルの条件で決まります。</dd>
+<dt>M-FES と細胞の観測</dt><dd>XC-02 では、形質進化の Ornstein–Uhlenbeck モデルに由来する λ を使います。M-FES–UC-O の橋渡しは、観測写像を明示して記述間をどう比べるかを扱います。細胞分類の拡張 MC-O、pMC-O、UC-O にはそれぞれの母集団と座標系があります。記述間の対応は、明示された仮定のもとで比較の根拠になります。モデル間で閾値を換算するには別の結果が要ります。新しい OU 推定値は未計算です。</dd>
+</dl>
+</section>
+<section id="evidence">
+<h2>シリーズ全体で証拠をたどる</h2>
+<p>論文と Lean の定理文を照合し、抽象的な含意、印字値の有限検査、独立に再現した解析を見分けます。たとえば RW-07 の閾値の検査では、印字された表との食い違いが見つかっています。閾値を生物学的にどう解釈するかは別途根拠が要ります。IF-01（ICOB）の Ver2 検査は報告値を対象とし、元データと解析コードはコーパスに収録されていません。SP-01 と SP-02 の進化モデルにも、固有の仮定と未確認の経験的な入力があります。より広い結論を導くときは、元の入力とモデルの仮定をそれぞれ確かめる必要があります。</p>
+<p>撤回された主張も記録されています。固定重みの無条件の最適性、入力を失った旧相関、参照分類との一致が一般に改善するという主張はいずれも撤回済みです。重みを変えた結果、距離の順序が変わることはあります。経験的な一致の改善を主張するには、再現できる比較データと明示した評価手順が必要です。</p>
+<p><a href="SYNTHESIS.html#sec-7" hreflang="ja">研究シリーズの地図</a>には、原本64件から整理した正規23グループが並びます。本体15本（RW と OC）、実証1本（IF）、スピンオフ2本（SP）、横断研究2本（XC）、読み物3群です。細胞分類の拡張と M-FES との橋渡しも、これらと並べて索引からたどれます。形式化の範囲は <code>LEAN_COVERAGE.md</code> と各論文の Ver2 注記、比較の根拠は <code>VER2_JUDGEMENT.md</code> と拡張の <code>FC_BEC_MFES_Ver2.md</code>、<code>Connections.lean</code> を参照してください。</p>
+</section>
+
+<section class="figures" id="figures">
+<h2>図</h2>
+<figure class="fig" id="fig-FIG-OVA-1">
+<a href="../figures/FIG-OVA-1_types-spaces-maps.svg"><img src="../figures/FIG-OVA-1_types-spaces-maps.png" alt="Type signatures for the coproduct, counit, and matching-role condition for a fiber product." width="2240" height="1260"></a>
+<figcaption>
+<span class="figen" lang="ja">上級：空間と写像の型を明示する。Δ と ε、ファイバー積の等式。</span>
+<span class="figid">FIG-OVA-1 · <a href="../figures/FIG-OVA-1_types-spaces-maps.png">PNG</a> · <a href="../figures/FIG-OVA-1_types-spaces-maps.svg">SVG</a> · <a href="../figures/index.html">figure index</a></span>
+</figcaption></figure>
+<figure class="fig" id="fig-FIG-OVA-2">
+<a href="../figures/FIG-OVA-2_lean-verification-scope.svg"><img src="../figures/FIG-OVA-2_lean-verification-scope.png" alt="Lean-checked arithmetic, finite tables, and abstract logical cores are separated from unformalised constructions and empirical inputs." width="2240" height="1260"></a>
+<figcaption>
+<span class="figen" lang="ja">上級：Lean の検証範囲（印字算術・有限表・抽象核）と、未検証の範囲。</span>
+<span class="figid">FIG-OVA-2 · <a href="../figures/FIG-OVA-2_lean-verification-scope.png">PNG</a> · <a href="../figures/FIG-OVA-2_lean-verification-scope.svg">SVG</a> · <a href="../figures/index.html">figure index</a></span>
+</figcaption></figure>
+</section>
+<footer>
+<h2>出典と関連資料</h2>
+<ul>
+<li><a href="SYNTHESIS.html#sec-5" hreflang="ja">統合総説・論文別道標</a></li>
+<li><a href="OVERVIEW_ADVANCED_EN.html" hreflang="en">英語原文</a></li>
+</ul>
+</footer>
+</article>
+</main>
+</body>
+</html>

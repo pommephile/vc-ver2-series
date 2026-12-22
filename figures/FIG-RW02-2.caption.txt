@@ -1,0 +1,3 @@
+JA: EC ツリーは非直交で多機能酵素を表せず、自己参照の軸も持たない。EC-O の動機。
+EN: A bifunctional DHFR–TS enzyme represented by two EC-O coordinate tuples.
+NOTE: EC can assign multiple EC numbers; the contrast is explicit independent coordinate encoding, not denial of existing multi-annotation.

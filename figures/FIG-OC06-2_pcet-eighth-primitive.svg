@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2240" height="1260" viewBox="0 0 2240 1260">
+<rect x="0" y="0" width="2240" height="1260" rx="0" fill="#FFFFFF" stroke="none" stroke-width="2"/>
+<text x="80" y="88.68" fill="#172A30" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="52" font-weight="700" text-anchor="start">PCET: an eighth proposed primitive</text>
+<text x="82" y="140.2" fill="#51656A" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="30" font-weight="400" text-anchor="start">A concerted proton–electron transfer uses coupled changes, not necessarily an intermediate with only one transfer completed.</text>
+<line x1="82" y1="166" x2="2158" y2="166" stroke="#9CAEB1" stroke-width="2" stroke-linecap="round"/>
+<text x="95" y="258.56" fill="#006B65" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="34" font-weight="700" text-anchor="start">Sequential representation</text>
+<circle cx="250" cy="520" r="66" fill="#FFFFFF" stroke="#326083" stroke-width="4"/>
+<text x="250" y="530.76" fill="#326083" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="39" font-weight="700" text-anchor="middle">start</text>
+<circle cx="550" cy="410" r="66" fill="#FFFFFF" stroke="#E07028" stroke-width="4"/>
+<text x="550" y="420.76" fill="#E07028" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="39" font-weight="700" text-anchor="middle">e⁻</text>
+<circle cx="850" cy="520" r="66" fill="#FFFFFF" stroke="#078F84" stroke-width="4"/>
+<text x="850" y="530.76" fill="#078F84" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="39" font-weight="700" text-anchor="middle">H⁺</text>
+<line x1="320" y1="490" x2="470" y2="425" stroke="#9CAEB1" stroke-width="4" stroke-linecap="round"/>
+<polygon points="470,425 454.4822992647586,424.4005303247975 459.82614322656354,436.7324779289629" fill="#9CAEB1"/>
+<line x1="625" y1="425" x2="780" y2="490" stroke="#9CAEB1" stroke-width="4" stroke-linecap="round"/>
+<polygon points="780,490 769.6880819188051,478.38868028660283 764.490475389996,490.7829727783783" fill="#9CAEB1"/>
+<text x="550" y="647.72" fill="#51656A" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="33" font-weight="700" text-anchor="middle">two-step intermediate</text>
+<line x1="1055" y1="205" x2="1055" y2="750" stroke="#9CAEB1" stroke-width="2" stroke-linecap="round"/>
+<text x="1120" y="258.56" fill="#006B65" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="34" font-weight="700" text-anchor="start">Concerted PCET</text>
+<circle cx="1340" cy="485" r="70" fill="#FFFFFF" stroke="#326083" stroke-width="4"/>
+<circle cx="1950" cy="485" r="70" fill="#FFFFFF" stroke="#078F84" stroke-width="4"/>
+<polyline points="1420.0,475.0 1435.0055555555555,459.5333333333333 1450.0222222222221,445.1333333333334 1465.0500000000002,431.8 1480.0888888888887,419.5333333333334 1495.138888888889,408.33333333333337 1510.2000000000003,398.20000000000005 1525.2722222222221,389.1333333333333 1540.3555555555556,381.1333333333334 1555.4499999999998,374.2 1570.5555555555557,368.33333333333337 1585.6722222222222,363.5333333333333 1600.8,359.8 1615.9388888888889,357.1333333333333 1631.088888888889,355.53333333333336 1646.25,355.0 1661.4222222222224,355.5333333333333 1676.6055555555554,357.1333333333333 1691.8000000000002,359.8 1707.0055555555555,363.53333333333336 1722.2222222222222,368.3333333333333 1737.45,374.2 1752.6888888888889,381.1333333333333 1767.9388888888889,389.1333333333333 1783.2,398.20000000000005 1798.4722222222222,408.33333333333337 1813.7555555555555,419.53333333333336 1829.05,431.8 1844.3555555555556,445.1333333333334 1859.6722222222222,459.5333333333333 1875.0,475.0" fill="none" stroke="#006B65" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+<line x1="1859.6722222222222" y1="459.5333333333333" x2="1875.0" y2="475.0" stroke="#006B65" stroke-width="6" stroke-linecap="round"/>
+<polygon points="1875.0,475.0 1868.466506949857,456.13301644237396 1856.192717436028,468.2965887371491" fill="#006B65"/>
+<text x="1650" y="332.92" fill="#006B65" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="38" font-weight="700" text-anchor="middle">e⁻</text>
+<polyline points="1420.0,520.0 1435.0055555555555,537.0777777777778 1450.0222222222221,552.9777777777779 1465.0500000000002,567.7 1480.0888888888887,581.2444444444444 1495.138888888889,593.6111111111112 1510.2000000000003,604.8000000000001 1525.2722222222221,614.8111111111111 1540.3555555555556,623.6444444444445 1555.4499999999998,631.3 1570.5555555555557,637.7777777777778 1585.6722222222222,643.0777777777778 1600.8,647.2 1615.9388888888889,650.1444444444444 1631.088888888889,651.911111111111 1646.25,652.5 1661.4222222222224,651.911111111111 1676.6055555555554,650.1444444444444 1691.8000000000002,647.2 1707.0055555555555,643.0777777777778 1722.2222222222222,637.7777777777778 1737.45,631.3 1752.6888888888889,623.6444444444445 1767.9388888888889,614.8111111111111 1783.2,604.8 1798.4722222222222,593.6111111111111 1813.7555555555555,581.2444444444444 1829.05,567.7 1844.3555555555556,552.9777777777778 1859.6722222222222,537.0777777777778 1875.0,520.0" fill="none" stroke="#E07028" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+<line x1="1859.6722222222222" y1="537.0777777777778" x2="1875.0" y2="520.0" stroke="#E07028" stroke-width="6" stroke-linecap="round"/>
+<polygon points="1875.0,520.0 1856.5469838080633,527.6246831685074 1869.4069039177932,539.1668170600964" fill="#E07028"/>
+<text x="1650" y="716.92" fill="#E07028" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="38" font-weight="700" text-anchor="middle">H⁺</text>
+<text x="1650" y="783.92" fill="#172A30" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="38" font-weight="700" text-anchor="middle">coupled event · p₈</text>
+<rect x="160" y="900" width="220" height="110" rx="10" fill="#EAF5F3" stroke="#9CAEB1" stroke-width="2"/>
+<text x="270" y="969.44" fill="#172A30" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="41" font-weight="700" text-anchor="middle">r</text>
+<rect x="403" y="900" width="220" height="110" rx="10" fill="#EAF5F3" stroke="#9CAEB1" stroke-width="2"/>
+<text x="513" y="969.44" fill="#172A30" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="41" font-weight="700" text-anchor="middle">e</text>
+<rect x="646" y="900" width="220" height="110" rx="10" fill="#EAF5F3" stroke="#9CAEB1" stroke-width="2"/>
+<text x="756" y="969.44" fill="#172A30" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="41" font-weight="700" text-anchor="middle">s</text>
+<rect x="889" y="900" width="220" height="110" rx="10" fill="#EAF5F3" stroke="#9CAEB1" stroke-width="2"/>
+<text x="999" y="969.44" fill="#172A30" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="41" font-weight="700" text-anchor="middle">c</text>
+<rect x="1132" y="900" width="220" height="110" rx="10" fill="#EAF5F3" stroke="#9CAEB1" stroke-width="2"/>
+<text x="1242" y="969.44" fill="#172A30" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="41" font-weight="700" text-anchor="middle">k</text>
+<rect x="1375" y="900" width="220" height="110" rx="10" fill="#EAF5F3" stroke="#9CAEB1" stroke-width="2"/>
+<text x="1485" y="969.44" fill="#172A30" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="41" font-weight="700" text-anchor="middle">λ</text>
+<rect x="1618" y="900" width="220" height="110" rx="10" fill="#EAF5F3" stroke="#9CAEB1" stroke-width="2"/>
+<text x="1728" y="969.44" fill="#172A30" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="41" font-weight="700" text-anchor="middle">σ</text>
+<rect x="1861" y="900" width="220" height="110" rx="10" fill="#FBE9DA" stroke="#E07028" stroke-width="3"/>
+<text x="1971" y="969.44" fill="#E07028" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="41" font-weight="700" text-anchor="middle">p</text>
+<rect x="82" y="1142" width="2076" height="72" rx="12" fill="#EAF5F3" stroke="none" stroke-width="2"/>
+<text x="1120" y="1185.36" fill="#006B65" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="29" font-weight="700" text-anchor="middle">The paper proposes PCET irreducibility and an eight-coordinate FC extension. The arrows illustrate concerted coupling, not a specific reaction.</text>
+</svg>

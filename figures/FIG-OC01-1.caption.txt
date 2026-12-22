@@ -1,0 +1,3 @@
+JA: SC：分子の結合を順序付きの断片対へ切り分ける余積。
+EN: A bond graph, alternative cuts, and ordered pairs of fragments.
+NOTE: Illustrative graph; not a proposed chemical synthesis or an exhaustive coproduct.

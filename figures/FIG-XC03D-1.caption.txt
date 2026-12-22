@@ -1,0 +1,2 @@
+JA: 概観マップ：VC・EC-O・IC-O・H_RNA・相転移の関係。
+EN: Three classification spaces, three companion analyses, H_RNA and phase-transition questions.

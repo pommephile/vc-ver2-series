@@ -1,0 +1,3 @@
+JA: SC の余根基 C0 は試薬ゼロ。フィルトレーションが逆合成の深さを表す。
+EN: Selected filtration layers from Paper I’s illustrative table; the starting horizon matters.
+NOTE: The drawings are carbon skeletons only. The paper's DBE lower-bound examples contain inconsistencies; no such bound is asserted here.

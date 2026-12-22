@@ -1,0 +1,2 @@
+JA: 3つの余積（対角・次元・区間）と3つの構造の対応（読み物版）。
+EN: Diagonal copies, dimensional factorisation and intermediate-point incidence as three different readings.

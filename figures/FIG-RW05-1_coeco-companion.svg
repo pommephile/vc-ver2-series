@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2240" height="1260" viewBox="0 0 2240 1260">
+<rect x="0" y="0" width="2240" height="1260" rx="0" fill="#FFFFFF" stroke="none" stroke-width="2"/>
+<text x="80" y="88.68" fill="#172A30" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="52" font-weight="700" text-anchor="start">coEC-O: read the enzyme description in reverse</text>
+<text x="82" y="140.2" fill="#51656A" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="30" font-weight="400" text-anchor="start">EC-O records seven attributes. Its coalgebraic companion specifies how a description is decomposed.</text>
+<line x1="82" y1="166" x2="2158" y2="166" stroke="#9CAEB1" stroke-width="2" stroke-linecap="round"/>
+<text x="90" y="273.56" fill="#006B65" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="34" font-weight="700" text-anchor="start">One enzyme</text>
+<polygon points="129.5,611.5 98.9,516.3 172.0,417.7 265.5,434.7 338.6,407.5 376.0,506.1 304.6,545.2 350.5,623.4 231.5,652.3 175.4,586.0" fill="#078F84"/>
+<polyline points="129.5,611.5 98.9,516.3 172.0,417.7 265.5,434.7 338.6,407.5 376.0,506.1 304.6,545.2 350.5,623.4 231.5,652.3 175.4,586.0 129.5,611.5" fill="none" stroke="#172A30" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<line x1="430" y1="535" x2="650" y2="535" stroke="#006B65" stroke-width="4" stroke-linecap="round"/>
+<polygon points="650,535 634.0,527.32 634.0,542.68" fill="#006B65"/>
+<text x="530" y="481.04" fill="#172A30" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="31" font-weight="700" text-anchor="middle">describe</text>
+<rect x="700" y="460" width="120" height="130" rx="8" fill="#EAF5F3" stroke="#9CAEB1" stroke-width="1.7"/>
+<text x="760.0" y="514.08" fill="#172A30" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="37" font-weight="700" text-anchor="middle">r</text>
+<rect x="830" y="460" width="120" height="130" rx="8" fill="#EAF5F3" stroke="#9CAEB1" stroke-width="1.7"/>
+<text x="890.0" y="514.08" fill="#172A30" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="37" font-weight="700" text-anchor="middle">s</text>
+<rect x="960" y="460" width="120" height="130" rx="8" fill="#EAF5F3" stroke="#9CAEB1" stroke-width="1.7"/>
+<text x="1020.0" y="514.08" fill="#172A30" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="37" font-weight="700" text-anchor="middle">c</text>
+<rect x="1090" y="460" width="120" height="130" rx="8" fill="#EAF5F3" stroke="#9CAEB1" stroke-width="1.7"/>
+<text x="1150.0" y="514.08" fill="#172A30" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="37" font-weight="700" text-anchor="middle">l</text>
+<rect x="1220" y="460" width="120" height="130" rx="8" fill="#EAF5F3" stroke="#9CAEB1" stroke-width="1.7"/>
+<text x="1280.0" y="514.08" fill="#172A30" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="37" font-weight="700" text-anchor="middle">e</text>
+<rect x="1350" y="460" width="120" height="130" rx="8" fill="#EAF5F3" stroke="#9CAEB1" stroke-width="1.7"/>
+<text x="1410.0" y="514.08" fill="#172A30" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="37" font-weight="700" text-anchor="middle">g</text>
+<rect x="1480" y="460" width="120" height="130" rx="8" fill="#FBE9DA" stroke="#9CAEB1" stroke-width="1.7"/>
+<text x="1540.0" y="514.08" fill="#172A30" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="37" font-weight="700" text-anchor="middle">σ</text>
+<text x="1150" y="666.88" fill="#172A30" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="32" font-weight="700" text-anchor="middle">EC-O coordinate tuple</text>
+<line x1="1150" y1="698" x2="1150" y2="793" stroke="#006B65" stroke-width="4" stroke-linecap="round"/>
+<polygon points="1150,793 1157.68,777.0 1142.32,777.0" fill="#006B65"/>
+<rect x="360" y="850" width="110" height="105" rx="8" fill="#EAF5F3" stroke="#9CAEB1" stroke-width="1.7"/>
+<text x="415.0" y="904.08" fill="#172A30" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="37" font-weight="700" text-anchor="middle">r</text>
+<rect x="480" y="850" width="110" height="105" rx="8" fill="#EAF5F3" stroke="#9CAEB1" stroke-width="1.7"/>
+<text x="535.0" y="904.08" fill="#172A30" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="37" font-weight="700" text-anchor="middle">s</text>
+<rect x="600" y="850" width="110" height="105" rx="8" fill="#EAF5F3" stroke="#9CAEB1" stroke-width="1.7"/>
+<text x="655.0" y="904.08" fill="#172A30" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="37" font-weight="700" text-anchor="middle">c</text>
+<rect x="720" y="850" width="110" height="105" rx="8" fill="#EAF5F3" stroke="#9CAEB1" stroke-width="1.7"/>
+<text x="775.0" y="904.08" fill="#172A30" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="37" font-weight="700" text-anchor="middle">l</text>
+<rect x="840" y="850" width="110" height="105" rx="8" fill="#EAF5F3" stroke="#9CAEB1" stroke-width="1.7"/>
+<text x="895.0" y="904.08" fill="#172A30" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="37" font-weight="700" text-anchor="middle">e</text>
+<rect x="960" y="850" width="110" height="105" rx="8" fill="#EAF5F3" stroke="#9CAEB1" stroke-width="1.7"/>
+<text x="1015.0" y="904.08" fill="#172A30" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="37" font-weight="700" text-anchor="middle">g</text>
+<text x="1160" y="921.36" fill="#172A30" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="54" font-weight="700" text-anchor="middle">⊗</text>
+<rect x="1290" y="850" width="150" height="105" rx="8" fill="#FBE9DA" stroke="#9CAEB1" stroke-width="1.7"/>
+<text x="1365.0" y="904.08" fill="#172A30" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="37" font-weight="700" text-anchor="middle">σ</text>
+<text x="1710" y="900.04" fill="#E07028" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="31" font-weight="700" text-anchor="start">σ = σ_selfref</text>
+<text x="730" y="1004.2" fill="#172A30" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="30" font-weight="700" text-anchor="middle">external attributes</text>
+<text x="1365" y="1004.2" fill="#172A30" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="30" font-weight="700" text-anchor="middle">self-reference</text>
+<rect x="82" y="1142" width="2076" height="72" rx="12" fill="#EAF5F3" stroke="none" stroke-width="2"/>
+<text x="1120" y="1185.36" fill="#006B65" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="29" font-weight="700" text-anchor="middle">Coalgebraic reading: the coproduct separates dimensions; reversing the arrows is not reversing a biochemical reaction.</text>
+</svg>

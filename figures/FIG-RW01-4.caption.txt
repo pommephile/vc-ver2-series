@@ -1,0 +1,3 @@
+JA: VC コードの構造：Digits 1–6 の閉じた座標に、役割軸 k_role が加わる。
+EN: VC code read as a tuple with a distinguished role axis; a coordinate change is symbolic.
+NOTE: No claim is made that every Cartesian tuple is empirically occupied.

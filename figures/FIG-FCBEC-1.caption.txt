@@ -1,0 +1,2 @@
+JA: Ver2 構造追補：FC・BEC・M-FES の3本。
+EN: FC discretisation, independent BEC admissibility, and separate M-FES signal and Ver2 weights.

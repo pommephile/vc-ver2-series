@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2240" height="1260" viewBox="0 0 2240 1260">
+<rect x="0" y="0" width="2240" height="1260" rx="0" fill="#FFFFFF" stroke="none" stroke-width="2"/>
+<text x="80" y="88.68" fill="#172A30" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="52" font-weight="700" text-anchor="start">Phase Transition Problem: Q1–Q4</text>
+<text x="82" y="140.2" fill="#51656A" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="30" font-weight="400" text-anchor="start">Five questions or subquestions have different evidential status; a conditional result is not an unconditional solution.</text>
+<line x1="82" y1="166" x2="2158" y2="166" stroke="#9CAEB1" stroke-width="2" stroke-linecap="round"/>
+<circle cx="130" cy="302" r="48" fill="#078F84" stroke="none" stroke-width="2"/>
+<text x="130" y="310.2" fill="#FFFFFF" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="30" font-weight="700" text-anchor="middle">Q1</text>
+<text x="210" y="298.24" fill="#172A30" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="36" font-weight="700" text-anchor="start">Uniqueness of t*</text>
+<circle cx="950" cy="304" r="14" fill="#078F84" stroke="none" stroke-width="2"/>
+<circle cx="1012" cy="304" r="14" fill="#078F84" stroke="none" stroke-width="2"/>
+<line x1="950" y1="304" x2="1012" y2="304" stroke="#078F84" stroke-width="3" stroke-linecap="round"/>
+<circle cx="1074" cy="304" r="14" fill="#078F84" stroke="none" stroke-width="2"/>
+<line x1="1012" y1="304" x2="1074" y2="304" stroke="#078F84" stroke-width="3" stroke-linecap="round"/>
+<rect x="1220" y="265" width="300" height="78" rx="12" fill="#F8FBFA" stroke="#078F84" stroke-width="3"/>
+<text x="1370" y="312.36" fill="#172A30" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="29" font-weight="700" text-anchor="middle">Conditional</text>
+<text x="1585" y="298.2" fill="#51656A" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="30" font-weight="700" text-anchor="start">Connectedness of H_RNA</text>
+<line x1="90" y1="390" x2="2150" y2="390" stroke="#9CAEB1" stroke-width="1" stroke-linecap="round"/>
+<circle cx="130" cy="466" r="48" fill="#9CAEB1" stroke="none" stroke-width="2"/>
+<text x="130" y="474.2" fill="#FFFFFF" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="30" font-weight="700" text-anchor="middle">Q2</text>
+<text x="210" y="462.24" fill="#172A30" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="36" font-weight="700" text-anchor="start">Proto-PTC</text>
+<rect x="969.5" y="466.3" width="81.0" height="33.75" rx="16" fill="#326083" stroke="none" stroke-width="2"/>
+<rect x="959.6" y="432.1" width="100.8" height="34.2" rx="17" fill="#078F84" stroke="none" stroke-width="2"/>
+<polyline points="955.1,466.75 957.3050000000001,467.5097505012073 959.51,468.24768795035345 961.715,468.942625565764 963.9200000000001,469.57461112580813 966.125,470.12549981333706 968.33,470.5794751680761 970.535,470.923503190006 972.74,471.14770655605685 974.945,471.24564820605156 977.15,471.21451615591513 979.355,471.0552042320147 981.5600000000001,470.7722864086807 983.765,470.37388548570004 985.97,469.87143987615764 988.1750000000001,469.2793752003346 990.38,468.6146901144698 992.585,467.8964682655752 994.79,467.14533038447837 996.995,466.3828422479433 999.2,465.63089550775817 1001.405,464.91107916368645 1003.61,464.24405972580314 1005.815,463.64898786225694 1008.02,463.14294856808107 1010.225,462.74047064115234 1012.4300000000001,462.4531095486401 1014.635,462.28911566018724 1016.84,462.25319737311736 1019.0450000000001,462.34638593053535 1021.25,462.5660058135029 1023.455,462.9057515573532 1025.66,463.35586878668755 1027.865,463.90343427139095 1030.07,464.5327269630327 1032.275,465.2256793588962 1034.48,465.9623962346113 1036.685,466.721725852155 1038.89,467.481867243377 1041.095,468.2209961334472 1043.3,468.91789153345775 1045.505,469.5525450121965 1047.71,470.1067351544088 1049.915,470.56455071238287 1052.1200000000001,470.91284743075505 1054.325,471.14162542872435 1056.53,471.2443163047271 1058.7350000000001,471.21797172056415 1060.94,471.0633480505782 1063.145,470.7848846655336 1065.35,470.39057647468724" fill="none" stroke="#E07028" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="1110" y="480.96" fill="#51656A" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="44" font-weight="700" text-anchor="start">?</text>
+<rect x="1220" y="429" width="300" height="78" rx="12" fill="#F8FBFA" stroke="#9CAEB1" stroke-width="3"/>
+<text x="1370" y="476.36" fill="#172A30" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="29" font-weight="700" text-anchor="middle">Open</text>
+<text x="1585" y="462.2" fill="#51656A" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="30" font-weight="700" text-anchor="start">Unresolved</text>
+<line x1="90" y1="554" x2="2150" y2="554" stroke="#9CAEB1" stroke-width="1" stroke-linecap="round"/>
+<circle cx="130" cy="630" r="48" fill="#E9B62E" stroke="none" stroke-width="2"/>
+<text x="130" y="638.2" fill="#172A30" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="30" font-weight="700" text-anchor="middle">Q3a</text>
+<text x="210" y="626.24" fill="#172A30" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="36" font-weight="700" text-anchor="start">Full 64-codon code?</text>
+<rect x="910" y="596" width="34" height="34" rx="3" fill="#FFFFFF" stroke="#9CAEB1" stroke-width="2"/>
+<rect x="952" y="596" width="34" height="34" rx="3" fill="#FFFFFF" stroke="#9CAEB1" stroke-width="2"/>
+<rect x="994" y="596" width="34" height="34" rx="3" fill="#FFFFFF" stroke="#9CAEB1" stroke-width="2"/>
+<rect x="1036" y="596" width="34" height="34" rx="3" fill="#FFFFFF" stroke="#9CAEB1" stroke-width="2"/>
+<rect x="910" y="638" width="34" height="34" rx="3" fill="#FFFFFF" stroke="#9CAEB1" stroke-width="2"/>
+<rect x="952" y="638" width="34" height="34" rx="3" fill="#FFFFFF" stroke="#9CAEB1" stroke-width="2"/>
+<rect x="994" y="638" width="34" height="34" rx="3" fill="#FFFFFF" stroke="#9CAEB1" stroke-width="2"/>
+<rect x="1036" y="638" width="34" height="34" rx="3" fill="#FFFFFF" stroke="#9CAEB1" stroke-width="2"/>
+<rect x="1220" y="593" width="300" height="78" rx="12" fill="#F8FBFA" stroke="#E9B62E" stroke-width="3"/>
+<text x="1370" y="640.36" fill="#172A30" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="29" font-weight="700" text-anchor="middle">Empirical</text>
+<text x="1585" y="626.2" fill="#51656A" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="30" font-weight="700" text-anchor="start">Requires evidence</text>
+<line x1="90" y1="718" x2="2150" y2="718" stroke="#9CAEB1" stroke-width="1" stroke-linecap="round"/>
+<circle cx="130" cy="794" r="48" fill="#078F84" stroke="none" stroke-width="2"/>
+<text x="130" y="802.2" fill="#FFFFFF" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="30" font-weight="700" text-anchor="middle">Q3b</text>
+<text x="210" y="790.24" fill="#172A30" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="36" font-weight="700" text-anchor="start">Freezing after code</text>
+<rect x="939" y="782" width="85" height="65" rx="7" fill="#EAF5F3" stroke="#078F84" stroke-width="3"/>
+<circle cx="980" cy="774" r="34" fill="#FFFFFF" stroke="#078F84" stroke-width="4"/>
+<rect x="938" y="783" width="86" height="64" rx="7" fill="#EAF5F3" stroke="#078F84" stroke-width="3"/>
+<rect x="1220" y="757" width="300" height="78" rx="12" fill="#F8FBFA" stroke="#078F84" stroke-width="3"/>
+<text x="1370" y="804.36" fill="#172A30" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="29" font-weight="700" text-anchor="middle">Conditional</text>
+<text x="1585" y="790.2" fill="#51656A" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="30" font-weight="700" text-anchor="start">n_mc = 64 (uncomputed input)</text>
+<line x1="90" y1="882" x2="2150" y2="882" stroke="#9CAEB1" stroke-width="1" stroke-linecap="round"/>
+<circle cx="130" cy="958" r="48" fill="#E9B62E" stroke="none" stroke-width="2"/>
+<text x="130" y="966.2" fill="#172A30" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="30" font-weight="700" text-anchor="middle">Q4</text>
+<text x="210" y="954.24" fill="#172A30" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="36" font-weight="700" text-anchor="start">Partial uniqueness</text>
+<rect x="910" y="924" width="34" height="34" rx="3" fill="#078F84" stroke="#9CAEB1" stroke-width="2"/>
+<rect x="952" y="924" width="34" height="34" rx="3" fill="#078F84" stroke="#9CAEB1" stroke-width="2"/>
+<rect x="994" y="924" width="34" height="34" rx="3" fill="#078F84" stroke="#9CAEB1" stroke-width="2"/>
+<rect x="1036" y="924" width="34" height="34" rx="3" fill="#078F84" stroke="#9CAEB1" stroke-width="2"/>
+<rect x="910" y="966" width="34" height="34" rx="3" fill="#FFFFFF" stroke="#9CAEB1" stroke-width="2"/>
+<rect x="952" y="966" width="34" height="34" rx="3" fill="#FFFFFF" stroke="#9CAEB1" stroke-width="2"/>
+<rect x="994" y="966" width="34" height="34" rx="3" fill="#FFFFFF" stroke="#9CAEB1" stroke-width="2"/>
+<rect x="1036" y="966" width="34" height="34" rx="3" fill="#FFFFFF" stroke="#9CAEB1" stroke-width="2"/>
+<rect x="1220" y="921" width="300" height="78" rx="12" fill="#F8FBFA" stroke="#E9B62E" stroke-width="3"/>
+<text x="1370" y="968.36" fill="#172A30" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="29" font-weight="700" text-anchor="middle">Partial</text>
+<text x="1585" y="954.2" fill="#51656A" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="30" font-weight="700" text-anchor="start">Codon families only; not assignments</text>
+<line x1="90" y1="1046" x2="2150" y2="1046" stroke="#9CAEB1" stroke-width="1" stroke-linecap="round"/>
+<rect x="82" y="1142" width="2076" height="72" rx="12" fill="#EAF5F3" stroke="none" stroke-width="2"/>
+<text x="1120" y="1185.36" fill="#006B65" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="29" font-weight="700" text-anchor="middle">Do not collapse Q3a and Q3b; Q4 does not uniquely determine the amino-acid assignments.</text>
+</svg>

@@ -1,0 +1,3 @@
+JA: 相転移問題 Q3 の整理：t*、凍結時刻、完了時刻を分ける。
+EN: Definitions and the two distinct equality questions of Q3.
+NOTE: t_full is the completion time in the paper. Q3a is empirical; Q3b conditional on uncomputed metabolic closure number n_mc=64.

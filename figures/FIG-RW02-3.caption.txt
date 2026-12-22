@@ -1,0 +1,3 @@
+JA: σ_selfref の3段階：trans-acting（0）、インテイン（1）、自己活性化キナーゼ（2）。
+EN: The three catalytic self-reference classes: trans, intein and auto-activating kinase.
+NOTE: Cartoon activation is schematic; insulin receptor transphosphorylation is an example in the paper.

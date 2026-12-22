@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>余積の式から、どこまで言えるか — Ver2 研究シリーズ</title>
+<style>
+:root {
+  color-scheme: light;
+  --paper: #faf7f1;
+  --surface: #fffdf8;
+  --ink: #202523;
+  --muted: #504f48;
+  --accent: #8f3c25;
+  --rule: #d9cdbb;
+  --wash: #f2e8d9;
+  font-family: "Hiragino Mincho ProN", "Yu Mincho", "Noto Serif CJK JP", serif;
+}
+body.intermediate {
+  --paper: #f3f7f8;
+  --surface: #fcfefe;
+  --accent: #17576a;
+  --rule: #c3d6dd;
+  --wash: #e7f0f2;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--paper); color: var(--ink); font-size: 1.0625rem; line-height: 1.95; }
+a { color: var(--accent); text-underline-offset: .2em; }
+a:focus-visible, input:focus-visible, summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+.site, main { width: min(calc(100% - 2.25rem), 44rem); margin: auto; }
+.site { padding: 1rem 0; border-bottom: 1px solid var(--rule); }
+.site nav { display: flex; flex-wrap: wrap; column-gap: 1.25rem; row-gap: .2rem; font-size: .88rem; }
+main { padding: 2.8rem 0 3.7rem; }
+.eyebrow, .contents { font: 700 .82rem/1.6 system-ui, sans-serif; }
+.eyebrow { color: var(--accent); letter-spacing: .08em; margin: 0 0 .6rem; }
+h1 { font-size: clamp(1.9rem, 5.3vw, 3.15rem); letter-spacing: -.025em; line-height: 1.32; margin: 0; text-wrap: balance; }
+.lead { font-size: clamp(1.06rem, 2.6vw, 1.24rem); color: var(--muted); margin: 1.1rem 0 1.45rem; }
+.contents ul { display: flex; flex-wrap: wrap; gap: .45rem 1.25rem; list-style: none; padding: 0; }
+section { margin-top: 2.55rem; }
+h2 { font-size: clamp(1.28rem, 3.4vw, 1.75rem); border-top: 1px solid var(--rule); padding-top: .85rem; margin: 0 0 .6rem; line-height: 1.5; }
+h3 { font-size: 1.08rem; margin: 0 0 .35rem; }
+p { margin: .7rem 0 1rem; }
+figure, .exercise, .formula, .claim { margin: 1.15rem 0; border: 1px solid var(--rule); background: var(--surface); padding: clamp(.8rem, 3.3vw, 1.3rem); }
+figcaption { font-weight: bold; margin-bottom: .45rem; }
+.cuts { display: flex; flex-wrap: wrap; gap: .35rem .6rem; list-style: none; padding: 0; margin: .35rem 0; }
+.cuts li { background: var(--wash); border-radius: .2rem; padding: .1rem .48rem; }
+.cuts b { padding: 0 .23em; color: var(--accent); }
+.caption { color: var(--muted); font-size: .89rem; margin-bottom: 0; }
+table { width: 100%; border-collapse: collapse; margin: .45rem 0; font-size: .94rem; }
+th, td { padding: .35rem .4rem; border-bottom: 1px solid var(--rule); text-align: left; vertical-align: top; }
+thead th { color: var(--muted); font-size: .88rem; }
+tbody tr:last-child > * { border-bottom: 0; }
+fieldset { min-inline-size: 0; border: 0; padding: 0; margin: 0; }
+legend { margin-bottom: .25em; font-weight: bold; }
+.choices { display: flex; flex-wrap: wrap; gap: .35rem .85rem; }
+.choices label { min-height: 44px; display: inline-flex; align-items: center; gap: .3rem; padding-inline: .22rem; }
+input { accent-color: var(--accent); }
+output { display: block; font-weight: bold; color: var(--accent); margin-top: .55rem; }
+.formula { line-height: 1.7; font: 1.04rem/1.75 "Cambria Math", "STIX Two Math", serif; overflow-wrap: anywhere; }
+.formula span { display: inline-block; }
+.claim { margin: .6rem 0; border-inline-start: 3px solid var(--accent); }
+.claim p { margin: 0; }
+details { border-block: 1px solid var(--rule); padding: .55rem .2rem; margin: 1.1rem 0; }
+summary { cursor: pointer; color: var(--accent); font-weight: bold; }
+footer { border-top: 1px solid var(--rule); margin-top: 2.8rem; padding-top: 1rem; font-size: .93rem; }
+footer ul { padding-inline-start: 1.2em; margin-top: .2em; }
+@media print {
+  body, body.intermediate { background: #fff; }
+  main { padding-top: 1rem; }
+  figure, .exercise, .formula, .claim { break-inside: avoid; }
+}
+</style>
+<style id="figcss">
+.figures{margin:2.2em 0 2.6em;padding:0}
+.figures h2{font-size:1.25em;margin:0 0 .8em}
+figure.fig{margin:0 0 1.6em;padding:0}
+figure.fig img{display:block;width:100%;height:auto;border:1px solid rgba(0,0,0,.12);background:#fff}
+figure.fig figcaption{margin-top:.55em;font-size:.88em;line-height:1.65}
+.figen{display:block;font-weight:600}
+.figja{display:block;opacity:.8}
+.fignote{display:block;font-size:.88em;opacity:.65;margin-top:.25em}
+.figid{display:block;font-size:.8em;opacity:.55;margin-top:.25em}
+</style>
+</head>
+<body class="intermediate">
+<header class="site"><nav aria-label="関連ページ"><a href="SYNTHESIS.html">Ver2 研究シリーズ 統合総説</a><a href="COLUMN_BEGINNER.html">初学者向けへ</a></nav></header>
+<main>
+<article>
+<header>
+<p class="eyebrow">中級者向けコラム</p>
+<h1>余積の式から、どこまで言えるか</h1>
+<p class="lead">Ver2 研究シリーズでは、同じ「構造」や「距離」でも、扱う対象によって定義が異なる。文字列の余積から始め、RNA ワールド、有機化学、横断研究で、何を定義し、どこまで結論を導けるかを読む。</p>
+<nav class="contents" aria-label="目次"><ul><li><a href="#delta">余積を計算する</a></li><li><a href="#claims">仮定を読む</a></li><li><a href="#metric">距離を変える</a></li><li><a href="#crosscut">論文をまたいで比べる</a></li></ul></nav>
+</header>
+<section id="delta">
+<h2>切り分けを線形写像にする</h2>
+<p>体 k 上で、空文字列を含むすべての文字列を基底とするベクトル空間 C を取る。連接 uv が w になるような左右の組をすべて足し、線形に拡張すると、切断の余積 Δ<sub>cut</sub> が得られる。e は空文字列を表す。</p>
+<div class="formula">
+<div><span>Δ<sub>cut</sub> : C → C ⊗ C</span></div>
+<div><span>Δ<sub>cut</sub>(w) = ∑<sub>uv=w</sub> u ⊗ v</span></div>
+<div>Δ<sub>cut</sub>(あい) = <span>e ⊗ あい</span> + <span>あ ⊗ い</span> + <span>あい ⊗ e</span></div>
+</div>
+<p>左因子を先に選んでから割るときも、右因子を先に選んでから割るときも、三つ組 (a, b, c) で abc = w となるものが一度ずつ現れる。そこで、次の余結合律が成り立つ。</p>
+<div class="formula"><span>(Δ<sub>cut</sub> ⊗ id) Δ<sub>cut</sub></span> = <span>(id ⊗ Δ<sub>cut</sub>) Δ<sub>cut</sub></span></div>
+<p>余単位 ε は空文字列で 1、それ以外の基底で 0 とする。左因子に ε を適用すれば左端の切断だけが残り、右因子なら右端の切断だけが残る。どちらも元の w を返す。</p>
+<details>
+<summary>同じ基底に別の余積を置くと？</summary>
+<p>対角余積を Δ<sub>diag</sub>(w) = w ⊗ w と定め、各基底で余単位を 1 とする。三重の余積は両順とも w ⊗ w ⊗ w になり、余単位の条件も満たす。対角余積では各基底が群様元になる。切断の余積で同じ群様性をもつ基底は空文字列 e である。群様性は、元と選んだ余積を組にして判定する性質だ。</p>
+</details>
+<p>RW-04 §2 でも、対角、成分分け、区間の切り分けが並ぶ。それぞれの式がどの空間を始域・終域に取るかを見ると、同じ「分ける」という言葉が指す操作を区別できる。余積・余単位の定義は <a href="https://www.math.purdue.edu/~otsymbal/MATH%20667%20%28Spring%202018%29/MATH667_LectureNotes/01.%20Lecture%201.pdf#page=1">Purdue 大学の余代数講義ノート</a>で確認できる。</p>
+</section>
+<section id="claims">
+<h2>「必然」の前に仮定を読む</h2>
+<p>RW-08 の相転移問題は、何がモデル内で得られ、何が経験的な入力として残るかを追いやすい。論文 §Ver2-2 を開き、次の対応を確認してみよう。</p>
+<div class="claim"><h3>Q1　転移時刻の一意性</h3><p>H_RNA の連結性を仮定する。Lean が確認したのは、一意性を表す抽象化された論理の核。</p></div>
+<div class="claim"><h3>Q3b　完成時刻と凍結時刻</h3><p>代謝閉包数 n<sub>mc</sub> = 64 を条件にした結論。n<sub>mc</sub> の値は未計算で、最初のコードの規模を問う Q3a は経験的な問題として残る。</p></div>
+<div class="claim"><h3>Q4　リボソーム写像の部分一意性</h3><p>結論が及ぶのはコドンの家族構造などの構造層。具体的なアミノ酸割当は、この部分解の外にある。</p></div>
+<p>別の例が RW-04 §3.2 の橋渡しの議論だ。標数 0 の体上の連結な次数付き余可換 Hopf 代数について、Milnor–Moore の構造定理は原始元の Lie 代数の普遍包絡代数としての記述を与える。特定の橋渡し元の存在を主張するには、モデル固有の証明が要る。まず定理の適用条件を、次に候補の余積が余単位などの公理を満たすかを確かめたい。<a href="https://www.sas.rochester.edu/mth/sites/doug-ravenel/otherpapers/Milnor-Moore.pdf">Milnor–Moore 原論文の定理 5.18 と付録</a>に、構造定理の主張がある。</p>
+</section>
+<section id="metric">
+<h2>重みは距離に入る</h2>
+<p>座標 x、y の各軸で、値が異なるときだけ重みを加える。Ver2 の重み付き L1 距離はこの形を取る。</p>
+<div class="formula"><span>d<sub>w</sub>(x,y) = ∑<sub>i</sub> w<sub>i</sub> · 1[x<sub>i</sub> ≠ y<sub>i</sub>]</span></div>
+<p>初学者向けコラムの例では、「あい」と「あいう」の距離は文字数の重み、「あい」と「かい」の距離は先頭の文字の重みになる。重みを交換すると距離の順序が入れ替わる。Δ<sub>cut</sub> の式は先に与えてあるので、重みを替えても同じ式が使える。</p>
+<p>重み 0 の軸だけで異なる二点は、全座標空間では距離 0 になり得る。対象とする母集団で、その軸が残りの軸から決まる場合は区別を失わない。この条件の有無が、Ver2 の母集団内と母集団外の議論を読むポイントになる。重みが実際の分類一致を改善するかは、比較用のデータで確かめる問いである。Ver2 では固定重みの無条件の最適性と、分類一致の改善の一般化が撤回されている。</p>
+</section>
+<section id="crosscut">
+<h2>論文をまたいで、何を同じものとして扱えるか</h2>
+<p>有機化学の OC-05 では、構造から機能への写像を考える。その写像を読むには、機能座標がどの値を取れるかを OC-03 と突き合わせる必要がある。OC-05 の Ver2 注記には、両論文の e 座標の意味と値域に残る食い違いが挙げられている。</p>
+<p>BEC（XC-01）では、底の座標、各点に付随する候補集合、候補を絞る制約がある。距離を置くには、どの座標で候補を比較するかを指定する。M-FES（XC-02）では、形質の進化モデルから得る λ と、座標分類の距離に使う w-v0 は別々に定義される。UC-O との橋渡しを読むときも、何を対応づけ、どの観測でその対応を確かめるかが出発点になる。</p>
+</section>
+<section class="figures" id="figures">
+<h2>図</h2>
+<figure class="fig" id="fig-FIG-COLI-1">
+<a href="../figures/FIG-COLI-1_cut-coproduct.svg"><img src="../figures/FIG-COLI-1_cut-coproduct.png" alt="Worked cut coproduct, illustrative coassociativity and counit behavior." width="2240" height="1260"></a>
+<figcaption>
+<span class="figen" lang="ja">中級者コラム：切断の余積 Δcut。公理と仮定を確認してから「必然」を読む。</span>
+<span class="fignote">NOTE: The counit sends the empty word to 1 and nonempty words to 0; the pictured end term is the surviving term, not a complete proof.</span>
+<span class="figid">FIG-COLI-1 · <a href="../figures/FIG-COLI-1_cut-coproduct.png">PNG</a> · <a href="../figures/FIG-COLI-1_cut-coproduct.svg">SVG</a> · <a href="../figures/index.html">figure index</a></span>
+</figcaption></figure>
+</section>
+<footer>
+<h2>次に読む</h2>
+<ul>
+<li><a href="SYNTHESIS.html#rw-04">RW-04 §2–3。余積の例と橋渡しの定式化</a></li>
+<li><a href="SYNTHESIS.html#rw-08">RW-08 §Ver2-2。論文の結論と Lean の範囲</a></li>
+<li><a href="SYNTHESIS.html#oc-05">OC-05。構造から機能への写像</a></li>
+<li><a href="SYNTHESIS.html#xc-02">XC-02。形質の進化モデルと座標分類</a></li>
+<li><a href="SYNTHESIS.html#sec-6">統合総説 §6。撤回と未決の一覧</a></li>
+</ul>
+</footer>
+</article>
+</main>
+
+</body>
+</html>

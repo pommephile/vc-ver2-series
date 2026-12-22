@@ -1,0 +1,127 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2240" height="1260" viewBox="0 0 2240 1260">
+<rect x="0" y="0" width="2240" height="1260" rx="0" fill="#FFFFFF" stroke="none" stroke-width="2"/>
+<text x="80" y="88.68" fill="#172A30" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="52" font-weight="700" text-anchor="start">Codon-family symmetry does not fix amino-acid content</text>
+<text x="82" y="140.2" fill="#51656A" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="30" font-weight="400" text-anchor="start">The wobble symmetry preserves families. A family-preserving permutation is different from choosing the amino-acid assignment.</text>
+<line x1="82" y1="166" x2="2158" y2="166" stroke="#9CAEB1" stroke-width="2" stroke-linecap="round"/>
+<text x="95" y="263.56" fill="#006B65" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="34" font-weight="700" text-anchor="start">64 codons = 16 first-two-base families</text>
+<rect x="180" y="315" width="170" height="140" rx="9" fill="#EAF5F3" stroke="#9CAEB1" stroke-width="2"/>
+<text x="265" y="350.52" fill="#172A30" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="28" font-weight="700" text-anchor="middle">UU</text>
+<circle cx="210" cy="398" r="13" fill="#078F84" stroke="none" stroke-width="2"/>
+<circle cx="247" cy="398" r="13" fill="#326083" stroke="none" stroke-width="2"/>
+<circle cx="284" cy="398" r="13" fill="#E9B62E" stroke="none" stroke-width="2"/>
+<circle cx="321" cy="398" r="13" fill="#E07028" stroke="none" stroke-width="2"/>
+<rect x="380" y="315" width="170" height="140" rx="9" fill="#EAF5F3" stroke="#9CAEB1" stroke-width="2"/>
+<text x="465" y="350.52" fill="#172A30" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="28" font-weight="700" text-anchor="middle">UC</text>
+<circle cx="410" cy="398" r="13" fill="#078F84" stroke="none" stroke-width="2"/>
+<circle cx="447" cy="398" r="13" fill="#326083" stroke="none" stroke-width="2"/>
+<circle cx="484" cy="398" r="13" fill="#E9B62E" stroke="none" stroke-width="2"/>
+<circle cx="521" cy="398" r="13" fill="#E07028" stroke="none" stroke-width="2"/>
+<rect x="580" y="315" width="170" height="140" rx="9" fill="#EAF5F3" stroke="#9CAEB1" stroke-width="2"/>
+<text x="665" y="350.52" fill="#172A30" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="28" font-weight="700" text-anchor="middle">UA</text>
+<circle cx="610" cy="398" r="13" fill="#078F84" stroke="none" stroke-width="2"/>
+<circle cx="647" cy="398" r="13" fill="#326083" stroke="none" stroke-width="2"/>
+<circle cx="684" cy="398" r="13" fill="#E9B62E" stroke="none" stroke-width="2"/>
+<circle cx="721" cy="398" r="13" fill="#E07028" stroke="none" stroke-width="2"/>
+<rect x="780" y="315" width="170" height="140" rx="9" fill="#EAF5F3" stroke="#9CAEB1" stroke-width="2"/>
+<text x="865" y="350.52" fill="#172A30" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="28" font-weight="700" text-anchor="middle">UG</text>
+<circle cx="810" cy="398" r="13" fill="#078F84" stroke="none" stroke-width="2"/>
+<circle cx="847" cy="398" r="13" fill="#326083" stroke="none" stroke-width="2"/>
+<circle cx="884" cy="398" r="13" fill="#E9B62E" stroke="none" stroke-width="2"/>
+<circle cx="921" cy="398" r="13" fill="#E07028" stroke="none" stroke-width="2"/>
+<rect x="180" y="485" width="170" height="140" rx="9" fill="#EAF5F3" stroke="#9CAEB1" stroke-width="2"/>
+<text x="265" y="520.52" fill="#172A30" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="28" font-weight="700" text-anchor="middle">CU</text>
+<circle cx="210" cy="568" r="13" fill="#078F84" stroke="none" stroke-width="2"/>
+<circle cx="247" cy="568" r="13" fill="#326083" stroke="none" stroke-width="2"/>
+<circle cx="284" cy="568" r="13" fill="#E9B62E" stroke="none" stroke-width="2"/>
+<circle cx="321" cy="568" r="13" fill="#E07028" stroke="none" stroke-width="2"/>
+<rect x="380" y="485" width="170" height="140" rx="9" fill="#EAF5F3" stroke="#9CAEB1" stroke-width="2"/>
+<text x="465" y="520.52" fill="#172A30" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="28" font-weight="700" text-anchor="middle">CC</text>
+<circle cx="410" cy="568" r="13" fill="#078F84" stroke="none" stroke-width="2"/>
+<circle cx="447" cy="568" r="13" fill="#326083" stroke="none" stroke-width="2"/>
+<circle cx="484" cy="568" r="13" fill="#E9B62E" stroke="none" stroke-width="2"/>
+<circle cx="521" cy="568" r="13" fill="#E07028" stroke="none" stroke-width="2"/>
+<rect x="580" y="485" width="170" height="140" rx="9" fill="#EAF5F3" stroke="#006B65" stroke-width="3"/>
+<text x="665" y="520.52" fill="#172A30" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="28" font-weight="700" text-anchor="middle">CA</text>
+<circle cx="610" cy="568" r="13" fill="#078F84" stroke="none" stroke-width="2"/>
+<circle cx="647" cy="568" r="13" fill="#326083" stroke="none" stroke-width="2"/>
+<circle cx="684" cy="568" r="13" fill="#E9B62E" stroke="none" stroke-width="2"/>
+<circle cx="721" cy="568" r="13" fill="#E07028" stroke="none" stroke-width="2"/>
+<rect x="780" y="485" width="170" height="140" rx="9" fill="#EAF5F3" stroke="#9CAEB1" stroke-width="2"/>
+<text x="865" y="520.52" fill="#172A30" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="28" font-weight="700" text-anchor="middle">CG</text>
+<circle cx="810" cy="568" r="13" fill="#078F84" stroke="none" stroke-width="2"/>
+<circle cx="847" cy="568" r="13" fill="#326083" stroke="none" stroke-width="2"/>
+<circle cx="884" cy="568" r="13" fill="#E9B62E" stroke="none" stroke-width="2"/>
+<circle cx="921" cy="568" r="13" fill="#E07028" stroke="none" stroke-width="2"/>
+<rect x="180" y="655" width="170" height="140" rx="9" fill="#EAF5F3" stroke="#9CAEB1" stroke-width="2"/>
+<text x="265" y="690.52" fill="#172A30" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="28" font-weight="700" text-anchor="middle">AU</text>
+<circle cx="210" cy="738" r="13" fill="#078F84" stroke="none" stroke-width="2"/>
+<circle cx="247" cy="738" r="13" fill="#326083" stroke="none" stroke-width="2"/>
+<circle cx="284" cy="738" r="13" fill="#E9B62E" stroke="none" stroke-width="2"/>
+<circle cx="321" cy="738" r="13" fill="#E07028" stroke="none" stroke-width="2"/>
+<rect x="380" y="655" width="170" height="140" rx="9" fill="#EAF5F3" stroke="#9CAEB1" stroke-width="2"/>
+<text x="465" y="690.52" fill="#172A30" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="28" font-weight="700" text-anchor="middle">AC</text>
+<circle cx="410" cy="738" r="13" fill="#078F84" stroke="none" stroke-width="2"/>
+<circle cx="447" cy="738" r="13" fill="#326083" stroke="none" stroke-width="2"/>
+<circle cx="484" cy="738" r="13" fill="#E9B62E" stroke="none" stroke-width="2"/>
+<circle cx="521" cy="738" r="13" fill="#E07028" stroke="none" stroke-width="2"/>
+<rect x="580" y="655" width="170" height="140" rx="9" fill="#EAF5F3" stroke="#9CAEB1" stroke-width="2"/>
+<text x="665" y="690.52" fill="#172A30" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="28" font-weight="700" text-anchor="middle">AA</text>
+<circle cx="610" cy="738" r="13" fill="#078F84" stroke="none" stroke-width="2"/>
+<circle cx="647" cy="738" r="13" fill="#326083" stroke="none" stroke-width="2"/>
+<circle cx="684" cy="738" r="13" fill="#E9B62E" stroke="none" stroke-width="2"/>
+<circle cx="721" cy="738" r="13" fill="#E07028" stroke="none" stroke-width="2"/>
+<rect x="780" y="655" width="170" height="140" rx="9" fill="#EAF5F3" stroke="#9CAEB1" stroke-width="2"/>
+<text x="865" y="690.52" fill="#172A30" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="28" font-weight="700" text-anchor="middle">AG</text>
+<circle cx="810" cy="738" r="13" fill="#078F84" stroke="none" stroke-width="2"/>
+<circle cx="847" cy="738" r="13" fill="#326083" stroke="none" stroke-width="2"/>
+<circle cx="884" cy="738" r="13" fill="#E9B62E" stroke="none" stroke-width="2"/>
+<circle cx="921" cy="738" r="13" fill="#E07028" stroke="none" stroke-width="2"/>
+<rect x="180" y="825" width="170" height="140" rx="9" fill="#EAF5F3" stroke="#9CAEB1" stroke-width="2"/>
+<text x="265" y="860.52" fill="#172A30" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="28" font-weight="700" text-anchor="middle">GU</text>
+<circle cx="210" cy="908" r="13" fill="#078F84" stroke="none" stroke-width="2"/>
+<circle cx="247" cy="908" r="13" fill="#326083" stroke="none" stroke-width="2"/>
+<circle cx="284" cy="908" r="13" fill="#E9B62E" stroke="none" stroke-width="2"/>
+<circle cx="321" cy="908" r="13" fill="#E07028" stroke="none" stroke-width="2"/>
+<rect x="380" y="825" width="170" height="140" rx="9" fill="#EAF5F3" stroke="#9CAEB1" stroke-width="2"/>
+<text x="465" y="860.52" fill="#172A30" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="28" font-weight="700" text-anchor="middle">GC</text>
+<circle cx="410" cy="908" r="13" fill="#078F84" stroke="none" stroke-width="2"/>
+<circle cx="447" cy="908" r="13" fill="#326083" stroke="none" stroke-width="2"/>
+<circle cx="484" cy="908" r="13" fill="#E9B62E" stroke="none" stroke-width="2"/>
+<circle cx="521" cy="908" r="13" fill="#E07028" stroke="none" stroke-width="2"/>
+<rect x="580" y="825" width="170" height="140" rx="9" fill="#EAF5F3" stroke="#9CAEB1" stroke-width="2"/>
+<text x="665" y="860.52" fill="#172A30" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="28" font-weight="700" text-anchor="middle">GA</text>
+<circle cx="610" cy="908" r="13" fill="#078F84" stroke="none" stroke-width="2"/>
+<circle cx="647" cy="908" r="13" fill="#326083" stroke="none" stroke-width="2"/>
+<circle cx="684" cy="908" r="13" fill="#E9B62E" stroke="none" stroke-width="2"/>
+<circle cx="721" cy="908" r="13" fill="#E07028" stroke="none" stroke-width="2"/>
+<rect x="780" y="825" width="170" height="140" rx="9" fill="#EAF5F3" stroke="#9CAEB1" stroke-width="2"/>
+<text x="865" y="860.52" fill="#172A30" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="28" font-weight="700" text-anchor="middle">GG</text>
+<circle cx="810" cy="908" r="13" fill="#078F84" stroke="none" stroke-width="2"/>
+<circle cx="847" cy="908" r="13" fill="#326083" stroke="none" stroke-width="2"/>
+<circle cx="884" cy="908" r="13" fill="#E9B62E" stroke="none" stroke-width="2"/>
+<circle cx="921" cy="908" r="13" fill="#E07028" stroke="none" stroke-width="2"/>
+<line x1="1080" y1="205" x2="1080" y2="1100" stroke="#9CAEB1" stroke-width="2" stroke-linecap="round"/>
+<text x="1140" y="263.56" fill="#006B65" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="34" font-weight="700" text-anchor="start">Within one family</text>
+<circle cx="1320" cy="395" r="42" fill="#078F84" stroke="none" stroke-width="2"/>
+<circle cx="1320" cy="600" r="42" fill="#E9B62E" stroke="none" stroke-width="2"/>
+<circle cx="1505" cy="395" r="42" fill="#326083" stroke="none" stroke-width="2"/>
+<circle cx="1505" cy="600" r="42" fill="#078F84" stroke="none" stroke-width="2"/>
+<circle cx="1690" cy="395" r="42" fill="#E9B62E" stroke="none" stroke-width="2"/>
+<circle cx="1690" cy="600" r="42" fill="#E07028" stroke="none" stroke-width="2"/>
+<circle cx="1875" cy="395" r="42" fill="#E07028" stroke="none" stroke-width="2"/>
+<circle cx="1875" cy="600" r="42" fill="#326083" stroke="none" stroke-width="2"/>
+<line x1="1320" y1="445" x2="1505" y2="548" stroke="#9CAEB1" stroke-width="3" stroke-linecap="round"/>
+<polygon points="1505,548 1497.317385130882,537.1300860733487 1491.7135421221892,547.1952409918746" fill="#9CAEB1"/>
+<line x1="1505" y1="445" x2="1875" y2="548" stroke="#9CAEB1" stroke-width="3" stroke-linecap="round"/>
+<polygon points="1875,548 1864.9842998061106,539.2328254479494 1861.894854974654,550.3308311531823" fill="#9CAEB1"/>
+<line x1="1690" y1="445" x2="1320" y2="548" stroke="#9CAEB1" stroke-width="3" stroke-linecap="round"/>
+<polygon points="1320,548 1333.105145025346,550.3308311531823 1330.0157001938894,539.2328254479494" fill="#9CAEB1"/>
+<line x1="1875" y1="445" x2="1690" y2="548" stroke="#9CAEB1" stroke-width="3" stroke-linecap="round"/>
+<polygon points="1690,548 1703.2864578778108,547.1952409918746 1697.682614869118,537.1300860733487" fill="#9CAEB1"/>
+<text x="1595" y="728.56" fill="#006B65" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="34" font-weight="700" text-anchor="middle">wobble positions permute</text>
+<rect x="1190" y="790" width="850" height="190" rx="13" fill="#F3F6F6" stroke="#9CAEB1" stroke-width="2"/>
+<text x="1615" y="861.92" fill="#172A30" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="38" font-weight="700" text-anchor="middle">Amino-acid assignment?</text>
+<text x="1615" y="926.04" fill="#E07028" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="31" font-weight="700" text-anchor="middle">not determined by symmetry alone</text>
+<rect x="82" y="1142" width="2076" height="72" rx="12" fill="#EAF5F3" stroke="none" stroke-width="2"/>
+<text x="1120" y="1185.36" fill="#006B65" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="29" font-weight="700" text-anchor="middle">Q4 is partial and conditional on the stated morphism assumptions; the illustration does not derive the actual genetic code.</text>
+</svg>

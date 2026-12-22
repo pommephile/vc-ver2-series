@@ -1,0 +1,3 @@
+JA: ICOB：情報・複雑さ・秩序の関係を表す模式的図。数値は本文を参照。
+EN: The ICOB model predicts opposite monotonic directions for constraint-type and stable-type metrics.
+NOTE: Illustrative normalized relationships with no numerical scales. Raw empirical data are outside the corpus.

@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2240" height="1260" viewBox="0 0 2240 1260">
+<rect x="0" y="0" width="2240" height="1260" rx="0" fill="#FFFFFF" stroke="none" stroke-width="2"/>
+<text x="80" y="88.68" fill="#172A30" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="52" font-weight="700" text-anchor="start">Three modes of catalytic self-reference</text>
+<text x="82" y="140.2" fill="#51656A" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="30" font-weight="400" text-anchor="start">The σ_selfref coordinate distinguishes action on another substrate, self-excision, and activation of the enzyme itself.</text>
+<line x1="82" y1="166" x2="2158" y2="166" stroke="#9CAEB1" stroke-width="2" stroke-linecap="round"/>
+<text x="105" y="263.56" fill="#006B65" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="34" font-weight="700" text-anchor="start">σ = 0 · trans-acting</text>
+<polygon points="179.0,568.0 153.8,489.6 214.0,408.4 291.0,422.4 351.2,400.0 382.0,481.2 323.2,513.4 361.0,577.8 263.0,601.6 216.8,547.0" fill="#326083"/>
+<polyline points="179.0,568.0 153.8,489.6 214.0,408.4 291.0,422.4 351.2,400.0 382.0,481.2 323.2,513.4 361.0,577.8 263.0,601.6 216.8,547.0 179.0,568.0" fill="none" stroke="#172A30" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="445" cy="505" r="35" fill="#E07028" stroke="none" stroke-width="2"/>
+<line x1="495" y1="505" x2="615" y2="505" stroke="#006B65" stroke-width="4" stroke-linecap="round"/>
+<polygon points="615,505 599.0,497.32 599.0,512.68" fill="#006B65"/>
+<circle cx="685" cy="505" r="35" fill="#078F84" stroke="none" stroke-width="2"/>
+<text x="270" y="666.36" fill="#172A30" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="29" font-weight="700" text-anchor="middle">enzyme unchanged</text>
+<text x="425" y="1003.56" fill="#006B65" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="34" font-weight="700" text-anchor="middle">external substrate</text>
+<line x1="775" y1="205" x2="775" y2="1100" stroke="#9CAEB1" stroke-width="2" stroke-linecap="round"/>
+<text x="810" y="263.56" fill="#006B65" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="34" font-weight="700" text-anchor="start">σ = 1 · intein (cis)</text>
+<rect x="910" y="400" width="140" height="78" rx="11" fill="#326083" stroke="none" stroke-width="2"/>
+<rect x="1060" y="400" width="140" height="78" rx="11" fill="#E07028" stroke="none" stroke-width="2"/>
+<rect x="1210" y="400" width="140" height="78" rx="11" fill="#326083" stroke="none" stroke-width="2"/>
+<line x1="1135" y1="510" x2="1135" y2="645" stroke="#E07028" stroke-width="4" stroke-linecap="round"/>
+<polygon points="1135,645 1142.68,629.0 1127.32,629.0" fill="#E07028"/>
+<rect x="915" y="710" width="140" height="78" rx="11" fill="#326083" stroke="none" stroke-width="2"/>
+<rect x="1060" y="710" width="140" height="78" rx="11" fill="#326083" stroke="none" stroke-width="2"/>
+<rect x="1290" y="710" width="140" height="78" rx="11" fill="#E07028" stroke="none" stroke-width="2"/>
+<text x="1055" y="847.68" fill="#172A30" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="27" font-weight="700" text-anchor="middle">exteins joined</text>
+<text x="1360" y="847.68" fill="#172A30" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="27" font-weight="700" text-anchor="middle">excised</text>
+<text x="1130" y="1003.56" fill="#006B65" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="34" font-weight="700" text-anchor="middle">self-excision</text>
+<line x1="1480" y1="205" x2="1480" y2="1100" stroke="#9CAEB1" stroke-width="2" stroke-linecap="round"/>
+<text x="1515" y="263.56" fill="#006B65" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="34" font-weight="700" text-anchor="start">σ = 2 · auto-kinase</text>
+<polygon points="1560.5,563.5 1537.1,490.7 1593.0,415.3 1664.5,428.3 1720.4,407.5 1749.0,482.9 1694.4,512.8 1729.5,572.6 1638.5,594.7 1595.6,544.0" fill="#326083"/>
+<polyline points="1560.5,563.5 1537.1,490.7 1593.0,415.3 1664.5,428.3 1720.4,407.5 1749.0,482.9 1694.4,512.8 1729.5,572.6 1638.5,594.7 1595.6,544.0 1560.5,563.5" fill="none" stroke="#172A30" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<line x1="1785" y1="505" x2="1945" y2="505" stroke="#E07028" stroke-width="4" stroke-linecap="round"/>
+<polygon points="1945,505 1929.0,497.32 1929.0,512.68" fill="#E07028"/>
+<polygon points="1980.5,563.5 1957.1,490.7 2013.0,415.3 2084.5,428.3 2140.4,407.5 2169.0,482.9 2114.4,512.8 2149.5,572.6 2058.5,594.7 2015.6,544.0" fill="#078F84"/>
+<polyline points="1980.5,563.5 1957.1,490.7 2013.0,415.3 2084.5,428.3 2140.4,407.5 2169.0,482.9 2114.4,512.8 2149.5,572.6 2058.5,594.7 2015.6,544.0 1980.5,563.5" fill="none" stroke="#172A30" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="2105" cy="420" r="31" fill="#E07028" stroke="none" stroke-width="2"/>
+<text x="2105" y="429.2" fill="#FFFFFF" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="30" font-weight="700" text-anchor="middle">P</text>
+<text x="1645" y="672.36" fill="#172A30" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="29" font-weight="700" text-anchor="middle">inactive</text>
+<text x="2065" y="672.36" fill="#172A30" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="29" font-weight="700" text-anchor="middle">active</text>
+<text x="1835" y="1003.56" fill="#006B65" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="34" font-weight="700" text-anchor="middle">self-activation</text>
+<rect x="82" y="1142" width="2076" height="72" rx="12" fill="#EAF5F3" stroke="none" stroke-width="2"/>
+<text x="1120" y="1185.36" fill="#006B65" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="29" font-weight="700" text-anchor="middle">These are schematic modes, not enzyme mechanisms. DHFR–TS has two trans-acting activities (σ = 0).</text>
+</svg>

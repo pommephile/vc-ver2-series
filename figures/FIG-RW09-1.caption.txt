@@ -1,0 +1,3 @@
+JA: 2-Leibniz 不変量と生命指標。VC 空間の点集合の上で定義される。
+EN: The paper's triplet of life indicators, with the Leibniz identity and primitive-space decomposition.
+NOTE: The biological interpretation and theorem are within the stated model; the icons are conceptual.

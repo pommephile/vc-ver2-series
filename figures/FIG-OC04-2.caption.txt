@@ -1,0 +1,3 @@
+JA: MC：遷移状態が橋渡し元であり、MC の余根基にあたる。
+EN: A conceptual reaction-energy profile with the transition state connecting SC and FC descriptions.
+NOTE: No specific chemical route or measured activation barrier is represented.

@@ -1,0 +1,3 @@
+JA: M-FES：形質の進化モデル（OU）に由来する λ と座標分類の w-v0 は別物。
+EN: A tree and three conceptual trait patterns with differing phylogenetic signals.
+NOTE: Bars are qualitative and are not fitted or measured λ_j values.

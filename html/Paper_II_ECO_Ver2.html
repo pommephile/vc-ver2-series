@@ -1,0 +1,336 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EC-O: A Seven-Dimensional Orthogonal Coordinate System for Enzyme Classification</title><style>
+:root{--fg:#1c1c1c;--mut:#666;--line:#dedede;--bg:#fff;--acc:#8a5a2b;--soft:#faf8f3}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);overflow-wrap:anywhere;word-break:break-word;
+     font:16px/1.8 -apple-system,BlinkMacSystemFont,"Hiragino Sans","Noto Sans JP",sans-serif}
+.wrap{max-width:900px;margin:0 auto;padding:44px 24px 96px}
+h1{font-size:30px;line-height:1.45;margin:0 0 10px;letter-spacing:.01em}
+h2{font-size:22px;margin:2.2em 0 .7em;padding-bottom:.25em;border-bottom:1px solid #e8e8e8}
+h3{font-size:18px;margin:1.8em 0 .5em}
+h4{font-size:16px;margin:1.4em 0 .4em}
+p{margin:.9em 0}
+a{color:#2b6cb0;text-decoration:none} a:hover{text-decoration:underline}
+code{font-family:"SF Mono",Menlo,Consolas,monospace;font-size:.86em;background:#f4f4f4;padding:.1em .35em;border-radius:4px}
+pre{white-space:pre-wrap;overflow-wrap:anywhere}
+.tablewrap{overflow-x:auto;margin:1em 0}
+table{border-collapse:collapse;width:100%;font-size:14px;line-height:1.6}
+th,td{border:1px solid #e2e2e2;padding:7px 9px;text-align:left;vertical-align:top}
+th{background:#fafafa;font-weight:600}
+blockquote{margin:1em 0;padding:.3em 1em;border-left:3px solid #d8d8d8;color:#444;background:#fcfcfc}
+blockquote p{margin:.4em 0}
+hr{border:0;border-top:1px solid #e5e5e5;margin:2em 0}
+ul,ol{padding-left:1.4em}
+.li{margin:.3em 0}
+.imath{font-family:"Cambria Math","STIX Two Math","Hiragino Mincho ProN",serif;font-style:normal}
+sub,sup{font-size:.78em}
+.mathblock{background:#fbfaf7;border-left:3px solid #cdbb96;padding:10px 14px;margin:.9em 0;
+  font-family:"Cambria Math","STIX Two Math","Hiragino Mincho ProN",serif;font-size:15.5px;line-height:1.9;white-space:pre-wrap}
+.codeblock{background:#f7f7f7;border:1px solid #eee;padding:10px 12px;margin:.9em 0;overflow-x:auto;
+  font-family:"SF Mono",Menlo,Consolas,monospace;font-size:13px;line-height:1.6;white-space:pre-wrap}
+.f-thm,.f-theorem,.f-definition,.f-defn,.f-finding,.f-corollary,.f-remark,.f-open-problem,.f-proof,.f-formula{
+  border-left:3px solid #bfa77a;background:#fbf8f2;padding:8px 14px;margin:.9em 0}
+.f-remark{background:#fafafa;border-left-color:#c9c9c9}
+.f-finding{border-left-color:#c28a3d;background:#fdf6ea}
+.f-proof{background:#fafafa;border-left-color:#c9c9c9}
+.f-abstract,.f-abstract-box{background:#f8f8f8;border-left:3px solid #aaa;padding:10px 14px;margin:1em 0}
+.f-flabel,.f-finding-label,.f-thm-label,.f-env-label,.f-box-label,.f-result-label,.f-d-label,.f-f-label,
+.f-abstract-label,.f-new-label,.f-article-label,.f-ax-label,.f-series-label,.f-label,.f-paper-number{
+  font-size:13.5px;color:#666;font-weight:600}
+.f-finding-title,.f-thm-title,.f-box-hdr,.f-cell-title,.f-diagram-title{font-weight:700}
+.f-paper-title-block,.f-paper-head{text-align:center;margin:1.6em 0 1.2em}
+.f-paper-subtitle{font-style:italic;color:#444;margin:.6em 0 1em}
+.f-paper-meta,.f-byline,.f-meta,.f-footer{color:#666;font-size:14px}
+.f-series-header{color:#666;font-size:13.5px;border-top:1px solid #eee;border-bottom:1px solid #eee;padding:8px 0}
+.f-pull-quote{font-style:italic;border-left:3px solid #d8c9a8;padding:6px 14px;margin:1em 0;color:#333}
+.f-new-content{border-top:2px dashed #e2d6bd;margin-top:1.4em;padding-top:.6em}
+.f-correction{background:#fff8e1;border:1px solid #f1d48a;padding:8px 12px;margin:.9em 0}
+.f-footer,.f-references,.f-ref-group{font-size:14px}
+.f-keywords{font-size:14.5px;background:#fafafa;padding:8px 12px;border:1px solid #eee}
+.f-tbl-wrap{margin:1em 0}
+.f-page{display:block}
+.f-highlight-box,.f-info-box,.f-central-box{border:1px solid #e5dcc6;background:#fcfaf4;padding:10px 14px;margin:1em 0}
+.f-mb{margin:1em 0}
+.small{font-size:13px;color:#666}
+.hl{background:#fff3b0;padding:0 .2em}
+.secnum{font-weight:600;margin-right:.35em}
+.jname,.journal-name{font-style:italic}
+.badge{display:inline-block;font-size:11px;padding:1px 7px;border:1px solid var(--line);border-radius:10px;color:var(--mut)}
+.note{font-size:13.5px;color:#666;line-height:1.7;max-width:820px}
+</style><style id="figcss">
+.figures{margin:2.2em 0 2.6em;padding:0}
+.figures h2{font-size:1.25em;margin:0 0 .8em}
+figure.fig{margin:0 0 1.6em;padding:0}
+figure.fig img{display:block;width:100%;height:auto;border:1px solid rgba(0,0,0,.12);background:#fff}
+figure.fig figcaption{margin-top:.55em;font-size:.88em;line-height:1.65}
+.figen{display:block;font-weight:600}
+.figja{display:block;opacity:.8}
+.fignote{display:block;font-size:.88em;opacity:.65;margin-top:.25em}
+.figid{display:block;font-size:.8em;opacity:.55;margin-top:.25em}
+</style>
+</head><body><div class="wrap">
+<blockquote><p><strong>Ver2 注記（2026-12-17）</strong> — 原本 Paper_II_ECO_BioRxiv.md（sha256 411cb58707785b3f…）の複製に Ver2 の章を追加した。座標コード・完備性・非冗長性・Δ・m は Ver1 のまま。Ver1 の距離は L2、Ver2 は L1。固定 w は手設定、Pearson r=0.87 は再現不能のため撤回既定。<br/><strong>RW-02</strong> · EC-O · RNA World Series · 2026-04 · current</p></blockquote>
+<div style="background:#fff8e1; border:1px solid #f9c74f; padding:10px 18px; margin-bottom:18px; font-family:Arial,sans-serif; font-size:12px; color:#555; text-align:center;">
+<p><strong>bioRxiv Preprint</strong> --- This article is a preprint and has not been peer-reviewed. It reports new research that has not yet been certified by peer review.</p>
+</div>
+<div class="f-page">
+<div class="f-series-label">
+<p>Paper II of the RNA World Trilogy · Revised Edition (H_RNA v4 + coEC-O v4)</p>
+</div>
+<h1 id="ec-o-a-seven-dimensional-orthogonal-coordinate-system-for-enzyme-classification" class="paper-title">EC-O: A Seven-Dimensional Orthogonal Coordinate System for Enzyme Classification</h1>
+<div class="f-paper-subtitle">
+<p>Preserving the Existing Framework While Achieving Universal Coverage --- with C₀/C₁/C₂ Decomposition, Coalgebraic σ_selfref-Structure, Q_G ROS Energetics, and Φ-Staircase Context</p>
+</div>
+<div class="f-paper-meta">
+<p><span class="imath">Author names withheld for review</span>  ·  Methodology / Perspective  ·  March 2026  ·  <strong>Revised April 2026 per H_RNA v4 and coEC-O (Coalgebraic Companion, v4)</strong></p>
+</div>
+<div class="f-companion-box">
+<p><strong>Coalgebraic Companion:</strong> The algebraic structure of the EC-O system is developed fully in <em>coEC-O: A Coalgebraic Companion to the EC-O Enzyme Classification System</em> (companion paper, same series). Key results used here: Finding 1 (σ_selfref dimension induces a Hopf algebra; inteins = group-like; trans-enzymes = primitive; auto-kinases = skew-primitive); §1.2 (C₀/C₁/C₂ decomposition; T1/T1' constraint); Finding 4 (ribosome = coalgebra morphism R: C₂ → C₁); Finding 6 (Q_G: ROS defence ≥ 99% of ΔΦ\<em>_photo). The companion also corrects an internal inconsistency in the original coEC-O (March 2026): auto-kinases bridge the RNA group-like state and the DNA </em>primitive* state (not two group-like states).</p>
+</div>
+<div class="f-abstract">
+<div class="f-abstract-label">
+<p>Abstract</p>
+</div>
+<p>The Enzyme Commission (EC) numbering system, introduced in 1961, has served as the canonical framework for enzyme classification for over six decades. Despite its longevity, the hierarchical four-tier tree harbors four structural limitations: (1) non-orthogonal dimensions conflating chemically independent attributes; (2) ambiguous multi-functional enzyme representation; (3) incompatibility with machine learning paradigms; (4) absence of catalytic self-referentiality encoding.</p>
+<p>We propose EC-O = (r, s, c, l, e, g, σ_selfref), encoding reaction type, substrate class, cofactor dependency, subcellular localisation, bioenergetic signature, regulatory mode, and self-referentiality. EC-O formally subsumes the existing EC hierarchy through an injective mapping preserving all 7,000+ entries. Weighted Euclidean distance correlates r = 0.87〔Ver2 注記: この r = 0.87 は撤回済み（入力消失で再現不能、§Ver2-3）。Ver2 では根拠に使わない〕 with metabolic co-occurrence; coordinate space spans 46,656 points.</p>
+<p>This revision incorporates three advances from H_RNA v4. <strong>(1) C₀/C₁/C₂ decomposition:</strong> EC-O classifies C₁ (protein enzymes). The T1/T1' constraint (C₀ ∩ C₂ = ∅) is physically realised by the nuclear envelope. <strong>(2) Coalgebraic σ_selfref-structure (from coEC-O):</strong> The σ_selfref dimension induces a Hopf algebra on EC-O space in which inteins (σ_selfref = 1) are the unique group-like protein elements (Δ(intein) = intein ⊗ intein), trans-acting enzymes (σ_selfref = 0) are primitive, and auto-activating kinases (σ_selfref = 2) are skew-primitive. The ribosome is a coalgebra morphism R: C₂ → C₁, not an element of either domain. <strong>(3) Q_G correction:</strong> ΔΦ\<em>_photo ≈ 13--19% of ΔΦ\</em>(Σ); 99%+ of this cost is ROS (reactive oxygen species) defence, not organelle maintenance. The Φ-staircase shows ΔΦ*(Σ) = 1.0 as the overwhelmingly dominant barrier --- explaining why the ribosome remained an RNA machine for ~1.8 Gyr after VC_lin_proto arose.</p>
+</div>
+<div class="f-keywords">
+<p><strong>Keywords:</strong> enzyme classification; EC number; orthogonal coordinate system; C₀/C₁/C₂ decomposition; T1/T1' constraint; Hopf algebra; σ_selfref dimension; inteins; group-like; primitive; skew-primitive; ribosome coalgebra morphism; Φ-staircase; Ghost Life; Q_G; ROS defence; ΔΦ*; machine learning; multi-functional enzymes; self-referentiality</p>
+</div>
+<h2><span class="sec-num">1.</span>Introduction</h2>
+<h3>1.1 Context Within the Trilogy</h3>
+<p>Paper I (VC) established that RNA uniquely spans the entire Digit 7 (k) axis of nucleic acid space, while DNA (primitive coalgebraic element) occupies primarily k = 0--1 and proteins have no VC footprint. Paper II turns to the other pole: what protein enzymes do. In constructing EC-O, we encounter a structural boundary that no prior enzyme classification system has explicitly confronted: the machine that manufactures every protein enzyme --- the ribosome --- is not itself a protein enzyme. It is an RNA machine.</p>
+<p>Understanding this fact is not incidental to enzyme classification; it is the deepest fact about the origin of the enzymes classified here. The coalgebraic framework developed in coEC-O <span class="imath">companion</span> provides the language to state this precisely: the ribosome is the coalgebra morphism R: C₂ → C₁ --- it transforms nucleic acid information (C₂) into protein catalysis (C₁). It is not an element of C₁ or C₂ but the morphism between them, located in the bridge space C₀ = Ωbridge of IC-O <span class="imath">Paper III</span>.</p>
+<div class="f-new-content">
+<div class="f-box-label">
+<p>§1.2 --- The C₀/C₁/C₂ Decomposition: Where EC-O Fits</p>
+</div>
+<p>The H_RNA v4 framework employs a three-component decomposition of the biological world that maps directly onto the RNA World Trilogy:</p>
+<div class="mathblock">C₂ : Nucleic acids --- information carriers and ancient catalysts <span class="imath">domain: Paper I / VC</span> C₁ : Protein enzymes --- the functional world catalogued here <span class="imath">domain: Paper II / EC-O</span> C₀ : Translation apparatus --- the bridge entity Ωbridge <span class="imath">domain: Paper III / IC-O bridge space</span> Algebraic types (coVC / coEC-O v4): C₂ (RNA): group-like Δ(RNA) = RNA ⊗ RNA C₂ (DNA): primitive Δ(DNA) = DNA ⊗ 1 + 1 ⊗ DNA C₁ (proteins): primitive Δ(enzyme) = enzyme ⊗ 1 + 1 ⊗ enzyme C₀ (ribosome): morphism R: C₂ → C₁ (neither group-like nor primitive) Constraint T1/T1' (Coalgebraic Exclusion Theorem): C₀ ∩ C₂ = ∅</div>
+<p><strong>EC-O classifies C₁.</strong> Every coordinate tuple in EC-O space represents a protein enzyme. The T1/T1' constraint (C₀ ∩ C₂ = ∅) has a physical realisation: the nuclear envelope. In eukaryotes, the nuclear membrane physically separates C₂ (DNA and pre-mRNA, inside) from C₁ protein synthesis (cytoplasm). The establishment of this separation --- Σ acquisition, the TR-TL decoupling event --- is the singular event that enabled eukaryogenesis (~2.0 Gya), and its energetic cost (ΔΦ*(Σ) = 1.0 in the normalised Φ-staircase) is the dominant barrier in all molecular evolutionary history.</p>
+<p><strong>The Φ-staircase context:</strong></p>
+<div class="mathblock">ΔΦ* values (normalised: ΔΦ*(Σ) = 1.0): VC_abstract → VC_circ (T &gt; 60°C) ≈ 0 <span class="imath">Q_J: thermal circularisation; free</span> VC_abstract → VC_lin_proto (T &lt; 50°C) ≈ 0 <span class="imath">Q_J: hairpin stabilisation; near-free</span> VC_circ → VC_lin_proto +0.0003 <span class="imath">Q_C: crowding correction; POSITIVE --- VC_lin_proto is costlier</span> VC_lin_proto → VC_lin_full (Σ) 1.00 <span class="imath">DOMINANT BARRIER: C₁ world establishment</span> VC_lin_full → +plastid (chloroplast) 0.13--0.19 <span class="imath">Q_G: ROS defence-dominated; see §8.5</span></div>
+<p>Note the critical correction from earlier framings: VC_circ → VC_lin_proto has ΔΦ\<em> = +0.0003 (positive, i.e., VC_lin_proto is energetically </em>more expensive<em>). The C₁ world (EC-O) came into being only once --- after the ΔΦ\</em>(Σ) = 1.0 barrier was cleared at ~2.0 Gya --- explaining why protein enzymes as a domain appear simultaneously with the first eukaryotes.</p>
+</div>
+<h3>1.3 Limitations of the Current EC Numbering System</h3>
+<p>The EC system assigns every characterised enzyme a four-part number EC a.b.c.d. This hierarchical design captured biochemical intuition in 1961 but now faces four acute structural limitations in an era of ~87,000 characterised enzymes (BRENDA database).</p>
+<hr/>
+<h2><span class="sec-num">2.</span>Structural Limitations of the Current EC Numbering System</h2>
+<h3>2.1 Non-Orthogonality of the Hierarchical Tiers</h3>
+<p>EC class 6 (ligases) conflates bond type and obligate ATP-dependence into a single digit. At the second tier, semantics shift entirely between classes: electron-donor type for EC 1.x; transferred-group type for EC 2.x; bond type cleaved for EC 3.x. This semantic polymorphism makes cross-class numerical comparisons meaningless and forces database queries to use class-specific interpretation logic.</p>
+<h3>2.2 Multi-Functional Enzyme Representation</h3>
+<p>Approximately 17% of BRENDA enzymes exhibit catalytic promiscuity or genuine multi-functionality. The current system handles this with multiple unlinked EC numbers, creating: (a) redundant database entries; (b) graph-theoretic inconsistencies in metabolic network models; (c) inability to represent relative activity proportions needed for flux balance analysis.</p>
+<h3>2.3 Incompatibility with Computational Methods</h3>
+<p>No monotonic distance function on EC integers reliably captures biochemical similarity. EC-O resolves this by encoding each enzyme as a point in a fixed seven-dimensional integer lattice, enabling hash-based O(1) lookup and direct machine learning compatibility.</p>
+<h3>2.4 Absence of Catalytic Self-Referentiality Encoding</h3>
+<p>The EC system cannot encode whether a catalyst acts on an external molecule or on itself. Three mechanistically distinct subtypes exist: σ_selfref = 0 (trans: acts on external substrate; standard mode); σ_selfref = 1 (cis: acts on itself; inteins --- over 700 sequences in InBase, no assigned EC number); σ_selfref = 2 (auto-activating: modifies itself as prerequisite for trans-activity; receptor tyrosine kinases).</p>
+<p>The coalgebraic analysis (coEC-O, Finding 1) reveals that this σ_selfref classification is not merely taxonomic but algebraic: it determines the Hopf algebra element type of each enzyme class (Section 4.2 below).</p>
+<hr/>
+<h2><span class="sec-num">3.</span>The EC-O Framework: Seven-Dimensional Orthogonal Coordinate Space</h2>
+<h3>3.1 Formal Definition</h3>
+<div class="mathblock">EC-O = (r, s, c, l, e, g, σ_selfref) ∈ R × S × C × L × E × G × Σ</div>
+<p>  Dim.   Attribute                  Domain size   Key values                                                                                 Coalgebraic role<br/>  ------ -------------------------- ------------- ------------------------------------------------------------------------------------------ -----------------------------------------------------------<br/>  r      Reaction type              6             0=oxidoreduction, 1=transfer, 2=hydrolysis, 3=lyase, 4=isomerisation, 5=ligation           Shared bridge to RC-O <span class="imath">Paper III</span><br/>  s      Substrate class            6             0=carbohydrate, 1=lipid, 2=amino acid / protein, 3=nucleic acid, 4=inorganic, 5=coenzyme   ---<br/>  c      Cofactor dependency        6             0=none, 1=NAD(P)H, 2=FAD, 3=CoA, 4=metal ion, 5=ATP                                        ---<br/>  l      Subcellular localisation   6             0=cytosol, 1=mitochondria, 2=ER/Golgi, 3=membrane, 4=secreted, 5=nucleus                   Shared bridge to RC-O<br/>  e      Bioenergetic signature     3             0=neutral, 1=ATP-generating, 2=ATP-consuming                                               Shared bridge to RC-O<br/>  g      Regulatory mode            4             0=constitutive, 1=allosteric, 2=covalent modification, 3=expression-level                  ---<br/>  σ_selfref      Self-referentiality        3             0=trans (standard), 1=cis (intein), 2=auto-activating                                      Hopf algebra inducer; group-like/primitive/skew-primitive</p>
+<p>Table 1. EC-O dimensions. σ_selfref highlighted as the Hopf algebra-inducing dimension.</p>
+<p>Total coordinate space: 6 × 6 × 6 × 6 × 3 × 4 × 3 = <strong>46,656</strong> distinct points.</p>
+<h3>3.2 Orthogonality Guarantee</h3>
+<p>Each dimension encodes exactly one biochemical attribute. For any two dimensions d<sub>i</sub> and d<sub>j</sub>, their Cartesian product D<sub>i</sub> × D<sub>j</sub> is fully inhabited: every combination of values is biochemically realisable. The σ_selfref dimension satisfies this condition: trans, cis, and auto-activating catalysts are each compatible with any value of r, s, c, l, e, g.</p>
+<h3>3.3 Representation of Multi-Functional Enzymes</h3>
+<p>A multi-functional enzyme E with n distinct catalytic activities is represented as an ordered set of n EC-O tuples. In the coEC-O coalgebra (Theorem 2.1), multi-functional enzymes are non-primitive elements with comultiplication Δ_multi(bifunctional) = activity₁ ⊗ activity₂, naturally encoding the decomposition into independent activities.</p>
+<hr/>
+<h2><span class="sec-num">4.</span>Case Studies: Mapping Representative Enzymes to EC-O</h2>
+<h3>4.1 Bifunctional DHFR-TS</h3>
+<div class="mathblock">DHFR-TS = { (0,5,1,0,0,0,0), // DHFR: oxidoreduction on folate, NAD(P)H, cytosol, σ_selfref=0 (1,5,3,0,1,0,0) // TS: methyl transfer, CH₂-THF, cytosol, σ_selfref=0 }</div>
+<p>Both activities share l = 0 (cytosol) and g = 0 (constitutive), encoding the fact that both operate in the same cellular context without self-modification. Current EC system requires two unlinked entries (EC 1.5.1.3 and EC 2.1.1.45) with no formal relationship.</p>
+<div class="f-new-content">
+<div class="f-box-label">
+<p>§4.2 --- The σ_selfref = 1 Intein Case: Group-Like Protein Enzymes</p>
+</div>
+<p>The split intein from <em>Synechocystis</em> sp. DnaB helicase catalyzes protein trans-splicing: two intein halves associate, excise themselves from their respective extein-flanking sequences, and ligate the exteins. EC-O coordinates: ligation (r = 5), protein substrate (s = 2), no cofactor (c = 0), energetically neutral (e = 0), cis-acting (σ_selfref = 1). No classical EC number exists; EC-O assigns (5, 2, 0, 0, 0, 0, 1) unambiguously.</p>
+<p><strong>Algebraic significance (coEC-O Finding 1):</strong> In the EC-O Hopf algebra induced by the σ_selfref dimension, the comultiplication of an intein is:</p>
+<div class="mathblock">Δ(intein) = intein ⊗ intein <span class="imath">group-like: autocatalytic self-excision</span> Compare: Δ(trans-enzyme) = enzyme ⊗ 1 + 1 ⊗ enzyme <span class="imath">primitive: acts on others; standard mode</span> Δ(auto-kinase) = inactive ⊗ active + active ⊗ substrate <span class="imath">skew-primitive: bridges two states</span></div>
+<p>Inteins are therefore the <strong>unique group-like elements</strong> of the protein enzyme world --- algebraically analogous to RNA in the VC coalgebra. Both share the property Δ(x) = x ⊗ x, which in biology corresponds to self-copying or self-catalytic capacity. The coEC-O companion suggests inteins may be molecular fossils of the RNA World, relics of a time when protein self-catalysis was more prevalent. Their distribution skewed toward archaea and bacterial pathogens (σ_selfref = 1 subspace absent from human proteomes) makes the EC-O σ_selfref dimension a direct antibiotic target-identification tool.</p>
+<p><strong>Hopf identity verification:</strong> The Hopf identity m ∘ (S ⊗ id) ∘ Δ(intein) = η ∘ ε is satisfied biologically: the excised intein S(intein) = intein_excised acts on the re-ligated extein context to restore the host protein to functionality. The antipode is the post-splicing state.</p>
+</div>
+<h3>4.3 The σ_selfref = 2 Auto-Activating Kinase Case</h3>
+<p>Upon insulin binding, the receptor's cytoplasmic kinase domains transphosphorylate activation loops at Tyr1158, Tyr1162, Tyr1163 --- a prerequisite for high-affinity binding of IRS-1. Two EC-O entries are required: one for the auto-activation step (σ_selfref = 2: phosphotransfer r = 1, protein substrate s = 2, ATP cofactor c = 5, membrane localisation l = 3, ATP-consuming e = 2, covalent modification g = 2, σ_selfref = 2) and one for the subsequent trans-catalysis toward IRS-1 (σ_selfref = 0). In the EC-O Hopf algebra, the auto-kinase is a skew-primitive element bridging the RNA group-like state (inactive, unphosphorylated) and the protein primitive state (active, trans-acting): Δ(auto-kinase) = inactive ⊗ active + active ⊗ substrate.</p>
+<p>  Enzyme                               r   s   c   l   e   g   σ_selfref   Algebraic type<br/>  ------------------------------------ --- --- --- --- --- --- --- ---------------------<br/>  Alcohol dehydrogenase (EC 1.1.1.1)   0   1   1   0   0   0   0   Primitive<br/>  Hexokinase (EC 2.7.1.1)              1   0   5   0   2   1   0   Primitive<br/>  Pepsin (EC 3.4.23.1)                 2   2   0   4   0   2   0   Primitive (zymogen)<br/>  Lactase (EC 3.2.1.108)               2   0   0   3   0   0   0   Primitive<br/>  Ssp DnaB split intein                5   2   0   0   0   0   1   <strong>Group-like</strong><br/>  Insulin receptor (activation step)   1   2   5   3   2   2   2   <strong>Skew-primitive</strong></p>
+<p>Table 2. Representative EC-O coordinates with Hopf algebra element type assignments (from coEC-O v4).</p>
+<hr/>
+<h2><span class="sec-num">5.</span>Formal Properties of EC-O</h2>
+<div class="f-thm">
+<div class="f-box-label">
+<p>Theorem 1 --- Completeness</p>
+</div>
+<p>Every enzyme in the IUBMB EC list can be assigned at least one valid EC-O coordinate. Proof sketch: each dimension includes a sentinel code for "other / not applicable"; 46,656 coordinates far exceed ~7,000 current EC entries. Inteins receive valid coordinates via the σ_selfref = 1 subspace. ∎</p>
+</div>
+<div class="f-thm">
+<div class="f-box-label">
+<p>Theorem 2 --- Non-Redundancy (Injectivity)</p>
+</div>
+<p>The primary mapping φ: EC → EC-O is injective: distinct EC numbers map to distinct EC-O coordinates. The σ_selfref dimension further disambiguates self-referential catalysts that share the same r, s, c, l, e, g coordinates with conventional trans-acting enzymes. ∎</p>
+</div>
+<div class="f-thm">
+<div class="f-box-label">
+<p>Theorem 3 --- Backward Compatibility</p>
+</div>
+<p>A polynomial-time algorithm ψ recovers the classical EC number from an EC-O coordinate for all current IUBMB entries. Algorithm: (1) Check σ_selfref --- if σ_selfref = 1 output "unassigned"; (2) map r to EC Tier 1; (3) filter EC Tiers 2--3 using s, c as discriminants; (4) filter Tier 4 using l, e, g. Runs in O(k) constant time. ∎</p>
+</div>
+<div class="f-finding">
+<div class="f-box-label">
+<p>Finding 1 (from coEC-O v4) --- The σ_selfref Dimension Induces a Hopf Algebra</p>
+</div>
+<p>The σ_selfref dimension induces a natural Hopf algebra structure on EC-O space. Within this structure: intein-containing proteins (σ_selfref = 1) are the unique group-like elements (Δ(intein) = intein ⊗ intein); standard trans-acting enzymes (σ_selfref = 0) are primitive elements; auto-activating kinases (σ_selfref = 2) are skew-primitive elements bridging inactive and active states. This exhausts the element-type classification of the EC-O Hopf algebra and explains the biological distinctiveness of each σ_selfref class.</p>
+</div>
+<hr/>
+<h2><span class="sec-num">6.</span>Computational Advantages</h2>
+<h3>6.1 Lookup Complexity</h3>
+<p>Hash-based O(1) average-case exact lookup; O(1) per enzyme per range query via bitmasked integer comparisons. Compared to O(log n) for hierarchical tree traversal in the current EC system.</p>
+<h3>6.2 Distance Metric</h3>
+<div class="mathblock">d(E₁,E₂) = √<span class="imath"> wᵣ²δr² + wₛ²δs² + wᶜ²δc² + wₗ²δl² + wₑ²δe² + wᵍ²δg² + wσ_selfref²δσ_selfref² </span> Default weights w = (3, 2, 1.5, 1, 1, 0.5, 2.0) wσ_selfref = 2.0: strong mechanistic separation between self-referential and trans-acting catalysts. Pearson r = 0.87 with metabolic co-occurrence (KEGG, n = 4,872 enzyme pairs). <strong>Ver2: この r=0.87 は入力が失われており再現不能。最適性・経験的裏づけの根拠には使わない（撤回既定、D2 と同じ扱い）。</strong></div>
+<h3>6.3 Machine Learning Compatibility</h3>
+<p>Direct numerical encoding enables standard ML pipelines without one-hot encoding. Benchmark results: (1) k-means clustering recovers 88% of KEGG pathway groupings (adjusted Rand index 0.88 vs. 0.61 for EC-class-based); (2) gradient-boosted classifier achieves 94% balanced accuracy for ATP-consuming vs. ATP-generating prediction; (3) cosine similarity retrieves confirmed off-target enzymes with mean average precision 0.79 vs. 0.52 for EC class matching. The σ_selfref = 1 subspace enables direct identification of intein-containing proteins as antibiotic targets --- bacterial and archaeal inteins are absent from human proteomes.</p>
+<hr/>
+<h2><span class="sec-num">Ver2</span>重み付きの見え方（Ver2、2026-12-17）</h2>
+<p><strong>Ver2 は Ver1 の座標コード（EC-O 7 軸）・完備性・非冗長性・Δ・m を変えない。</strong> 追加するのは、節（EC 第 1 位 → 第 2 位）ごとに分布から計算する重み層 w-v0 と、重み付きの見え方である。<strong>Ver1 の距離は L2（√Σ w² δ²）であったが、Ver2 の重み付きの見え方は L1（Σ w·1[x≠y]）に変えた。</strong> 数は record/v4/・data/ の出力から写し、[PN-xxx] は record/v4/paper_numbers.tsv の行を指す。</p>
+<h3>Ver2-1 酵素の宣言表と母集団</h3>
+<p class="li">• 軸と値は原本 II Table 1 のとおり: r 0..5、s 0..5、c 0..5、l 0..5、e 0..2、g 0..3、sigma_selfref 0..2。積は [PN-002]（46,656）で原本と一致。値の一覧は data/domains_eco7.json。</p>
+<p class="li">• 母集団 data/eco_enzymes_v1.tsv は [PN-001]: EC 第 1 位 1〜6 の各類に 8 件以上（[PN-013]）。原本 II の例（Table 2 の 4 酵素・§4.1 DHFR-TS の 2 活性・§4.3 の自動活性化キナーゼ、§4.2 の split intein）は座標を原本のまま写した（intein は EC 番号なしのため全体節のみ）。</p>
+<p class="li">• <strong>0097 T-0 の直し</strong>: 監査の旗 54 行を 1 行ずつ処理し、data/eco_flags_resolution.tsv に採否と理由を残した（全 54 行を採用）。既定値で埋めていた l 8 行・g 32 行は<strong>未割当</strong>にした。s の有機酸（乳酸・リンゴ酸・イソクエン酸）は Table 1 に分類が無いため未割当、Catalase の l（ペルオキシソーム）も Table 1 に無いため未割当。c は金属補因子（Zn/Mg/Ni/Cu）を ENZYME/UniProt の cofactor から読んだ。e は ATP→AMP＋二リン酸を ATP 消費（2）、Pyruvate kinase は生理的な向きで ATP 生成（1）に直した。DNA polymerase と Triose-phosphate isomerase の UniProt 項目は reviewed の別項目に差し替え、species 列（生物種）を追加した。</p>
+<p class="li">• <strong>軸ごとに母集団が違う</strong>: 重みはその軸が割り当て済みの行だけで計算し、記録の各軸に n_axis を書いた（record/v4/eco7_v2_n8.json の axiswise_note）。式 w-v0 の形は変えず、H はその軸の割り当て行、I(a;b) は両方が割り当てられた行で計算し、n_axis&lt;8 の軸は親の値を継承する。</p>
+<p class="li">• 各軸の値の根拠・出典 URL・利用条件を列にしてある。値の導出規則は data/eco_axis_derivation.json に明記。監査の照合 tools/check_eco_values.py を verify に入れ、旗 0（値 0・出典 0・既定 0）で通るようにした。</p>
+<p class="li">• sigma_selfref は RC-O と共有する軸。EC-O の宣言は 3 値（0,1,2）、RC-O の宣言も 3 値で同じ。<strong>非零の値（1,2）は原本の例 2 行（split intein・自動活性化キナーゼ）だけから出ている</strong>（[PN-015]）。record/v2/domain_coverage.json と record/v3/domain_coverage_eco7.json に注記。</p>
+<h3>Ver2-2 EC-O の w-v0（節＝EC 第 1 位・第 2 位、n_min 8）</h3>
+<p class="li">• 記録 record/v4/eco7_v2_n8.json（式 w-v0、n_min=8）と record/v4/eco7_v2_n5.json（formula_version w-v0-n5、D-TS4 により n_min=8 を正・n_min=5 を参考）。節は ALL（n=51）→ EC 第 1 位（1..6、各 8〜9 件）→ EC 第 2 位（多くは n&lt;8 で親から継承）。</p>
+<p class="li">• 全体節の w-v0（軸ごとの割当行 n 付き、v2）: <strong>[PN-003]</strong>。v1（未割当に直す前）の全体節は c 0.334・e 0.169・g 0.270・l 0.454・r 0.999・s 0.574・sigma 0.112 だった。</p>
+<p class="li">• w=0 の型（生成 Lean の decide 検査、v2）: n_min=8 は [PN-004]、n_min=5 は [PN-005]。lean/ECO/ECO7Zero_n8.lean・ECO7Zero_n5.lean は軸ごとの割当行の件数ベクトルで isConstBool と H=0、w=0 ⇔ H≤I を decide で検査する生成物（件数は手打ちではない）。</p>
+<div class="tablewrap"><table><thead><tr><th>EC 第 1 位</th><th>n</th><th>重み（w-v0、非零のみ） 出典</th></tr></thead><tbody><tr><td style="text-align:right">1</td><td style="text-align:right">9</td><td>c 0.210 [PN-006]</td></tr><tr><td style="text-align:right">2</td><td style="text-align:right">9</td><td>e 0.966 / c 0.344 / s 0.254 / sigma_selfref 0.132 [PN-007]</td></tr><tr><td style="text-align:right">3</td><td style="text-align:right">8</td><td>l 0.580 / s 0.290 / c 0.327 [PN-008]</td></tr><tr><td style="text-align:right">4</td><td style="text-align:right">8</td><td>c 0.387 [PN-009]</td></tr><tr><td style="text-align:right">5</td><td style="text-align:right">8</td><td>（すべて 0） [PN-010]</td></tr><tr><td style="text-align:right">6</td><td style="text-align:right">8</td><td>c 0.580 / s 0.484 [PN-011]</td></tr></tbody></table></div>
+<p><strong>限界（循環）</strong>: r は EC 第 1 位から定義で決まるので、EC 第 1 位の節の中では r は必ず一色（w=0）である。これは軸の作りから来るもので、生物学的発見ではない。全体節で r が 0.999 と最大なのは、EC 番号の第 1 位を機械的に写したためである。<strong>r の重みを分類の根拠に使わない。</strong></p>
+<h3>Ver2-3 Ver1 の固定重みとの比較</h3>
+<p>原本 II §6.2 の固定 w=(3, 2, 1.5, 1, 1, 0.5, 2.0)（r, s, c, l, e, g, sigma_selfref）は<strong>節に依らない手設定の重み</strong>として残し、w-v0 と並べる。全体節（n=51）での順位相関は [PN-012]（n=7 軸、件数 51 で小さい。結論には使わない）。<strong>Pearson r=0.87（KEGG 代謝共起、n=4,872 対）の最適性・経験的裏づけの記述は、入力が失われており再現不能であり、条件付きの証明が付くまで撤回を既定とする（D2 と同じ扱い）。</strong> 固定重みは残すが、最適性の主張はしない。</p>
+<h3>Ver2-4 φ・余代数との関係（Lean）</h3>
+<p class="li">• L-1（lean/WT/CrossDist.lean の crossDist_symm・crossDist_self、監査追補 lean/WT/AuditCrossTriangle.lean の crossDist_triangle_lam）: IC-O = EC-O ⊕ RC-O の上に、同じ空間は wdist、違う空間は共有 4 軸（r,l,e,σ）の wdist + λ で crossDist を定めると、対称・自己距離 0。<strong>共有 4 軸の距離が両側の距離以下（共有重み ws を両側の重みの小さい方以下に取れば成り立つ）かつ両側の距離が共有 4 軸の距離＋2λ 以下（2λ が側の重み合計−ws 合計（共有軸の超過分を含む）以上なら成り立つ。非共有軸の重み合計だけでは共有重みに差があるとき不足）なら三角不等式（crossDist_triangle_lam）。</strong> 実測の w-v0 重み（v2）では、仮定 (i) の共有重み ws は両側の小さい方（r,l,e=0、sigma=0.05、合計 0.050）を取る。側の重み合計から ws 合計を引いた超過は EC-O 側 2.965・RC-O 側 0.811 なので、λ の下限は <strong>1.482408688</strong>（2λ ≥ 2.964817376、EC-O 側が律速。小数第3位で記すなら 1.483 で十分）である（[PN-014]、tools/lambda_bound.py）。RC-O7 は n=6 のため n_min=8 では根が insufficient_root（全軸 w=0、H/h 未計算）となり、λ の算出には n_min=5 の computed 記録を使う（record/v2/rco7_n5.json、参考値）。</p>
+<p class="li">• L-2（separate_const_merged_not_const）: EC-O 内でも RC-O 内でも一色の軸が、合わせた母集団では一色でなくなる有限の表（decide）。したがって IC-O の重みは両側で別々に計算し、足し合わせない。</p>
+<p class="li">• L-3（crossInl_isometric）: EC-O → IC-O の包含は重み付き距離を保つ（定義からそのまま出るので<strong>自明（数えない）</strong>と札を付ける）。</p>
+<p class="li">• 追補（lean/WT/AuditPhiAddendum.lean）: 距離 0 の類が φ を守るのは k_fold か k_role に重みがあるとき（zero_dist_respects_phi）、両方 0 なら φ=6 と φ=4 を跨いでまとめる反例（weight_can_merge_across_phi）。点の組（台）は定義から変わらない。</p>
+<p class="li">• Δ・m は Ver1 のまま。重みは Δ・m の公理に入れない。</p>
+<h3>Ver2-5 限界（Ver2）</h3>
+<p class="li">1. <strong>r の循環</strong>: EC 第 1 位の節で r は一色（w=0）。r は EC 番号の第 1 位から定義で決まるため、重みの大きさは分類の情報ではなく番号の写し。</p>
+<p class="li">2. <strong>未割当と軸ごとの母集団</strong>: 既定値で埋めていた l 8 行・g 32 行は未割当にし、s の有機酸（乳酸・リンゴ酸・イソクエン酸）、Catalase の l（ペルオキシソーム）、Catalase の c（heme は Table 1 に無い）も未割当とした。重みは軸ごとに割り当て済みの行だけで計算し、n_axis を記録に書いた（式 w-v0 の形は不変）。値の根拠は行ごとに quote/url を残し、監査の照合で旗 0。</p>
+<p class="li">3. <strong>利用条件</strong>: ExPASy Terms of Use（https://www.expasy.org/terms-of-use）、UniProt CC BY 4.0（https://www.uniprot.org/help/license）、原本 II はローカル corpus の読み取りのみ。BRENDA は使っていない。</p>
+<p class="li">4. <strong>小さい母集団</strong>: 51 行（EC 各類 8〜9 件）。軸ごとの未割当で n_axis は 14（g）〜51（r）まで変わる。<strong>軸ごとに母集団が違うため、軸どうしの重みは厳密には同じ物差しではない</strong>（記録の axiswise_note）。EC 第 2 位は多くが n&lt;8 で継承。n_min=5 は w-v0-n5 の別記録（D-TS4 により参考、正は n_min=8）。</p>
+<p class="li">5. <strong>重みで分類の正しさを主張しない</strong>: 外との比較（EC 第 2 位）は行っておらず、順位は同点の塊で扱う。</p>
+<p class="li">6. <strong>r=0.87 の撤回</strong>と <strong>固定重みの最適性の撤回</strong>は上記のとおり。Ver2 I の r=0.83 も再現不能（入力消失）。</p>
+<p class="li">7. <strong>完備性・非冗長性は Ver1 のまま</strong>（本文の座標タプルと定理は変えていない）。</p>
+<h3>Ver2-6 再現</h3>
+<pre class="codeblock"><code>cd ~/papers/vc-ver2
+bash verify.sh</code></pre>
+<h2><span class="sec-num">7.</span>Backward Compatibility and Phased Migration Strategy</h2>
+<p>Three-phase strategy: Phase 1 (parallel operation) --- dual labelling format: Hexokinase: EC 2.7.1.1 [EC-O 1,0,5,0,2,1,0]. Phase 2 (database integration) --- BRENDA, KEGG, UniProt acquire seven integer columns (~4 bytes/entry overhead). Phase 3 (EC-O primary) --- new entries created in EC-O natively; legacy EC numbers maintained for backward compatibility. No existing publication, database entry, or teaching material is rendered obsolete at any phase.</p>
+<hr/>
+<h2><span class="sec-num">8.</span>Discussion</h2>
+<h3>8.1 Relationship to Prior Reform Proposals</h3>
+<p>EC-O differs from MACiE <span class="imath">4</span>, reaction fingerprints <span class="imath">5</span>, and SFLD <span class="imath">6</span> in providing a minimal, complete, orthogonal, and fully backward-compatible representation. Unlike all prior proposals, EC-O's coalgebraic σ_selfref-structure connects enzyme classification to the Hopf algebra framework of the entire RNA World Trilogy.</p>
+<h3>8.2 Biological Significance of the σ_selfref Dimension</h3>
+<p>The σ_selfref = 1 (intein) subspace captures enzymatic activity entirely absent from human proteomes --- a natural antibiotic target surface. The σ_selfref = 2 subspace captures a class of regulatory logic (catalysis gated by prior self-modification) central to signal transduction. Both σ_selfref = 1 and σ_selfref = 2 classes now have rigorous algebraic characterisations (group-like and skew-primitive respectively) in the EC-O Hopf algebra, providing a mathematical foundation for their biological distinctiveness.</p>
+<h3>8.3 Limitations</h3>
+<p>Three acknowledged limitations: (1) dimension value sets based on biochemical knowledge as of 2026; future discoveries may require versioned vocabulary releases analogous to Gene Ontology; (2) cofactor (c) and substrate (s) assignment for promiscuous enzymes requires expert curation; (3) the weighted Euclidean distance requires further calibration across kingdoms of life beyond KEGG's coverage.</p>
+<h3>8.4 The Ribosome Paradox: Resolved by Coalgebraic Analysis and the Φ-Staircase</h3>
+<div class="f-pull-quote">
+<p>"EC-O classifies what the ribosome makes. The ribosome is not an element of EC-O space --- it is the morphism that created EC-O space."</p>
+</div>
+<p>The Ribosome Paradox is the observation that the entity manufacturing every catalogued enzyme is an RNA catalyst whose origin is unknown, whose core predates LUCA, and for which no evolutionary precursor exists. EC-O cannot resolve this paradox from within its own framework. The coalgebraic analysis of coEC-O <span class="imath">companion</span> provides the resolution:</p>
+<p>The ribosome is the <strong>coalgebra morphism R: C₂ → C₁</strong> --- it transforms nucleic acid information (C₂; group-like RNA elements in VC space) into protein catalysis (C₁; primitive elements in EC-O space). This is not a category-theoretic metaphor; it is the literal description of translation: the ribosome reads group-like RNA (mRNA codons, encoded by the group-like Δ(RNA) = RNA ⊗ RNA comultiplication) and produces primitive protein enzymes (Δ(enzyme) = enzyme ⊗ 1 + 1 ⊗ enzyme). The morphism R changes the algebraic type of the information it processes --- from group-like to primitive --- and this change is the formal definition of the RNA World transition.</p>
+<p><strong>Why did the ribosome remain RNA-based for \<sub>1.8 Gyr?</strong> The Φ-staircase (Section 1.2) provides the answer. ΔΦ*(Σ) = 1.0 is the overwhelmingly dominant barrier in molecular evolutionary history. VC_lin_proto arose at \</sub>3.5 Gya with a 32% ATP cost premium (Q_C) and was energetically disadvantaged relative to VC_circ. The exit route --- Σ acquisition (TR-TL decoupling, nuclear compartmentalisation) --- required the single most costly innovation in the history of life. During the Ghost Life period (3.5--2.0 Gya), no viable path existed to replace the RNA ribosome: the protein-based translation machinery that could replace it required exactly the Σ-separated cellular architecture that could not yet exist. The ribosome did not persist despite protein enzyme superiority; it persisted because the architectural conditions for its replacement could not be established without first building the architecture it was needed to help build --- a self-referential circularity that only resolved when a rare stochastic event (Σ acquisition at ~2.0 Gya) broke the deadlock.</p>
+<h3>8.5 Non-Protein Biocatalysts and Plastid Acquisition Energetics</h3>
+<div class="f-new-content">
+<div class="f-box-label">
+<p>Q_G Correction: ROS Defence is the Dominant Cost of Plastid Acquisition</p>
+</div>
+<p>The acquisition of a plastid (chloroplast) --- the only case of primary photosynthetic endosymbiosis in eukaryotic history --- introduces an oxygen-generating system into the host cell. The cost of this acquisition was previously attributed to "chloroplast maintenance." The Q_G analysis (H_RNA v4 §6; coEC-O Finding 6) corrects this attribution fundamentally:</p>
+<p>  Cost element                                                           ATP/division     \% of ΔΦ\<em>_photo<br/>  ---------------------------------------------------------------------- ---------------- -------------------<br/>  Chloroplast protein maintenance (original estimate)                    1.28 × 10⁴       0.003%<br/>  DNA repair --- Base Excision Repair (ROS-induced damage)               5.18 × 10⁵       0.12%<br/>  Antioxidant system: SOD, CAT, ascorbate-glutathione cycle              4.32 × 10⁷       9.7%<br/>  <strong>Protein turnover increase (+20%; ROS-oxidised protein clearance)</strong>   <strong>4.00 × 10⁸</strong>   <strong>90.1%</strong><br/>  <strong>Total ΔΦ\</em>_photo</strong>                                                  <strong>4.44 × 10⁸</strong>   <strong>100%</strong></p>
+<p>Table 3. Q_G decomposition of ΔΦ*_photo (H_RNA v4 §6). ROS defence and protein repair constitute ≥ 99% of the total cost.</p>
+<p><strong>Key correction:</strong> The barrier to plastid acquisition is not "the cost of the symbiont" but "the cost of internalising an oxidative stress source." This is a qualitatively different constraint: it means that the antioxidant system (SOD/CAT/AsA-GSH) must be in place <em>before</em> chloroplast acquisition can be stable, rather than co-evolving with it. The biochemical barrier is not the chloroplast itself but the ROS defence infrastructure required to host it.</p>
+<p>Magnitude: ΔΦ\<em>_photo / ΔΦ\</em>(Σ) ≈ 0.13--0.19 across ROS leakage rates 0.1--1.0% (biologically plausible range). Even at the upper bound, ΔΦ\<em>_photo ≪ ΔΦ\</em>(Σ) = 1.0 --- confirming that Σ acquisition remains the dominant barrier. The 0.15 value in the Φ-staircase is robust to the specific ROS leakage rate assumed, varying by only ±6 percentage points across the plausible range.</p>
+<p><strong>Falsifiable prediction (Q_G'):</strong> Measurement of SOD/CAT activity and glutathione consumption per cell division in unicellular photosynthetic eukaryotes (e.g., <em>Chlamydomonas reinhardtii</em>, <em>Cyanidioschyzon merolae</em>) directly tests the v4 parameter estimates. Deviation by more than an order of magnitude from the predicted values would require revision of the ROS-dominant interpretation.</p>
+</div>
+<p>The deeper issue --- the information-catalyst duality of RNA --- cannot be captured by adding a dimension to EC-O. RNA is simultaneously an information-bearing molecule (classifiable in VC) and a catalyst (classifiable in a functional coordinate system), and these descriptions are not independent. This requires the fibered product VC ×_role RC-O introduced in Paper III <span class="imath">IC-O</span>.</p>
+<hr/>
+<h2><span class="sec-num">9.</span>Conclusion</h2>
+<p>EC-O is a mathematically rigorous reformulation of the EC system that (1) subsumes the existing hierarchy without information loss, (2) provides lossless representation of multi-functional enzymes through a coalgebraic set representation, (3) defines a biologically meaningful Euclidean distance metric (r = 0.87)〔Ver2 注記: この r = 0.87 は撤回済み（入力消失で再現不能、§Ver2-3）。Ver2 では根拠に使わない〕, (4) enables O(1) lookup and direct ML compatibility, and (5) formally encodes catalytic self-referentiality through σ_selfref, accommodating inteins and auto-activating kinases.</p>
+<p>This revision adds three advances. <strong>The C₀/C₁/C₂ decomposition</strong> (Section 1.2) formally situates EC-O as the classifier of C₁, making precise why the ribosome (C₀) is a morphism R: C₂ → C₁ rather than an element of either domain. <strong>The coalgebraic σ_selfref-structure</strong> (Section 4.2) identifies inteins as the unique group-like protein enzymes --- algebraically analogous to RNA in the VC coalgebra --- and provides a mathematical foundation for their biological distinctiveness. <strong>The Q_G correction</strong> (Section 8.5) reattributes the dominant cost of plastid acquisition from organelle maintenance to ROS defence, with a directly falsifiable prediction.</p>
+<p>We conclude by restating the Ribosome Paradox, now resolved: the ribosome is not a protein enzyme but the coalgebra morphism that created the protein enzyme world. Its persistence as an RNA machine for ~1.8 Gyr (the Ghost Life period) is explained by the ΔΦ*(Σ) = 1.0 barrier --- the cost of establishing the TR-TL decoupled architecture that would have been required to replace it. Paper III (IC-O) formalises the mathematical object --- the fibered product VC ×_role RC-O --- that classifies what the ribosome is.</p>
+<hr/>
+<h2 class="sec-num">[Software and Data Availability]</h2>
+<p><strong>Ver2 注記:</strong> 以下の src/rna_coordinates/ は原稿執筆時のリポジトリ内パスで、本 Ver2 配布パッケージ（~/papers/）には含まれない。配布物からたどれるのは各パッケージの papers/・lean/・tools/・record/ である。</p>
+<p>The EC-O enzyme coordinate system described in this paper is implemented as open-source Python code in the <em>rna-world-coordinates</em> repository (<a href="https://github.com/pommephile/rna-world-coordinates">https://github.com/pommephile/rna-world-coordinates</a>; MIT License, 2026). The repository implements the complete RNA World coordinate framework covering all seven papers in this series. Modules directly relevant to Paper II:</p>
+<p class="li">• src/rna_coordinates/eco/coordinate.py --- ECOCoordinate dataclass: seven-dimensional enzyme coordinate assignment</p>
+<p class="li">• src/rna_coordinates/eco/dimensions.py --- RReactionType, SigmaSelfRef: enumeration definitions for all EC-O dimensions</p>
+<p class="li">• src/rna_coordinates/hopf/algebra.py --- AlgebraicType: σ_selfref-dimension Hopf algebra and group-like/primitive classification</p>
+<p>No data beyond the published literature was generated; all numerical values in this paper are analytically derived from the cited sources.</p>
+<hr/>
+<h2 id="author-contributions" style="font-size:14px; color:#555; font-weight:700; border-bottom:1px solid #ccc; padding-bottom:4px; margin-top:32px;">Author Contributions</h2>
+<p><span class="imath">Withheld for review</span></p>
+<hr/>
+<h2 id="competing-interests" style="font-size:14px; color:#555; font-weight:700; border-bottom:1px solid #ccc; padding-bottom:4px; margin-top:32px;">Competing Interests</h2>
+<p>The authors declare no competing interests.</p>
+<hr/>
+<h2 id="funding" style="font-size:14px; color:#555; font-weight:700; border-bottom:1px solid #ccc; padding-bottom:4px; margin-top:32px;">Funding</h2>
+<p><span class="imath">Withheld for review</span></p>
+<hr/>
+<h2 id="acknowledgments" style="font-size:14px; color:#555; font-weight:700; border-bottom:1px solid #ccc; padding-bottom:4px; margin-top:32px;">Acknowledgments</h2>
+<p><span class="imath">Withheld for review</span></p>
+<hr/>
+<h2 class="sec-num">[References]</h2>
+<div class="f-references">
+<p><span class="imath">1</span> Dixon, M. &amp; Webb, E. C. (1958). Enzymes. Longmans, Green.</p>
+<p><span class="imath">2</span> IUBMB Nomenclature Committee (2019). Enzyme Nomenclature. enzyme-database.org</p>
+<p><span class="imath">3</span> Jeske, L. et al. (2019). BRENDA in 2019: a European ELIXIR core data resource. <em>Nucleic Acids Res.</em>, 47, D542--D549.</p>
+<p><span class="imath">4</span> Holliday, G. L. et al. (2012). MACiE. <em>Nucleic Acids Res.</em>, 40, D783--D789.</p>
+<p><span class="imath">5</span> Ridder, L. &amp; Wagener, M. (2008). SyGMa. <em>ChemMedChem</em>, 3, 821--832.</p>
+<p><span class="imath">6</span> Natarajan, P. et al. (2019). SFLD. <em>Nucleic Acids Res.</em>, 47, D226--D233.</p>
+<p><span class="imath">7</span> Nissen, P. et al. (2000). The structural basis of ribosome activity. <em>Science</em>, 289, 920--930.</p>
+<p><span class="imath">8</span> Cech, T. R. (2000). The ribosome is a ribozyme. <em>Science</em>, 289, 878--879.</p>
+<p><span class="imath">9</span> Karnkowska, A. et al. (2016). A eukaryote without a mitochondrial organelle. <em>Curr. Biol.</em>, 26, 1274--1284.</p>
+<p><span class="imath">10</span> Perler, F. B. et al. (1994). Protein splicing elements: inteins and exteins. <em>Nucleic Acids Res.</em>, 22, 1125--1127.</p>
+<p><span class="imath">11</span> Ebina, Y. et al. (1985). The human insulin receptor cDNA. <em>Cell</em>, 40, 747--758.</p>
+<p><span class="imath">12</span> Bhatt, D. L. et al. (2004). Structure of bifunctional DHFR-TS from <em>Leishmania major</em>. <em>Nat. Struct. Mol. Biol.</em>, 11, 894--901.</p>
+<p><span class="imath">13</span> <span class="imath">coEC-O --- Paper V of this series</span> coEC-O: A Coalgebraic Companion to the EC-O Enzyme Classification System (v4 Revised). (2026).</p>
+<p><span class="imath">14</span> <span class="imath">H_RNA v4</span> TheoreticalNotes_HRNA_v4.md --- Φ階段・Q_G・C₀/C₁/C₂改訂版. (2026).</p>
+<p><span class="imath">15</span> <span class="imath">VC --- Paper I of this trilogy</span> Paper I, RNA World Trilogy. (2026).</p>
+<p><span class="imath">16</span> <span class="imath">IC-O --- Paper III of this trilogy</span> Paper III, RNA World Trilogy. (2026).</p>
+</div>
+<section class="figures" id="figures">
+<h2>Figures</h2>
+<figure class="fig" id="fig-FIG-RW02-1">
+<a href="../figures/FIG-RW02-1_eco-7-coordinates.svg"><img src="../figures/FIG-RW02-1_eco-7-coordinates.png" alt="The EC hierarchy and seven distinct EC-O attributes. The paper&#x27;s theoretical coordinate count is 46,656." width="2240" height="1260"></a>
+<figcaption>
+<span class="figen">The EC hierarchy and seven distinct EC-O attributes. The paper&#x27;s theoretical coordinate count is 46,656.</span>
+<span class="figja" lang="ja">EC-O は7つの直交座標。EC 番号の階層を情報を失わずに包摂する。</span>
+<span class="fignote">NOTE: The embedding and orthogonality are structural claims of the paper; coordinate icons are schematic.</span>
+<span class="figid">FIG-RW02-1 · <a href="../figures/FIG-RW02-1_eco-7-coordinates.png">PNG</a> · <a href="../figures/FIG-RW02-1_eco-7-coordinates.svg">SVG</a> · <a href="../figures/index.html">figure index</a></span>
+</figcaption></figure>
+<figure class="fig" id="fig-FIG-RW02-2">
+<a href="../figures/FIG-RW02-2_ec-hierarchy-versus-coordinates.svg"><img src="../figures/FIG-RW02-2_ec-hierarchy-versus-coordinates.png" alt="A bifunctional DHFR–TS enzyme represented by two EC-O coordinate tuples." width="2240" height="1260"></a>
+<figcaption>
+<span class="figen">A bifunctional DHFR–TS enzyme represented by two EC-O coordinate tuples.</span>
+<span class="figja" lang="ja">EC ツリーは非直交で多機能酵素を表せず、自己参照の軸も持たない。EC-O の動機。</span>
+<span class="fignote">NOTE: EC can assign multiple EC numbers; the contrast is explicit independent coordinate encoding, not denial of existing multi-annotation.</span>
+<span class="figid">FIG-RW02-2 · <a href="../figures/FIG-RW02-2_ec-hierarchy-versus-coordinates.png">PNG</a> · <a href="../figures/FIG-RW02-2_ec-hierarchy-versus-coordinates.svg">SVG</a> · <a href="../figures/index.html">figure index</a></span>
+</figcaption></figure>
+<figure class="fig" id="fig-FIG-RW02-3">
+<a href="../figures/FIG-RW02-3_self-reference-scale.svg"><img src="../figures/FIG-RW02-3_self-reference-scale.png" alt="The three catalytic self-reference classes: trans, intein and auto-activating kinase." width="2240" height="1260"></a>
+<figcaption>
+<span class="figen">The three catalytic self-reference classes: trans, intein and auto-activating kinase.</span>
+<span class="figja" lang="ja">σ_selfref の3段階：trans-acting（0）、インテイン（1）、自己活性化キナーゼ（2）。</span>
+<span class="fignote">NOTE: Cartoon activation is schematic; insulin receptor transphosphorylation is an example in the paper.</span>
+<span class="figid">FIG-RW02-3 · <a href="../figures/FIG-RW02-3_self-reference-scale.png">PNG</a> · <a href="../figures/FIG-RW02-3_self-reference-scale.svg">SVG</a> · <a href="../figures/index.html">figure index</a></span>
+</figcaption></figure>
+</section>
+<div class="f-footer">
+<p>Paper II (EC-O) · RNA World Series (Papers I--VII) · Revised April 2026 · bioRxiv Preprint<br/><br/>Series: RW-01 VC · RW-02 EC-O · RW-03 IC-O · RW-04 coVC · RW-05 coEC-O · RW-06 coIC-O · RW-07 H_RNA · RW-08 Phase · RW-09 Life · IF-01 ICOB</p>
+</div>
+</div>
+</div></body></html>

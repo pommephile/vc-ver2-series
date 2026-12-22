@@ -1,0 +1,3 @@
+JA: FC の7座標 (r, e, s, c, k, λ, σ)。
+EN: A structure is described by the seven FC coordinates r, e, s, c, k, λ, σ.
+NOTE: No undocumented names or values have been assigned to the seven entries.

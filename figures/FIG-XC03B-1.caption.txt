@@ -1,0 +1,3 @@
+JA: 旧版コンパニオン：余代数の鏡が導く4つの定理（読み物版）。
+EN: Four historical theorem statements illustrated by their biological and mathematical subjects.
+NOTE: Superseded source; A/B are historical model claims, C is not established extinction, D conflicts with current RW-07.

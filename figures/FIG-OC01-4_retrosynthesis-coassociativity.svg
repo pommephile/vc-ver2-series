@@ -1,0 +1,110 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2240" height="1260" viewBox="0 0 2240 1260">
+<rect x="0" y="0" width="2240" height="1260" rx="0" fill="#FFFFFF" stroke="none" stroke-width="2"/>
+<text x="80" y="88.68" fill="#172A30" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="52" font-weight="700" text-anchor="start">Retrosynthetic coassociativity: two cut orders, same fragments</text>
+<text x="82" y="140.2" fill="#51656A" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="30" font-weight="400" text-anchor="start">The abstract ordered triple A, B, C can be reached by first cutting A|BC or AB|C.</text>
+<line x1="82" y1="166" x2="2158" y2="166" stroke="#9CAEB1" stroke-width="2" stroke-linecap="round"/>
+<text x="560" y="263.56" fill="#006B65" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="34" font-weight="700" text-anchor="middle">(Δ ⊗ id)Δ · left first</text>
+<line x1="330" y1="360" x2="421" y2="395" stroke="#172A30" stroke-width="5" stroke-linecap="round"/>
+<line x1="421" y1="395" x2="512" y2="360" stroke="#172A30" stroke-width="5" stroke-linecap="round"/>
+<line x1="512" y1="360" x2="603" y2="395" stroke="#172A30" stroke-width="5" stroke-linecap="round"/>
+<line x1="603" y1="395" x2="694" y2="360" stroke="#172A30" stroke-width="5" stroke-linecap="round"/>
+<line x1="694" y1="360" x2="785" y2="395" stroke="#172A30" stroke-width="5" stroke-linecap="round"/>
+<circle cx="330" cy="360" r="18" fill="#078F84" stroke="#172A30" stroke-width="1.5"/>
+<circle cx="421" cy="395" r="18" fill="#078F84" stroke="#172A30" stroke-width="1.5"/>
+<circle cx="512" cy="360" r="18" fill="#E07028" stroke="#172A30" stroke-width="1.5"/>
+<circle cx="603" cy="395" r="18" fill="#E07028" stroke="#172A30" stroke-width="1.5"/>
+<circle cx="694" cy="360" r="18" fill="#326083" stroke="#172A30" stroke-width="1.5"/>
+<circle cx="785" cy="395" r="18" fill="#326083" stroke="#172A30" stroke-width="1.5"/>
+<line x1="648.5" y1="320.0" x2="648.5" y2="330.0" stroke="#E07028" stroke-width="4" stroke-linecap="round"/>
+<line x1="648.5" y1="340.0" x2="648.5" y2="350.0" stroke="#E07028" stroke-width="4" stroke-linecap="round"/>
+<line x1="648.5" y1="360.0" x2="648.5" y2="370.0" stroke="#E07028" stroke-width="4" stroke-linecap="round"/>
+<line x1="648.5" y1="380.0" x2="648.5" y2="390.0" stroke="#E07028" stroke-width="4" stroke-linecap="round"/>
+<line x1="648.5" y1="400.0" x2="648.5" y2="410.0" stroke="#E07028" stroke-width="4" stroke-linecap="round"/>
+<line x1="648.5" y1="420.0" x2="648.5" y2="430.0" stroke="#E07028" stroke-width="4" stroke-linecap="round"/>
+<line x1="560" y1="435" x2="560" y2="515" stroke="#006B65" stroke-width="4" stroke-linecap="round"/>
+<polygon points="560,515 567.68,499.0 552.32,499.0" fill="#006B65"/>
+<line x1="300" y1="565" x2="384" y2="593" stroke="#172A30" stroke-width="5" stroke-linecap="round"/>
+<line x1="384" y1="593" x2="468" y2="565" stroke="#172A30" stroke-width="5" stroke-linecap="round"/>
+<line x1="468" y1="565" x2="552" y2="593" stroke="#172A30" stroke-width="5" stroke-linecap="round"/>
+<circle cx="300" cy="565" r="18" fill="#078F84" stroke="#172A30" stroke-width="1.5"/>
+<circle cx="384" cy="593" r="18" fill="#078F84" stroke="#172A30" stroke-width="1.5"/>
+<circle cx="468" cy="565" r="18" fill="#E07028" stroke="#172A30" stroke-width="1.5"/>
+<circle cx="552" cy="593" r="18" fill="#E07028" stroke="#172A30" stroke-width="1.5"/>
+<line x1="690" y1="565" x2="774" y2="593" stroke="#172A30" stroke-width="5" stroke-linecap="round"/>
+<circle cx="690" cy="565" r="18" fill="#326083" stroke="#172A30" stroke-width="1.5"/>
+<circle cx="774" cy="593" r="18" fill="#326083" stroke="#172A30" stroke-width="1.5"/>
+<line x1="426.0" y1="529.0" x2="426.0" y2="539.0" stroke="#E07028" stroke-width="4" stroke-linecap="round"/>
+<line x1="426.0" y1="549.0" x2="426.0" y2="559.0" stroke="#E07028" stroke-width="4" stroke-linecap="round"/>
+<line x1="426.0" y1="569.0" x2="426.0" y2="579.0" stroke="#E07028" stroke-width="4" stroke-linecap="round"/>
+<line x1="426.0" y1="589.0" x2="426.0" y2="599.0" stroke="#E07028" stroke-width="4" stroke-linecap="round"/>
+<line x1="426.0" y1="609.0" x2="426.0" y2="619.0" stroke="#E07028" stroke-width="4" stroke-linecap="round"/>
+<line x1="426.0" y1="629.0" x2="426.0" y2="631.0" stroke="#E07028" stroke-width="4" stroke-linecap="round"/>
+<line x1="560" y1="645" x2="560" y2="740" stroke="#006B65" stroke-width="4" stroke-linecap="round"/>
+<polygon points="560,740 567.68,724.0 552.32,724.0" fill="#006B65"/>
+<line x1="290" y1="805" x2="371" y2="833" stroke="#172A30" stroke-width="5" stroke-linecap="round"/>
+<circle cx="290" cy="805" r="18" fill="#078F84" stroke="#172A30" stroke-width="1.5"/>
+<circle cx="371" cy="833" r="18" fill="#078F84" stroke="#172A30" stroke-width="1.5"/>
+<text x="330" y="913.72" fill="#078F84" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="33" font-weight="700" text-anchor="middle">A</text>
+<line x1="512" y1="805" x2="593" y2="833" stroke="#172A30" stroke-width="5" stroke-linecap="round"/>
+<circle cx="512" cy="805" r="18" fill="#E07028" stroke="#172A30" stroke-width="1.5"/>
+<circle cx="593" cy="833" r="18" fill="#E07028" stroke="#172A30" stroke-width="1.5"/>
+<text x="552" y="913.72" fill="#E07028" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="33" font-weight="700" text-anchor="middle">B</text>
+<line x1="734" y1="805" x2="815" y2="833" stroke="#172A30" stroke-width="5" stroke-linecap="round"/>
+<circle cx="734" cy="805" r="18" fill="#326083" stroke="#172A30" stroke-width="1.5"/>
+<circle cx="815" cy="833" r="18" fill="#326083" stroke="#172A30" stroke-width="1.5"/>
+<text x="774" y="913.72" fill="#326083" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="33" font-weight="700" text-anchor="middle">C</text>
+<text x="1680" y="263.56" fill="#006B65" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="34" font-weight="700" text-anchor="middle">(id ⊗ Δ)Δ · right first</text>
+<line x1="1450" y1="360" x2="1541" y2="395" stroke="#172A30" stroke-width="5" stroke-linecap="round"/>
+<line x1="1541" y1="395" x2="1632" y2="360" stroke="#172A30" stroke-width="5" stroke-linecap="round"/>
+<line x1="1632" y1="360" x2="1723" y2="395" stroke="#172A30" stroke-width="5" stroke-linecap="round"/>
+<line x1="1723" y1="395" x2="1814" y2="360" stroke="#172A30" stroke-width="5" stroke-linecap="round"/>
+<line x1="1814" y1="360" x2="1905" y2="395" stroke="#172A30" stroke-width="5" stroke-linecap="round"/>
+<circle cx="1450" cy="360" r="18" fill="#078F84" stroke="#172A30" stroke-width="1.5"/>
+<circle cx="1541" cy="395" r="18" fill="#078F84" stroke="#172A30" stroke-width="1.5"/>
+<circle cx="1632" cy="360" r="18" fill="#E07028" stroke="#172A30" stroke-width="1.5"/>
+<circle cx="1723" cy="395" r="18" fill="#E07028" stroke="#172A30" stroke-width="1.5"/>
+<circle cx="1814" cy="360" r="18" fill="#326083" stroke="#172A30" stroke-width="1.5"/>
+<circle cx="1905" cy="395" r="18" fill="#326083" stroke="#172A30" stroke-width="1.5"/>
+<line x1="1586.5" y1="320.0" x2="1586.5" y2="330.0" stroke="#E07028" stroke-width="4" stroke-linecap="round"/>
+<line x1="1586.5" y1="340.0" x2="1586.5" y2="350.0" stroke="#E07028" stroke-width="4" stroke-linecap="round"/>
+<line x1="1586.5" y1="360.0" x2="1586.5" y2="370.0" stroke="#E07028" stroke-width="4" stroke-linecap="round"/>
+<line x1="1586.5" y1="380.0" x2="1586.5" y2="390.0" stroke="#E07028" stroke-width="4" stroke-linecap="round"/>
+<line x1="1586.5" y1="400.0" x2="1586.5" y2="410.0" stroke="#E07028" stroke-width="4" stroke-linecap="round"/>
+<line x1="1586.5" y1="420.0" x2="1586.5" y2="430.0" stroke="#E07028" stroke-width="4" stroke-linecap="round"/>
+<line x1="1680" y1="435" x2="1680" y2="515" stroke="#006B65" stroke-width="4" stroke-linecap="round"/>
+<polygon points="1680,515 1687.68,499.0 1672.32,499.0" fill="#006B65"/>
+<line x1="1420" y1="565" x2="1504" y2="593" stroke="#172A30" stroke-width="5" stroke-linecap="round"/>
+<circle cx="1420" cy="565" r="18" fill="#078F84" stroke="#172A30" stroke-width="1.5"/>
+<circle cx="1504" cy="593" r="18" fill="#078F84" stroke="#172A30" stroke-width="1.5"/>
+<line x1="1635" y1="565" x2="1719" y2="593" stroke="#172A30" stroke-width="5" stroke-linecap="round"/>
+<line x1="1719" y1="593" x2="1803" y2="565" stroke="#172A30" stroke-width="5" stroke-linecap="round"/>
+<line x1="1803" y1="565" x2="1887" y2="593" stroke="#172A30" stroke-width="5" stroke-linecap="round"/>
+<circle cx="1635" cy="565" r="18" fill="#E07028" stroke="#172A30" stroke-width="1.5"/>
+<circle cx="1719" cy="593" r="18" fill="#E07028" stroke="#172A30" stroke-width="1.5"/>
+<circle cx="1803" cy="565" r="18" fill="#326083" stroke="#172A30" stroke-width="1.5"/>
+<circle cx="1887" cy="593" r="18" fill="#326083" stroke="#172A30" stroke-width="1.5"/>
+<line x1="1761.0" y1="529.0" x2="1761.0" y2="539.0" stroke="#E07028" stroke-width="4" stroke-linecap="round"/>
+<line x1="1761.0" y1="549.0" x2="1761.0" y2="559.0" stroke="#E07028" stroke-width="4" stroke-linecap="round"/>
+<line x1="1761.0" y1="569.0" x2="1761.0" y2="579.0" stroke="#E07028" stroke-width="4" stroke-linecap="round"/>
+<line x1="1761.0" y1="589.0" x2="1761.0" y2="599.0" stroke="#E07028" stroke-width="4" stroke-linecap="round"/>
+<line x1="1761.0" y1="609.0" x2="1761.0" y2="619.0" stroke="#E07028" stroke-width="4" stroke-linecap="round"/>
+<line x1="1761.0" y1="629.0" x2="1761.0" y2="631.0" stroke="#E07028" stroke-width="4" stroke-linecap="round"/>
+<line x1="1680" y1="645" x2="1680" y2="740" stroke="#006B65" stroke-width="4" stroke-linecap="round"/>
+<polygon points="1680,740 1687.68,724.0 1672.32,724.0" fill="#006B65"/>
+<line x1="1410" y1="805" x2="1491" y2="833" stroke="#172A30" stroke-width="5" stroke-linecap="round"/>
+<circle cx="1410" cy="805" r="18" fill="#078F84" stroke="#172A30" stroke-width="1.5"/>
+<circle cx="1491" cy="833" r="18" fill="#078F84" stroke="#172A30" stroke-width="1.5"/>
+<text x="1450" y="913.72" fill="#078F84" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="33" font-weight="700" text-anchor="middle">A</text>
+<line x1="1632" y1="805" x2="1713" y2="833" stroke="#172A30" stroke-width="5" stroke-linecap="round"/>
+<circle cx="1632" cy="805" r="18" fill="#E07028" stroke="#172A30" stroke-width="1.5"/>
+<circle cx="1713" cy="833" r="18" fill="#E07028" stroke="#172A30" stroke-width="1.5"/>
+<text x="1672" y="913.72" fill="#E07028" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="33" font-weight="700" text-anchor="middle">B</text>
+<line x1="1854" y1="805" x2="1935" y2="833" stroke="#172A30" stroke-width="5" stroke-linecap="round"/>
+<circle cx="1854" cy="805" r="18" fill="#326083" stroke="#172A30" stroke-width="1.5"/>
+<circle cx="1935" cy="833" r="18" fill="#326083" stroke="#172A30" stroke-width="1.5"/>
+<text x="1894" y="913.72" fill="#326083" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="33" font-weight="700" text-anchor="middle">C</text>
+<line x1="1120" y1="220" x2="1120" y2="900" stroke="#9CAEB1" stroke-width="2" stroke-linecap="round"/>
+<text x="1120" y="1004.44" fill="#172A30" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="41" font-weight="700" text-anchor="middle">A ⊗ B ⊗ C   =   A ⊗ B ⊗ C</text>
+<rect x="82" y="1142" width="2076" height="72" rx="12" fill="#EAF5F3" stroke="none" stroke-width="2"/>
+<text x="1120" y="1185.36" fill="#006B65" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="29" font-weight="700" text-anchor="middle">One illustrative triple only. The formal theorem refers to sums over all admissible disconnections, not arbitrary selected strategies.</text>
+</svg>

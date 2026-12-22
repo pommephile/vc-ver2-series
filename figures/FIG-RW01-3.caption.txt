@@ -1,0 +1,3 @@
+JA: Digit 7（k_role）の全域を RNA が占める。VC の中心的観察。
+EN: Role-axis coverage by RNA, using the nine role categories in the current paper.
+NOTE: The original brief had seven cells; Table 2 has nine. The paper's broad coverage observation is not an assertion that every listed role is exclusively RNA.

@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2240" height="1260" viewBox="0 0 2240 1260">
+<rect x="0" y="0" width="2240" height="1260" rx="0" fill="#FFFFFF" stroke="none" stroke-width="2"/>
+<text x="80" y="88.68" fill="#172A30" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="52" font-weight="700" text-anchor="start">BEC constraint M filters candidate enzyme subsets</text>
+<text x="82" y="140.2" fill="#51656A" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="30" font-weight="400" text-anchor="start">The older BEC construction keeps only pairs (v,F_v) meeting its stated inclusion and exclusion conditions.</text>
+<line x1="82" y1="166" x2="2158" y2="166" stroke="#9CAEB1" stroke-width="2" stroke-linecap="round"/>
+<text x="95" y="263.56" fill="#006B65" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="34" font-weight="700" text-anchor="start">One VC coordinate v</text>
+<polyline points="200.0,520.25 246.0,520.25 286.25,480.0 286.25,405.25 315.0,376.5 344.9,405.25 344.9,485.75 380.55,520.25 430.0,520.25" fill="none" stroke="#078F84" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+<line x1="286.25" y1="466.2" x2="344.9" y2="466.2" stroke="#9CAEB1" stroke-width="3" stroke-linecap="round"/>
+<line x1="286.25" y1="447.8" x2="344.9" y2="447.8" stroke="#9CAEB1" stroke-width="3" stroke-linecap="round"/>
+<line x1="286.25" y1="429.4" x2="344.9" y2="429.4" stroke="#9CAEB1" stroke-width="3" stroke-linecap="round"/>
+<text x="315" y="654.88" fill="#172A30" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="32" font-weight="700" text-anchor="middle">RNA-genome example</text>
+<line x1="485" y1="480" x2="725" y2="480" stroke="#006B65" stroke-width="4" stroke-linecap="round"/>
+<polygon points="725,480 709.0,472.32 709.0,487.68" fill="#006B65"/>
+<text x="790" y="263.56" fill="#006B65" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="34" font-weight="700" text-anchor="start">Candidate enzyme subsets</text>
+<rect x="805" y="315" width="620" height="132" rx="12" fill="#EAF5F3" stroke="#006B65" stroke-width="2"/>
+<polygon points="875.1,402.7 866.82,376.94 886.6,350.26 911.9,354.86 931.68,347.5 941.8,374.18 922.48,384.76 934.9,405.92 902.7,413.74 887.52,395.8" fill="#078F84"/>
+<polyline points="875.1,402.7 866.82,376.94 886.6,350.26 911.9,354.86 931.68,347.5 941.8,374.18 922.48,384.76 934.9,405.92 902.7,413.74 887.52,395.8 875.1,402.7" fill="none" stroke="#172A30" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="1020.1,402.7 1011.82,376.94 1031.6,350.26 1056.9,354.86 1076.68,347.5 1086.8,374.18 1067.48,384.76 1079.9,405.92 1047.7,413.74 1032.52,395.8" fill="#9CAEB1"/>
+<polyline points="1020.1,402.7 1011.82,376.94 1031.6,350.26 1056.9,354.86 1076.68,347.5 1086.8,374.18 1067.48,384.76 1079.9,405.92 1047.7,413.74 1032.52,395.8 1020.1,402.7" fill="none" stroke="#172A30" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="1165.1,402.7 1156.82,376.94 1176.6,350.26 1201.9,354.86 1221.68,347.5 1231.8,374.18 1212.48,384.76 1224.9,405.92 1192.7,413.74 1177.52,395.8" fill="#9CAEB1"/>
+<polyline points="1165.1,402.7 1156.82,376.94 1176.6,350.26 1201.9,354.86 1221.68,347.5 1231.8,374.18 1212.48,384.76 1224.9,405.92 1192.7,413.74 1177.52,395.8 1165.1,402.7" fill="none" stroke="#172A30" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="1455" y="370.2" fill="#006B65" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="30" font-weight="700" text-anchor="start">RdRp present</text>
+<line x1="1850" y1="377" x2="1859" y2="386" stroke="#006B65" stroke-width="3.5" stroke-linecap="round"/>
+<line x1="1859" y1="386" x2="1874" y2="368" stroke="#006B65" stroke-width="3.5" stroke-linecap="round"/>
+<rect x="805" y="490" width="620" height="132" rx="12" fill="#F3F6F6" stroke="#9CAEB1" stroke-width="2"/>
+<polygon points="875.1,577.7 866.82,551.94 886.6,525.26 911.9,529.86 931.68,522.5 941.8,549.18 922.48,559.76 934.9,580.92 902.7,588.74 887.52,570.8" fill="#9CAEB1"/>
+<polyline points="875.1,577.7 866.82,551.94 886.6,525.26 911.9,529.86 931.68,522.5 941.8,549.18 922.48,559.76 934.9,580.92 902.7,588.74 887.52,570.8 875.1,577.7" fill="none" stroke="#172A30" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="1020.1,577.7 1011.82,551.94 1031.6,525.26 1056.9,529.86 1076.68,522.5 1086.8,549.18 1067.48,559.76 1079.9,580.92 1047.7,588.74 1032.52,570.8" fill="#9CAEB1"/>
+<polyline points="1020.1,577.7 1011.82,551.94 1031.6,525.26 1056.9,529.86 1076.68,522.5 1086.8,549.18 1067.48,559.76 1079.9,580.92 1047.7,588.74 1032.52,570.8 1020.1,577.7" fill="none" stroke="#172A30" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="1165.1,577.7 1156.82,551.94 1176.6,525.26 1201.9,529.86 1221.68,522.5 1231.8,549.18 1212.48,559.76 1224.9,580.92 1192.7,588.74 1177.52,570.8" fill="#9CAEB1"/>
+<polyline points="1165.1,577.7 1156.82,551.94 1176.6,525.26 1201.9,529.86 1221.68,522.5 1231.8,549.18 1212.48,559.76 1224.9,580.92 1192.7,588.74 1177.52,570.8 1165.1,577.7" fill="none" stroke="#172A30" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="1455" y="545.2" fill="#51656A" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="30" font-weight="700" text-anchor="start">RdRp absent</text>
+<line x1="1850" y1="543" x2="1867" y2="560" stroke="#E07028" stroke-width="3.5" stroke-linecap="round"/>
+<line x1="1867" y1="543" x2="1850" y2="560" stroke="#E07028" stroke-width="3.5" stroke-linecap="round"/>
+<rect x="805" y="665" width="620" height="132" rx="12" fill="#EAF5F3" stroke="#006B65" stroke-width="2"/>
+<polygon points="875.1,752.7 866.82,726.94 886.6,700.26 911.9,704.86 931.68,697.5 941.8,724.18 922.48,734.76 934.9,755.92 902.7,763.74 887.52,745.8" fill="#078F84"/>
+<polyline points="875.1,752.7 866.82,726.94 886.6,700.26 911.9,704.86 931.68,697.5 941.8,724.18 922.48,734.76 934.9,755.92 902.7,763.74 887.52,745.8 875.1,752.7" fill="none" stroke="#172A30" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="1020.1,752.7 1011.82,726.94 1031.6,700.26 1056.9,704.86 1076.68,697.5 1086.8,724.18 1067.48,734.76 1079.9,755.92 1047.7,763.74 1032.52,745.8" fill="#9CAEB1"/>
+<polyline points="1020.1,752.7 1011.82,726.94 1031.6,700.26 1056.9,704.86 1076.68,697.5 1086.8,724.18 1067.48,734.76 1079.9,755.92 1047.7,763.74 1032.52,745.8 1020.1,752.7" fill="none" stroke="#172A30" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="1165.1,752.7 1156.82,726.94 1176.6,700.26 1201.9,704.86 1221.68,697.5 1231.8,724.18 1212.48,734.76 1224.9,755.92 1192.7,763.74 1177.52,745.8" fill="#9CAEB1"/>
+<polyline points="1165.1,752.7 1156.82,726.94 1176.6,700.26 1201.9,704.86 1221.68,697.5 1231.8,724.18 1212.48,734.76 1224.9,755.92 1192.7,763.74 1177.52,745.8 1165.1,752.7" fill="none" stroke="#172A30" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="1455" y="720.2" fill="#006B65" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="30" font-weight="700" text-anchor="start">RdRp present</text>
+<line x1="1850" y1="727" x2="1859" y2="736" stroke="#006B65" stroke-width="3.5" stroke-linecap="round"/>
+<line x1="1859" y1="736" x2="1874" y2="718" stroke="#006B65" stroke-width="3.5" stroke-linecap="round"/>
+<rect x="805" y="840" width="620" height="132" rx="12" fill="#F3F6F6" stroke="#9CAEB1" stroke-width="2"/>
+<polygon points="875.1,927.7 866.82,901.94 886.6,875.26 911.9,879.86 931.68,872.5 941.8,899.18 922.48,909.76 934.9,930.92 902.7,938.74 887.52,920.8" fill="#9CAEB1"/>
+<polyline points="875.1,927.7 866.82,901.94 886.6,875.26 911.9,879.86 931.68,872.5 941.8,899.18 922.48,909.76 934.9,930.92 902.7,938.74 887.52,920.8 875.1,927.7" fill="none" stroke="#172A30" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="1020.1,927.7 1011.82,901.94 1031.6,875.26 1056.9,879.86 1076.68,872.5 1086.8,899.18 1067.48,909.76 1079.9,930.92 1047.7,938.74 1032.52,920.8" fill="#9CAEB1"/>
+<polyline points="1020.1,927.7 1011.82,901.94 1031.6,875.26 1056.9,879.86 1076.68,872.5 1086.8,899.18 1067.48,909.76 1079.9,930.92 1047.7,938.74 1032.52,920.8 1020.1,927.7" fill="none" stroke="#172A30" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="1165.1,927.7 1156.82,901.94 1176.6,875.26 1201.9,879.86 1221.68,872.5 1231.8,899.18 1212.48,909.76 1224.9,930.92 1192.7,938.74 1177.52,920.8" fill="#9CAEB1"/>
+<polyline points="1165.1,927.7 1156.82,901.94 1176.6,875.26 1201.9,879.86 1221.68,872.5 1231.8,899.18 1212.48,909.76 1224.9,930.92 1192.7,938.74 1177.52,920.8 1165.1,927.7" fill="none" stroke="#172A30" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="1455" y="895.2" fill="#51656A" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="30" font-weight="700" text-anchor="start">RdRp absent</text>
+<line x1="1850" y1="893" x2="1867" y2="910" stroke="#E07028" stroke-width="3.5" stroke-linecap="round"/>
+<line x1="1867" y1="893" x2="1850" y2="910" stroke="#E07028" stroke-width="3.5" stroke-linecap="round"/>
+<text x="1520" y="1062.76" fill="#006B65" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="39" font-weight="700" text-anchor="middle">M = admissible pairs</text>
+<rect x="82" y="1142" width="2076" height="72" rx="12" fill="#EAF5F3" stroke="none" stroke-width="2"/>
+<text x="1120" y="1185.36" fill="#006B65" font-family="Arial, Helvetica, STIX Two Math, Arial Unicode MS, sans-serif" font-size="29" font-weight="700" text-anchor="middle">The RdRp requirement is the historical BEC’s example rule, not an assertion that every RNA entity carries it autonomously.</text>
+</svg>

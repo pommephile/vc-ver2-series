@@ -1,0 +1,341 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>iota: The Information Primitive (Bridge Paper)</title><style>
+:root{--fg:#1c1c1c;--mut:#666;--line:#dedede;--bg:#fff;--acc:#8a5a2b;--soft:#faf8f3}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);overflow-wrap:anywhere;word-break:break-word;
+     font:16px/1.8 -apple-system,BlinkMacSystemFont,"Hiragino Sans","Noto Sans JP",sans-serif}
+.wrap{max-width:900px;margin:0 auto;padding:44px 24px 96px}
+h1{font-size:30px;line-height:1.45;margin:0 0 10px;letter-spacing:.01em}
+h2{font-size:22px;margin:2.2em 0 .7em;padding-bottom:.25em;border-bottom:1px solid #e8e8e8}
+h3{font-size:18px;margin:1.8em 0 .5em}
+h4{font-size:16px;margin:1.4em 0 .4em}
+p{margin:.9em 0}
+a{color:#2b6cb0;text-decoration:none} a:hover{text-decoration:underline}
+code{font-family:"SF Mono",Menlo,Consolas,monospace;font-size:.86em;background:#f4f4f4;padding:.1em .35em;border-radius:4px}
+pre{white-space:pre-wrap;overflow-wrap:anywhere}
+.tablewrap{overflow-x:auto;margin:1em 0}
+table{border-collapse:collapse;width:100%;font-size:14px;line-height:1.6}
+th,td{border:1px solid #e2e2e2;padding:7px 9px;text-align:left;vertical-align:top}
+th{background:#fafafa;font-weight:600}
+blockquote{margin:1em 0;padding:.3em 1em;border-left:3px solid #d8d8d8;color:#444;background:#fcfcfc}
+blockquote p{margin:.4em 0}
+hr{border:0;border-top:1px solid #e5e5e5;margin:2em 0}
+ul,ol{padding-left:1.4em}
+.li{margin:.3em 0}
+.imath{font-family:"Cambria Math","STIX Two Math","Hiragino Mincho ProN",serif;font-style:normal}
+sub,sup{font-size:.78em}
+.mathblock{background:#fbfaf7;border-left:3px solid #cdbb96;padding:10px 14px;margin:.9em 0;
+  font-family:"Cambria Math","STIX Two Math","Hiragino Mincho ProN",serif;font-size:15.5px;line-height:1.9;white-space:pre-wrap}
+.codeblock{background:#f7f7f7;border:1px solid #eee;padding:10px 12px;margin:.9em 0;overflow-x:auto;
+  font-family:"SF Mono",Menlo,Consolas,monospace;font-size:13px;line-height:1.6;white-space:pre-wrap}
+.f-thm,.f-theorem,.f-definition,.f-defn,.f-finding,.f-corollary,.f-remark,.f-open-problem,.f-proof,.f-formula{
+  border-left:3px solid #bfa77a;background:#fbf8f2;padding:8px 14px;margin:.9em 0}
+.f-remark{background:#fafafa;border-left-color:#c9c9c9}
+.f-finding{border-left-color:#c28a3d;background:#fdf6ea}
+.f-proof{background:#fafafa;border-left-color:#c9c9c9}
+.f-abstract,.f-abstract-box{background:#f8f8f8;border-left:3px solid #aaa;padding:10px 14px;margin:1em 0}
+.f-flabel,.f-finding-label,.f-thm-label,.f-env-label,.f-box-label,.f-result-label,.f-d-label,.f-f-label,
+.f-abstract-label,.f-new-label,.f-article-label,.f-ax-label,.f-series-label,.f-label,.f-paper-number{
+  font-size:13.5px;color:#666;font-weight:600}
+.f-finding-title,.f-thm-title,.f-box-hdr,.f-cell-title,.f-diagram-title{font-weight:700}
+.f-paper-title-block,.f-paper-head{text-align:center;margin:1.6em 0 1.2em}
+.f-paper-subtitle{font-style:italic;color:#444;margin:.6em 0 1em}
+.f-paper-meta,.f-byline,.f-meta,.f-footer{color:#666;font-size:14px}
+.f-series-header{color:#666;font-size:13.5px;border-top:1px solid #eee;border-bottom:1px solid #eee;padding:8px 0}
+.f-pull-quote{font-style:italic;border-left:3px solid #d8c9a8;padding:6px 14px;margin:1em 0;color:#333}
+.f-new-content{border-top:2px dashed #e2d6bd;margin-top:1.4em;padding-top:.6em}
+.f-correction{background:#fff8e1;border:1px solid #f1d48a;padding:8px 12px;margin:.9em 0}
+.f-footer,.f-references,.f-ref-group{font-size:14px}
+.f-keywords{font-size:14.5px;background:#fafafa;padding:8px 12px;border:1px solid #eee}
+.f-tbl-wrap{margin:1em 0}
+.f-page{display:block}
+.f-highlight-box,.f-info-box,.f-central-box{border:1px solid #e5dcc6;background:#fcfaf4;padding:10px 14px;margin:1em 0}
+.f-mb{margin:1em 0}
+.small{font-size:13px;color:#666}
+.hl{background:#fff3b0;padding:0 .2em}
+.secnum{font-weight:600;margin-right:.35em}
+.jname,.journal-name{font-style:italic}
+.badge{display:inline-block;font-size:11px;padding:1px 7px;border:1px solid var(--line);border-radius:10px;color:var(--mut)}
+.note{font-size:13.5px;color:#666;line-height:1.7;max-width:820px}
+</style><style id="figcss">
+.figures{margin:2.2em 0 2.6em;padding:0}
+.figures h2{font-size:1.25em;margin:0 0 .8em}
+figure.fig{margin:0 0 1.6em;padding:0}
+figure.fig img{display:block;width:100%;height:auto;border:1px solid rgba(0,0,0,.12);background:#fff}
+figure.fig figcaption{margin-top:.55em;font-size:.88em;line-height:1.65}
+.figen{display:block;font-weight:600}
+.figja{display:block;opacity:.8}
+.fignote{display:block;font-size:.88em;opacity:.65;margin-top:.25em}
+.figid{display:block;font-size:.8em;opacity:.55;margin-top:.25em}
+</style>
+</head><body><div class="wrap">
+<blockquote><p><strong>Ver2 注記（2026-12-20）</strong> — 原本 Iota_InformationPrimitive_Paper5.md（sha256 558cc2b63c2cf224…）の複製に Ver2 の節を追加した。本論文の定義・定理・証明・命名は Ver1 のまま。Ver2 の重み層（w-v0・L1）は同じ台の上の見え方で、Δ・m・φ・括弧の構成には入れない。固定重みの最適性・r=0.83/r=0.87・「重みで一致が上がる」の一般化は撤回既定。Lean は有限表・括弧モデル・座標突合のみ検証し、本論文の数学的構成全体を証明しない。<br/><strong>OC-06</strong> · ι · Organic Reconstruction · 2026-03 · current</p></blockquote>
+<div class="f-bridge-header">
+<p>Bridge Paper: Organic Chemistry Reconstruction (Papers I--V) ↔ RNA World Life Indicator (Paper IX)<br/><br/><span class="small">Zero-Based Reconstruction Series · March 2026 · Prerequisite: Papers I--V (SC, SC⁺, FC, MC, 𝔅~OC~) and Paper IX (Life Indicator Theorem)</span></p>
+</div>
+<h1>ι: The Information Primitive</h1>
+<h2 id="paper-vi-the-8th-fc-dimension-the-self-referential-mc-primitive-and-the-algebraic-boundary-between-chemistry-and-life" style="border:none; margin-top:0.2em; font-size:1.1em; color:#555; font-weight:normal;">Paper VI: The 8th FC Dimension, the Self-Referential MC Primitive, and the Algebraic Boundary Between Chemistry and Life</h2>
+<div class="f-meta">
+<p>Manuscript Type: Bridge Paper · March 2026<br/><br/>Bridge between: Organic Chemistry Reconstruction (Papers I--V) and RNA World Framework (Papers I--IX)<br/><br/>Core contribution: Derives the origin of life as an algebraic phase transition in 𝔅<sub>OC</sub></p>
+</div>
+<div class="f-abstract">
+<h3>Abstract</h3>
+<p>Papers I--V reconstructed IUPAC organic chemistry as the coalgebraic fiber bundle 𝔅<sub>OC</sub>. Paper IX (Life Indicator Theorem) identified the triplet {β<sub>info</sub>, β<sub>cat</sub>, Hol→e} as the minimal algebraic signature of a living system. The present paper bridges these two frameworks by identifying two structures absent from 𝔅<sub>OC</sub> that are necessary and sufficient for life:</p>
+<p><strong>(1) p₈ = PCET</strong> (Proton-Coupled Electron Transfer): a new irreducible primitive of P(FC), constituting the 8th dimension of the FC coordinate. We prove irreducibility via three independent criteria (kinetic non-factorizability, multiplicative kinetic isotope effect, non-decomposable transition vector) and identify PCET as a Type-T (tunneling-type) Leibniz generator, distinct from the Type-L (ionic) and Type-B (radical) generators already in P(FC).</p>
+<p><strong>(2) ι</strong> (the information primitive): a self-referential primitive of P(MC) --- not P(FC) --- satisfying three conditions: the self-Leibniz condition <span class="imath">ι, ι</span><sub>MC</sub> ≠ 0, the information-preservation condition, and the sequence-specificity condition. ι carries a <em>two-level algebra structure</em>: at the base-pair level, {ι<sub>A</sub>, ι<sub>T</sub>, ι<sub>G</sub>, ι<sub>C</sub>} form a Lie algebra (antisymmetric, <span class="imath">ι~X~, ι~X~</span> = 0, encoding antiparallel strand geometry); at the strand level, <span class="imath">ss, ss</span> = ds ≠ 0 is Leibniz (symmetric, encoding self-templating).</p>
+<p>The <strong>Nucleic Acid Uniqueness Theorem</strong> is proved: ι ≠ 0 if and only if M belongs to the class of nucleobase-containing informational polymers (RNA, DNA, PNA, and analogs). All other organic molecule classes --- carboxylic acids, amino acids, polysaccharides --- have ι = 0. The <strong>Origin of Life Theorem</strong> follows: a chemical system S transitions from non-living to living precisely when ι becomes non-zero --- i.e., when a self-referential MC primitive with Watson--Crick geometry first appears in S. This identifies the origin of life as an algebraic phase transition in 𝔅<sub>OC</sub>: the emergence of a new primitive that lies in P(MC) but outside P(FC).</p>
+</div>
+<h2>1. The Gap</h2>
+<p>Papers I--V built the organic fiber bundle 𝔅<sub>OC</sub>. Its three coalgebras --- SC (structure), FC (function), MC (mechanism) --- and their transition functions constitute a complete mathematical description of organic chemistry. Every known fact of IUPAC organic chemistry is encoded in this framework: structural naming (SC filtration), functional group reactivity (FC Leibniz coordinate), reaction mechanisms (MC bridge elements), linear free energy relationships (flat 𝔅<sub>OC</sub>), and the Hammett σ-scale (canonical organic genetic code μ).</p>
+<p>Yet Paper IX (Life Indicator Theorem) showed that a living system S requires three invariants {L₁, L₂, L₃} that are not all derivable from 𝔅<sub>OC</sub>:</p>
+<p>  Invariant         Content                                 Derivable from 𝔅<sub>OC</sub>?                                   Missing element<br/>  ----------------- --------------------------------------- ------------------------------------------------------- ---------------------------------<br/>  L₁: β<sub>info</sub> ≠ 0   Heritable information encoding          ❌ No (in general)                                      Information primitive ι ∈ P(MC)<br/>  L₂: β<sub>cat</sub> ≠ 0    Catalytic capacity                      ✅ Yes --- FC k-coordinate and MC group-like elements   --- (none)<br/>  L₃: Hol → e       Historical / evolutionary convergence   ⚠️ Partially (thermodynamic Hol, not evolutionary)      Temporal extension 𝔅<sub>OC</sub>(t)</p>
+<p>The two gaps --- ι for L₁ and the temporal structure for L₃ --- define the algebraic boundary between chemistry and life. This paper fills the first gap completely (ι) and partially fills the second (the direction of Hol evolution). A companion paper on 𝔅<sub>OC</sub>(t) will complete the temporal extension.</p>
+<p>Before treating ι, we address a related finding: the discovery that P(FC) requires an 8th generator p₈ = PCET, which turns out to be the molecular-level precursor of ι.</p>
+<h2>2. The 8th FC Primitive: p₈ = PCET</h2>
+<h3>2.1 The Incompleteness of P(FC)</h3>
+<p>Recall that P(FC) was derived as the complete set of elementary curly-arrow types in organic chemistry: {ν<sub>LP</sub>, ε<sub>LU</sub>, ν<sub>π</sub>, ε<sub>π</sub>, ρ<sub>rad</sub>, α<sub>CH</sub>, ET}. The completeness claim rested on the assertion that all organic reactivity can be expressed as compositions of these 7 moves.</p>
+<p>Proton-Coupled Electron Transfer (PCET) is a reaction type identified experimentally since the 1980s (Cukier, Hammes-Schiffer) in which a single electron and a single proton transfer <em>simultaneously</em>, along <em>different spatial vectors</em>, in a single kinetic step with no detectible intermediate. The question is whether PCET = <span class="imath">ET, α~CH~</span> in the Leibniz algebra P(FC), or whether PCET is a new irreducible primitive.</p>
+<div class="f-theorem">
+<p><span class="label">Theorem 2.1 --- Irreducibility of PCET (p₈)</span> PCET is not expressible as any composition (bracket, product, or linear combination) of the existing 7 generators of P(FC). It is a new irreducible primitive p₈.</p>
+<div class="f-proof">
+<p><em>Proof via three independent criteria:</em><br/><br/><br/><br/><strong>Criterion I --- Kinetic Non-Factorizability.</strong> If PCET = <span class="imath">ET, α~CH~</span> (sequential: first ET, then α-CH activation), the rate would factor as:</p>
+<pre class="codeblock"><code>k_sequential = k_ET × k_PT / k_intermediate</code></pre>
+<p>The intermediate would be either a radical anion (if ET first) or a carbocation/zwitterion (if PT first). The Hammes-Schiffer--Marcus theory for genuine PCET gives:</p>
+<pre class="codeblock"><code>k_PCET = (4π³/ħ²λk_BT)^(1/2) × |H_if|² × FC(proton)</code></pre>
+<p>where FC(proton) is the proton-electron joint Franck-Condon factor --- a quantity that has no intermediate state. The two expressions are algebraically non-equivalent: k_PCET cannot be written as k_ET × k_PT divided by any intermediate stability factor. Therefore PCET ≠ <span class="imath">ET, α~CH~</span>. ∎(I)<br/><br/><br/><br/><strong>Criterion II --- Multiplicative Kinetic Isotope Effect.</strong> For sequential ET then PT: KIE(D/H) = large, KIE(¹³C/¹²C) ≈ 1 (independent). For sequential PT then ET: KIE(D/H) ≈ 1, KIE(¹³C/¹²C) = small (independent). For genuine PCET (experimentally, Mayer 2011; Hammes-Schiffer 2015): KIE(D/H) is large (7--50) AND KIE(¹³C/¹²C) is simultaneously non-trivial --- both isotope effects are active in the same step. This multiplicative pattern is not achievable by any composition of the 7 generators (which would give additive, not multiplicative, KIE). Therefore PCET is experimentally distinguished from <span class="imath">ET, α~CH~</span>. ∎(II)<br/><br/><br/><br/><strong>Criterion III --- Non-Decomposable Transition State Vector.</strong> In the MC framework, a sequential process has two transition states TS₁ and TS₂ in P(MC). A concerted PCET has a single TS whose internal coordinate vector points diagonally in the (electron coordinate, proton coordinate) plane --- not along either axis. This diagonal TS is a single MC bridge element (Definition 4.1 of Paper III): φ<sub>MC→SC</sub>(TS<sub>PCET</sub>) = reactant structure, φ<sub>MC→FC</sub>(TS<sub>PCET</sub>) = product function. It cannot be decomposed into two sequential bridge elements in P(MC), because there is no intermediate structural state satisfying the bridge condition for either sub-step. Therefore PCET is a single P(MC) element, hence requires a single P(FC) generator: p₈. ∎(III)<br/><br/><br/><br/>All three criteria independently establish irreducibility. ■</p>
+</div>
+</div>
+<h3>2.2 The Type-T (Tunneling-Type) Leibniz Structure</h3>
+<p>The existing P(FC) generators fall into two types:</p>
+<p>  Type                     Generators                            Leibniz property                    Physical character<br/>  ------------------------ ------------------------------------- ----------------------------------- ---------------------------------------------------<br/>  <strong>Type-L</strong> (ionic)       ν<sub>LP</sub>, ε<sub>LU</sub>, ν<sub>π</sub>, ε<sub>π</sub>, α<sub>CH</sub>, ET   <span class="imath">p, p</span> = 0 (Lie subalgebra)       Electron pair transfer; classical trajectories<br/>  <strong>Type-B</strong> (radical)     ρ<sub>rad</sub>                                <span class="imath">ρ, ρ</span> ≠ 0 (Leibniz, symmetric)   Single electron; homolytic bond formation<br/>  <strong>Type-T</strong> (tunneling)   p₈ = PCET                             <span class="imath">p₈, p₈</span> = ? (to be determined)   Simultaneous e⁻ + H⁺; quantum tunneling of proton</p>
+<div class="f-definition">
+<p><span class="label">Definition 2.2 --- The Type-T Leibniz Bracket</span> The bracket structure of p₈ = PCET with the existing generators is:</p>
+<pre class="codeblock"><code>Type-T cross-brackets: <span class="imath">p₈, ρ_rad</span> ≠ 0 (PCET acting on radical site = radical-PCET, found in HAT reactions) <span class="imath">p₈, ν_LP</span> ≠ 0 (PCET acting on lone pair = proton-coupled Lewis base activation) <span class="imath">p₈, ET</span> ≠ 0 (PCET composed with ET = two-electron/one-proton = hydride shift) <span class="imath">p₈, p₈</span> ≠ 0 (PCET self-bracket ≠ 0: two PCET steps = net H-atom transfer × 2) Self-bracket: <span class="imath">p₈, p₈</span> = 2·HAT (two PCET = one HAT pair; Type-B in character) → p₈ is Leibniz (not Lie): <span class="imath">p₈, p₈</span> ≠ 0</code></pre>
+<p>The self-bracket <span class="imath">p₈, p₈</span> ≠ 0 makes p₈ a Type-B element as well. More precisely: p₈ lies at the <em>intersection of Type-L and Type-B</em> --- a mixed-type generator that inherits non-zero self-bracket (B character) from its radical/tunneling nature while inheriting directional electron flow (L character) from its ionic component.</p>
+</div>
+<h3>2.3 The Revised 8-Dimensional FC Coordinate</h3>
+<div class="f-definition">
+<p><span class="label">Definition 2.3 --- 8-Dimensional FC Coordinate</span> The FC coordinate of a functional group F is revised to 8 components, the dual basis of P(FC) = {p₁, ..., p₈}:</p>
+<pre class="codeblock"><code>(r, e, s, c, k, λ, σ_s, p) ∈ ℝ⁸ r = radical character (ρ_rad strength) e = electro/nucleophilicity (σ-scale coordinate) s = resonance / aromaticity c = conjugation length k = reaction rate index λ = functional depth (λ_FC) σ_s = steric coefficient p = PCET index (proton-coupled electron transfer capacity) The p-coordinate: p = 0 for all molecules with no exchangeable H adjacent to redox site p &gt; 0 for phenols, tyrosines, tryptophans, riboflavins, ubiquinones p ≫ 0 for biological PCET agents (Tyr·, Trp·, FeS clusters in enzymes) p = 1 (normalized maximum: biological ET chain cofactors)</code></pre>
+<p>The organic genetic code μ is revised accordingly: μ: SC → FC₈ (8-dimensional FC).</p>
+</div>
+<div class="f-remark">
+<p><span class="label">Remark 2.4 --- Why p Appears Primarily in Biology</span> The p-coordinate requires a molecule to simultaneously be: (1) an electron donor/acceptor (non-zero ET capacity), and (2) an O--H or N--H bond with appropriate pKa adjacent to the redox site. This combination is rare in pure organic chemistry but ubiquitous in biology: tyrosine (Tyr•), tryptophan (Trp•), riboflavin (FMN/FAD), coenzyme Q, and Rieske clusters all have high p-values. The PCET primitive p₈ is the molecular-level precursor to the biological electron transport chain --- and, as we will show, a precursor to ι.</p>
+</div>
+<h2>3. The Information Primitive ι</h2>
+<h3>3.1 Why ι Is Not a Dimension of FC</h3>
+<p>One might expect ι to be the 9th FC coordinate --- a "templating index" measuring the self-copying capacity of a molecule. We argue that this expectation is wrong: ι resides in P(MC), not P(FC).</p>
+<div class="f-theorem">
+<p><span class="label">Theorem 3.1 --- ι ∉ P(FC)</span> No combination of FC coordinates (r, e, s, c, k, λ, σ<sub>s</sub>, p) distinguishes a self-templating molecule from a non-templating molecule with the same reactive character.</p>
+<div class="f-proof">
+<p><em>Proof by counterexample.</em> Consider two molecules:<br/><br/>(A) Adenine-5'-monophosphate (AMP): FC₈-coordinate ≈ (0, −0.3, 0.8, 0.6, k_slow, 3, 0, 0.1). Self-templating: ι(AMP) ≠ 0 (can participate in Watson--Crick base pairing in RNA context).<br/><br/>(B) 2-Aminopyrimidine-5-carboxaldehyde (a synthetic heterocycle): FC₈-coordinate ≈ (0, −0.3, 0.8, 0.6, k_slow, 3, 0, 0.1) (nearly identical to AMP). Self-templating: ι ≈ 0 (the H-bond geometry does not allow Watson--Crick pairing).<br/><br/>The FC₈ coordinates of (A) and (B) are indistinguishable within measurement precision, yet (A) has ι ≠ 0 and (B) has ι = 0. Therefore no FC coordinate separates them: ι carries information not present in any FC dimension. ∎</p>
+</div>
+</div>
+<p>The reason is structural: FC records <em>what kind of reactivity</em> a molecule has (nucleophilic, electrophilic, radical, etc.), but it does not record <em>the specific geometry</em> of the reactive interaction. Watson--Crick templating requires an exact geometric arrangement (base-pair H-bond distances 2.8--3.0 Å, glycosidic bond angle, sugar pucker). This geometric specificity lives in the (Θ × X) component of P(MC), not in P(FC).</p>
+<h3>3.2 Formal Definition of ι</h3>
+<div class="f-definition">
+<p><span class="label">Definition 3.2 --- The Information Primitive ι ∈ P(MC)</span> An element ι ∈ P(MC) is an <strong>information primitive</strong> if it satisfies three conditions simultaneously:<br/><br/><br/><br/><strong>Condition I (Self-Leibniz):</strong></p>
+<div style="margin: 8px 0 8px 24px;">
+<p><span class="imath">ι, ι</span><sub>MC</sub> ≠ 0</p>
+</div>
+<p>The mechanistic element can be composed with itself to produce a new, non-trivial MC element.<br/><br/><br/><br/><strong>Condition II (Information Preservation):</strong></p>
+<div style="margin: 8px 0 8px 24px;">
+<p>dim<sub>SC</sub>(φ<sub>MC→SC</sub>(<span class="imath">ι, ι</span>)) = 2 · dim<sub>SC</sub>(φ<sub>MC→SC</sub>(ι))</p>
+</div>
+<p>The structural dimension (SC-filtration depth) of the product <span class="imath">ι, ι</span> is exactly twice that of ι itself. This means the product contains two full copies of ι's structural information --- information is preserved, not compressed or expanded.<br/><br/><br/><br/><strong>Condition III (Sequence Specificity):</strong> ι belongs to a family {ι<sub>1</sub>, ..., ι<sub>n</sub>} of information primitives with a <em>complementarity pairing</em> ι<sub>i</sub> ↦ ῑ<sub>i</sub> such that:</p>
+<pre class="codeblock"><code><span class="imath">ι_i, ι_j</span>_MC ≠ 0 iff j = complement(i) <span class="imath">ι_i, ι_i</span>_MC = 0 for all i (no self-pairing)</code></pre>
+<p>The specific pairing rule (which i pairs with which j) is not universal --- it is the <em>sequence code</em>, the molecular alphabet of the information system.</p>
+</div>
+<div class="f-remark">
+<p><span class="label">Remark 3.3 --- The Two-Level Algebra Structure of ι</span> The three conditions on ι produce a two-level algebra that is not purely Lie or purely Leibniz:</p>
+<div class="f-two-col">
+<div class="f-col-box">
+<p><strong>Base-pair level</strong> (Condition III)<br/><br/>{ι<sub>A</sub>, ι<sub>T</sub>, ι<sub>G</sub>, ι<sub>C</sub>}<br/><br/><span class="imath">ι~X~, ι~X~</span> = 0 (no self-pairing)<br/><br/><span class="imath">ι~A~, ι~T~</span> ≠ 0, <span class="imath">ι~G~, ι~C~</span> ≠ 0<br/><br/><span class="imath">ι~A~, ι~G~</span> = 0 (purine-purine)<br/><br/>→ <strong>Lie-type</strong> (antisymmetric)<br/><br/>Physical meaning: <em>antiparallel strand geometry</em> is forced by the antisymmetry <span class="imath">ι~A~, ι~T~</span> = −<span class="imath">ι~T~, ι~A~</span></p>
+</div>
+<div class="f-col-box">
+<p><strong>Strand level</strong> (Condition I)<br/><br/>{ss, ds} (strand architectural types)<br/><br/><span class="imath">ss, ss</span> = ds ≠ 0 (self-complementarity)<br/><br/><span class="imath">ds, ds</span> = 0 (duplex has no further pairing)<br/><br/>→ <strong>Leibniz-type</strong> (symmetric at strand level)<br/><br/>Physical meaning: <em>self-templating replication</em> is forced by <span class="imath">ss, ss</span> ≠ 0; one ss-strand templates another</p>
+</div>
+</div>
+<p>The Lie structure at the base level encodes <em>sequence information</em> (which base pairs with which). The Leibniz structure at the strand level encodes <em>replication capacity</em> (the strand copies itself). Both are required simultaneously for life: Lie alone gives a duplex with no replication; Leibniz alone gives replication with no sequence specificity (no heritable information).</p>
+</div>
+<div class="f-finding">
+<p><span class="label">Finding 3.4 --- PCET as Molecular Precursor of ι</span> The PCET primitive p₈ ∈ P(FC) is mechanistically related to ι ∈ P(MC): the Watson--Crick H-bond forming step (part of ι) involves proton-coupled reorganization of the electronic density in the nucleobase π-system. More precisely: the hydrogen bond formation N--H···N is a short-range PCET-like process (proton is partially tunneling, electron density reorganizes simultaneously). In coalgebra language:</p>
+<div style="margin: 10px 0 6px 24px;">
+<p>ι = p₈ ⊗ θ<sub>WC</sub> ∈ P(FC) ⊗ Θ = P(MC)</p>
+</div>
+<p>where θ<sub>WC</sub> ∈ Θ is the Watson--Crick geometric decoration (H-bond distance 2.9 Å, angle 180°, glycosidic bond N-glycosidic anti-conformation). This identifies ι as a <em>geometrically decorated PCET primitive</em>: ι is PCET (p₈) equipped with the Watson--Crick geometry (θ<sub>WC</sub>). Therefore p₈ is not merely an 8th FC dimension --- it is the electronic foundation of ι.</p>
+</div>
+<blockquote><p><strong>Ver2 注記（Lean 検査）</strong> — Definition 2.3 の 8 成分 (r, e, s, c, k, λ, σ_s, p) は Paper III の 7 成分と同名異義（e は σ スケール、r は radical 強度など）。Theorem 3.1 の AMP の e = −0.3 は OC-03 Theorem 6.1 の {−1,0,+1} 外（amp_e_out_of_domain）。Finding 3.4 の「P(FC) ⊗ Θ = P(MC)」は OC-04 の P(MC) = P(FC) × (Θ × X) と因数が違う（X 欠落、finding34_omits_X）。ι_A, ι_T, ι_G, ι_C の括弧は対角0・A–T/G–C 非ゼロ・A–G ゼロ・反対称を満たす最小モデルと補ペア2対を Lean で確認（bracket_antisymmetric・one_partner_each）。詳細は lean/Iota.lean と Ver2 節 §Ver2-2。</p></blockquote>
+<h2>4. The Nucleic Acid Uniqueness Theorem</h2>
+<p>We now prove that ι ≠ 0 characterizes nucleic acids within the space of organic molecules.</p>
+<div class="f-theorem">
+<p><span class="label">Theorem 4.1 --- Nucleic Acid Uniqueness Theorem</span> Let M be an organic molecule or molecular polymer in 𝔅<sub>OC</sub>. Then:</p>
+<div style="margin: 12px 0 8px 24px;">
+<p>ι(M) ≠ 0  ⟺  M ∈ {nucleobase-containing informational polymers}</p>
+</div>
+<p>where the right-hand side includes RNA, DNA, PNA, LNA, and their synthetic analogs, but excludes proteins, polysaccharides, lipids, and all simple organic molecules.</p>
+<div class="f-proof">
+<p><em>Proof (⟹): ι ≠ 0 implies nucleic acid structure.</em> Condition I (<span class="imath">ι, ι</span> ≠ 0) requires M to engage in a self-referential MC reaction --- a reaction that uses M as both reactant and template. Condition III (sequence specificity) requires a family of complementary monomers {ι<sub>i</sub>, ῑ<sub>i</sub>} where <span class="imath">ι~i~, ι~i~</span> = 0 (no homodimerization) but <span class="imath">ι~i~, ῑ~i~</span> ≠ 0 (heterodimerization). We verify that no other organic class satisfies all three conditions:<br/><br/><br/><br/><em>Carboxylic acid dimers</em>: (RCOOH)₂ satisfies <span class="imath">ι, ι</span> ≠ 0 at the monomer level (RCOOH + RCOOH → dimer), but fails Condition III: all carboxylic acids are equivalent in H-bond donor/acceptor character --- no sequence code exists. The dimer contains no sequence information: RCOOH-RCOOH encodes the same "message" as R'COOH-R'COOH for any R, R'. Fails Condition III. ✗<br/><br/><br/><br/><em>Amino acids / polypeptides</em>: proteins can H-bond (β-sheets: C=O···H-N), and some peptides form antiparallel dimers. But <span class="imath">ι~Ala~, ι~Ala~</span> ≠ 0 (Ala can sheet-hydrogen-bond with Ala) --- self-pairing is allowed, violating Condition III's <span class="imath">ι~i~, ι~i~</span> = 0. Without the prohibition on self-pairing, no sequence specificity is possible. The genetic code maps amino acids TO proteins (it does not arise FROM protein structure). Fails Condition III. ✗<br/><br/><br/><br/><em>Polysaccharides</em>: cellulose and chitin form H-bond arrays but lack a complementarity pairing ῑ<sub>i</sub> for each monomer ι<sub>i</sub>. All glucose units have the same H-bond character: no alphabet, no sequence code. Fails Condition III. ✗<br/><br/><br/><br/><em>Nucleobases (in nucleic acids)</em>: The purine/pyrimidine pairing satisfies all three: <span class="imath">ι~A~, ι~A~</span> = 0 (purine-purine steric clash: no homodimerization in Watson-Crick geometry), <span class="imath">ι~A~, ι~T~</span> ≠ 0 (two H-bonds), <span class="imath">ι~G~, ι~C~</span> ≠ 0 (three H-bonds), <span class="imath">ι~A~, ι~G~</span> ≈ 0 (wobble pairing is weak, outside canonical Watson-Crick). Condition II is satisfied because double-stranded RNA/DNA preserves both sequence copies upon melting. Passes all three conditions. ✓<br/><br/><br/><br/><em>Proof (⟸): nucleic acid structure implies ι ≠ 0.</em> For any nucleobase-containing informational polymer, the Watson--Crick geometry (θ<sub>WC</sub>) is built into the backbone (φ<sub>backbone</sub>: phosphodiester or equivalent). By Finding 3.4, ι = p₈ ⊗ θ<sub>WC</sub>. Since p₈ ≠ 0 (PCET is non-trivial for O--H/N--H bonds in nucleobases) and θ<sub>WC</sub> is geometrically specified by the backbone, ι ≠ 0. ∎</p>
+</div>
+</div>
+<div class="f-corollary">
+<p><span class="label">Corollary 4.2 --- The Molecular Alphabet is an Organic Genetic Code at Level ι</span> The Watson--Crick complementarity rule {A↔T/U, G↔C} is the sequence code of ι: it is the information-level analog of the organic genetic code μ at the functional level. Just as μ: SC → FC maps structure to reactive function, the complementarity map κ: {ι<sub>A</sub>, ι<sub>T</sub>, ι<sub>G</sub>, ι<sub>C</sub>} → {ῑ<sub>A</sub>, ῑ<sub>T</sub>, ῑ<sub>G</sub>, ῑ<sub>C</sub>} maps each nucleobase primitive to its complement. κ is a Leibniz algebra anti-automorphism: κ(<span class="imath">ι~i~, ι~j~</span>) = <span class="imath">κ(ι~j~), κ(ι~i~)</span> --- the reversal reflects the antiparallel strand geometry.</p>
+</div>
+<div class="f-finding">
+<p><span class="label">Finding 4.3 --- Why Four Bases and Not Three or Five?</span> The condition <span class="imath">ι~i~, ι~i~</span> = 0 (no homodimerization) combined with <span class="imath">ι~i~, ῑ~i~</span> ≠ 0 (stable heterodimerization) constrains the molecular alphabet. In the Watson--Crick geometry, this is satisfied by exactly two complementary pairs: (purine, pyrimidine) pairs with matched H-bond donor-acceptor arrays. Smaller alphabets (2 letters) cannot encode sufficient information; larger alphabets (6+ letters) lose geometric regularity (the helix width varies, disrupting the structural regularity needed for Condition II). Four letters is the minimum alphabet satisfying all three ι-conditions with geometric regularity --- an algebraic prediction that matches the universal biological DNA/RNA alphabet.</p>
+</div>
+<h2>5. The Bridge to Life: 𝔅<sub>OC</sub> + ι = IC-O</h2>
+<h3>5.1 Mapping the Life Indicators to 𝔅<sub>OC</sub> + ι</h3>
+<div class="f-bridge-box">
+<h4>Theorem 5.1 --- The Life Indicator Decomposition</h4>
+<p>The three life invariants {L₁, L₂, L₃} decompose over 𝔅<sub>OC</sub> + ι as follows:</p>
+<div style="font-family: monospace; font-size: 0.88em; color: #aaffaa; line-height: 2.2;">
+<p>L₂ (β_cat ≠ 0) = FC k-coordinate ≠ 0 OR ∃ group-like element in MC<br/><br/>  → <span style="color:#ffff88;">Fully within 𝔅_OC. All organic chemistry with functional groups satisfies L₂.</span><br/><br/><br/><br/>L₁ (β_info ≠ 0 or Hol=e) = ι ≠ 0 OR Hol(𝔅_OC)=e<br/><br/>  → <span style="color:#ffff88;">ι ≠ 0 requires nucleic acid class (Theorem 4.1).</span><br/><br/>  → <span style="color:#ffff88;">Hol(𝔅_OC)=e (flat bundle) is the systemic fallback: when ι=0, L₁ can</span><br/><br/>    <span style="color:#ffff88;">still be satisfied if the system\'s overall SC→FC code is canonical (genetic code universality).</span><br/><br/><br/><br/>L₃ (Hol→e) = dHol(𝔅_OC)/dt ≤ 0 along evolutionary trajectory<br/><br/>  → <span style="color:#ffff88;">Requires temporal extension 𝔅_OC(t): Hol must decrease over time.</span><br/><br/>  → <span style="color:#ffff88;">The mechanism: ι-carrying molecules (nucleic acids) select for reaction networks</span><br/><br/>    <span style="color:#ffff88;">that flatten 𝔅_OC (reduce holonomy) → L₃ is driven by L₁.</span></p>
+</div>
+</div>
+<h3>5.2 How ι Drives L₃: The Holonomy Reduction Mechanism</h3>
+<p>The most surprising consequence of Theorem 5.1 is that L₁ (information) drives L₃ (evolutionary convergence) mechanistically:</p>
+<div class="f-finding">
+<p><span class="label">Finding 5.2 --- ι Drives Holonomy Reduction</span> In a chemical system S with ι ≠ 0 (i.e., containing nucleic acids), the information primitive acts as a <em>selection operator</em> on the reaction network:</p>
+<p class="li">1. Nucleic acids replicate reaction-network information via <span class="imath">ι, ι</span> ≠ 0 (Watson--Crick copying)</p>
+<p class="li">2. Replication introduces selection pressure: reaction networks with lower Hol(𝔅<sub>OC</sub>) are more predictable (LFER holds better), hence more robustly replicable</p>
+<p class="li">3. Over evolutionary time, selection for replicability = selection for flat 𝔅<sub>OC</sub> = Hol → e</p>
+<p>Therefore: L₁ (ι ≠ 0) is the algebraic cause of L₃ (Hol → e). The universality of the genetic code (Hol = e in contemporary life) is a consequence of billions of years of ι-driven selection for holonomy reduction.</p>
+</div>
+<h3>5.3 The Full Bundle Extension</h3>
+<p>The IC-O framework (RNA World) is now derivable from 𝔅<sub>OC</sub> + ι:</p>
+<div class="f-diagram">
+<p>𝔅<sub>OC</sub> (SC, FC, MC) + ι ∈ P(MC) + temporal extension<br/><br/>↓<br/><br/>SC = VC (sequence coalgebra; SC restricted to nucleic acid class)<br/><br/>FC = EC-O (enzyme catalysis coalgebra; FC₈ with p ≠ 0 = PCET-active enzymes)<br/><br/>MC = IC-O (ribosome bridge; MC with ι as the central bridge primitive)<br/><br/>μ: SC → FC = RNA genetic code (special case of organic genetic code for ι-carrying molecules)<br/><br/>Hol(𝔅<sub>OC</sub>) → 0 = Flat IC-O Theorem (evolutionary limit)</p>
+</div>
+<div class="f-theorem">
+<p><span class="label">Theorem 5.3 --- IC-O as a Specialization of 𝔅~OC~ + ι</span> The IC-O fiber bundle (RNA World) is isomorphic to the restriction of 𝔅<sub>OC</sub> + ι to the subspace of ι-carrying molecules, in the evolutionary limit Hol → e:</p>
+<div style="margin: 12px 0 8px 24px;">
+<p>𝔅<sub>IC-O</sub> ≅ (𝔅<sub>OC</sub> + ι)|<sub>M:\ ι(M)≠0,\ Hol→e</sub></p>
+</div>
+<p>Proof: the restriction to ι ≠ 0 gives the nucleic acid class (by Theorem 4.1), which is VC. The FC₈ coordinate restricted to PCET-active enzymes gives EC-O (enzyme classes with p &gt; 0, i.e., redox-active enzymes --- exactly the class that participates in metabolism). The MC bridge primitive ι (with <span class="imath">ι, ι</span> ≠ 0) becomes the ribosomal bridge (IC-O), since the ribosome is precisely the MC-mechanism that executes the ι-driven templating process (translation) at the cellular level. ∎</p>
+</div>
+<h2>6. The Origin of Life Theorem</h2>
+<div class="f-origin-box">
+<h4>Theorem 6.1 --- The Origin of Life as Algebraic Phase Transition</h4>
+<p>Let S be a chemical system described by 𝔅<sub>OC</sub>. S undergoes an <strong>origin-of-life phase transition</strong> at time t* if and only if:</p>
+<div style="font-family:monospace; font-size:0.88em; color:#ddaaff; line-height:2.2;">
+<p>t &lt; t\<em>: ι(M) = 0 for all M ∈ S (chemistry only; L₂ satisfied, L₁ = L₃ = 0)<br/><br/>t = t\</em>: ∃ M ∈ S such that ι(M) ≠ 0 first appears (nucleic acid emerges)<br/><br/>t &gt; t*: ι(M) ≠ 0, L₁ is satisfied, L₃ begins (Hol starts decreasing)<br/></p>
+</div>
+<p>The transition at t\<em> is a <strong>first-order phase transition in 𝔅<sub>OC</sub></strong>: the space P(MC) gains a new primitive element (ι) that was absent before, and the Leibniz algebra structure of P(MC) undergoes a discrete jump (new generator appears, new bracket <span class="imath">ι,ι</span> ≠ 0 becomes active). This is not a smooth deformation of 𝔅<sub>OC</sub> --- it is a </em>structural change* of the primitive element space, analogous to a phase transition in the RNA World flatness theorem.</p>
+</div>
+<h3>6.1 The Four Epochs of Molecular Evolution</h3>
+<p>  ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------<br/>  Epoch                         Active Structure                 Satisfied Invariants   Description<br/>  ----------------------------- -------------------------------- ---------------------- --------------------------------------------------------------------------------------------------------------------------------------------<br/>  <strong>0: Prebiotic chemistry</strong>    𝔅<sub>OC</sub> (p₁--p₇)                   L₂ only                All organic chemistry. Catalysis everywhere (β_cat ≠ 0), but no information (ι = 0).</p>
+<p>  <strong>0.5: PCET chemistry</strong>       𝔅<sub>OC</sub> + p₈                       L₂ only (enhanced)     Emergence of redox-active molecules (phenols, quinones, flavins) with p &gt; 0. These are prerequisites for ι but are not yet informational.</p>
+<p>  <strong>1: RNA World emergence</strong>\   𝔅<sub>OC</sub> + p₈ + ι                   L₁ + L₂; L₃ begins     Nucleic acids (RNA) emerge. ι ≠ 0: information capacity appears. Hol begins to decrease (evolution of genetic code).<br/>  (Origin of Life)</p>
+<p>  <strong>2: Contemporary Life</strong>      𝔅<sub>IC-O</sub> = (𝔅<sub>OC</sub> + ι)|<sub>Hol=e</sub>   L₁ + L₂ + L₃ (all)     Universal genetic code (Hol = e). RNA→DNA→Protein. Information at systemic level. IC-O fiber bundle fully flat.<br/>  ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------</p>
+<h3>6.2 What the Phase Transition Does NOT Require</h3>
+<div class="f-remark">
+<p><span class="label">Remark 6.2 --- The Minimum for Life</span> The Origin of Life Theorem (Theorem 6.1) does not require:</p>
+<p class="li">• A cell membrane or vesicle (topological enclosure is not in the 𝔅<sub>OC</sub> + ι conditions)</p>
+<p class="li">• ATP or any specific energy currency (L₂ requires β_cat ≠ 0, not a specific catalytic molecule)</p>
+<p class="li">• Protein enzymes (EC-O enzymes arise from the ι-driven L₃ process, not as prerequisites)</p>
+<p class="li">• A specific environment (the algebraic conditions are environment-independent in 𝔅<sub>OC</sub>)</p>
+<p>The <em>minimum for life</em> in this framework is: one molecule M with ι(M) ≠ 0 (a nucleic acid analog) in a chemical system that already has β_cat ≠ 0 (organic catalysis). Everything else follows algebraically.</p>
+</div>
+<h2>7. Retrograde Analysis: What the Framework Predicts About Prebiotic Chemistry</h2>
+<p>The origin-of-life transition at t* is preceded by Epoch 0.5 (PCET chemistry). The framework makes testable predictions about the prebiotic chemistry that must precede life:</p>
+<div class="f-finding">
+<p><span class="label">Finding 7.1 --- The PCET Bridge Hypothesis</span> Because ι = p₈ ⊗ θ<sub>WC</sub> (Finding 3.4), the emergence of ι requires:</p>
+<p class="li">1. <strong>p₈ already present</strong>: PCET-active molecules (with O--H or N--H adjacent to π-system) must precede nucleic acids. Prediction: prebiotic chemistry includes aromatic hydroxyl compounds (HCN polymers, purines, phenols from formaldehyde chemistry) before RNA.</p>
+<p class="li">2. <strong>θ<sub>WC</sub> geometric selection</strong>: A mechanism that selects for Watson--Crick geometry (H-bond distance and angle) among all possible H-bond geometries. Prediction: mineral surfaces or self-organization at the prebiotic interface provide θ<sub>WC</sub> as a geometric template <em>before</em> nucleobases themselves can template.</p>
+<p class="li">3. <strong>Backbone emergence</strong>: The phosphodiester (or equivalent) backbone provides the geometric regularity ensuring Condition II (information preservation). Prediction: phosphate chemistry precedes nucleotide polymerization.</p>
+<p>All three predictions are consistent with current prebiotic chemistry hypotheses (Sutherland synthesis, montmorillonite clay polymerization, phosphate-rich prebiotic lakes).</p>
+</div>
+<div class="f-finding">
+<p><span class="label">Finding 7.2 --- The Minimal Nucleic Acid Analog</span> Theorem 4.1 proves that ι ≠ 0 requires "nucleobase-containing informational polymers." However, the specific chemistry of RNA (ribose, phosphodiester) is not required --- any polymer satisfying the three ι-conditions suffices. PNA (peptide nucleic acid), TNA (threose nucleic acid), and HNA (hexitol nucleic acid) all satisfy the conditions (all have <span class="imath">ι~i~, ι~i~</span> = 0 by Watson--Crick geometry, <span class="imath">ι~i~, ῑ~i~</span> ≠ 0, and information preservation upon strand separation). The framework predicts: the first ι-carrying polymer need not be RNA; it was some simpler nucleic acid analog (pre-RNA world) that first crossed the ι = 0 → ι ≠ 0 threshold.</p>
+</div>
+<h2>8. The Revised 𝔅<sub>OC</sub>: Complete Extended Structure</h2>
+<p>With p₈ and ι established, we summarize the complete extended organic framework:</p>
+<div class="f-central-box">
+<p><strong>𝔅<sub>OC</sub> Extended --- Complete Structure</strong><br/><br/><br/><br/>P(FC) = {p₁=ν<sub>LP</sub>, p₂=ε<sub>LU</sub>, p₃=ν<sub>π</sub>, p₄=ε<sub>π</sub>, p₅=ρ<sub>rad</sub>, p₆=α<sub>CH</sub>, p₇=ET, <strong>p₈=PCET</strong>}<br/><br/><span style="font-size:0.88em; opacity:0.8;">8 generators: Type-L (p₁--p₄, p₆, p₇), Type-B (p₅), Type-T (p₈)</span><br/><br/><br/><br/>P(MC) = P(FC) × (Θ × X) ∪ {<strong>ι</strong>}<br/><br/><span style="font-size:0.88em; opacity:0.8;">ι = p₈ ⊗ θ~WC~: the self-referential information primitive (nucleic acid class only)</span><br/><br/><br/><br/>FC coordinate: (r, e, s, c, k, λ, σ<sub>s</sub>, <strong>p</strong>) ∈ ℝ⁸<br/><br/>Life condition: ι ≠ 0 ↔ L₁ satisfied ↔ nucleic acid structure<br/><br/><br/><br/><strong>Chemistry → Life</strong> = ι transition (P(MC) gains a self-referential primitive)</p>
+</div>
+<h2>9. Open Problems</h2>
+<div class="f-open-problem">
+<p><strong>Q32 --- The Temporal Bundle 𝔅<sub>OC</sub>(t).</strong> L₃ requires dHol/dt ≤ 0 --- the holonomy must decrease over evolutionary time. Construct the temporal extension 𝔅<sub>OC</sub>(t) formally: a fiber bundle over SC × ℝ<sub>≥0</sub> (time axis), with connection form A<sub>OC</sub>(t) = ρ(t) · dσ + selection pressure term. What is the "selection pressure" term algebraically? Is it a curvature source in Ω<sub>OC</sub>(t) that decreases over time?</p>
+</div>
+<div class="f-open-problem">
+<p><strong>Q33 --- Existence and Uniqueness of the ι → VC Map.</strong> Theorem 5.3 states 𝔅<sub>IC-O</sub> ≅ (𝔅<sub>OC</sub> + ι)|<sub>Hol→e</sub>. Is this isomorphism unique? I.e., given a set of molecules satisfying ι ≠ 0, is there a unique way to assign them to a VC coalgebra with the correct coradical filtration? The uniqueness question is related to the uniqueness of the genetic code (Paper IX Corollary 2): is the RNA genetic code the unique fixed point of the ι-driven L₃ evolution?</p>
+</div>
+<div class="f-open-problem">
+<p><strong>Q34 --- The Molecular Alphabet Minimality Theorem.</strong> Finding 4.3 predicts that 4 letters is the minimum alphabet satisfying all three ι-conditions. Prove this rigorously: what is the minimum n such that n Leibniz generators {ι<sub>1</sub>, ..., ι<sub>n</sub>} with complementarity pairing can satisfy Conditions I, II, III with geometric regularity (constant helix width)? Is n = 4 uniquely minimal, or are there n = 2 or n = 3 solutions with non-standard geometry?</p>
+</div>
+<div class="f-open-problem">
+<p><strong>Q35 --- PCET and the Origin of Metabolism.</strong> Finding 7.1 predicts that PCET-active molecules (p₈ ≠ 0) precede nucleic acids. The metabolic electron transport chain (NAD⁺, FAD, ubiquinone, Rieske clusters) consists entirely of high-p molecules. Is there an algebraic necessity for metabolism to precede replication (in the "Metabolism First" origin-of-life scenario)? In 𝔅<sub>OC</sub> terms: does ι ≠ 0 require p₈ ≠ 0 in the surrounding chemical system?</p>
+</div>
+<div class="f-open-problem">
+<p><strong>Q36 --- The ι-Analog for Non-Nucleic-Acid Life.</strong> The Nucleic Acid Uniqueness Theorem (Theorem 4.1) proves ι ≠ 0 iff nucleic acid structure, within the 𝔅<sub>OC</sub> framework of carbon-based organic chemistry. What if the chemistry is different (silicon-based? non-aqueous? high-pressure/temperature)? Define ι more generally: what are the universal algebraic conditions on an information primitive that do not depend on the specific chemistry? Can there be a non-carbon ι ≠ 0 molecule?</p>
+</div>
+<div class="f-open-problem">
+<p><strong>Q37 --- Connection to PCET⁺⁺ and SC⁺⁺.</strong> SC⁺⁺ (the Massey product extension for Borromean rings) and PCET⁺⁺ (two-electron/two-proton concerted transfer, found in ribonucleotide reductase and some hydrogenases) may be related. Is PCET⁺⁺ = <span class="imath">p₈, p₈</span> (the self-bracket of PCET, a new irreducible generated by the Leibniz algebra structure)? If so, PCET⁺⁺ would be a p₉ generator, and the FC coordinate would extend further for highly sophisticated biological electron transport.</p>
+</div>
+<h2>10. Summary</h2>
+<p>Paper VI bridges the Organic Chemistry Reconstruction (Papers I--V) and the RNA World Life Indicator Theorem (Paper IX) through two new algebraic structures:</p>
+<p>  Structure        Algebraic Location                  New Bracket                                                              Chemical Meaning                                           Life Role<br/>  ---------------- ----------------------------------- ------------------------------------------------------------------------ ---------------------------------------------------------- ------------------------------------------<br/>  p₈ = PCET        P(FC): 8th generator (Type-T)       <span class="imath">p₈, p₈</span> ≠ 0 (Leibniz)                                                 Concerted e⁻ + H⁺ transfer; quantum tunneling              L₂ enhancement; molecular precursor of ι<br/>  ι = p₈ ⊗ θ<sub>WC</sub>   P(MC): self-referential primitive   <span class="imath">ι, ι</span><sub>MC</sub> ≠ 0 (Leibniz at strand); <span class="imath">ι~i~, ι~i~</span> = 0 (Lie at base)   Watson--Crick templating; sequence-specific self-copying   L₁ (information); driver of L₃ (Hol→e)</p>
+<p>The Origin of Life Theorem identifies the prebiotic-to-life transition as the moment when ι first becomes non-zero in a chemical system --- a discrete, first-order phase transition in the structure of P(MC). This is not gradual chemistry but an algebraic jump: a new bracket appears that was absent before.</p>
+<div class="f-highlight-box">
+<p>Life is not complicated chemistry. Life is chemistry plus ι. The question of the origin of life is the question of how ι first appeared --- how a chemical system first acquired a self-referential primitive element with sequence-specific Watson--Crick geometry. Everything else --- metabolism, membranes, replication fidelity, the universal genetic code --- follows from ι ≠ 0 by algebraic necessity.</p>
+</div>
+<h2><span class="sec-num">Ver2</span> Ver2 の位置づけ（2026-12-20）</h2>
+<p><strong>Ver2 は本論文の定義・定理・証明・命名を変更しない。</strong> 追加するのは、Ver2 の重み層との関係、検証範囲、Lean が検出した不一致、現在の系列位置、限界の注記である。</p>
+<h3>Ver2-1 重み層との関係</h3>
+<p class="li">• 本論文は p₈ = PCET、ι ∈ P(MC)、8 次元 FC 座標、有機遺伝暗号の ι 版を扱う。Ver2 の重み層（節ごとに分布から計算する w-v0 と L1 距離）は同じ台の上の見え方だけを変え、<strong>Δ<sub>FC</sub>・Δ<sub>MC</sub>・m・φ・括弧の構成には重みを入れない</strong>。固定重みの最適性・r=0.83/r=0.87・「重みで一致が上がる」の一般化は撤回済み（VER2_JUDGEMENT.md）。</p>
+<h3>Ver2-2 検証範囲（Lean との関係）</h3>
+<p class="li">• 追加した lean/Iota.lean が検証するのは、印字された有限表・括弧モデル・座標突合だけである：8 次元 FC 座標の成分数、Type-L/B/T の生成元数（6+1+1=8）、p₈ の印字括弧 4 対、塩基対レベルの括弧 {ι<sub>A</sub>, ι<sub>T</sub>, ι<sub>G</sub>, ι<sub>C</sub>} と鎖レベルの括弧 {ss, ds}、Theorem 3.1 の反例座標（counterexample_equal）、Finding 3.4 の因数、表の行数。</p>
+<p class="li">• <strong>Lean が検出した不一致</strong>:</p>
+<p class="li">1. <strong>e の値域違反（OC-03 との突合）</strong>: Theorem 3.1 の AMP の FC₈ 座標は e ≈ −0.3 を印字するが、Paper III（OC-03）Theorem 6.1 は e ∈ {−1, 0, +1} と宣言する（amp_e_out_of_domain）。Definition 2.3 は e を "electro/nucleophilicity (σ-scale coordinate)" と再定義しており、OC-03 の離散極性 e とは同名異義。</p>
+<p class="li">2. <strong>P(MC) の因数の不一致（OC-04 との突合）</strong>: Finding 3.4 は「ι = p₈ ⊗ θ<sub>WC</sub> ∈ P(FC) ⊗ Θ = P(MC)」と書くが、Paper IV（OC-04）Definition 2.1 は P(MC) = P(FC) × (Θ × X) である。Finding 3.4 は X（facial character）を落とし、積の記号も ⊗ と × で異なる（finding34_omits_X）。</p>
+<p class="li">3. <strong>座標成分の意味の再定義（OC-03 との突合）</strong>: Definition 2.3 の 8 成分 (r, e, s, c, k, λ, σ<sub>s</sub>, p) は Paper III の同名 7 成分 (r, e, s, c, k, λ, σ) と意味が違う（r: 反応型ベクトル→radical 強度、e: 離散極性→σ スケール、s: 補完元→共鳴/芳香族性、c: 活性化エネルギー→共役長、k: log₁₀ k→反応速度指数、σ: 自己反応度→σ<sub>s</sub>=立体係数）。Lean は次元数が 7→8 に増えたことだけを確認する（fc8_extends_fc7）。</p>
+<p class="li">4. <strong>型分類の揺れ</strong>: §2.2 の表は p₈ を Type-T のみと分類するが、直後の Definition 2.2 は「p₈ は Type-B でもある」「Type-L と Type-B の交わりに位置する」と書く。生成元数 6+1+1=8 は表と §8 で一致（type_counts）。</p>
+<p class="li">• <strong>Lean で証明していないもの</strong>: p₈ = PCET の不可約性（Theorem 2.1 の3基準）、Definition 3.2 の条件 I–III、Nucleic Acid Uniqueness Theorem（Theorem 4.1）、Theorem 5.1・5.3、Origin of Life 相転移（Theorem 6.1）、Finding 5.2 の選択機構、𝔅<sub>OC</sub>(t) の時間拡張、化学・生物学的主張。</p>
+<p class="li">• <strong>モデル化の注記</strong>: 塩基対レベルの括弧は、印字された「対角 0・[ι<sub>A</sub>, ι<sub>T</sub>]≠0・[ι<sub>G</sub>, ι<sub>C</sub>]≠0・[ι<sub>A</sub>, ι<sub>G</sub>]=0」と反対称性を満たす最小の整数値モデル（A→T = +1、T→A = −1、G↔C 同様、他 0）で検査した。論文が数値を与えているわけではない。補ペア 2 対（A↔T、G↔C）、各塩基の非ゼロ相手が 1 つ、補写像の対合性もこのモデルで確認（bracket_antisymmetric、one_partner_each、comp_invol）。鎖レベルは [ss, ss] = ds、[ds, ds] = 0（ss_self_bracket、ds_self_bracket）。</p>
+<h3>Ver2-3 未証明・推定の状態</h3>
+<p class="li">• Theorem 4.1 の「ι ≠ 0 ⟺ nucleic acid class」、Finding 4.3 の「4 文字が最小」、Theorem 6.1 の相転移、Finding 5.2 の ι による選択機構は定性的・プログラム的で、本論文に形式証明は無い。Q32--Q37 はすべて open のまま（時間束 𝔅<sub>OC</sub>(t)、ι→VC の一意性、アルファベット最小性、代謝先行、非炭素 ι、PCET⁺⁺）。</p>
+<p class="li">• Theorem 2.1 の3基準（速度式の非因数化、KIE の乗法的パターン、分解不能な遷移状態ベクトル）は実験文献の引用に基づく定性議論で、Lean 化していない。KIE(D/H) = 7--50 等の数値も引用文献の値で再計算していない。</p>
+<p class="li">• 日付と版表記: 本論文は 2026-03 付（有機シリーズ OC-01〜05 の 2026-04 より前）で、「Paper VI · Bridge Paper」と自己規定する。OC-05 本文の「five-paper series / final」と「Paper V of VI／Series continues: Paper VI」は、OC-05 の Ver2-3 で <strong>OC-01〜05（本編5本）＋ OC-06（橋渡し、Paper VI）の6本構成</strong>として整理済み。OC-06 は OC-06 として独立に索引される。</p>
+<h3>Ver2-4 現在の系列位置</h3>
+<p class="li">• 本論文は <strong>OC-06</strong>（ι、Bridge Paper、Paper VI）。有機化学再構成シリーズは O-I=SC、O-II=SC⁺、O-III=FC、O-IV=MC、O-V=𝔅<sub>OC</sub> に ι を加える橋渡し論文。RNA World 系列 RW-01〜09（特に RW-09 Life Indicator）と OC-01〜05 を前提とする。現行の全体像は ~/papers/vc-ver2-xc/COVERAGE_64.md と LEAN_COVERAGE.md を参照。</p>
+<p class="li">• 本論文に異版は無い（Iota_InformationPrimitive_Paper5.md のみ）。</p>
+<h3>Ver2-5 限界と再現</h3>
+<p class="li">• 本論文は化学・生物学の実験データを含まない理論的橋渡し論文である。KIE の値（7--50）・H-bond 距離（2.8--3.0 Å）等は引用文献の値で、再計算していない。</p>
+<p class="li">• 原本: originals/Iota_InformationPrimitive_Paper5.md（sha256 558cc2b63c2cf22424081e77ba4e006135b6fb15587da6a29d03a2bf1a7b355b、変更なし）。</p>
+<p class="li">• 生成: python3 tools/build_oc06_ver2.py、検査: bash verify.sh（原本 SHA・再生成バイト一致・必須マーカー・Lean コンパイル/公理検査）。</p>
+<p class="li">• 関連: Ver2 I〜VI、VER2_JUDGEMENT.md、~/papers/vc-ver2-xc/LEAN_COVERAGE.md。</p>
+<hr/>
+<div style="font-size:0.88em; color:#777; text-align:center; line-height:2.0;">
+<p><em>Paper VI --- Bridge Paper</em><br/><br/>Organic Chemistry Reconstruction (Papers I--V) · RNA World Framework (Papers I--IX)<br/><br/>Zero-Based Series · March 2026<br/><br/><br/><br/><strong>Next:</strong> 𝔅<sub>OC</sub>(t) --- The Temporal Organic Bundle: L₃ and the Evolution of Holonomy · <span class="imath">Q32</span><br/><br/><strong>Next:</strong> SC⁺⁺ --- Massey Products, Borromean Chemistry, and PCET⁺⁺ · <span class="imath">Q37</span></p>
+</div>
+</div><section class="figures" id="figures">
+<h2>Figures</h2>
+<figure class="fig" id="fig-FIG-OC06-1">
+<a href="../figures/FIG-OC06-1_information-primitive.svg"><img src="../figures/FIG-OC06-1_information-primitive.png" alt="ι is proposed as a mechanistic information primitive bridging structural and functional descriptions." width="2240" height="1260"></a>
+<figcaption>
+<span class="figen">ι is proposed as a mechanistic information primitive bridging structural and functional descriptions.</span>
+<span class="figja" lang="ja">ι：構造と機能をつなぐ情報プリミティブ（橋渡し論文）。</span>
+<span class="fignote">NOTE: Symbolic sequences illustrate preservation only. The paper&#x27;s conditions and biological uniqueness claim remain model-level.</span>
+<span class="figid">FIG-OC06-1 · <a href="../figures/FIG-OC06-1_information-primitive.png">PNG</a> · <a href="../figures/FIG-OC06-1_information-primitive.svg">SVG</a> · <a href="../figures/index.html">figure index</a></span>
+</figcaption></figure>
+<figure class="fig" id="fig-FIG-OC06-2">
+<a href="../figures/FIG-OC06-2_pcet-eighth-primitive.svg"><img src="../figures/FIG-OC06-2_pcet-eighth-primitive.png" alt="Sequential transfer versus concerted PCET, with the eighth functional coordinate p." width="2240" height="1260"></a>
+<figcaption>
+<span class="figen">Sequential transfer versus concerted PCET, with the eighth functional coordinate p.</span>
+<span class="figja" lang="ja">FC の第8原始元 p₈ = PCET。8次元 FC 座標への拡張。</span>
+<span class="fignote">NOTE: The coordinate names in Paper VI are not fully reconciled with Paper III; the figure shows only the labels.</span>
+<span class="figid">FIG-OC06-2 · <a href="../figures/FIG-OC06-2_pcet-eighth-primitive.png">PNG</a> · <a href="../figures/FIG-OC06-2_pcet-eighth-primitive.svg">SVG</a> · <a href="../figures/index.html">figure index</a></span>
+</figcaption></figure>
+<figure class="fig" id="fig-FIG-OC06-3">
+<a href="../figures/FIG-OC06-3_boc-iota-bridge.svg"><img src="../figures/FIG-OC06-3_boc-iota-bridge.png" alt="The organic bundle extended with the information primitive to motivate the IC-O framework." width="2240" height="1260"></a>
+<figcaption>
+<span class="figen">The organic bundle extended with the information primitive to motivate the IC-O framework.</span>
+<span class="figja" lang="ja">𝔅_OC + ι = IC-O。有機化学の束と情報プリミティブが生命の記述へ橋を架ける。</span>
+<span class="fignote">NOTE: The paper’s nucleic-acid uniqueness includes informational polymers and analogues; no exclusivity beyond its definitions is asserted.</span>
+<span class="figid">FIG-OC06-3 · <a href="../figures/FIG-OC06-3_boc-iota-bridge.png">PNG</a> · <a href="../figures/FIG-OC06-3_boc-iota-bridge.svg">SVG</a> · <a href="../figures/index.html">figure index</a></span>
+</figcaption></figure>
+</section>
+</body></html>

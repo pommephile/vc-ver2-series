@@ -1,0 +1,3 @@
+JA: 中級者コラム：切断の余積 Δcut。公理と仮定を確認してから「必然」を読む。
+EN: Worked cut coproduct, illustrative coassociativity and counit behavior.
+NOTE: The counit sends the empty word to 1 and nonempty words to 0; the pictured end term is the surviving term, not a complete proof.

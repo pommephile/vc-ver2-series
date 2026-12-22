@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>表し方がいくつもあるものを、どう比べるか — Ver2 研究シリーズ</title>
+<link rel="alternate" hreflang="en" href="OVERVIEW_BEGINNER_EN.html">
+<style>
+:root { color-scheme: light; --paper:#f9f7f0; --panel:#fffdf9; --ink:#232820; --muted:#4c5249; --rule:#d5d6c9; --accent:#31593f; --wash:#e9eee3; }
+body[data-level="history"] { --paper:#fbf7ef; --panel:#fffdf8; --ink:#29261f; --muted:#565244; --rule:#dcd1ba; --accent:#725121; --wash:#f3ead6; }
+body[data-level="intermediate"] { --paper:#f2f6f8; --panel:#fcfeff; --ink:#1b2930; --muted:#42525a; --rule:#c6d6dd; --accent:#18556b; --wash:#e5eff4; }
+body[data-level="advanced"] { --paper:#faf5f0; --panel:#fffdfa; --ink:#2d2420; --muted:#5b4d45; --rule:#ddcec2; --accent:#85462b; --wash:#f3e7dc; }
+* { box-sizing:border-box; }
+body { margin:0; background:var(--paper); color:var(--ink); font:1.09rem/1.72 Georgia, "Hiragino Mincho ProN", "Yu Mincho", serif; overflow-wrap:break-word; }
+:lang(ja) body { line-height:1.95; }
+header.site, main { width:min(calc(100% - 2.25rem), 46rem); margin-inline:auto; }
+header.site { border-bottom:1px solid var(--rule); padding-block:.8rem; }
+header.site nav, .levels, .toc ul { display:flex; flex-wrap:wrap; gap:.25rem 1.1rem; align-items:baseline; margin:0; padding:0; list-style:none; }
+header.site nav, .toc, .kicker, .facts dt, small { font-family:system-ui, "Hiragino Sans", sans-serif; }
+header.site nav { font-size:.86rem; }
+header.site strong { flex:1 0 100%; font-size:.95rem; }
+@media(min-width:42rem) { header.site strong { flex:1 0 auto; } }
+main { padding-block:clamp(2rem, 6vw, 3.6rem) 4rem; }
+a { color:var(--accent); text-underline-offset:.17em; }
+a:focus-visible, summary:focus-visible { outline:2px solid var(--accent); outline-offset:3px; }
+.kicker { color:var(--accent); font-size:.84rem; font-weight:700; margin:0 0 .6rem; }
+h1 { font-size:clamp(2.1rem, 5.7vw, 3.25rem); letter-spacing:-.025em; line-height:1.21; margin:0 0 .6rem; text-wrap:balance; }
+.lead { margin:.9rem 0 1.4rem; font-size:1.19rem; color:var(--muted); }
+.toc { font-size:.84rem; border-block:1px solid var(--rule); padding:.55rem 0; }
+section { margin:2.25rem 0 0; scroll-margin-top:1rem; }
+h2 { font-size:clamp(1.34rem, 3.4vw, 1.78rem); margin:0 0 .55rem; line-height:1.38; text-wrap:balance; }
+p { margin:.65rem 0 .95rem; }
+ul, ol { padding-inline-start:1.3rem; }
+li { margin-block:.22rem; }
+dl.facts { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,2fr); gap:.55rem .8rem; margin:1rem 0; padding:1rem; background:var(--panel); border:1px solid var(--rule); }
+.facts dt { color:var(--accent); font-size:.9rem; font-weight:700; line-height:1.6; }
+.facts dd { margin:0; line-height:1.65; }
+@media(max-width:29rem) { dl.facts { grid-template-columns:1fr; gap:.16rem; } .facts dd + dt { margin-top:.55rem; } }
+figure, .equation, details { margin:1rem 0; padding:.85rem 1rem; background:var(--panel); border:1px solid var(--rule); }
+figcaption, summary { font-weight:700; color:var(--accent); }
+summary { cursor:pointer; }
+.cuts { display:flex; flex-wrap:wrap; gap:.35rem .65rem; list-style:none; padding:0; margin:.5rem 0 0; }
+.cuts li { background:var(--wash); padding:.1rem .45rem; margin:0; }
+.equation { margin-block:1rem; font-family:"Cambria Math","STIX Two Math",serif; line-height:1.65; }
+.equation span { display:inline-block; }
+code { font-size:.86em; overflow-wrap:anywhere; }
+footer { margin-top:3rem; border-top:1px solid var(--rule); padding-top:1rem; }
+footer h2 { font-size:1.12rem; }
+@media print { body { background:#fff; } header.site nav { display:none; } figure, .equation, dl { break-inside:avoid; } }
+</style>
+<style id="figcss">
+.figures{margin:2.2em 0 2.6em;padding:0}
+.figures h2{font-size:1.25em;margin:0 0 .8em}
+figure.fig{margin:0 0 1.6em;padding:0}
+figure.fig img{display:block;width:100%;height:auto;border:1px solid rgba(0,0,0,.12);background:#fff}
+figure.fig figcaption{margin-top:.55em;font-size:.88em;line-height:1.65}
+.figen{display:block;font-weight:600}
+.figja{display:block;opacity:.8}
+.fignote{display:block;font-size:.88em;opacity:.65;margin-top:.25em}
+.figid{display:block;font-size:.8em;opacity:.55;margin-top:.25em}
+</style>
+</head>
+<body data-level="beginner">
+<header class="site"><nav aria-label="シリーズ内の案内">
+<strong>Ver2 研究シリーズ</strong>
+<ul class="levels"><li><a href="OVERVIEW_HISTORY_JA.html">Ver1からVer2へ</a></li>
+<li><a href="OVERVIEW_BEGINNER_JA.html" aria-current="page">初級</a></li>
+<li><a href="OVERVIEW_INTERMEDIATE_JA.html">中級</a></li>
+<li><a href="OVERVIEW_ADVANCED_JA.html">上級</a></li></ul>
+<a lang="en" hreflang="en" href="OVERVIEW_BEGINNER_EN.html">English</a>
+</nav></header>
+<main>
+<article>
+<header>
+<p class="kicker">初級向け総説</p>
+<h1>表し方がいくつもあるものを、どう比べるか</h1>
+<p class="lead">Ver2 研究シリーズは、分子、酵素、細胞、生物の形質についてこの問いを立てます。まず三つの短い英単語から、研究シリーズの考え方を見ていきます。</p>
+<nav class="toc" aria-label="目次"><ul><li><a href="#describe">どの特徴を記録するか</a></li><li><a href="#decompose">どんな規則で分けるか</a></li><li><a href="#compare">どの違いを大きく数えるか</a></li><li><a href="#series">研究シリーズは何を扱うか</a></li></ul></nav>
+</header>
+<section id="describe">
+<h2>どの特徴を記録するか</h2>
+<p>英単語の <i>cat</i>、<i>cats</i>、<i>bat</i> を比べてみましょう。先頭の文字と文字数を記録すると、<i>cat</i> は (c, 3) と表せます。ここで記録した項目の一つひとつが<em>座標</em>です。座標を選ぶと、どんな違いをその記述で捉えられるかが決まります。</p>
+<p>研究シリーズでも、対象ごとにこうした選択をします。VC は核酸をもつ対象の特徴を記録します。EC-O は酵素を対象に、触媒する反応の種類などを記録します。有機化学の論文は、分子の構造、機能、反応の進み方に着目します。何を知りたいかによって、選ぶべき特徴も変わります。</p>
+</section>
+<section id="decompose">
+<h2>どんな規則で分けるか</h2>
+<p>単語 <i>cat</i> に戻り、文字の順番を保ったまま一か所で切ります。両端で切ると片方は空になります。切り方は次の四通りです。</p>
+<figure>
+<figcaption>一か所で切ってできる四つの組</figcaption>
+<ul class="cuts"><li>∅ | cat</li><li>c | at</li><li>ca | t</li><li>cat | ∅</li></ul>
+</figure>
+<p>二か所で切って c | a | t にするなら、先に <i>c</i> の後で切って <i>at</i> を分けても、先に <i>t</i> の前で切って <i>ca</i> を分けても、同じ三つの部分が同じ順番で得られます。<em>余代数</em>を使うと、どの切り方でも成り立つこの種の一貫性を数式で表せます。一覧に t | ca が出てこないのも、文字の順番を保つ規則を選んだからです。論文で得られる数学的な結論も、選んだ規則と置いた仮定に支えられています。</p>
+</section>
+<section id="compare">
+<h2>どの違いを大きく数えるか</h2>
+<p><i>cats</i> と <i>cat</i> は文字数が違います。<i>bat</i> と <i>cat</i> は先頭の文字が違います。先頭の違いを3点、文字数の違いを1点とすると、点数の小さい <i>cats</i> が <i>cat</i> に近くなります。配点を入れ替えると <i>bat</i> のほうが近くなります。</p>
+<details>
+<summary>配点を入れ替えると何が変わる？</summary>
+<p>変わるのは近さの順番です。座標 (c, 3)、(c, 4)、(b, 3) は同じ単語を表し、<i>cat</i> の切り方も同じ規則に従います。Ver2 の一部の論文では、この配点と同じように、対象を比べるときに違いをどれだけ数えるかを重みで定めます。</p>
+</details>
+</section>
+<section id="series">
+<h2>研究シリーズは何を扱うか</h2>
+<dl class="facts">
+<dt>分子と反応</dt><dd>RNA ワールドと有機化学の論文は、分子をどう記述し、構造・機能・反応の関係をどう捉えるかを考えます。</dd>
+<dt>細胞と進化</dt><dd>細胞分類の拡張（MC-O、pMC-O、UC-O）では、細胞の組織化や働きを分類します。スピンオフは進化史の仮説を検討し、M-FES は生物の形質に系統の関係がどう現れるかを調べます。</dd>
+<dt>比較と証拠</dt><dd>BEC は、核酸の座標と酵素の組を数学的に結びつける試みです。実証論文 ICOB では、観測と統計解析に基づく主張を読むことができます。</dd>
+</dl>
+<p>VC は、Ver2 研究シリーズに含まれる座標系の一つです。論文別道標には、本体、実証研究、スピンオフ、横断研究、関連する読み物が並び、細胞分類の拡張にも別の入口があります。関心のある対象を選び、何を記録し、どんな規則で分け、そこから何が分かり、どんな比較に重みを使うかを追ってみてください。</p>
+</section>
+
+<section class="figures" id="figures">
+<h2>図</h2>
+<figure class="fig" id="fig-FIG-OVB-1">
+<a href="../figures/FIG-OVB-1_four-questions.svg"><img src="../figures/FIG-OVB-1_four-questions.png" alt="Four questions illustrated with the same carriage sequences." width="2240" height="1260"></a>
+<figcaption>
+<span class="figen" lang="ja">初級：4つの問い（何を記録するか・どう分けるか・どの違いを重く見るか・どこへ続くか）。</span>
+<span class="figid">FIG-OVB-1 · <a href="../figures/FIG-OVB-1_four-questions.png">PNG</a> · <a href="../figures/FIG-OVB-1_four-questions.svg">SVG</a> · <a href="../figures/index.html">figure index</a></span>
+</figcaption></figure>
+<figure class="fig" id="fig-FIG-OVB-2">
+<a href="../figures/FIG-OVB-2_word-coordinates-cuts.svg"><img src="../figures/FIG-OVB-2_word-coordinates-cuts.png" alt="The first letter and length are recorded separately from the four order-preserving splits of cat." width="2240" height="1260"></a>
+<figcaption>
+<span class="figen" lang="ja">初級：単語の座標と、順番を保つ切り方4通り。</span>
+<span class="figid">FIG-OVB-2 · <a href="../figures/FIG-OVB-2_word-coordinates-cuts.png">PNG</a> · <a href="../figures/FIG-OVB-2_word-coordinates-cuts.svg">SVG</a> · <a href="../figures/index.html">figure index</a></span>
+</figcaption></figure>
+</section>
+<footer>
+<h2>出典と関連資料</h2>
+<ul>
+<li><a href="SYNTHESIS.html#sec-5" hreflang="ja">統合総説・論文別道標</a></li>
+<li><a href="OVERVIEW_BEGINNER_EN.html" hreflang="en">英語原文</a></li>
+</ul>
+</footer>
+</article>
+</main>
+</body>
+</html>

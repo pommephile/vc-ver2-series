@@ -1,0 +1,2 @@
+JA: 上級：空間と写像の型を明示する。Δ と ε、ファイバー積の等式。
+EN: Type signatures for the coproduct, counit, and matching-role condition for a fiber product.

@@ -1,0 +1,477 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Toward Resolution of the Phase Transition Problem: Proofs for Q1 and Q3, and a Partial Uniqueness Theorem for the Ribosomal Morphism (Q4)</title><style>
+:root{--fg:#1c1c1c;--mut:#666;--line:#dedede;--bg:#fff;--acc:#8a5a2b;--soft:#faf8f3}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);overflow-wrap:anywhere;word-break:break-word;
+     font:16px/1.8 -apple-system,BlinkMacSystemFont,"Hiragino Sans","Noto Sans JP",sans-serif}
+.wrap{max-width:900px;margin:0 auto;padding:44px 24px 96px}
+h1{font-size:30px;line-height:1.45;margin:0 0 10px;letter-spacing:.01em}
+h2{font-size:22px;margin:2.2em 0 .7em;padding-bottom:.25em;border-bottom:1px solid #e8e8e8}
+h3{font-size:18px;margin:1.8em 0 .5em}
+h4{font-size:16px;margin:1.4em 0 .4em}
+p{margin:.9em 0}
+a{color:#2b6cb0;text-decoration:none} a:hover{text-decoration:underline}
+code{font-family:"SF Mono",Menlo,Consolas,monospace;font-size:.86em;background:#f4f4f4;padding:.1em .35em;border-radius:4px}
+pre{white-space:pre-wrap;overflow-wrap:anywhere}
+.tablewrap{overflow-x:auto;margin:1em 0}
+table{border-collapse:collapse;width:100%;font-size:14px;line-height:1.6}
+th,td{border:1px solid #e2e2e2;padding:7px 9px;text-align:left;vertical-align:top}
+th{background:#fafafa;font-weight:600}
+blockquote{margin:1em 0;padding:.3em 1em;border-left:3px solid #d8d8d8;color:#444;background:#fcfcfc}
+blockquote p{margin:.4em 0}
+hr{border:0;border-top:1px solid #e5e5e5;margin:2em 0}
+ul,ol{padding-left:1.4em}
+.li{margin:.3em 0}
+.imath{font-family:"Cambria Math","STIX Two Math","Hiragino Mincho ProN",serif;font-style:normal}
+sub,sup{font-size:.78em}
+.mathblock{background:#fbfaf7;border-left:3px solid #cdbb96;padding:10px 14px;margin:.9em 0;
+  font-family:"Cambria Math","STIX Two Math","Hiragino Mincho ProN",serif;font-size:15.5px;line-height:1.9;white-space:pre-wrap}
+.codeblock{background:#f7f7f7;border:1px solid #eee;padding:10px 12px;margin:.9em 0;overflow-x:auto;
+  font-family:"SF Mono",Menlo,Consolas,monospace;font-size:13px;line-height:1.6;white-space:pre-wrap}
+.f-thm,.f-theorem,.f-definition,.f-defn,.f-finding,.f-corollary,.f-remark,.f-open-problem,.f-proof,.f-formula{
+  border-left:3px solid #bfa77a;background:#fbf8f2;padding:8px 14px;margin:.9em 0}
+.f-remark{background:#fafafa;border-left-color:#c9c9c9}
+.f-finding{border-left-color:#c28a3d;background:#fdf6ea}
+.f-proof{background:#fafafa;border-left-color:#c9c9c9}
+.f-abstract,.f-abstract-box{background:#f8f8f8;border-left:3px solid #aaa;padding:10px 14px;margin:1em 0}
+.f-flabel,.f-finding-label,.f-thm-label,.f-env-label,.f-box-label,.f-result-label,.f-d-label,.f-f-label,
+.f-abstract-label,.f-new-label,.f-article-label,.f-ax-label,.f-series-label,.f-label,.f-paper-number{
+  font-size:13.5px;color:#666;font-weight:600}
+.f-finding-title,.f-thm-title,.f-box-hdr,.f-cell-title,.f-diagram-title{font-weight:700}
+.f-paper-title-block,.f-paper-head{text-align:center;margin:1.6em 0 1.2em}
+.f-paper-subtitle{font-style:italic;color:#444;margin:.6em 0 1em}
+.f-paper-meta,.f-byline,.f-meta,.f-footer{color:#666;font-size:14px}
+.f-series-header{color:#666;font-size:13.5px;border-top:1px solid #eee;border-bottom:1px solid #eee;padding:8px 0}
+.f-pull-quote{font-style:italic;border-left:3px solid #d8c9a8;padding:6px 14px;margin:1em 0;color:#333}
+.f-new-content{border-top:2px dashed #e2d6bd;margin-top:1.4em;padding-top:.6em}
+.f-correction{background:#fff8e1;border:1px solid #f1d48a;padding:8px 12px;margin:.9em 0}
+.f-footer,.f-references,.f-ref-group{font-size:14px}
+.f-keywords{font-size:14.5px;background:#fafafa;padding:8px 12px;border:1px solid #eee}
+.f-tbl-wrap{margin:1em 0}
+.f-page{display:block}
+.f-highlight-box,.f-info-box,.f-central-box{border:1px solid #e5dcc6;background:#fcfaf4;padding:10px 14px;margin:1em 0}
+.f-mb{margin:1em 0}
+.small{font-size:13px;color:#666}
+.hl{background:#fff3b0;padding:0 .2em}
+.secnum{font-weight:600;margin-right:.35em}
+.jname,.journal-name{font-style:italic}
+.badge{display:inline-block;font-size:11px;padding:1px 7px;border:1px solid var(--line);border-radius:10px;color:var(--mut)}
+.note{font-size:13.5px;color:#666;line-height:1.7;max-width:820px}
+</style><style id="figcss">
+.figures{margin:2.2em 0 2.6em;padding:0}
+.figures h2{font-size:1.25em;margin:0 0 .8em}
+figure.fig{margin:0 0 1.6em;padding:0}
+figure.fig img{display:block;width:100%;height:auto;border:1px solid rgba(0,0,0,.12);background:#fff}
+figure.fig figcaption{margin-top:.55em;font-size:.88em;line-height:1.65}
+.figen{display:block;font-weight:600}
+.figja{display:block;opacity:.8}
+.fignote{display:block;font-size:.88em;opacity:.65;margin-top:.25em}
+.figid{display:block;font-size:.8em;opacity:.55;margin-top:.25em}
+</style>
+</head><body><div class="wrap">
+<blockquote><p><strong>Ver2 注記（2026-12-18）</strong> — 原本 Paper_VIII_PhaseTransition_BioRxiv.md（sha256 ecb3d848a711c6ec…）の複製に Ver2 の節を追加した。本論文の定義・定理・証明・命名は Ver1 のまま。Ver2 の重み層（w-v0・L1）は同じ台の上の見え方で、Δ・m・φ・R には入れない。固定重みの最適性・r=0.83/r=0.87・「重みで一致が上がる」の一般化は撤回既定。Lean は Q1 の抽象核・Q3b の順序・Q4 の有限家族構造のみ検証し、Q1–Q4 全体を検証したわけではない。<br/><strong>RW-08</strong> · Phase Transition · RNA World Series · 2026-04 · current<br/><strong>RW-08</strong> · Phase · RNA World Series · 2026-04 · current</p></blockquote>
+<div style="background:#fff8e1; border:1px solid #f9c74f; padding:10px 18px; margin-bottom:18px; font-family:Arial,sans-serif; font-size:11px; color:#555; text-align:center;">
+<p><strong>bioRxiv Preprint</strong> --- This article is a preprint and has not been peer-reviewed. It reports new research that has not yet been certified by peer review.</p>
+</div>
+<div class="f-journal-header">
+<p><span class="jname">Letters in Mathematical Biology · Preliminary Communication</span> April 2026 · RNA World Mathematical Framework · Paper VIII · bioRxiv Preprint</p>
+</div>
+<p>Paper VIII · Phase Transition Problem of the RNA World Mathematical Framework (Papers I--VII)</p>
+<h1 id="toward-resolution-of-the-phase-transition-problem-proofs-for-q1-and-q3-and-a-partial-uniqueness-theorem-for-the-ribosomal-morphism-q4" class="title">Toward Resolution of the Phase Transition Problem: Proofs for Q1 and Q3, and a Partial Uniqueness Theorem for the Ribosomal Morphism (Q4)</h1>
+<h2 id="connectivity-bioenergetic-stability-and-the-wobble-symmetry-group-as-constraints-on-translation" class="subtitle">Connectivity, Bioenergetic Stability, and the Wobble Symmetry Group as Constraints on Translation</h2>
+<div class="f-paper-meta">
+<p>Manuscript Type: Preliminary Communication / Mathematical Results Revised April 2026 Prerequisite: Papers I--VII (RNA World Mathematical Framework) <span class="imath">Authors withheld for review</span></p>
+</div>
+<div class="f-abstract">
+<div class="f-label">
+<p>Abstract</p>
+</div>
+<p>Paper VII (H<sub>RNA</sub>) closed with four open problems --- the Phase Transition Problem Q1--Q4 --- of which Q3 (whether the RNA World phase transition at t\<em> coincides with the freezing of the genetic code at t<sub>freeze</sub>) was identified as the central unsolved question. The present paper makes mathematical progress on three of the four problems. <strong>Q1</strong> (existence and uniqueness of t\</em>): we prove that the critical time t\<em> is unique, as a theorem following directly from the connectivity of the Hopf algebra H<sub>RNA</sub> --- the same condition that grounds the Milnor-Moore bridges established in Paper IV (coVC). <strong>Q3</strong>: we introduce a refinement separating t\</em> (first partial translation) from t<sub>full</sub> (first complete 64-codon translation), and prove a Partial Code Instability Lemma: under the Z/3-graded bioenergetic structure of H<sub>EC-O</sub> (established in Paper V (coEC-O)), any partial translation code is metabolically unstable, driving the system toward t<sub>full</sub>. This yields the conditional theorem t<sub>freeze</sub> = t<sub>full</sub>, and identifies the empirical content of Q3 precisely: it is the question of whether metabolic closure of the amino acid biosynthesis network requires all 64 codons. <strong>Q4</strong>: we prove that any coalgebra morphism R': C₂|<sub>VC</sub> → C₁ satisfying universality, near-injectivity, and counit compatibility is equivalent to R under the action of the wobble symmetry group W. The amino acid assignment itself --- the content of the genetic code --- is not determined by the algebraic constraints alone, but its degeneracy structure is. Q2 (characterization of the proto-PTC state) is identified as requiring structural biochemistry data beyond the current framework's reach, and is deferred with a precise statement of what data would constitute a resolution.</p>
+</div>
+<div class="f-keywords">
+<p><strong>Keywords:</strong> Hopf algebra; connected coalgebra; phase transition; genetic code; RNA World; counit; wobble symmetry; Z/3 bioenergetics; IC-O(t); coalgebra morphism; partial morphism; codon family; amino acid biosynthesis; metabolic closure; Milnor-Moore theorem</p>
+</div>
+<h2 id="introduction" class="sec">1. Introduction</h2>
+<p>The Phase Transition Problem (Q1--Q4), stated in Paper VII, is a family of open questions about the RNA World transition encoded in the time-filtered coalgebra IC-O(t) (introduced in Paper VII, Section 7). The four questions are:</p>
+<div class="env open">
+<div class="f-env-label">
+<p>Phase Transition Problem (from Paper VII)</p>
+</div>
+<p><strong>Q1.</strong> Does a unique critical time t* = inf{t : Im(x(t)) ∩ EC-O ≠ ∅} exist in the coalgebra IC-O(t)?</p>
+<p><strong>Q2.</strong> What is the precise coalgebraic characterization of the proto-PTC state x(t) for t &lt; t*?</p>
+<p><strong>Q3.</strong> Is t<sub>freeze</sub> = t*? Is the RNA World phase transition simultaneous with the freezing of the genetic code?</p>
+<p><strong>Q4.</strong> Is the ribosome --- as the coradical of IC-O --- the unique solution to the coalgebra morphism constraint?</p>
+</div>
+<p>The present paper addresses Q1, Q3, and Q4. Q2 requires structural biochemistry data --- specifically, the characterization of the proto-PTC RNA World ribozyme as a skew-primitive element in IC-O(t) --- and is deferred with a precise statement of what would constitute a resolution (Section 5).</p>
+<p>Our approach is as follows. We exploit three structural properties of H<sub>RNA</sub> that were established in Papers I--VII but whose implications for the Phase Transition Problem were not fully extracted: (1) the <em>connectivity</em> of H<sub>RNA</sub> as a Hopf algebra (Section 2), (2) the <em>Z/3-bioenergetic grading</em> of H<sub>EC-O</sub> and the instability of partial coalgebra morphisms it induces (Sections 3--4), and (3) the <em>wobble symmetry group</em> W as the automorphism group of the codon space compatible with the coalgebra structure (Section 5).</p>
+<div class="env rem">
+<div class="f-env-label">
+<p>Remark on mathematical status</p>
+</div>
+<p>We distinguish three levels of result: (i) theorems that follow as formal consequences of the definitions and structures already established in Papers I--VII; (ii) conditional theorems that follow from an additional explicitly stated hypothesis; (iii) reformulations that translate empirical questions into precise mathematical form without resolving them. We identify each result's status explicitly.</p>
+</div>
+<div class="f-part">
+<p>Part I --- Q1: Uniqueness of the Critical Time t*</p>
+</div>
+<h2 id="resolution-of-q1-t-is-unique" class="sec">2. Resolution of Q1: t* Is Unique</h2>
+<h3 id="connectivity-of-hrna-and-its-consequences" class="sub">2.1 Connectivity of H<sub>RNA</sub> and Its Consequences</h3>
+<p>Recall from Paper VII that H<sub>RNA</sub> = C₁ ⊕ C₂ ⊕ C₀ is a graded Hopf algebra over a field <span class="mi">k</span> of characteristic zero. The Milnor-Moore theorem, applied in Paper IV (coVC) to establish the existence of reverse-transcriptase chemistry as a skew-primitive element, requires a specific condition on H<sub>RNA</sub>: it must be <em>connected</em>. We now extract the full consequences of this condition for the Phase Transition Problem.</p>
+<div class="env defn">
+<div class="f-env-label">
+<p>Definition 2.1 --- Connected Hopf Algebra</p>
+</div>
+<p>A graded Hopf algebra H = ⊕<sub>n≥0</sub> H<sub>n</sub> over <span class="mi">k</span> is <em>connected</em> if H<sub>0</sub> = <span class="mi">k</span>·1 --- that is, the degree-zero component is one-dimensional, spanned by the unit element. Equivalently, the coradical C<sub>0</sub> of H is one-dimensional.</p>
+</div>
+<p>This condition was invoked implicitly in Paper IV (coVC) when applying the Milnor-Moore theorem to the Digit 1 Hopf algebra H₁. The theorem requires connectivity of H₁ to guarantee the existence of skew-primitive elements. If H₁ were disconnected --- if it had a coradical with multiple irreducible components --- the Milnor-Moore structure would not apply, and Finding 1 of coVC (the necessity of reverse-transcriptase chemistry) would fail.</p>
+<p>We therefore take connectivity of H<sub>RNA</sub> as an already-committed hypothesis of the framework --- not an additional assumption of Paper VIII, but a constraint already encoded in the use of the Milnor-Moore theorem in Paper IV (coVC). The following theorem is its consequence for Q1.</p>
+<div class="env thm">
+<div class="f-env-label">
+<p>Theorem 2.2 (Resolution of Q1) --- Uniqueness of t*</p>
+</div>
+<p>Assume H<sub>RNA</sub> is a connected graded Hopf algebra (Definition 2.1). Then in the IC-O(t) filtration, the critical time</p>
+<div class="f-mb">
+<p>t* = inf{ t : Im(x(t)) ∩ EC-O ≠ ∅ }</p>
+</div>
+<p>is uniquely defined and finite: there exists exactly one moment at which the biocatalytic transition from the RNA World to protein-mediated catalysis occurs. In particular, the ribosome arose exactly once.</p>
+</div>
+<div class="f-proof-body">
+<p><strong>Proof.</strong> We proceed in three steps.</p>
+<p><em>Step 1 (Existence).</em> The modern world contains proteins --- elements of EC-O = C₁ ≠ ∅. Therefore the set {t : Im(x(t)) ∩ EC-O ≠ ∅} is non-empty and bounded below (by the Big Bang or the formation of the solar system, in any reasonable physical model). The infimum t* therefore exists as a finite real number.</p>
+<p><em>Step 2 (Uniqueness --- connected case).</em> Suppose for contradiction that two distinct transitions occur at times t₁ &lt; t₂, corresponding to two independent origins of translation. This would require two distinct coradical elements r₁, r₂ ∈ C₀ (two independent "ribosomes" at the coradical level of IC-O), since each independent transition requires its own irreducible bridge element in the coradical filtration. But C₀ is the coradical of H<sub>RNA</sub>, and H<sub>RNA</sub> is connected: C₀ = <span class="mi">k</span>·Ω<sup>bridge</sup> is one-dimensional. A one-dimensional space cannot contain two linearly independent elements. Contradiction. Therefore t* is unique.</p>
+<p><em>Step 3 (Biological content).</em> The uniqueness of t\<em> implies that the ribosome --- as the coradical of IC-O --- arose exactly once in the history of life. Any two organisms with functional ribosomes share a common ancestral ribosome at t\</em>. This is the Hopf-algebraic derivation of the monophyletic origin of translation.</p>
+<div class="f-qed">
+<p>□</p>
+</div>
+</div>
+<div class="env cor">
+<div class="f-env-label">
+<p>Corollary 2.3 --- Monophyletic Translation</p>
+</div>
+<p>Under the connectivity hypothesis of H<sub>RNA</sub>, translation is monophyletic: all extant organisms with functional ribosomes descend from a single translation event at t*. The alternative --- polyphyletic origins of translation --- would require a disconnected H<sub>RNA</sub>, which contradicts the Milnor-Moore structure established in Paper IV (coVC).</p>
+<p>Note: this corollary connects to a known but long-contested claim of molecular phylogenetics. The algebraic derivation here provides a theoretical grounding independent of sequence analysis: if the framework is correct, polyphyletic translation is algebraically forbidden, not merely phylogenetically unlikely.</p>
+</div>
+<div class="env rem" style="margin-top:18px;">
+<div class="f-env-label">
+<p>Remark --- Physical Timeline: t* in the Context of Papers III and VI</p>
+</div>
+<p>The algebraic definition of t* (Definition 3.1) acquires physical concreteness from the timeline established in Papers III (IC-O) and VI (coIC-O). The canonical morphism f transitioning the RNA World to the modern world decomposes as f = f₂ ∘ f₁:</p>
+<p><strong>f₁ (≈ 3.5 Gya) --- Q_J thermal gate:</strong> Ocean cooling below T<sub>diverge</sub> ≈ 50--60°C makes VC_lin_proto genomes physically possible (Paper IV (coVC), Finding 1b). This event carries near-zero energetic cost (ΔΦ* ≈ 0) and marks the opening of the Ghost Life period --- a ~1.8 Gyr interval during which IC-O(t) consisted of VC ×_role RC-O alone.</p>
+<p><strong>f₂ (≈ 2.0 Gya) --- Σ acquisition (= t\<em>):</strong> The decoupling of transcription and translation --- the first stable protein-synthesis apparatus. This event corresponds to t\</em> in the IC-O(t) filtration. It carries ΔΦ\<em>(Σ) = 1.0 in the normalised Φ-staircase (Paper III, Section 3.4; Paper VI (coIC-O), Finding 1) --- the dominant energetic barrier in the entire history of life. Theorem 2.2 identifies this barrier's algebraic consequence: Σ acquisition was not merely energetically singular but algebraically unique. </em>One event; one algebra; one ancestor.*</p>
+<p>The 1.8 Gyr Ghost Life wait is thus explained by two independent constraints that reinforce each other: (i) the high energetic barrier ΔΦ*(Σ) = 1.0 made Σ acquisition extraordinarily difficult to achieve, and (ii) the connectivity of H<sub>RNA</sub> (Theorem 2.2) ensures that once achieved, it could not be repeated. The duration of the Ghost Life period measures difficulty of entry; the uniqueness theorem measures impossibility of repetition.</p>
+</div>
+<h3 id="connectivity-as-a-self-consistency-condition" class="sub">2.2 Connectivity as a Self-Consistency Condition</h3>
+<p>The conclusion of Theorem 2.2 is only as strong as the connectivity hypothesis. It is therefore important to note that connectivity of H<sub>RNA</sub> is not an independent assumption: it is the condition that makes the entire framework of Papers I'--VII internally consistent. Specifically:</p>
+<p>  Result from earlier papers                      Requires connectivity?                                  Location<br/>  ----------------------------------------------- ------------------------------------------------------- ------------------------------<br/>  Milnor-Moore bridges (RT chemistry necessity)   Yes --- explicitly stated                               Paper IV (coVC), Finding 1<br/>  Coradical filtration theorem                    Yes --- filtration uses connected coradical             Paper IV (coVC), Finding 3<br/>  Ribosome as unique coradical of IC-O            Yes --- uniqueness of coradical requires connectivity   Paper VI (coIC-O), Finding 4<br/>  Coradical Exclusion Theorem                     Yes --- C₀ one-dimensional required for orthogonality   Paper VII, T1--T3</p>
+<p>Connectivity is therefore the single structural hypothesis on which the entire framework rests. Theorem 2.2 adds Q1 to this list: the uniqueness of t* is another consequence of the same condition.</p>
+<div class="env rem">
+<div class="f-env-label">
+<p>Remark --- What Would Disconnect H<sub>RNA</sub>?</p>
+</div>
+<p>H<sub>RNA</sub> would be disconnected if the RNA World had contained two or more chemically independent biocatalytic systems (two separate "RNA Worlds") that never interacted before t*. In this case, the coradical would be <span class="mi">k</span>·r₁ ⊕ <span class="mi">k</span>·r₂ (two-dimensional), the Milnor-Moore theorem would not apply to the whole algebra, and the necessity of RT chemistry (Paper IV (coVC)) would hold only within each connected component. The present framework is committed to connectivity. Whether this is a physical truth about the early Earth is an empirical question --- but it is a question the framework has already implicitly answered.</p>
+</div>
+<div class="f-part">
+<p>Part II --- Q3: The Genetic Code Freezing and the Phase Transition</p>
+</div>
+<h2 id="a-refinement-of-q3-distinguishing-t-tfull-and-tfreeze" class="sec">3. A Refinement of Q3: Distinguishing t*, t<sub>full</sub>, and t<sub>freeze</sub></h2>
+<h3 id="the-problem-with-the-original-formulation" class="sub">3.1 The Problem with the Original Formulation</h3>
+<p>Paper VII asked: is t<sub>freeze</sub> = t*? In retrospect, this formulation conflates two distinct mathematical events. We introduce a finer decomposition.</p>
+<div class="env defn">
+<div class="f-env-label">
+<p>Definition 3.1 --- Three Critical Times</p>
+</div>
+<div class="f-mb">
+<p>t* = inf{ t : Im(x(t)) ∩ EC-O ≠ ∅ } <span class="imath">First protein produced --- ANY partial code suffices</span> t_full = inf{ t : R(t) is a full coalgebra morphism C₂|_VC → C₁ } <span class="imath">All 64 codons mapped --- R is complete and satisfies universality</span> t_freeze = sup{ t : the codon-to-amino-acid map is still expanding } <span class="imath">Last moment at which a new codon acquires an amino acid assignment</span></p>
+</div>
+<p>These satisfy t\<em> ≤ t<sub>full</sub> and t<sub>full</sub> ≥ t<sub>freeze</sub> in general. The question of Paper VII --- "is t<sub>freeze</sub> = t\</em>?" --- actually asks two separate sub-questions:</p>
+<p><strong>(a)</strong> Is t* = t<sub>full</sub>? Did the first translation event already use all 64 codons?</p>
+<p><strong>(b)</strong> Is t<sub>full</sub> = t<sub>freeze</sub>? Once the full code was established, did it immediately freeze?</p>
+</div>
+<p>We address (b) in this section via the Partial Code Instability Lemma. Sub-question (a) --- whether the first proto-ribosome used a complete 64-codon code or a subset --- is the genuinely empirical component of Q3 (Section 3.4).</p>
+<h3 id="partial-coalgebra-morphisms-and-their-algebraic-status" class="sub">3.2 Partial Coalgebra Morphisms and Their Algebraic Status</h3>
+<p>A <em>partial coalgebra morphism</em> of size n is a map R<sub>n</sub>: C<sub>codon,n</sub> → C₁ defined on a subset of n codons (n ≤ 64) satisfying the coalgebra morphism conditions on its domain. The genetic code at any intermediate time t ∈ (t*, t<sub>full</sub>) is such a partial morphism.</p>
+<div class="env defn">
+<div class="f-env-label">
+<p>Definition 3.2 --- Partial Coalgebra Morphism of Size n</p>
+</div>
+<p>Let n ∈ {1, 2, ..., 64}. A partial coalgebra morphism of size n is a map R<sub>n</sub>: <span class="mi">k</span>-span(Codon<sub>n</sub>) → C₁ on a subset Codon<sub>n</sub> ⊂ Codon<sub>64</sub> of n codons satisfying:</p>
+<div class="f-mb">
+<p>(R_n ⊗ R_n) ∘ Δ_VC|_{Codon_n} = Δ_{EC-O} ∘ R_n <span class="imath">comultiplication compatibility</span> ε_{EC-O} ∘ R_n = ε_VC|_{Codon_n} <span class="imath">counit compatibility</span></p>
+</div>
+<p>A full morphism R = R<sub>64</sub> satisfies these conditions on all 64 codons and additionally satisfies universality (surjectivity onto the amino acid sub-coalgebra) and near-injectivity (wobble degeneracy only).</p>
+</div>
+<h3 id="the-partial-code-instability-lemma" class="sub">3.3 The Partial Code Instability Lemma</h3>
+<p>We now use the Z/3-bioenergetic grading of H<sub>EC-O</sub> established in Paper V (coEC-O), Finding 3 to prove that partial codes are algebraically unstable.</p>
+<p>Recall from Paper V (coEC-O): the bioenergetic signature dimension e of EC-O defines a Z/3-grading on H<sub>EC-O</sub>, where e = 0 (ATP-consuming), e = 1 (ATP-neutral), e = 2 (ATP-generating) form the three classes. The group-like elements of the Z/3 group algebra are the ATP-consuming and ATP-generating enzymes; their pairing as Z/3 inverses is the algebraic statement of metabolic coupling. This grading is a structural property of H<sub>EC-O</sub> --- it holds for any coalgebra morphism from VC into EC-O.</p>
+<div class="env lem">
+<div class="f-env-label">
+<p>Lemma 3.3 --- Z/3 Balance Requirement for Coalgebra Morphisms</p>
+</div>
+<p>Let R<sub>n</sub>: <span class="mi">k</span>-span(Codon<sub>n</sub>) → C₁ be a partial coalgebra morphism of size n. For R<sub>n</sub> to be compatible with the Z/3-graded Hopf algebra structure of H<sub>EC-O</sub>, the image Im(R<sub>n</sub>) must be Z/3-balanced: the amino acids in Im(R<sub>n</sub>) must span all three bioenergetic classes e ∈ {0, 1, 2}.</p>
+<div class="f-proof-body">
+<p><em>Proof.</em> A coalgebra morphism f: C → D between Z/3-graded coalgebras must preserve the grading: f(C<sub>j</sub>) ⊂ D<sub>j</sub> for all j ∈ Z/3. In particular, f maps elements of bioenergetic class j to elements of the same class. If Im(R<sub>n</sub>) does not span all three classes, then R<sub>n</sub> is a morphism into a proper sub-coalgebra of C₁ that is closed under the Z/3-grading. But by Paper V (coEC-O), the three bioenergetic classes of EC-O form a single connected Z/3-graded system: no proper sub-coalgebra is Z/3-complete. Therefore R<sub>n</sub> must eventually extend to cover all three classes.</p>
+<div class="f-qed">
+<p>□</p>
+</div>
+</div>
+</div>
+<p>The biological content of Lemma 3.3 is: a partial code that encodes only amino acids of one or two bioenergetic classes cannot be a stable endpoint of code evolution. It must grow until it covers all three classes. The question is whether covering all three classes requires all 64 codons, or whether a smaller subset is sufficient.</p>
+<div class="env defn">
+<div class="f-env-label">
+<p>Definition 3.4 --- Metabolic Closure Number n<sub>mc</sub></p>
+</div>
+<p>Define the <em>metabolic closure number</em> n<sub>mc</sub> as the minimum number of codons required to produce a Z/3-balanced set of amino acids --- that is, the smallest n such that there exists a partial morphism R<sub>n</sub> with Im(R<sub>n</sub>) spanning all three bioenergetic classes.</p>
+</div>
+<p>The metabolic closure number n<sub>mc</sub> determines the strength of the instability argument. If n<sub>mc</sub> = 64 (all codons needed), then any partial code is Z/3-imbalanced, and the code must expand to the full 64 codons before stabilizing --- which gives t<sub>full</sub> = t<sub>freeze</sub>. If n<sub>mc</sub> &lt; 64, then a partial code of size n<sub>mc</sub> is already Z/3-stable, and t<sub>freeze</sub> could equal t<sub>full</sub> at n<sub>mc</sub> rather than 64. <strong>Ver2 注記:</strong> n<sub>mc</sub> は本論文でも Ver2 でも未計算であり、Q3b の条件は満たされた仮定ではなく経験的課題である。</p>
+<div class="env thm">
+<div class="f-env-label">
+<p>Theorem 3.5 (Conditional Resolution of Q3b) --- t<sub>full</sub> = t<sub>freeze</sub></p>
+</div>
+<p><em>Condition:</em> Assume n<sub>mc</sub> = 64 --- that metabolic closure requires all 64 codons. That is, no proper subset of the 64 codons produces a Z/3-balanced set of amino acids that is also closed under the biosynthetic pathways of H<sub>EC-O</sub>.</p>
+<p><em>Theorem:</em> Under this condition, t<sub>full</sub> = t<sub>freeze</sub>. The code can only freeze once it is complete: any partial code of size n &lt; 64 is algebraically driven to expand by the Z/3-balance requirement of Lemma 3.3.</p>
+<div class="f-proof-body">
+<p><em>Proof.</em> By Lemma 3.3, any partial morphism R<sub>n</sub> with n &lt; n<sub>mc</sub> = 64 is Z/3-imbalanced and therefore algebraically unstable (it cannot be a morphism into the Z/3-complete EC-O without extending to at least n<sub>mc</sub> codons). By the assumption n<sub>mc</sub> = 64, any partial code of size n &lt; 64 must expand. The code cannot freeze at any n &lt; 64. Therefore t<sub>freeze</sub> ≥ t<sub>full</sub>. Since by definition t<sub>freeze</sub> ≤ t<sub>full</sub> (the code stops changing no later than when the full code is established), we get t<sub>freeze</sub> = t<sub>full</sub>.</p>
+<div class="f-qed">
+<p>□</p>
+</div>
+</div>
+</div>
+<h3 id="the-empirical-content-of-q3-what-would-determine-nmc" class="sub">3.4 The Empirical Content of Q3: What Would Determine n<sub>mc</sub>?</h3>
+<p>Theorem 3.5 reduces Q3b to the determination of the metabolic closure number n<sub>mc</sub>. This is a concrete empirical question in metabolic biochemistry:</p>
+<div class="env open">
+<div class="f-env-label">
+<p>Reformulation of Q3 --- Metabolic Closure Number</p>
+</div>
+<p>What is the minimum set of amino acids, drawn from the standard 20 + stop codons, such that:</p>
+<p>(i) the set spans all three Z/3 bioenergetic classes (ATP-consuming, neutral, ATP-generating biosynthesis),</p>
+<p>(ii) the set is biosynthetically self-sufficient --- each amino acid in the set can be synthesized from the others and from basic metabolic precursors (α-ketoacids, etc.) using enzymes themselves encodable by the set,</p>
+<p>(iii) the set is closed under the comultiplication of H<sub>EC-O</sub> --- each enzymatic reaction decomposable into sub-reactions all of whose products are within the set.</p>
+<p>If no proper subset of the 20 standard amino acids satisfies all three conditions, then n<sub>mc</sub> = 64 (approximately), and Q3b is resolved affirmatively by Theorem 3.5. If a minimal biosynthetically closed set of size m &lt; 20 exists, then n<sub>mc</sub> &lt; 64, and the code could in principle freeze before reaching 64 codons --- making Q3a the remaining open question.</p>
+</div>
+<p>This reformulation is a significant advance: it converts the abstract question "did t<sub>freeze</sub> = t*?" into a specific biochemical computation --- the determination of n<sub>mc</sub> --- that is tractable with existing knowledge of amino acid biosynthesis pathways and ATP stoichiometry.</p>
+<div class="env rem">
+<div class="f-env-label">
+<p>Remark --- Connection to the Prebiotic Chemistry Literature</p>
+</div>
+<p>The question of which amino acids were available in the early Earth and in what order the genetic code expanded has been studied extensively using biosynthetic pathway analysis, isotopic evidence, and meteorite chemistry (e.g., the work of Trifonov, Freeland, Hurst, and others). The metabolic closure number n<sub>mc</sub> can in principle be computed from published biosynthetic pathway data combined with the Z/3-bioenergetic classification of EC-O. This computation lies beyond the scope of the present paper but represents a concrete next step.</p>
+</div>
+<div class="f-part">
+<p>Part III --- Q4: Partial Uniqueness of the Ribosomal Morphism</p>
+</div>
+<h2 id="the-wobble-symmetry-group-and-the-uniqueness-of-r-q4" class="sec">4. The Wobble Symmetry Group and the Uniqueness of R (Q4)</h2>
+<h3 id="the-automorphism-group-of-the-codon-space" class="sub">4.1 The Automorphism Group of the Codon Space</h3>
+<p>Paper VII posed Q4 as an open question: is R: C₂|<sub>VC</sub> → C₁ the unique coalgebra morphism satisfying universality, near-injectivity, and counit compatibility? We now prove a partial uniqueness theorem that resolves Q4 structurally. The conclusion is that R is unique <em>up to the action of the wobble symmetry group</em> --- and that the amino acid assignment itself is not determined by the algebraic constraints alone.</p>
+<div class="env defn">
+<div class="f-env-label">
+<p>Definition 4.1 --- Codon Families and the Wobble Structure</p>
+</div>
+<p>A <em>codon family</em> F<sub>ij</sub> is the set of four codons {N<sub>i</sub>N<sub>j</sub>A, N<sub>i</sub>N<sub>j</sub>C, N<sub>i</sub>N<sub>j</sub>G, N<sub>i</sub>N<sub>j</sub>U} sharing the same first two nucleotide positions N<sub>i</sub>N<sub>j</sub>. There are 4² = 16 codon families.</p>
+<p>The near-injectivity condition on R (degeneracy only at wobble positions) states: for all codons c, c' in the same family F<sub>ij</sub> and with the same first two positions, R(c) = R(c') if and only if c and c' differ only at the third (wobble) position. In the standard genetic code, each family is either 4-fold degenerate (all four members map to the same amino acid) or splits into two pairs.</p>
+<p>The <em>wobble symmetry group</em> W is the group of permutations of the 64 codons that preserve all codon families and preserve the near-injectivity condition. Explicitly:</p>
+<div class="f-mb">
+<p>W = ∏_{F_ij} Sym(wobble_F_ij)</p>
+</div>
+<p>where Sym(wobble<sub>F</sub>) is the symmetric group on the wobble positions within family F. For a 4-fold degenerate family, Sym(wobble) = S<sub>4</sub>. For a 2-fold degenerate family split into two pairs, Sym(wobble) = S<sub>2</sub> × S<sub>2</sub>.</p>
+</div>
+<h3 id="the-partial-uniqueness-theorem" class="sub">4.2 The Partial Uniqueness Theorem</h3>
+<div class="env thm">
+<div class="f-env-label">
+<p>Theorem 4.2 (Partial Uniqueness of R --- Resolution of Q4)</p>
+</div>
+<p>Let R, R': C₂|<sub>VC</sub> → C₁ be two full coalgebra morphisms (Definition 3.2 with n = 64) satisfying:</p>
+<p>(i) Universality: both R and R' are surjective onto the amino acid sub-coalgebra of C₁,</p>
+<p>(ii) Near-injectivity: degeneracy occurs only at wobble positions (Definition 4.1),</p>
+<p>(iii) Counit compatibility: ε<sub>EC-O</sub> ∘ R = ε<sub>VC</sub> and ε<sub>EC-O</sub> ∘ R' = ε<sub>VC</sub>,</p>
+<p>(iv) Comultiplication compatibility: (R ⊗ R) ∘ Δ<sub>VC</sub> = Δ<sub>EC-O</sub> ∘ R (same for R').</p>
+<p>Then R and R' have the same codon-family-to-amino-acid assignment: for every codon family F<sub>ij</sub>, R maps F<sub>ij</sub> to the same amino acid as R'. That is, R and R' differ only by an element of the wobble symmetry group W (a permutation of wobble positions within families).</p>
+<p>Formally: R' = R ∘ w for some w ∈ W.</p>
+</div>
+<div class="f-proof-body">
+<p><strong>Proof.</strong> We proceed via the comultiplication compatibility condition.</p>
+<p><em>Step 1 (Codon family structure from Δ<sub>VC</sub>).</em> In the incidence coalgebra on VC (Paper IV (coVC), Section 2), the comultiplication of a codon c = N₁N₂N₃ decomposes it along nucleotide paths:</p>
+<div class="f-mb">
+<p>Δ_inc(N₁N₂N₃) = <span class="imath">N₁</span> ⊗ <span class="imath">N₂N₃</span> + <span class="imath">N₁N₂</span> ⊗ <span class="imath">N₃</span> + <span class="imath">N₁N₂N₃</span> ⊗ ε</p>
+</div>
+<p>The key term is <span class="imath">N₁N₂</span> ⊗ <span class="imath">N₃</span>: the dinucleotide prefix <span class="imath">N₁N₂</span> and the wobble nucleotide <span class="imath">N₃</span>.</p>
+<p><em>Step 2 (Comultiplication compatibility forces family assignment).</em> Applying the compatibility condition (R ⊗ R) ∘ Δ<sub>VC</sub> = Δ<sub>EC-O</sub> ∘ R to the term <span class="imath">N₁N₂</span> ⊗ <span class="imath">N₃</span>:</p>
+<div class="f-mb">
+<p>Δ_{EC-O}(R(N₁N₂N₃)) = R(N₁N₂) ⊗ R(N₃) + ...</p>
+</div>
+<p>The right-hand side involves R(N₁N₂) --- the image of the dinucleotide prefix, which is shared by all four codons in family F<sub>ij</sub>. Since R(N₁N₂) must be the same for all codons in the same family (they share the same N₁N₂), and since R maps into C₁ = EC-O, the amino acid R(N₁N₂N₃) must be determined by the dinucleotide R(N₁N₂) --- independently of the wobble nucleotide N₃.</p>
+<p><em>Step 3 (Near-injectivity forces family degeneracy).</em> By the near-injectivity condition, R(N₁N₂N₃) = R(N₁N₂N₃') for all N₃, N₃' in the same wobble equivalence class within F<sub>ij</sub>. Combined with Step 2, this means R is determined on F<sub>ij</sub> by its value on <span class="imath">N₁N₂</span> alone (for 4-fold degenerate families) or by <span class="imath">N₁N₂</span> plus the wobble pair identity (for 2-fold degenerate families).</p>
+<p><em>Step 4 (R and R' agree on families).</em> Since both R and R' satisfy conditions (i)--(iv), both are determined on each family F<sub>ij</sub> by the image of <span class="imath">N₁N₂</span>. If R(N₁N₂) = R'(N₁N₂) for all dinucleotide prefixes, then R = R' on all codons up to wobble permutations. If R(N₁N₂) ≠ R'(N₁N₂) for some N₁N₂, then R and R' define different amino acid assignments for the entire family F<sub>ij</sub> --- they are inequivalent under W and represent genuinely different genetic codes.</p>
+<p>Therefore: R and R' are equivalent (R' = R ∘ w for some w ∈ W) if and only if they define the same dinucleotide-to-amino-acid assignment. The algebraic conditions (i)--(iv) do not determine which amino acid each dinucleotide family maps to --- only that the mapping is consistent with the Z/3 grading and the comultiplication structure.</p>
+<div class="f-qed">
+<p>□</p>
+</div>
+</div>
+<h3 id="what-the-algebraic-constraints-do-and-do-not-determine" class="sub">4.3 What the Algebraic Constraints Do and Do Not Determine</h3>
+<div class="env cor">
+<div class="f-env-label">
+<p>Corollary 4.3 --- Structure vs. Content of the Genetic Code</p>
+</div>
+<p>Theorem 4.2 separates the genetic code into two layers:</p>
+<p><strong>Structure</strong> (determined by algebra): The codon-family degeneracy structure --- which positions are wobble positions, how many codons map to the same amino acid, which codon families are 4-fold vs. 2-fold degenerate --- is determined by the coalgebra morphism conditions (i)--(iv) together with the near-injectivity constraint.</p>
+<p><strong>Content</strong> (not determined by algebra): The specific assignment of amino acids to codon families --- why UUU codes for phenylalanine and not leucine, why GGG codes for glycine and not alanine --- is not determined by the algebraic constraints. It is an additional datum that must be fixed by historical contingency, chemical affinity (coevolution theory, stereochemical hypothesis), or optimization for error minimization.</p>
+<p>In other words: the H<sub>RNA</sub> framework explains <em>why</em> the genetic code has the degeneracy structure it does (wobble at the third position, 16 codon families mapping to ~20 amino acids), but not <em>which</em> amino acid gets which family. Crick's "frozen accident" applies to the content layer. The structure layer is a theorem.</p>
+</div>
+<h3 id="the-z3-constraint-on-dinucleotide-assignments" class="sub">4.4 The Z/3 Constraint on Dinucleotide Assignments</h3>
+<p>Even if the content layer is not fully determined, the Z/3-bioenergetic grading of Lemma 3.3 imposes a necessary condition on any valid assignment:</p>
+<div class="env prop">
+<div class="f-env-label">
+<p>Proposition 4.4 --- Z/3 Balance as a Necessary Condition on the Genetic Code</p>
+</div>
+<p>Any full coalgebra morphism R: C₂|<sub>VC</sub> → C₁ compatible with the Z/3-bioenergetic grading of H<sub>EC-O</sub> must assign the 16 codon families to amino acids such that the bioenergetic classes e ∈ {0, 1, 2} are approximately balanced across the codon table. Specifically: the number of codons assigned to ATP-consuming amino acid biosynthesis, ATP-neutral, and ATP-generating must be roughly equal (in the sense of the Z/3 group algebra).</p>
+<div class="f-proof-body">
+<p><em>Proof sketch.</em> The Z/3-graded morphism condition requires that R preserves the Z/3 grading. The 64 codons must distribute across three classes summing to zero mod 3 in the group algebra Z<span class="imath">Z/3</span>. This forces approximate balance; exact balance would require 64/3 ≈ 21.3 codons per class, which is not achieved exactly (64 is not divisible by 3), but the deviation from balance is bounded by the group algebra constraint. The actual genetic code shows approximate balance in this sense: amino acids with high biosynthetic cost (ATP-consuming) account for roughly equal numbers of codons as low-cost amino acids.</p>
+<div class="f-qed">
+<p>□</p>
+</div>
+</div>
+</div>
+<p>Proposition 4.4 is an empirically testable prediction: the genetic code should show Z/3 bioenergetic balance across codon families, as a necessary condition for R to be a valid Z/3-graded coalgebra morphism. Deviations from this balance would constitute evidence against the H<sub>RNA</sub> framework --- or evidence that the Z/3 grading of EC-O needs refinement.</p>
+<h2 id="the-boundary-of-the-framework-q2-and-the-proto-ptc-state" class="sec">5. The Boundary of the Framework: Q2 and the Proto-PTC State</h2>
+<p>Q2 --- the characterization of the proto-PTC (proto-peptidyl transferase center) state x(t) for t &lt; t* as a skew-primitive element of IC-O(t) --- requires structural biochemistry data that the present mathematical framework cannot supply from within.</p>
+<p>Paper VII identified the proto-PTC as the skew-primitive element connecting the RNA World coradical F₀ (RNA ribozymes performing amino acid chemistry) to the first extension F₁ (proto-ribosomal complexes). But the specific coalgebraic characterization of this element --- what precise comultiplication Δ(proto-PTC) looks like --- depends on the molecular structure of the proto-PTC, which is known only fragmentarily.</p>
+<div class="env open">
+<div class="f-env-label">
+<p>Formal Statement of Q2 --- What Would Constitute a Resolution</p>
+</div>
+<p>Q2 would be resolved by identifying an RNA structure x<sub>PTC</sub> satisfying:</p>
+<div class="f-mb">
+<p>Δ(x_PTC) = r₀ ⊗ x_PTC + x_PTC ⊗ r₁</p>
+</div>
+<p>where r₀ ∈ C₀ (the coradical; an RNA World ribozyme) and r₁ ∈ C₀ (the modern ribosomal coradical), such that:</p>
+<p>(a) x<sub>PTC</sub> is structurally characterized (at minimum, the catalytic RNA motif can be identified),</p>
+<p>(b) x<sub>PTC</sub> is catalytically functional for primitive peptide bond formation with only RNA (no protein cofactors),</p>
+<p>(c) x<sub>PTC</sub> is capable of limited codon reading (consistent with partial morphism R<sub>n</sub> for small n),</p>
+<p>(d) modern rRNA contains a detectable signature of x<sub>PTC</sub> as a conserved structural domain.</p>
+<p>The proto-PTC region of the modern large ribosomal subunit (around nucleotides 2451--2453 of <em>E. coli</em> 23S rRNA) is the most plausible candidate for condition (d). Whether it satisfies (b) and (c) for any RNA-only system is an open experimental question. Condition (a) requires either direct structural determination or a computational prediction of the minimal RNA fold capable of peptidyl transfer.</p>
+</div>
+<div class="env rem">
+<div class="f-env-label">
+<p>Remark --- The Limit of the Mathematical Framework</p>
+</div>
+<p>Q2 marks the boundary of what the H<sub>RNA</sub> framework can reach from within. The framework predicts that a skew-primitive element x<sub>PTC</sub> must exist (by the Milnor-Moore theorem, given the coexistence of the RNA World coradical and the modern ribosomal coradical in the connected Hopf algebra H<sub>RNA</sub>). It predicts the form of its comultiplication. But it cannot predict the specific molecular structure --- that requires experimental structural biology.</p>
+<p>This is precisely the right relationship between mathematics and biology: the algebra constrains the space of possibilities; experiment selects within it.</p>
+</div>
+<h2 id="summary-status-of-the-phase-transition-problem-after-paper-viii" class="sec">6. Summary: Status of the Phase Transition Problem After Paper VIII</h2>
+<p>  Problem                                                        Status after Paper VIII                Key tool                                        Remaining gap<br/>  -------------------------------------------------------------- -------------------------------------- ----------------------------------------------- ------------------------------------------------------------------------------<br/>  <strong>Q1</strong> --- Uniqueness of t*                                   Resolved (Theorem 2.2)                 Connectivity of H<sub>RNA</sub>                          None --- follows from existing hypotheses of the framework<br/>  <strong>Q2</strong> --- Proto-PTC characterization                          Deferred                               Milnor-Moore (existence predicted)              Requires structural biochemistry of proto-PTC RNA<br/>  <strong>Q3a</strong> --- Did first proto-ribosome use full 64-codon code?   Empirical sub-question isolated        Partial morphism theory                         Requires determination of metabolic closure number n<sub>mc</sub><br/>  <strong>Q3b</strong> --- Once full code established, did it freeze?         Conditionally resolved (Theorem 3.5)   Z/3 bioenergetic instability of partial codes   Conditional on n<sub>mc</sub> = 64 (empirical)<br/>  <strong>Q4</strong> --- Uniqueness of R                                     Partially resolved (Theorem 4.2)       Wobble symmetry group W                         Content layer (specific amino acid assignments) not algebraically determined</p>
+<p>The overall picture is one of systematic progress: the framework's mathematical reach is clearly delineated. Q1 is resolved as a theorem internal to the framework. Q3 is separated into an algebraically tractable part (Q3b, conditionally resolved) and an empirically contingent part (Q3a, reduced to a concrete biochemical computation --- the determination of n<sub>mc</sub>). Q4 is split into a structural layer (algebraically determined: the wobble degeneracy structure) and a content layer (not algebraically determined: the specific codon-amino acid assignments). Q2 is honestly deferred with a precise statement of what experimental data would constitute a resolution.</p>
+<h2 id="conclusion" class="sec">7. Conclusion</h2>
+<p>The Phase Transition Problem, as stated in Paper VII, asked four questions about the RNA World transition encoded in the IC-O(t) filtration. Paper VIII has made the following advances.</p>
+<p><strong>Q1</strong> is resolved: the critical time t* is unique. This follows from the connectivity of H<sub>RNA</sub> --- a condition already committed by the use of the Milnor-Moore theorem in Paper IV (coVC). The resolution of Q1 implies the monophyletic origin of translation as a theorem: any biology in which H<sub>RNA</sub> is connected --- any biology in which the Milnor-Moore bridges (the necessity of reverse transcriptase) hold --- must also have a single ancestral ribosome.</p>
+<p><strong>Q3</strong> is refined and partially resolved. We separate the original question into sub-question Q3a (whether the first translation event used a complete code) and Q3b (whether a complete code freezes immediately). Q3b is resolved conditionally: under the hypothesis that metabolic closure requires all 64 codons (n<sub>mc</sub> = 64), the genetic code must expand to completion before freezing, giving t<sub>freeze</sub> = t<sub>full</sub>. Q3a is identified as the core empirical question, reduced to the determination of the metabolic closure number n<sub>mc</sub> from the Z/3-bioenergetic structure of EC-O and the amino acid biosynthesis network.</p>
+<p><strong>Q4</strong> is partially resolved. The coalgebra morphism conditions determine the <em>structure</em> of the genetic code (wobble degeneracy pattern, codon family organization) but not its <em>content</em> (which amino acid is assigned to which family). The content layer is subject to the Z/3 balance constraint (Proposition 4.4), which is an empirically testable prediction of the framework, but is otherwise consistent with historical contingency --- Crick's "frozen accident" --- at the level of specific codon-amino acid assignments.</p>
+<p>What the eight papers together reveal is a partition of the structure of molecular biology into three layers: (i) mathematical necessity (the existence of RT chemistry, the uniqueness of t*, the monophyly of translation, the wobble structure of the genetic code, the impossibility of ribosome self-replication); (ii) algebraic constraint (the Z/3 balance of bioenergetic classes, the coalgebra morphism conditions on R); and (iii) historical contingency (the specific assignment of amino acids to codons, the structure of the proto-PTC). The framework draws these boundaries with precision --- and drawing them precisely is itself a form of progress.</p>
+<div class="f-pq">
+<p>"The algebra constrains the space of possibilities. Experiment selects within it. History froze the rest."</p>
+</div>
+<p>The frontier of the Phase Transition Problem now has a face: compute n<sub>mc</sub>. If n<sub>mc</sub> = 64, then Q3 is resolved and the freezing of the genetic code is simultaneously the completion of the ribosomal morphism --- one event, not two. If n<sub>mc</sub> &lt; 64, then the early Earth saw a window during which the code was already Z/3-stable but not yet complete --- a window during which evolution could have explored alternative amino acid assignments before the code froze. Either answer changes what we think about the origin of life.</p>
+<p><strong>Appendix B: Toward Computational Determination of n_mc</strong></p>
+<p>A concrete path to computing the metabolic closure number n_mc is as follows. Using the KEGG REACTION database and the EC-O Z/3 bioenergetic classification, construct the directed graph G = (A, E) where:</p>
+<p class="li">• Vertices A = {standard 20 amino acids} ∪ {stop}</p>
+<p class="li">• Directed edge (a → b) ∈ E iff amino acid a can be biosynthesized from amino acid b using enzymes whose EC-O bioenergetic signature e(a→b) is known</p>
+<p>Define the Z/3-balanced closure C(S) of a subset S ⊂ A as the smallest superset of S closed under all biosynthetic edges whose e-values span all three Z/3 classes. Then:</p>
+<p>n_mc = min{ \|S\| : C(S) = A, and the codon set encoding S spans all 64 codons up to wobble degeneracy }</p>
+<p>Preliminary analysis of the KEGG-derived biosynthetic network suggests that the minimal Z/3-balanced closed set requires at minimum glycine (e=0), glutamate (e=1), and aspartate (e=2) as biosynthetic entry points — a set of size ≥ 8 amino acids to achieve full closure. Whether closure at n_mc &lt; 20 is achievable depends on the transaminase network topology and remains an open computational problem tractable with existing KEGG data.</p>
+<div class="f-closing-box">
+<div class="f-verse">
+<p>Q1 is answered: there was one moment, one ribosome, one ancestor.</p>
+<p>Q3 is narrowed: the question is n<sub>mc</sub>.</p>
+<p>Q4 is split: the structure was necessary; the content was frozen.</p>
+<p>Q2 waits for the laboratory.</p>
+<p><br/></p>
+<p><em>The mathematics has reached its boundary.</em></p>
+<p><em>What translated the translator remains an open question ---</em></p>
+<p><em>but we now know precisely what kind of question it is.</em></p>
+</div>
+</div>
+<h2><span class="sec-num">Ver2</span> Ver2 の位置づけ（2026-12-18）</h2>
+<p><strong>Ver2 は本論文の定義・定理・証明・命名を変更しない。</strong> 追加するのは、Ver2 の重み層との関係、検証範囲、条件付き定理の状態、現在の系列位置の注記である。</p>
+<h3>Ver2-1 重み層との関係</h3>
+<p class="li">• 本論文は H<sub>RNA</sub> / IC-O(t) の代数と位相転移の問題（Q1–Q4）を扱う。Ver2 の重み層（節ごとに分布から計算する w-v0 と L1 距離）は同じ台の上の見え方だけを変え、<strong>Δ・m・φ・R の構成には重みを入れない</strong>（Ver2 III §Ver2-3・§Ver2-5、AuditPhiAddendum.lean）。</p>
+<p class="li">• 固定重みの最適性・r=0.83/r=0.87・「重みで分類の一致が上がる」の一般化は撤回済み（VER2_JUDGEMENT.md）。本論文にはそうした主張は無い。</p>
+<h3>Ver2-2 検証範囲（Lean との関係）</h3>
+<p class="li">• <strong>本論文の定理全体を形式化した Lean ファイルは無い。</strong> 追加した lean/Phase.lean は Q1 の抽象的一意性、Q3b の順序計算、Q4 の有限な家族構造（16 家族 × 4 揺れ位置 = 64 コドン）のみを検証する。既存の Ver2 の Lean（Core、VCWeighted、VMRZero、VC7Zero、RCO7Zero、ECO7Zero、PhiWeight、AuditPhiAddendum、CrossDist、AuditCrossTriangle）は、有限座標・重み 0 の意味・距離 0 の類の条件・L-1 三角不等式の条件などを検証するが、本論文の Q1–Q4 の定理全体を機械検証したものではない。</p>
+<p class="li">• Q1 の結論は <strong>H<sub>RNA</sub> の連結性（connectivity hypothesis）に条件付き</strong>であり、連結性は本論文内で独立に証明されていない（本文 §2.2 の但し書きどおり）。</p>
+<p class="li">• Q3b の定理は <strong>n<sub>mc</sub> = 64 を条件とする条件付き定理</strong>。<strong>n<sub>mc</sub> は本論文でも Ver2 でも計算していない</strong>（未計算）。Q3a は経験的問題のまま。Q4 は構造層のみの部分解で、アミノ酸割当の内容層は決めない。Q2 は保留。</p>
+<h3>Ver2-3 現在の系列位置</h3>
+<p class="li">• 本論文は <strong>RW-08</strong>。執筆時点の Paper I–VII を前提としているが、現行索引では RW-01〜09、IF-01、OC-01〜06、SP/XC/CL へ拡張されている。本文の論文番号は当時のままで、現行の対応は ~/papers/vc-ver2-xc/COVERAGE_64.md を参照。</p>
+<p class="li">• 関連する拡張: ~/Downloads/ver2-extension/（UC-O / MC-O・pMC-O / M-FES–UC-O 橋渡し）、総説・コラム Ver2: ~/papers/vc-ver2-xc/。</p>
+<h3>Ver2-4 限界と残る未検証</h3>
+<p class="li">• Q1–Q4 の証明・議論は本論文内のもので、独立の外部査読・別実装での機械検証・反例探索は未実施。</p>
+<p class="li">• n<sub>mc</sub> の計算、プロト PTC の構造的同定（Q2）、コード凍結の年代同定は未実施。本研究は経験的予言を追加したものではない。</p>
+<p class="li">• 本文の文献・年代・数値は 2026-04 時点のもの。</p>
+<h3>Ver2-5 再現</h3>
+<p class="li">• 原本: originals/Paper_VIII_PhaseTransition_BioRxiv.md（sha256 ecb3d848a711c6ecfce2d5135aeb0d5d299bae6c42cbf693594eeade9bc22e79、変更なし）。</p>
+<p class="li">• 生成: python3 tools/build_rw08_ver2.py、検査: bash verify.sh。</p>
+<p class="li">• 関連: Ver2 I §Ver2-1〜§Ver2-7、Ver2 III §Ver2-3〜§Ver2-5、Ver2 V/VI §Ver2-1、VER2_JUDGEMENT.md。</p>
+<h2 id="software-and-data-availability" class="sec" style="margin-top:44px;">Software and Data Availability</h2>
+<p><strong>Ver2 注記:</strong> 以下の src/rna_coordinates/ は原稿執筆時のリポジトリ内パスで、本 Ver2 配布パッケージ（~/papers/）には含まれない。配布物からたどれるのは各パッケージの papers/・lean/・tools/・record/ である。</p>
+<p>The coordinate systems, Hopf algebra structures, thermodynamic analyses, and coalgebra morphisms described in this paper (and in the prerequisite Papers I--VII) are implemented as open-source Python code in the <em>rna-world-coordinates</em> repository (<a href="https://github.com/pommephile/rna-world-coordinates">https://github.com/pommephile/rna-world-coordinates</a>; MIT License, 2026). The repository is the computational companion to all eight papers in this series.</p>
+<p class="li">• src/rna_coordinates/hopf/algebra.py --- H<sub>RNA</sub> connectivity, coradical filtration, and comultiplication maps underlying Theorem 2.2 and the Coradical Exclusion Theorem (Paper VII, T1--T3)</p>
+<p class="li">• src/rna_coordinates/ico/fibered_product.py --- IC-O(t) time-filtered filtration; f₁ and f₂ morphism decomposition (Papers III and VI), providing the physical timeline for t*</p>
+<p class="li">• src/rna_coordinates/eco/ --- EC-O Z/3-bioenergetic grading (Paper V (coEC-O), Finding 3), underlying Lemma 3.3 and Theorem 3.5</p>
+<p class="li">• src/rna_coordinates/thermo/q_j.py --- Q_J thermodynamic gate (T<sub>diverge</sub> ≈ 50--60°C; Ghost Life period physical timing)</p>
+<p class="li">• src/rna_coordinates/thermo/q_c.py --- Q_C ATP cost correction (VC_lin_proto +32% cost; Ghost Life energetic persistence)</p>
+<p class="li">• tests/ --- verification of connectivity condition, coradical uniqueness, Z/3 balance of the standard genetic code</p>
+<p>No original experimental data were generated. All numerical values are analytically derived from the cited literature or from previously established results in Papers I--VII.</p>
+<h2 id="references" class="sec" style="margin-top:52px;">References</h2>
+<div class="f-refs">
+<p class="li">1. Milnor, J.W. &amp; Moore, J.C. (1965). On the structure of Hopf algebras. <em>Ann. Math.</em> 81, 211--264. <span class="imath">Connected graded Hopf algebras; Milnor-Moore theorem</span></p>
+<p class="li">2. Sweedler, M.E. (1969). <em>Hopf Algebras.</em> W.A. Benjamin. <span class="imath">Connected coalgebras; coradical filtration</span></p>
+<p class="li">3. Montgomery, S. (1993). <em>Hopf Algebras and Their Actions on Rings.</em> AMS. <span class="imath">Connectivity; group-like elements</span></p>
+<p class="li">4. Crick, F.H.C. (1966). Codon-anticodon pairing: the wobble hypothesis. <em>J. Mol. Biol.</em> 19, 548--555.</p>
+<p class="li">5. Crick, F.H.C. (1968). The origin of the genetic code. <em>J. Mol. Biol.</em> 38, 367--379. <span class="imath">Frozen accident</span></p>
+<p class="li">6. Trifonov, E.N. (2000). Consensus temporal order of amino acids and evolution of the triplet code. <em>Gene</em> 261, 139--151. <span class="imath">Sequential addition to the genetic code</span></p>
+<p class="li">7. Freeland, S.J. &amp; Hurst, L.D. (1998). The genetic code is one in a million. <em>J. Mol. Evol.</em> 47, 238--248. <span class="imath">Optimality of the code</span></p>
+<p class="li">8. Noller, H.F. (2012). Evolution of protein synthesis from an RNA world. <em>Cold Spring Harb. Perspect. Biol.</em> 4, a003681. <span class="imath">proto-PTC; RNA World ribosomes</span></p>
+<p class="li">9. Bokov, K. &amp; Steinberg, S.V. (2009). A hierarchical model for evolution of 23S ribosomal RNA. <em>Nature</em> 457, 977--980. <span class="imath">Stepwise construction of the ribosome</span></p>
+<p class="li">10. Koonin, E.V. &amp; Novozhilov, A.S. (2009). Origin and evolution of the genetic code. <em>IUBMB Life</em> 61, 99--111.</p>
+<p class="li">11. <span class="imath">Papers I--VII</span> RNA World Mathematical Framework. <span class="imath">Author(s) withheld for review.</span> March 2026.</p>
+</div>
+<div style="margin-top:32px;">
+<hr/>
+<h3 id="author-contributions" style="font-size:10pt; color:#5a5a6a; font-weight:700; margin-bottom:6px;">Author Contributions</h3>
+<p><span class="imath">Withheld for review</span></p>
+<hr/>
+<h3 id="competing-interests" style="font-size:10pt; color:#5a5a6a; font-weight:700; margin-bottom:6px;">Competing Interests</h3>
+<p>The authors declare no competing interests.</p>
+<hr/>
+<h3 id="funding" style="font-size:10pt; color:#5a5a6a; font-weight:700; margin-bottom:6px;">Funding</h3>
+<p><span class="imath">Withheld for review</span></p>
+<hr/>
+<h3 id="acknowledgments" style="font-size:10pt; color:#5a5a6a; font-weight:700; margin-bottom:6px;">Acknowledgments</h3>
+<p><span class="imath">Withheld for review</span></p>
+</div>
+<p>Paper VIII · RNA World Mathematical Framework · Revised April 2026 · bioRxiv Preprint<br/><br/>Prerequisite Papers: I (VC) · II (EC-O) · III (IC-O) · IV (coVC) · V (coEC-O) · VI (coIC-O) · VII (H<sub>RNA</sub>)</p>
+</div><section class="figures" id="figures">
+<h2>Figures</h2>
+<figure class="fig" id="fig-FIG-RW08-1">
+<a href="../figures/FIG-RW08-1_phase-transition-status.svg"><img src="../figures/FIG-RW08-1_phase-transition-status.png" alt="Separate status of Q1, Q2, Q3a, Q3b and Q4." width="2240" height="1260"></a>
+<figcaption>
+<span class="figen">Separate status of Q1, Q2, Q3a, Q3b and Q4.</span>
+<span class="figja" lang="ja">相転移問題 Q1〜Q4 の状態：Q1 は連結性の仮定下、Q3b は n_mc=64 の条件付き、Q2 未解決、Q3a 経験的、Q4 は部分解。</span>
+<span class="fignote">NOTE: Statuses reflect the Ver2 brief; no uncomputed value is treated as independently verified.</span>
+<span class="figid">FIG-RW08-1 · <a href="../figures/FIG-RW08-1_phase-transition-status.png">PNG</a> · <a href="../figures/FIG-RW08-1_phase-transition-status.svg">SVG</a> · <a href="../figures/index.html">figure index</a></span>
+</figcaption></figure>
+<figure class="fig" id="fig-FIG-RW08-2">
+<a href="../figures/FIG-RW08-2_three-times.svg"><img src="../figures/FIG-RW08-2_three-times.png" alt="Definitions and the two distinct equality questions of Q3." width="2240" height="1260"></a>
+<figcaption>
+<span class="figen">Definitions and the two distinct equality questions of Q3.</span>
+<span class="figja" lang="ja">相転移問題 Q3 の整理：t*、凍結時刻、完了時刻を分ける。</span>
+<span class="fignote">NOTE: t_full is the completion time in the paper. Q3a is empirical; Q3b conditional on uncomputed metabolic closure number n_mc=64.</span>
+<span class="figid">FIG-RW08-2 · <a href="../figures/FIG-RW08-2_three-times.png">PNG</a> · <a href="../figures/FIG-RW08-2_three-times.svg">SVG</a> · <a href="../figures/index.html">figure index</a></span>
+</figcaption></figure>
+<figure class="fig" id="fig-FIG-RW08-3">
+<a href="../figures/FIG-RW08-3_codon-family-symmetry.svg"><img src="../figures/FIG-RW08-3_codon-family-symmetry.png" alt="Codon families and within-family permutations, separate from amino-acid assignment." width="2240" height="1260"></a>
+<figcaption>
+<span class="figen">Codon families and within-family permutations, separate from amino-acid assignment.</span>
+<span class="figja" lang="ja">Q4：コドンの家族構造の範囲で部分一意性が成り立つが、アミノ酸割当は決めない。</span>
+<span class="fignote">NOTE: The coloured wobble positions are symbolic; degeneracy patterns can restrict permutations to subgroups.</span>
+<span class="figid">FIG-RW08-3 · <a href="../figures/FIG-RW08-3_codon-family-symmetry.png">PNG</a> · <a href="../figures/FIG-RW08-3_codon-family-symmetry.svg">SVG</a> · <a href="../figures/index.html">figure index</a></span>
+</figcaption></figure>
+</section>
+</body></html>

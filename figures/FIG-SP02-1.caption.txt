@@ -1,0 +1,3 @@
+JA: S-VC：生存のパラドックスと I 要素による脱出経路（数値は本文のもののみ）。
+EN: The survival paradox and the proposed positive-feedback route via I-element insertion. Relative cost values follow the conditional table in §7.5.3.
+NOTE: The brief requested a ΔΦ* curve; the actual paper’s escape example explicitly gives ΔC/C_circ, so this chart displays that quantity and its assumptions instead.

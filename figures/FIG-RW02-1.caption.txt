@@ -1,0 +1,3 @@
+JA: EC-O は7つの直交座標。EC 番号の階層を情報を失わずに包摂する。
+EN: The EC hierarchy and seven distinct EC-O attributes. The paper's theoretical coordinate count is 46,656.
+NOTE: The embedding and orthogonality are structural claims of the paper; coordinate icons are schematic.

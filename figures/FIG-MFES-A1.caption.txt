@@ -1,0 +1,2 @@
+JA: M-FES のファイバー束と反復ファイバー束（IFB）構造。
+EN: One level of fibres compared with IFB's two levels of structure.

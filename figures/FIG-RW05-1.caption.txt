@@ -1,0 +1,3 @@
+JA: coEC-O は EC-O の矢印を反転して読む余代数コンパニオン。
+EN: The enzyme coordinate tuple can be decomposed into external attributes and self-referentiality.
+NOTE: Visualisation of the proposed functional decomposition Δ_fd, not a reaction mechanism.
