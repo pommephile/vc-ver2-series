@@ -14,3 +14,11 @@ Ver2 研究シリーズの全論文・読み物を、人が読みやすい HTML 
 拡張（CL-01・CL-02・橋渡し）の HTML は `~/Downloads/ver2-extension/papers/`（公開バンドルでは `ver2-extension/papers/`）にある。
 
 検証: `bash verify.sh`（exit 0）。
+
+## DOI（Zenodo, 2026-12-24 公開）
+
+- 全版（concept DOI）: [10.5281/zenodo.25587309](https://doi.org/10.5281/zenodo.25587309)
+- Ver1 コーパス（v1）: [10.5281/zenodo.25587310](https://doi.org/10.5281/zenodo.25587310)
+- Ver2 リサーチシリーズ（v2）: [10.5281/zenodo.25587331](https://doi.org/10.5281/zenodo.25587331)
+
+Licence CC-BY-4.0. Creator: Uota, Shin (ORCID 0009-0001-5732-8256).
