@@ -71,7 +71,7 @@ figure.fig figcaption{margin-top:.55em;font-size:.88em;line-height:1.65}
 .figid{display:block;font-size:.8em;opacity:.55;margin-top:.25em}
 </style>
 </head><body><div class="wrap">
-<blockquote><p><strong>Ver2 注記（2026-12-17）</strong> — 原本 Paper_V_coECO_BioRxiv.md（sha256 352117d6a5a79089…）の複製に Ver2 の章を追加した。Δ・m・座標コード・完備性・非冗長性は Ver1 のまま。固定 w・最適性・r は元から無い（0084 T-6-4）。Ver1 の距離は L2、Ver2 は L1。<br/><strong>RW-05</strong> · coEC-O · RNA World Series · 2026-04 · current</p></blockquote>
+<blockquote><p><strong>Ver2 注記（2026-12-17）</strong> — 原本 Paper_V_coECO_BioRxiv.md（sha256 ad05483737006d11…）の複製に Ver2 の章を追加した。Δ・m・座標コード・完備性・非冗長性は Ver1 のまま。固定 w・最適性・r は元から無い（0084 T-6-4）。Ver1 の距離は L2、Ver2 は L1。<br/><strong>RW-05</strong> · coEC-O · RNA World Series · 2026-04 · current</p></blockquote>
 <div style="background:#fff8e1; border:1px solid #f9c74f; padding:10px 18px; margin-bottom:18px; font-family:Arial,sans-serif; font-size:12px; color:#555; text-align:center;">
 <p><strong>bioRxiv Preprint</strong> --- This article is a preprint and has not been peer-reviewed. It reports new research that has not yet been certified by peer review.</p>
 </div>
@@ -127,7 +127,7 @@ figure.fig figcaption{margin-top:.55em;font-size:.88em;line-height:1.65}
 <p>Enzyme catalysis is fundamentally a directed process: a substrate enters, a product leaves, and the enzyme is (ideally) unchanged. The EC-O system encodes this directed, algebraic structure in a seven-dimensional coordinate space EC-O = (r, s, c, l, e, g, σ_selfref).</p>
 <p>But enzymes also run backward. Auto-phosphorylation proceeds in reverse to signal termination. Inteins excise and re-ligate in a process that consumes the catalyst itself. The ribosome catalyzes the synthesis of the very molecules that will ultimately displace RNA as the primary catalytic agent. These backward, self-referential processes are the coalgebraic face of enzyme function --- and they are precisely what the σ_selfref dimension was designed to encode.</p>
 <h3>1.1 Coalgebraic Vocabulary</h3>
-<p>A <em>coalgebra</em> over a field k is a vector space C equipped with a comultiplication Δ: C → C ⊗ C and a counit ε: C → k. An element g ∈ H is <em>group-like</em> if Δ(g) = g ⊗ g and ε(g) = 1. An element p ∈ H is <em>primitive</em> if Δ(p) = p ⊗ 1 + 1 ⊗ p. An element x ∈ H is <em>(g₁, g₂)-skew-primitive</em> if Δ(x) = g₁ ⊗ x + x ⊗ g₂ for group-like g₁, g₂.</p>
+<p>A <em>coalgebra</em> over a field k is a vector space C equipped with a comultiplication Δ: C → C ⊗ C and a counit ε: C → k (Sweedler 1969). An element g ∈ H is <em>group-like</em> if Δ(g) = g ⊗ g and ε(g) = 1. An element p ∈ H is <em>primitive</em> if Δ(p) = p ⊗ 1 + 1 ⊗ p. An element x ∈ H is <em>(g₁, g₂)-skew-primitive</em> if Δ(x) = g₁ ⊗ x + x ⊗ g₂ for group-like g₁, g₂.</p>
 <p>As established in the companion paper coVC (revised, v4): RNA is the <em>unique group-like element</em> of the VC coalgebra across all k-values; DNA is a <em>primitive element</em> of the VC coalgebra (reflecting the 5'→3' directionality of DNA synthesis). Protein enzymes are also primitive elements: their synthesis requires the oriented translation machinery (ribosome), and each enzyme molecule does not self-copy but rather acts on separate substrates --- the primitive condition.</p>
 <div class="f-new-content">
 <div class="f-new-label">
@@ -169,7 +169,7 @@ figure.fig figcaption{margin-top:.55em;font-size:.88em;line-height:1.65}
 </div>
 <p>The σ_selfref dimension takes values σ_selfref ∈ {0, 1, 2}. We define the antipode S on the σ_selfref-graded subspace:</p>
 <div class="mathblock">S(enzyme, σ_selfref=0) = (enzyme, σ_selfref=0) <span class="imath">self-dual: trans-acting is its own time-reversal</span> S(enzyme, σ_selfref=1) = (enzyme_excised, σ_selfref=1) <span class="imath">intein after excision: S is the post-splicing state</span> S(enzyme, σ_selfref=2) = (enzyme_inactive, σ_selfref=0) <span class="imath">time-reversal of auto-activation is deactivation</span></div>
-<p><strong>The Intein as Group-Like Element.</strong> An intein is a protein segment that catalyzes its own splicing out of a host protein, ligating the flanking exteins. We compute its comultiplication:</p>
+<p><strong>The Intein as Group-Like Element.</strong> An intein is a protein segment that catalyzes its own splicing out of a host protein, ligating the flanking exteins (Perler et al. 1994). We compute its comultiplication:</p>
 <div class="mathblock">Δ(intein) = intein ⊗ intein <span class="imath">group-like: autocatalytic self-excision</span></div>
 <p>By contrast:</p>
 <div class="mathblock">Δ(trans-enzyme) = trans-enzyme ⊗ 1 + 1 ⊗ trans-enzyme <span class="imath">primitive: acts on others</span> Δ(auto-kinase) = inactive ⊗ active + active ⊗ substrate <span class="imath">skew-primitive: bridges two states</span></div>
@@ -200,9 +200,9 @@ figure.fig figcaption{margin-top:.55em;font-size:.88em;line-height:1.65}
 <div class="f-finding-title">
 <p>Auto-activating kinases (σ_selfref = 2) are skew-primitive elements connecting two distinct enzyme states, revealing a Milnor-Moore bridge in the enzyme world</p>
 </div>
-<p>Let g_inactive denote the inactive kinase state and g_active the activated state (after self-phosphorylation), both of which are "stable" enzymatic states --- group-like in their respective subspaces. The auto-activating kinase x occupies the transition between them. Its comultiplication is:</p>
+<p>Let g_inactive denote the inactive kinase state and g_active the activated state (after self-phosphorylation; insulin-receptor kinase, Ebina et al. 1985), both of which are "stable" enzymatic states --- group-like in their respective subspaces. The auto-activating kinase x occupies the transition between them. Its comultiplication is:</p>
 <div class="mathblock">Δ(auto-kinase) = g_inactive ⊗ x + x ⊗ g_active</div>
-<p>This is the (g_inactive, g_active)-skew-primitive condition. The Milnor-Moore theorem predicts: whenever two group-like elements coexist in a connected graded Hopf algebra, skew-primitive elements connecting them are mathematically necessary. The existence of σ_selfref = 2 enzymes is therefore not a biological accident but a mathematical requirement of the Hopf algebra structure.</p>
+<p>This is the (g_inactive, g_active)-skew-primitive condition. The Milnor-Moore theorem (Milnor &amp; Moore 1965) predicts: whenever two group-like elements coexist in a connected graded Hopf algebra, skew-primitive elements connecting them are mathematically necessary. The existence of σ_selfref = 2 enzymes is therefore not a biological accident but a mathematical requirement of the Hopf algebra structure.</p>
 <p><strong>Parallel to coVC (v4 revised).</strong> In the coVC companion paper, DNA-RT and RNA-RT were identified as skew-primitive elements bridging the RNA group-like state and the DNA primitive state. The parallel to auto-activating kinases holds at the structural level: in both cases, a skew-primitive element mediates a transition between two algebraically distinct stable states. The precise character of the VC bridge differs (connecting a group-like state to a primitive state, not two group-like states), but the Milnor-Moore guarantee of such a bridge applies in both the EC-O and the revised VC context.</p>
 </div>
 <hr/>
@@ -228,7 +228,7 @@ figure.fig figcaption{margin-top:.55em;font-size:.88em;line-height:1.65}
 <div class="f-finding-title">
 <p>The Ribosome Paradox of EC-O Section 8.4 is not a paradox but a theorem: the ribosome is a coalgebra morphism R: VC → EC-O, a map between spaces invisible within either space alone</p>
 </div>
-<p>Paper II (EC-O) concludes Section 8.4 with the Ribosome Paradox: the machine that synthesizes every enzyme in the EC-O catalogue is itself an RNA catalyst --- yet the ribosome is neither a protein enzyme (it cannot be in EC-O) nor a simple nucleic acid. The coalgebraic framework dissolves this paradox: the ribosome is not an <em>element</em> of EC-O or VC. It is a <em>morphism</em>:</p>
+<p>Paper II (EC-O) concludes Section 8.4 with the Ribosome Paradox: the machine that synthesizes every enzyme in the EC-O catalogue is itself an RNA catalyst --- yet the ribosome is neither a protein enzyme (it cannot be in EC-O) nor a simple nucleic acid (Nissen et al. 2000; Cech 2000; Steitz &amp; Moore 2003). The coalgebraic framework dissolves this paradox: the ribosome is not an <em>element</em> of EC-O or VC. It is a <em>morphism</em>:</p>
 <div class="mathblock">R: VC → EC-O R(nucleic acid entity) = enzyme function encoded</div>
 <p>For R to be a coalgebra morphism, it must satisfy:</p>
 <div class="mathblock">(R ⊗ R) ∘ Δ_VC = Δ_EC-O ∘ R</div>
@@ -274,7 +274,7 @@ figure.fig figcaption{margin-top:.55em;font-size:.88em;line-height:1.65}
 </div>
 <p>Prior to H_RNA v4, the energetic cost of chloroplast acquisition (ΔΦ*_photo) was assumed to be dominated by the cost of maintaining the plastid genome, proteome, and membrane systems --- the direct overhead of hosting a permanent endosymbiont. The Q_G analysis demonstrates that this assumption was fundamentally wrong in terms of cost attribution, even if the total magnitude was approximately correct.</p>
 <h3>ROS Generation and Defence Costs</h3>
-<p>Oxygenic photosynthesis introduces a reactive oxygen species (ROS) burden that has no analogue in heterotrophic metabolism:</p>
+<p>Oxygenic photosynthesis introduces a reactive oxygen species (ROS) burden that has no analogue in heterotrophic metabolism (Asada 2006; Foyer &amp; Noctor 2003):</p>
 <div class="mathblock">Photon flux (cell-level): 10⁶ photons/sec ROS leakage rate (PSII): 0.2% (conservative estimate; range 0.1--1.0%) ROS generation rate: 2,000 ROS/sec = 1.73 × 10⁸ ROS/division (24h cell)</div>
 <p>  Cost Element                                               ATP/division     Fraction of Total<br/>  ---------------------------------------------------------- ---------------- -------------------<br/>  Plastid genome/protein maintenance (basic)                 1.28 × 10⁴       0.003%<br/>  DNA repair --- base excision repair (BER)                  5.18 × 10⁵       0.12%<br/>  Antioxidant systems (SOD/CAT/AsA-GSH)                      4.32 × 10⁷       9.7%<br/>  Excess protein synthesis (+20% turnover from ROS damage)   4.00 × 10⁸       90.1%<br/>  <strong>ΔΦ*_photo total (0.2% ROS leakage)</strong>                   <strong>4.44 × 10⁸</strong>   <strong>100%</strong></p>
 <p>The plastid maintenance cost (1.28 × 10⁴ ATP/div) constitutes only 0.003% of the total ΔΦ\<em>_photo. The protein oxidative damage turnover --- replacing proteins degraded by ROS --- is the dominant cost at 90.1%. The antioxidant system (SOD, catalase, ascorbate-glutathione cycle) accounts for 9.7%. In total, ≥ 99% of ΔΦ\</em>_photo derives from living with an intracellular oxygen-generating chemistry, not from the direct cost of hosting the plastid.</p>
@@ -330,9 +330,23 @@ bash verify.sh</code></pre>
 <div class="f-footnote">
 <p><strong>Cross-references:</strong> coVC (v4 revised) --- A Coalgebraic Companion to the VC Nucleic Acid Classification System (Paper I Mirror). coIC-O (v4 revised) --- A Coalgebraic Companion to the IC-O Universal Biocatalyst Classification System (Paper III Mirror). RNA World Trilogy: Paper I (VC), Paper II (EC-O), Paper III (IC-O); all revised April 2026 per H_RNA v4.</p>
 <p><strong>Mathematical prerequisites:</strong> Hopf algebras (Sweedler 1969), Milnor-Moore theorem (Milnor &amp; Moore 1965), comodule theory (Montgomery 1993), filtered coalgebras and coradical filtration (Radford 2011).</p>
-<p><strong>New reference for Q_G analysis:</strong> TheoreticalNotes_HRNA_v4.md §6 (ROS defence cost quantification; SOD/CAT/AsA-GSH system ATP cost; ROS leakage rate sensitivity analysis). Santa Lucia, J. (1998) PNAS 95:1460 (DNA nearest-neighbour thermodynamics). Zaremba-Niedzwiedzka et al. (2017) Nature 541:353 (Asgard archaea).</p>
+<p><strong>New reference for Q_G analysis:</strong> TheoreticalNotes_HRNA_v4.md §6 (ROS defence cost quantification; SOD/CAT/AsA-GSH system ATP cost; ROS leakage rate sensitivity analysis). SantaLucia, J. (1998) PNAS 95:1460 (DNA nearest-neighbour thermodynamics). Zaremba-Niedzwiedzka et al. (2017) Nature 541:353 (Asgard archaea).</p>
 </div>
 <hr/>
+<h2>References</h2>
+<p class="li">• Milnor, J. W. &amp; Moore, J. C. (1965). On the structure of Hopf algebras. <em>Ann. Math.</em>, 81(2), 211--264.</p>
+<p class="li">• Sweedler, M. E. (1969). <em>Hopf Algebras</em>. W. A. Benjamin.</p>
+<p class="li">• Perler, F. B. et al. (1994). Protein splicing elements: inteins and exteins --- a definition of terms and recommended nomenclature. <em>Nucleic Acids Res.</em>, 22(7), 1125--1127.</p>
+<p class="li">• Ebina, Y. et al. (1985). The human insulin receptor cDNA: the structural basis for hormone-activated transmembrane signalling. <em>Cell</em>, 40(4), 747--758.</p>
+<p class="li">• Nissen, P. et al. (2000). The structural basis of ribosome activity in peptide bond synthesis. <em>Science</em>, 289(5481), 920--930.</p>
+<p class="li">• Cech, T. R. (2000). The ribosome is a ribozyme. <em>Science</em>, 289(5481), 878--879.</p>
+<p class="li">• Steitz, T. A. &amp; Moore, P. B. (2003). RNA, the first macromolecular catalyst: the ribosome is a ribozyme. <em>Trends Biochem. Sci.</em>, 28(8), 411--418.</p>
+<p class="li">• Asada, K. (2006). Production and scavenging of reactive oxygen species in chloroplasts and their functions. <em>Plant Physiol.</em>, 141(2), 391--396.</p>
+<p class="li">• Foyer, C. H. &amp; Noctor, G. (2003). Redox sensing and signalling associated with reactive oxygen in chloroplasts, peroxisomes and mitochondria. <em>Physiol. Plant.</em>, 119(3), 355--364.</p>
+<p class="li">• Montgomery, S. (1993). <em>Hopf Algebras and Their Actions on Rings</em>. AMS.</p>
+<p class="li">• Radford, D. E. (2011). <em>Hopf Algebras</em>. World Scientific.</p>
+<p class="li">• SantaLucia, J. (1998). A unified view of polymer, dumbbell, and oligonucleotide DNA nearest-neighbor thermodynamics. <em>PNAS</em>, 95(4), 1460--1465.</p>
+<p class="li">• Zaremba-Niedzwiedzka, K. et al. (2017). Asgard archaea illuminate the origin of eukaryotic cellular complexity. <em>Nature</em>, 541(7637), 353--358.</p>
 <h2>Software and Data Availability</h2>
 <p><strong>Ver2 注記:</strong> 以下の src/rna_coordinates/ は原稿執筆時のリポジトリ内パスで、本 Ver2 配布パッケージ（~/papers/）には含まれない。配布物からたどれるのは各パッケージの papers/・lean/・tools/・record/ である。</p>
 <p>The coalgebraic analyses described in this paper are implemented as open-source Python code in the <em>rna-world-coordinates</em> repository (<a href="https://github.com/pommephile/rna-world-coordinates">https://github.com/pommephile/rna-world-coordinates</a>; MIT License, 2026). Modules directly relevant to Paper V:</p>

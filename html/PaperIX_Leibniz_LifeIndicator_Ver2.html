@@ -71,7 +71,7 @@ figure.fig figcaption{margin-top:.55em;font-size:.88em;line-height:1.65}
 .figid{display:block;font-size:.8em;opacity:.55;margin-top:.25em}
 </style>
 </head><body><div class="wrap">
-<blockquote><p><strong>Ver2 注記（2026-12-18）</strong> — 原本 PaperIX_Leibniz_LifeIndicator_v2.md（sha256 a6868da6bf2ac749…）の複製に Ver2 の節を追加した。本論文の定義・定理・証明・命名は Ver1 のまま。Ver2 の重み層（w-v0・L1）は同じ台の上の見え方で、Δ・m・φ・R には入れない。固定重みの最適性・r=0.83/r=0.87・「重みで一致が上がる」の一般化は撤回既定。Lean は有限座標の Lemma 1・三不変量の Boolean 代数・R の抽象作用のみ検証し、本論文の定理全体を証明しない。<br/><strong>RW-09</strong> · Life · RNA World Series · 2026-04 · current</p></blockquote>
+<blockquote><p><strong>Ver2 注記（2026-12-18）</strong> — 原本 PaperIX_Leibniz_LifeIndicator_v2.md（sha256 4d1bfc7ec2939612…）の複製に Ver2 の節を追加した。本論文の定義・定理・証明・命名は Ver1 のまま。Ver2 の重み層（w-v0・L1）は同じ台の上の見え方で、Δ・m・φ・R には入れない。固定重みの最適性・r=0.83/r=0.87・「重みで一致が上がる」の一般化は撤回既定。Lean は有限座標の Lemma 1・三不変量の Boolean 代数・R の抽象作用のみ検証し、本論文の定理全体を証明しない。<br/><strong>RW-09</strong> · Life · RNA World Series · 2026-04 · current</p></blockquote>
 <div class="f-series-header">
 <p>RNA World Mathematical Framework · Paper IX of IX (Series Capstone) · April 2026<br/><br/><span class="small">Prerequisite: Papers I--VIII (especially Papers IV--VI: IC-O Fiber Bundle Parts A--C) · Harness v27.9</span></p>
 </div>
@@ -367,7 +367,7 @@ figure.fig figcaption{margin-top:.55em;font-size:.88em;line-height:1.65}
 <p class="li">• 「Life Indicator」の生物学的分類としての予測力は、本論文の枠内の定義・条件の整理であり、外部データによる検証は未実施。λ は順序的な段階（1〜7）で、比率尺度として扱わない。</p>
 <p class="li">• 本文の文献・年代・数値は 2026-04 時点のもの。</p>
 <h3>Ver2-5 再現</h3>
-<p class="li">• 原本: originals/PaperIX_Leibniz_LifeIndicator_v2.md（sha256 a6868da6bf2ac7498d1b908e63f5d441a8a3ee4f5dc167d8fbefcf4e3efc5e5c、変更なし）。</p>
+<p class="li">• 原本: originals/PaperIX_Leibniz_LifeIndicator_v2.md（sha256 4d1bfc7ec2939612381de58d037493bd21f1d0b70b0d397f93f3224fcd3822d2、変更なし）。</p>
 <p class="li">• 生成: python3 tools/build_rw09_ver2.py、検査: bash verify.sh（原本 SHA・再生成バイト一致・必須マーカー・Lean コンパイル/公理検査）。</p>
 <p class="li">• 関連: Ver2 I §Ver2-1〜§Ver2-7、Ver2 III §Ver2-3〜§Ver2-5、Ver2 V/VI §Ver2-1、VER2_JUDGEMENT.md、~/papers/vc-ver2-xc/LEAN_COVERAGE.md。</p>
 <h2>11. BioRxiv Standard Sections</h2>
@@ -421,15 +421,19 @@ figure.fig figcaption{margin-top:.55em;font-size:.88em;line-height:1.65}
 <p>+----------------------------------------------------------------------------+---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+</p>
 <div class="tablewrap"><table><tbody><tr><td><span class="imath">Guerrier-Takada 1983</span></td><td>RNase P is a ribozyme; RNA has catalytic activity. Cell 35:849--857.</td></tr></tbody></table></div>
 <p>+----------------------------------------------------------------------------+---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+</p>
-<div class="tablewrap"><table><tbody><tr><td><span class="imath">Wolf &amp; Koonin 2007</span></td><td>AARS universality; phylogenetic evidence for LUCA. Genome Biol. 8:R235.</td></tr></tbody></table></div>
+<div class="tablewrap"><table><tbody><tr><td><span class="imath">Wolf &amp; Koonin 2007</span></td><td>aaRS / translation-system universality; LUCA. Biol. Direct 2:14.</td></tr></tbody></table></div>
 <p>+----------------------------------------------------------------------------+---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+</p>
 <div class="tablewrap"><table><tbody><tr><td><span class="imath">Osawa et al. 1992</span></td><td>Standard genetic code universality; mitochondrial variant catalogue. Microbiol. Rev. 56:229--264.</td></tr></tbody></table></div>
 <p>+----------------------------------------------------------------------------+---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+</p>
 <div class="tablewrap"><table><tbody><tr><td><span class="imath">Doolittle 2000</span></td><td>Horizontal gene transfer and genetic code universality constraints. Nature 405:715--716.</td></tr></tbody></table></div>
 <p>+----------------------------------------------------------------------------+---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+</p>
-<div class="tablewrap"><table><tbody><tr><td><span class="imath">Crick 1958</span></td><td>Central Dogma of molecular biology. Symp. Soc. Exp. Biol. 12:138--163.</td></tr></tbody></table></div>
+<div class="tablewrap"><table><tbody><tr><td><span class="imath">Crick 1958</span></td><td>On protein synthesis (Central Dogma). Symp. Soc. Exp. Biol. 12:138--163.</td></tr></tbody></table></div>
 <p>+----------------------------------------------------------------------------+---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+</p>
-<div class="f-nav-bottom">
+<p><strong>Additional references (in-text citations; added 2026-12-23):</strong></p>
+<p class="li">• Okazaki, R., Okazaki, T., Sakabe, K., Sugimoto, K. &amp; Sugino, A. (1968). Mechanism of DNA chain growth. I. Possible discontinuity and unusual secondary structure of newly synthesized chains. <em>PNAS</em>, 59, 598--605.</p>
+<p class="li">• Yoneyama, M. et al. (2004). The RNA helicase RIG-I has an essential function in double-stranded RNA-induced innate antiviral responses. <em>Nat. Immunol.</em>, 5, 730--737.</p>
+<p class="li">• Cech, T. R. (2000). The ribosome is a ribozyme. <em>Science</em>, 289, 878--879.</p>
+<p>: nav-bottom</p>
 <div>
 <p>← <a href="Paper_VI_coICO_Ver2.html">Paper VI: IC-O Fiber Bundle Part C (coIC-O)</a></p>
 </div>
@@ -438,7 +442,6 @@ figure.fig figcaption{margin-top:.55em;font-size:.88em;line-height:1.65}
 </div>
 <div>
 <p>Paper X: Dynamic Leibniz Evolution →</p>
-</div>
 </div>
 </div><section class="figures" id="figures">
 <h2>Figures</h2>

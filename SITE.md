@@ -2,7 +2,7 @@
 
 - Live: https://pommephile.github.io/vc-ver2-series/ (custom domain vc.ku-llc.net is deferred)
 - Repo: https://github.com/pommephile/vc-ver2-series (public)
-- Source: `~/papers/vc-ver2-html-20261221/` (copied 2026-12-22; byte-identical, `verify.sh` PASS)
+- Source: `~/papers/vc-ver2-html-20261221/` (copied 2026-12-22; re-copied 2026-12-24 after the 2026-12-23 citation fixes: 27 html + SHA256SUMS; byte-identical, `verify.sh` PASS)
 - Deployment: push to `main` → GitHub Actions (`.github/workflows/pages.yml`) → GitHub Pages.
 - `.nojekyll` is present so no Jekyll processing.
 - Added in this repo only: `LICENSE` (CC BY 4.0), `.nojekyll`, `.github/workflows/pages.yml`,

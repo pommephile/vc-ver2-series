@@ -71,7 +71,7 @@ figure.fig figcaption{margin-top:.55em;font-size:.88em;line-height:1.65}
 .figid{display:block;font-size:.8em;opacity:.55;margin-top:.25em}
 </style>
 </head><body><div class="wrap">
-<blockquote><p><strong>Ver2 注記（2026-12-17）</strong> — 原本 Paper_II_ECO_BioRxiv.md（sha256 411cb58707785b3f…）の複製に Ver2 の章を追加した。座標コード・完備性・非冗長性・Δ・m は Ver1 のまま。Ver1 の距離は L2、Ver2 は L1。固定 w は手設定、Pearson r=0.87 は再現不能のため撤回既定。<br/><strong>RW-02</strong> · EC-O · RNA World Series · 2026-04 · current</p></blockquote>
+<blockquote><p><strong>Ver2 注記（2026-12-17）</strong> — 原本 Paper_II_ECO_BioRxiv.md（sha256 d4cd944d7891123a…）の複製に Ver2 の章を追加した。座標コード・完備性・非冗長性・Δ・m は Ver1 のまま。Ver1 の距離は L2、Ver2 は L1。固定 w は手設定、Pearson r=0.87 は再現不能のため撤回既定。<br/><strong>RW-02</strong> · EC-O · RNA World Series · 2026-04 · current</p></blockquote>
 <div style="background:#fff8e1; border:1px solid #f9c74f; padding:10px 18px; margin-bottom:18px; font-family:Arial,sans-serif; font-size:12px; color:#555; text-align:center;">
 <p><strong>bioRxiv Preprint</strong> --- This article is a preprint and has not been peer-reviewed. It reports new research that has not yet been certified by peer review.</p>
 </div>
@@ -116,7 +116,7 @@ figure.fig figcaption{margin-top:.55em;font-size:.88em;line-height:1.65}
 <p>Note the critical correction from earlier framings: VC_circ → VC_lin_proto has ΔΦ\<em> = +0.0003 (positive, i.e., VC_lin_proto is energetically </em>more expensive<em>). The C₁ world (EC-O) came into being only once --- after the ΔΦ\</em>(Σ) = 1.0 barrier was cleared at ~2.0 Gya --- explaining why protein enzymes as a domain appear simultaneously with the first eukaryotes.</p>
 </div>
 <h3>1.3 Limitations of the Current EC Numbering System</h3>
-<p>The EC system assigns every characterised enzyme a four-part number EC a.b.c.d. This hierarchical design captured biochemical intuition in 1961 but now faces four acute structural limitations in an era of ~87,000 characterised enzymes (BRENDA database).</p>
+<p>The EC system assigns every characterised enzyme a four-part number EC a.b.c.d. This hierarchical design captured biochemical intuition in 1961 but now faces four acute structural limitations in an era of ~87,000 characterised enzymes (BRENDA database; Jeske et al. 2019).</p>
 <hr/>
 <h2><span class="sec-num">2.</span>Structural Limitations of the Current EC Numbering System</h2>
 <h3>2.1 Non-Orthogonality of the Hierarchical Tiers</h3>
@@ -141,21 +141,21 @@ figure.fig figcaption{margin-top:.55em;font-size:.88em;line-height:1.65}
 <p>A multi-functional enzyme E with n distinct catalytic activities is represented as an ordered set of n EC-O tuples. In the coEC-O coalgebra (Theorem 2.1), multi-functional enzymes are non-primitive elements with comultiplication Δ_multi(bifunctional) = activity₁ ⊗ activity₂, naturally encoding the decomposition into independent activities.</p>
 <hr/>
 <h2><span class="sec-num">4.</span>Case Studies: Mapping Representative Enzymes to EC-O</h2>
-<h3>4.1 Bifunctional DHFR-TS</h3>
+<h3>4.1 Bifunctional DHFR-TS <span class="imath">Knighton et al. 1994</span></h3>
 <div class="mathblock">DHFR-TS = { (0,5,1,0,0,0,0), // DHFR: oxidoreduction on folate, NAD(P)H, cytosol, σ_selfref=0 (1,5,3,0,1,0,0) // TS: methyl transfer, CH₂-THF, cytosol, σ_selfref=0 }</div>
 <p>Both activities share l = 0 (cytosol) and g = 0 (constitutive), encoding the fact that both operate in the same cellular context without self-modification. Current EC system requires two unlinked entries (EC 1.5.1.3 and EC 2.1.1.45) with no formal relationship.</p>
 <div class="f-new-content">
 <div class="f-box-label">
 <p>§4.2 --- The σ_selfref = 1 Intein Case: Group-Like Protein Enzymes</p>
 </div>
-<p>The split intein from <em>Synechocystis</em> sp. DnaB helicase catalyzes protein trans-splicing: two intein halves associate, excise themselves from their respective extein-flanking sequences, and ligate the exteins. EC-O coordinates: ligation (r = 5), protein substrate (s = 2), no cofactor (c = 0), energetically neutral (e = 0), cis-acting (σ_selfref = 1). No classical EC number exists; EC-O assigns (5, 2, 0, 0, 0, 0, 1) unambiguously.</p>
+<p>The split intein from <em>Synechocystis</em> sp. DnaB helicase catalyzes protein trans-splicing: two intein halves associate, excise themselves from their respective extein-flanking sequences, and ligate the exteins (Perler et al. 1994). EC-O coordinates: ligation (r = 5), protein substrate (s = 2), no cofactor (c = 0), energetically neutral (e = 0), cis-acting (σ_selfref = 1). No classical EC number exists; EC-O assigns (5, 2, 0, 0, 0, 0, 1) unambiguously.</p>
 <p><strong>Algebraic significance (coEC-O Finding 1):</strong> In the EC-O Hopf algebra induced by the σ_selfref dimension, the comultiplication of an intein is:</p>
 <div class="mathblock">Δ(intein) = intein ⊗ intein <span class="imath">group-like: autocatalytic self-excision</span> Compare: Δ(trans-enzyme) = enzyme ⊗ 1 + 1 ⊗ enzyme <span class="imath">primitive: acts on others; standard mode</span> Δ(auto-kinase) = inactive ⊗ active + active ⊗ substrate <span class="imath">skew-primitive: bridges two states</span></div>
 <p>Inteins are therefore the <strong>unique group-like elements</strong> of the protein enzyme world --- algebraically analogous to RNA in the VC coalgebra. Both share the property Δ(x) = x ⊗ x, which in biology corresponds to self-copying or self-catalytic capacity. The coEC-O companion suggests inteins may be molecular fossils of the RNA World, relics of a time when protein self-catalysis was more prevalent. Their distribution skewed toward archaea and bacterial pathogens (σ_selfref = 1 subspace absent from human proteomes) makes the EC-O σ_selfref dimension a direct antibiotic target-identification tool.</p>
 <p><strong>Hopf identity verification:</strong> The Hopf identity m ∘ (S ⊗ id) ∘ Δ(intein) = η ∘ ε is satisfied biologically: the excised intein S(intein) = intein_excised acts on the re-ligated extein context to restore the host protein to functionality. The antipode is the post-splicing state.</p>
 </div>
 <h3>4.3 The σ_selfref = 2 Auto-Activating Kinase Case</h3>
-<p>Upon insulin binding, the receptor's cytoplasmic kinase domains transphosphorylate activation loops at Tyr1158, Tyr1162, Tyr1163 --- a prerequisite for high-affinity binding of IRS-1. Two EC-O entries are required: one for the auto-activation step (σ_selfref = 2: phosphotransfer r = 1, protein substrate s = 2, ATP cofactor c = 5, membrane localisation l = 3, ATP-consuming e = 2, covalent modification g = 2, σ_selfref = 2) and one for the subsequent trans-catalysis toward IRS-1 (σ_selfref = 0). In the EC-O Hopf algebra, the auto-kinase is a skew-primitive element bridging the RNA group-like state (inactive, unphosphorylated) and the protein primitive state (active, trans-acting): Δ(auto-kinase) = inactive ⊗ active + active ⊗ substrate.</p>
+<p>Upon insulin binding, the receptor's cytoplasmic kinase domains transphosphorylate activation loops at Tyr1158, Tyr1162, Tyr1163 --- a prerequisite for high-affinity binding of IRS-1 (Ebina et al. 1985 reports the receptor cDNA). Two EC-O entries are required: one for the auto-activation step (σ_selfref = 2: phosphotransfer r = 1, protein substrate s = 2, ATP cofactor c = 5, membrane localisation l = 3, ATP-consuming e = 2, covalent modification g = 2, σ_selfref = 2) and one for the subsequent trans-catalysis toward IRS-1 (σ_selfref = 0). In the EC-O Hopf algebra, the auto-kinase is a skew-primitive element bridging the RNA group-like state (inactive, unphosphorylated) and the protein primitive state (active, trans-acting): Δ(auto-kinase) = inactive ⊗ active + active ⊗ substrate.</p>
 <p>  Enzyme                               r   s   c   l   e   g   σ_selfref   Algebraic type<br/>  ------------------------------------ --- --- --- --- --- --- --- ---------------------<br/>  Alcohol dehydrogenase (EC 1.1.1.1)   0   1   1   0   0   0   0   Primitive<br/>  Hexokinase (EC 2.7.1.1)              1   0   5   0   2   1   0   Primitive<br/>  Pepsin (EC 3.4.23.1)                 2   2   0   4   0   2   0   Primitive (zymogen)<br/>  Lactase (EC 3.2.1.108)               2   0   0   3   0   0   0   Primitive<br/>  Ssp DnaB split intein                5   2   0   0   0   0   1   <strong>Group-like</strong><br/>  Insulin receptor (activation step)   1   2   5   3   2   2   2   <strong>Skew-primitive</strong></p>
 <p>Table 2. Representative EC-O coordinates with Hopf algebra element type assignments (from coEC-O v4).</p>
 <hr/>
@@ -164,7 +164,7 @@ figure.fig figcaption{margin-top:.55em;font-size:.88em;line-height:1.65}
 <div class="f-box-label">
 <p>Theorem 1 --- Completeness</p>
 </div>
-<p>Every enzyme in the IUBMB EC list can be assigned at least one valid EC-O coordinate. Proof sketch: each dimension includes a sentinel code for "other / not applicable"; 46,656 coordinates far exceed ~7,000 current EC entries. Inteins receive valid coordinates via the σ_selfref = 1 subspace. ∎</p>
+<p>Every enzyme in the IUBMB EC list <span class="imath">IUBMB Nomenclature Committee 2019</span> can be assigned at least one valid EC-O coordinate. Proof sketch: each dimension includes a sentinel code for "other / not applicable"; 46,656 coordinates far exceed ~7,000 current EC entries. Inteins receive valid coordinates via the σ_selfref = 1 subspace. ∎</p>
 </div>
 <div class="f-thm">
 <div class="f-box-label">
@@ -232,7 +232,7 @@ bash verify.sh</code></pre>
 <hr/>
 <h2><span class="sec-num">8.</span>Discussion</h2>
 <h3>8.1 Relationship to Prior Reform Proposals</h3>
-<p>EC-O differs from MACiE <span class="imath">4</span>, reaction fingerprints <span class="imath">5</span>, and SFLD <span class="imath">6</span> in providing a minimal, complete, orthogonal, and fully backward-compatible representation. Unlike all prior proposals, EC-O's coalgebraic σ_selfref-structure connects enzyme classification to the Hopf algebra framework of the entire RNA World Trilogy.</p>
+<p>EC-O differs from MACiE <span class="imath">3</span>, reaction fingerprints <span class="imath">4</span>, and SFLD <span class="imath">5</span> in providing a minimal, complete, orthogonal, and fully backward-compatible representation. Unlike all prior proposals, EC-O's coalgebraic σ_selfref-structure connects enzyme classification to the Hopf algebra framework of the entire RNA World Trilogy.</p>
 <h3>8.2 Biological Significance of the σ_selfref Dimension</h3>
 <p>The σ_selfref = 1 (intein) subspace captures enzymatic activity entirely absent from human proteomes --- a natural antibiotic target surface. The σ_selfref = 2 subspace captures a class of regulatory logic (catalysis gated by prior self-modification) central to signal transduction. Both σ_selfref = 1 and σ_selfref = 2 classes now have rigorous algebraic characterisations (group-like and skew-primitive respectively) in the EC-O Hopf algebra, providing a mathematical foundation for their biological distinctiveness.</p>
 <h3>8.3 Limitations</h3>
@@ -285,22 +285,18 @@ bash verify.sh</code></pre>
 <hr/>
 <h2 class="sec-num">[References]</h2>
 <div class="f-references">
-<p><span class="imath">1</span> Dixon, M. &amp; Webb, E. C. (1958). Enzymes. Longmans, Green.</p>
-<p><span class="imath">2</span> IUBMB Nomenclature Committee (2019). Enzyme Nomenclature. enzyme-database.org</p>
-<p><span class="imath">3</span> Jeske, L. et al. (2019). BRENDA in 2019: a European ELIXIR core data resource. <em>Nucleic Acids Res.</em>, 47, D542--D549.</p>
-<p><span class="imath">4</span> Holliday, G. L. et al. (2012). MACiE. <em>Nucleic Acids Res.</em>, 40, D783--D789.</p>
-<p><span class="imath">5</span> Ridder, L. &amp; Wagener, M. (2008). SyGMa. <em>ChemMedChem</em>, 3, 821--832.</p>
-<p><span class="imath">6</span> Natarajan, P. et al. (2019). SFLD. <em>Nucleic Acids Res.</em>, 47, D226--D233.</p>
-<p><span class="imath">7</span> Nissen, P. et al. (2000). The structural basis of ribosome activity. <em>Science</em>, 289, 920--930.</p>
-<p><span class="imath">8</span> Cech, T. R. (2000). The ribosome is a ribozyme. <em>Science</em>, 289, 878--879.</p>
-<p><span class="imath">9</span> Karnkowska, A. et al. (2016). A eukaryote without a mitochondrial organelle. <em>Curr. Biol.</em>, 26, 1274--1284.</p>
-<p><span class="imath">10</span> Perler, F. B. et al. (1994). Protein splicing elements: inteins and exteins. <em>Nucleic Acids Res.</em>, 22, 1125--1127.</p>
-<p><span class="imath">11</span> Ebina, Y. et al. (1985). The human insulin receptor cDNA. <em>Cell</em>, 40, 747--758.</p>
-<p><span class="imath">12</span> Bhatt, D. L. et al. (2004). Structure of bifunctional DHFR-TS from <em>Leishmania major</em>. <em>Nat. Struct. Mol. Biol.</em>, 11, 894--901.</p>
-<p><span class="imath">13</span> <span class="imath">coEC-O --- Paper V of this series</span> coEC-O: A Coalgebraic Companion to the EC-O Enzyme Classification System (v4 Revised). (2026).</p>
-<p><span class="imath">14</span> <span class="imath">H_RNA v4</span> TheoreticalNotes_HRNA_v4.md --- Φ階段・Q_G・C₀/C₁/C₂改訂版. (2026).</p>
-<p><span class="imath">15</span> <span class="imath">VC --- Paper I of this trilogy</span> Paper I, RNA World Trilogy. (2026).</p>
-<p><span class="imath">16</span> <span class="imath">IC-O --- Paper III of this trilogy</span> Paper III, RNA World Trilogy. (2026).</p>
+<p><span class="imath">1</span> IUBMB Nomenclature Committee (2019). Enzyme Nomenclature. enzyme-database.org</p>
+<p><span class="imath">2</span> Jeske, L. et al. (2019). BRENDA in 2019: a European ELIXIR core data resource. <em>Nucleic Acids Res.</em>, 47, D542--D549.</p>
+<p><span class="imath">3</span> Holliday, G. L. et al. (2012). MACiE. <em>Nucleic Acids Res.</em>, 40, D783--D789.</p>
+<p><span class="imath">4</span> Ridder, L. &amp; Wagener, M. (2008). SyGMa. <em>ChemMedChem</em>, 3, 821--832.</p>
+<p><span class="imath">5</span> Akiva, E. et al. (2014). The Structure--Function Linkage Database. <em>Nucleic Acids Res.</em>, 42, D521--D530.</p>
+<p><span class="imath">6</span> Perler, F. B. et al. (1994). Protein splicing elements: inteins and exteins --- a definition of terms and recommended nomenclature. <em>Nucleic Acids Res.</em>, 22, 1125--1127.</p>
+<p><span class="imath">7</span> Ebina, Y. et al. (1985). The human insulin receptor cDNA: the structural basis for hormone-activated transmembrane signalling. <em>Cell</em>, 40, 747--758.</p>
+<p><span class="imath">8</span> Knighton, D. R. et al. (1994). Structure of and kinetic channelling in bifunctional dihydrofolate reductase--thymidylate synthase. <em>Nat. Struct. Biol.</em>, 1, 186--194.</p>
+<p><span class="imath">9</span> <span class="imath">coEC-O --- Paper V of this series</span> coEC-O: A Coalgebraic Companion to the EC-O Enzyme Classification System (v4 Revised). (2026).</p>
+<p><span class="imath">10</span> <span class="imath">H_RNA v4</span> TheoreticalNotes_HRNA_v4.md --- Φ階段・Q_G・C₀/C₁/C₂改訂版. (2026).</p>
+<p><span class="imath">11</span> <span class="imath">VC --- Paper I of this trilogy</span> Paper I, RNA World Trilogy. (2026).</p>
+<p><span class="imath">12</span> <span class="imath">IC-O --- Paper III of this trilogy</span> Paper III, RNA World Trilogy. (2026).</p>
 </div>
 <section class="figures" id="figures">
 <h2>Figures</h2>

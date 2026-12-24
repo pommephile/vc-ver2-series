@@ -71,7 +71,7 @@ figure.fig figcaption{margin-top:.55em;font-size:.88em;line-height:1.65}
 .figid{display:block;font-size:.8em;opacity:.55;margin-top:.25em}
 </style>
 </head><body><div class="wrap">
-<blockquote><p><strong>Ver2 注記（2026-12-20）</strong> — 原本 MFES_paper_draft.md（sha256 53a158438f08356a…）の複製に Ver2 の節を追加した。本論文の定義・数値・表・結論は Ver1 のまま。Ver2 の重み層（w-v0・L1）は同じ台の上の見え方で、λ<sub>j</sub>・距離・SO(2) 接続・U-FES の構成には入れない。固定重みの最適性・r=0.83/r=0.87 の一般化は撤回既定。Lean は印字算術と表のみ検証し、本論文の数学的構成全体を証明しない。<br/><strong>XC-02</strong> · M-FES · Crosscut · 2026-03-28 · undated</p></blockquote>
+<blockquote><p><strong>Ver2 注記（2026-12-20）</strong> — 原本 MFES_paper_draft.md（sha256 d02937e89de34773…）の複製に Ver2 の節を追加した。本論文の定義・数値・表・結論は Ver1 のまま。Ver2 の重み層（w-v0・L1）は同じ台の上の見え方で、λ<sub>j</sub>・距離・SO(2) 接続・U-FES の構成には入れない。固定重みの最適性・r=0.83/r=0.87 の一般化は撤回既定。Lean は印字算術と表のみ検証し、本論文の数学的構成全体を証明しない。<br/><strong>XC-02</strong> · M-FES · Crosscut · 2026-03-28 · undated</p></blockquote>
 <p><strong>Manifold-Fiber Evolutionary Space (M-FES):</strong></p>
 <p><strong>A Dimension-Specific Phylogenetic Signal Framework</strong></p>
 <p><strong>for Vertebrate Phenotypic Evolution</strong></p>
@@ -223,7 +223,7 @@ figure.fig figcaption{margin-top:.55em;font-size:.88em;line-height:1.65}
 <p><strong>4.4 Branch 2: Convergent Aquatic Adaptation</strong></p>
 <p>The most theoretically significant finding is Branch 2 (−106°), which groups {Axolotl, Penguin, Dolphin, Whale}---four species from three independent evolutionary lineages---into a single convergent clade in <em>ψ</em><sub>2</sub>--<em>ψ</em><sub>3</sub> space. All four species share a common phenotypic direction vector: negative deviation in D3 (Terrestriality).</p>
 <p>The unifying selective pressure is the loss or reduction of terrestrial adaptations:</p>
-<p>(i) <strong>Axolotl</strong>: paedomorphic retention of larval (aquatic) morphology; failure to complete terrestrial metamorphosis due to heterochronic mutation (del Pino <em>et al.</em> 2017)</p>
+<p>(i) <strong>Axolotl</strong>: paedomorphic retention of larval (aquatic) morphology; failure to complete terrestrial metamorphosis due to heterochronic mutation (del Pino <em>et al.</em> 2007)</p>
 <p>(ii) <strong>Penguin</strong>: secondary aquatic locomotion; wings modified as flippers; thermoregulatory adaptations for cold oceanic diving</p>
 <p>(iii) <strong>Dolphin/Whale</strong>: complete secondary aquatic transition; loss of hind limbs; streamlined body plan; echolocation (convergent with bats)</p>
 <p>Quantitatively, Branch 2 species show mean |Δ<em>D</em><sub>3</sub>| = 0.42 ± 0.08 relative to their respective phylogenetic backgrounds, compared to 0.09 ± 0.06 for all other species (Mann-Whitney <em>U</em> = 178, <em>p</em> &lt; 0.001). The time-varying signal parameter <em>μ</em><sub>D3</sub> = 2.02 captures this pattern: D3 has high initial phylogenetic signal (<em>λ</em><sub>D3,0</sub> = 0.738; ancestral vertebrates were uniformly terrestrial) that decays to <em>λ</em><sub>D3,∞</sub> → 0 (contemporary lineages independently evolved aquatic morphology at different rates). This aquatic reversion is predicted by the tM-FES_λ framework as a U-FES-II transition event (Section 6).</p>
@@ -246,7 +246,7 @@ figure.fig figcaption{margin-top:.55em;font-size:.88em;line-height:1.65}
 <p><strong>Regime 1: Φ ≈ 0.65--0.70 (marginal validity; fishes, some invertebrates)</strong>. Mantel <em>r</em> drops to ≈ 0.50 and M-FES_λ no longer significantly outperforms flat. The holonomy begins to show small but detectable deviations from zero. This marks the practical lower limit of reliable M-FES application.</p>
 <p><strong>Regime 2: Φ ≈ 0.50 (phase transition)</strong>. The effective phylogenetic signal <em>ρ</em><sub>j</sub> = <em>λ</em><sub>j</sub> · <em>Φ</em> → 0 regardless of <em>λ</em><sub>j</sub>, causing Mantel <em>r</em> to fall below 0.30. The cocycle condition is violated and the flat bundle interpretation breaks down. BHV space distance <em>d</em><sub>F</sub> is no longer an appropriate metric for evolutionary distances in the presence of significant horizontal gene transfer.</p>
 <p><strong>Regime 3: Φ ≤ 0.30 (complete breakdown; bacteria, archaea)</strong>. M-FES provides no reliable phylogenetic inference. The star-phylogeny approximation fails entirely because the true evolutionary history is a network, not a tree. The holonomy is large and path-dependent, and the cocycle condition does not hold.</p>
-<p>These limitations are not merely practical but reflect a deep mathematical distinction: M-FES is formulated on a tree-structured fiber <em>F</em> (BHV space), which is a CAT(0) space with unique geodesics. For network-structured phylogenies, the correct fiber space is a phylogenetic network space (e.g., the space of level-1 networks; Huber <em>et al.</em> 2011), which has qualitatively different geometric properties including non-unique geodesics between trees of different topology. The U-FES framework (Section 6) provides a path forward.</p>
+<p>These limitations are not merely practical but reflect a deep mathematical distinction: M-FES is formulated on a tree-structured fiber <em>F</em> (BHV space), which is a CAT(0) space with unique geodesics. For network-structured phylogenies, the correct fiber space is a phylogenetic network space (e.g., the space of level-1 networks; Huber &amp; Scholz 2020), which has qualitatively different geometric properties including non-unique geodesics between trees of different topology. The U-FES framework (Section 6) provides a path forward.</p>
 <p>Three additional caveats apply within the valid <em>Φ</em> regime: (i) The star-phylogeny approximation neglects rate heterogeneity across lineages---high-rate lineages (rodents, some island taxa) will have inflated LOO errors. (ii) The eight phenotypic dimensions are not fully independent; D6--D8 show correlations up to 0.89, which could inflate effective <em>λ′</em><sub>j</sub> for the correlated cluster. (iii) With <em>N</em> = 39, parameter estimates have wide confidence intervals, particularly for M-FES2-type dimensions. Denser taxon sampling, especially within under-represented groups (fishes, reptiles), would substantially improve both <em>λ′</em><sub>j</sub> estimation precision and LOO predictability.</p>
 <p><strong>6. Towards Universal Fiber Evolutionary Space (U-FES)</strong></p>
 <p><strong>6.1 The Phylogenetic Coherence Parameter Φ</strong></p>
@@ -326,7 +326,7 @@ figure.fig figcaption{margin-top:.55em;font-size:.88em;line-height:1.65}
 <p class="li">• 本論文に異版は無い（MFES_paper_draft.md のみ）。</p>
 <h3>Ver2-5 限界と再現</h3>
 <p class="li">• 本論文は N=39 の脊椎動物の公表比較データに基づく原稿である。r = 0.6726、R² = 0.579、λ・α・Φ の値は本文のもので、MCMC/SBC の生データ・コードは本コーパスに含まれず、再計算していない。対象誌は Methods in Ecology and Evolution / Systematic Biology。</p>
-<p class="li">• 原本: originals/MFES_paper_draft.md（sha256 53a158438f08356a9397f4ab9822edd9c59064b6d9a74dd8eb3619c5bfb030be、変更なし）。</p>
+<p class="li">• 原本: originals/MFES_paper_draft.md（sha256 d02937e89de34773e951d6ae25bb87924b839481ebc12e1aef45bea62e04b1aa、変更なし）。</p>
 <p class="li">• 生成: python3 tools/build_xc02_ver2.py、検査: bash verify.sh（原本 SHA・再生成バイト一致・必須マーカー・Lean コンパイル/公理検査）。</p>
 <p class="li">• 関連: 構造追補（ver2-extension/papers/FC_BEC_MFES_Ver2.md）、橋渡し Ver2（MFES_UCO_Bridge_Ver2.html）、Ver2 I〜VI、VER2_JUDGEMENT.md、~/papers/vc-ver2-xc/LEAN_COVERAGE.md。</p>
 <p><strong>References</strong></p>
@@ -338,13 +338,13 @@ figure.fig figcaption{margin-top:.55em;font-size:.88em;line-height:1.65}
 <p>Butler, M. A., &amp; King, A. A. (2004). Phylogenetic comparative analysis: A modeling approach for adaptive evolution. American Naturalist, 164(6), 683--695.</p>
 <p>Clavel, J., Escarguel, G., &amp; Merceron, G. (2015). mvMORPH: An R package for fitting multivariate evolutionary models to morphometric data. Methods in Ecology and Evolution, 6(11), 1311--1319.</p>
 <p>Coifman, R. R., &amp; Lafon, S. (2006). Diffusion maps. Applied and Computational Harmonic Analysis, 21(1), 5--30.</p>
-<p>del Pino, E. M., Venegas-Ferrín, M., Romero-Carvajal, A., Montenegro-Larrea, P., Sáenz-Ponce, N., Moya, I. M., ... &amp; Bhullar, B. A. S. (2017). A comparative analysis of frog early development. Proceedings of the National Academy of Sciences, 104(28), 11590--11595.</p>
+<p>del Pino, E. M., Venegas-Ferrín, M., Romero-Carvajal, A., Montenegro-Larrea, P., Sáenz-Ponce, N., Moya, I. M., ... &amp; Bhullar, B. A. S. (2007). A comparative analysis of frog early development. Proceedings of the National Academy of Sciences, 104(29), 11882--11888.</p>
 <p>Felsenstein, J. (1985). Phylogenies and the comparative method. American Naturalist, 125(1), 1--15.</p>
 <p>Freckleton, R. P., Harvey, P. H., &amp; Pagel, M. (2002). Phylogenetic analysis and comparative data: A test and review of evidence. American Naturalist, 160(6), 712--726.</p>
 <p>Haghverdi, L., Büttner, M., Wolf, F. A., Buettner, F., &amp; Theis, F. J. (2016). Diffusion pseudotime robustly reconstructs lineage branching. Nature Methods, 13(10), 845--848.</p>
 <p>Hansen, T. F. (1997). Stabilizing selection and the comparative analysis of adaptation. Evolution, 51(5), 1341--1351.</p>
 <p>Harvey, P. H., &amp; Pagel, M. D. (1991). The Comparative Method in Evolutionary Biology. Oxford University Press.</p>
-<p>Huber, K. T., Moulton, V., Steel, M., &amp; Wu, T. (2011). Phylogenetic networks that are their own fold-backs. Annals of Combinatorics, 15(4), 681--704.</p>
+<p>Huber, K. T., &amp; Scholz, G. E. (2020). Phylogenetic networks that are their own fold-ups. Advances in Applied Mathematics, 113, 101959.</p>
 <p>Jones, K. E., et al. (2009). PanTHERIA: A species-level database of life history, ecology, and geography of extant and recently extinct mammals. Ecology, 90(9), 2648.</p>
 <p>Kumar, S., Stecher, G., Suleski, M., &amp; Hedges, S. B. (2017). TimeTree: A resource for timelines, timetrees, and divergence times. Molecular Biology and Evolution, 34(7), 1812--1819.</p>
 <p>de Magalhães, J. P., &amp; Costa, J. (2009). A database of vertebrate longevity records and their relation to other life-history traits. Journal of Evolutionary Biology, 22(8), 1770--1774.</p>

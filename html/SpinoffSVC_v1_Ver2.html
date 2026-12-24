@@ -71,7 +71,7 @@ figure.fig figcaption{margin-top:.55em;font-size:.88em;line-height:1.65}
 .figid{display:block;font-size:.8em;opacity:.55;margin-top:.25em}
 </style>
 </head><body><div class="wrap">
-<blockquote><p><strong>Ver2 注記（2026-12-20）</strong> — 原本 SpinoffSVC_v1.md（sha256 feb99960d5314d0b…）の複製に Ver2 の節を追加した。本論文の定理・命題・仮説・定義・定量値は Ver1 のまま。Ver2 の重み層（w-v0・L1）は同じ台の上の見え方で、Δ・m・φ・コスト関数・熱力学計算には入れない。固定重みの最適性・r=0.83/r=0.87・「重みで一致が上がる」の一般化は撤回既定。Lean は印字算術と表のみ検証し、本論文の数学的構成全体を証明しない。<br/><strong>SP-02</strong> · S-VC · Spinoff · 2026-04-07 · current</p></blockquote>
+<blockquote><p><strong>Ver2 注記（2026-12-20）</strong> — 原本 SpinoffSVC_v1.md（sha256 7771d6e78d0deff5…）の複製に Ver2 の節を追加した。本論文の定理・命題・仮説・定義・定量値は Ver1 のまま。Ver2 の重み層（w-v0・L1）は同じ台の上の見え方で、Δ・m・φ・コスト関数・熱力学計算には入れない。固定重みの最適性・r=0.83/r=0.87・「重みで一致が上がる」の一般化は撤回既定。Lean は印字算術と表のみ検証し、本論文の数学的構成全体を証明しない。<br/><strong>SP-02</strong> · S-VC · Spinoff · 2026-04-07 · current</p></blockquote>
 <div class="f-title-block">
 <div class="f-wrap">
 <div class="f-series-label">
@@ -149,7 +149,7 @@ figure.fig figcaption{margin-top:.55em;font-size:.88em;line-height:1.65}
 </div>
 <div class="f-box-body">
 <p>核小体は C₂（核酸・リボザイム成分の集積体）に分類される。Paper VII の定理 T1' が要求する C₀ ∩ C₂ = ∅ は核小体に対して二層の物理的機構として実装される：</p>
-<div class="mathblock">層 1（構造的）：核膜孔複合体 NPC → 完成 C₀（リボソーム）の核外輸出 層 2（動的）：LLPS（液-液相分離） → 完成 C₀ の核小体相からの熱力学的排除 <span class="imath">Lafontaine et al. 2021; Riback et al. 2020</span></div>
+<div class="mathblock">層 1（構造的）：核膜孔複合体 NPC → 完成 C₀（リボソーム）の核外輸出 層 2（動的）：LLPS（液-液相分離） → 完成 C₀ の核小体相からの熱力学的排除 <span class="imath">Lafontaine et al. 2021; Riback et al. 2017</span></div>
 <p>rRNA（C₂）とリボソームタンパク質（C₁）は核小体の液相に混和するが、完成したリボソーム（C₀）は表面特性の変化（折り畳み完了）により相分離・排除される。代数的禁止（ハードな制約）と熱力学的排除（ソフトな制約）が同一現象の二つの記述レベルを形成する。</p>
 </div>
 </div>
@@ -379,7 +379,7 @@ v3 の推定「10〜20%」と数値は同値域だが：
 <h1 id="s9" class="sec">9．Q_J：温度依存的 VC<sub>abstract</sub> 分岐 <span class="badge badge-new">v4 新規</span></h1>
 <h2 id="s9-1" class="sec">9.1　DNA ヘアピン Tm の計算</h2>
 <p>VC<sub>abstract</sub> の VC<sub>circ</sub> / VC<sub>lin_proto</sub> への分岐は、末端 DNA の二次構造（ヘアピン）の熱的安定性によって物理的に決まる。ヘアピンが安定ならば末端は閉じずに保護され（→ VC<sub>lin_proto</sub>）、溶融すれば粘着末端が生じて DNAリガーゼで閉環される（→ VC<sub>circ</sub>）。</p>
-<p>Santa Lucia (1998) の最近接塩基対熱力学パラメータを使用し、van't Hoff 解析を適用して各ヘアピン構成の Tm を計算した：</p>
+<p>SantaLucia (1998) の最近接塩基対熱力学パラメータを使用し、van't Hoff 解析を適用して各ヘアピン構成の Tm を計算した：</p>
 <div class="f-tbl-wrap">
 <p>  ヘアピン構成                GC bp   AT bp   Tm (°C) T<sub>safe</sub> (°C) <sup>*</sup><br/>  ------------------------- ------- ------- --------- -------------------<br/>  短い茎（5GC + 5AT）             5       5      58.2 43.2<br/>  GC リッチ（8GC + 2AT）          8       2      74.5 59.5<br/>  AT リッチ（2GC + 8AT）          2       8      39.8 24.8<br/>  T-loop 様（15GC + 5AT）        15       5      94.9 79.9<br/>  最短茎（3GC + 3AT）             3       3      31.5 16.5</p>
 </div>
@@ -490,33 +490,30 @@ VClin_full → +P元（葉緑体）                0.15     0.15     Q_G：ROS �
 <p class="li">• 本論文に異版は無い（SpinoffSVC_v1.md のみ）。</p>
 <h3>Ver2-5 限界と再現</h3>
 <p class="li">• 本論文は生物・地質・熱力学の数値を含む理論的計算論文である。引用文献（Santa Lucia 1998、Martin &amp; Koonin 2006、Zaremba-Niedzwiedzka et al. 2017 等）と本文の仮定に基づく計算で、独立検証は未実施。</p>
-<p class="li">• 原本: originals/SpinoffSVC_v1.md（sha256 feb99960d5314d0bfd80460b26a849ada8e514e41d3a930780e2385ca9afb96b、変更なし）。</p>
+<p class="li">• 原本: originals/SpinoffSVC_v1.md（sha256 7771d6e78d0deff5ebcb8cc6b8c5a9d45c0aad35f24edbd78fc480b0a8e22c0d、変更なし）。</p>
 <p class="li">• 生成: python3 tools/build_sp02_ver2.py、検査: bash verify.sh（原本 SHA・再生成バイト一致・必須マーカー・Lean コンパイル/公理検査）。</p>
 <p class="li">• 関連: Ver2 I〜VI、VER2_JUDGEMENT.md、~/papers/vc-ver2-xc/LEAN_COVERAGE.md。</p>
 <h1 id="refs" class="sec">参考文献</h1>
 <div class="f-ref-group">
 <h3>核小体 LLPS・リボソーム</h3>
 <p class="li">• Lafontaine, D.L.J. et al. (2021). The nucleolus as a multiphase liquid condensate. <em>Nature Reviews Molecular Cell Biology</em>, 22, 165--182.</p>
-<p class="li">• Riback, J.A. et al. (2020). Stress-triggered phase separation is an adaptive, evolutionarily tuned response. <em>Cell</em>, 183, 1--16.</p>
-<p class="li">• Xue, S. &amp; Barna, M. (2012). Specialized ribosomes: a new frontier in gene regulation and organismal biology. <em>Nature Reviews Molecular Cell Biology</em>, 13, 355--369.</p>
+<p class="li">• Riback, J.A. et al. (2017). Stress-triggered phase separation is an adaptive, evolutionarily tuned response. <em>Cell</em>, 168, 1028--1040.e19.</p>
 </div>
 <div class="f-ref-group">
 <h3>真核生物起源・核小体・イントロン</h3>
 <p class="li">• Martin, W. &amp; Koonin, E.V. (2006). Introns and the origin of nucleus-cytosol compartmentalization. <em>Nature</em>, 440, 41--45.</p>
-<p class="li">• French, S.L. et al. (2007). In exponentially growing <em>Saccharomyces cerevisiae</em> cells, rRNA synthesis is determined by the summed RNA polymerase I loading rate rather than by the number of active genes. <em>Molecular and Cellular Biology</em>, 23, 1558--1568.</p>
-<p class="li">• Karnkowska, A. et al. (2016). A eukaryote without a mitochondrial organelle. <em>Current Biology</em>, 26, 1274--1284.</p>
 </div>
 <div class="f-ref-group">
 <h3>テロメア・ゲノム構造</h3>
-<p class="li">• Griffith, J.D. et al. (1999). Mammalian telomeres end in a large duplex loop. <em>Cell</em>, 97, 503--514.</p>
+<p class="li">• Hutchison, C.A. III et al. (2016). Design and synthesis of a minimal bacterial genome. <em>Science</em>, 351(6280), aad6253.</p>
+<p class="li">• Whitman, W.B., Coleman, D.C. &amp; Wiebe, W.J. (1998). Prokaryotes: the unseen majority. <em>PNAS</em>, 95(12), 6578--6583.</p>
 </div>
 <div class="f-ref-group">
 <h3>Asgard 古細菌・真核生物系統</h3>
-<p class="li">• Zaremba-Niedzwiedzka, K. et al. (2017). Asgard archaea illuminate the origin of eukaryotic cellular complexity. <em>Nature</em>, 541, 353--358.</p>
 </div>
 <div class="f-ref-group">
 <h3>DNA 熱力学・核酸構造</h3>
-<p class="li">• Santa Lucia, J. Jr. (1998). A unified view of polymer, dumbbell, and oligonucleotide DNA nearest-neighbor thermodynamics. <em>Proceedings of the National Academy of Sciences</em>, 95, 1460--1465.</p>
+<p class="li">• SantaLucia, J. Jr. (1998). A unified view of polymer, dumbbell, and oligonucleotide DNA nearest-neighbor thermodynamics. <em>Proceedings of the National Academy of Sciences</em>, 95, 1460--1465.</p>
 </div>
 <div class="f-ref-group">
 <h3>IC-O シリーズ前提論文（内部参照）</h3>

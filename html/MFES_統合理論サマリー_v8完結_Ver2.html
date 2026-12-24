@@ -71,7 +71,7 @@ figure.fig figcaption{margin-top:.55em;font-size:.88em;line-height:1.65}
 .figid{display:block;font-size:.8em;opacity:.55;margin-top:.25em}
 </style>
 </head><body><div class="wrap">
-<blockquote><p><strong>Ver2 概説・引き継ぎ版（2026-12-18）</strong> — 原本は変更していません（originals/MFES_統合理論サマリー_v8完結.md、sha256 ceaf06dacc44db66ec78ce9853360b464952a764e7cdd4c579c0866fb5b461a2）。<br/>位置づけ: XC-03 周辺の概説・引き継ぎ文書の Ver2 再整備版。位置: 旧版（M-FES の v3.5〜v8 サマリー。現行は XC-02 M-FES 原稿）。<br/>正本: Ver2 本体6本と ~/papers/vc-ver2/、拡張 ~/Downloads/ver2-extension/、索引 ~/papers/vc-ver2-xc/VER2_XC_INDEX.md。<br/><br/><strong>主な注記</strong><br/>- VC/EC-O の旧相関 <strong>r=0.83 / r=0.87</strong> は撤回（入力消失・再現不能）。本サマリー内の <strong>Mantel r ≈ 0.87</strong> は系統相関の別量。<br/>- 重みの層は枠組み・座標・定理・対応表・命名を変更しない。<br/>- 本文の数値（Mantel r・OU / Bayesian λ 推定等）は当時の原稿内の値で、Ver2 で独立再検証していない。拡張は M-FES の新規 OU 推定と FC の母集団重みを未計算。<br/>- 旧論文番号・旧ファイル名は当時の記録。現行索引 ID（RW / OC / SP / XC / CL）とは一致しない箇所がある。</p></blockquote>
+<blockquote><p><strong>Ver2 概説・引き継ぎ版（2026-12-18）</strong> — 原本は変更していません（originals/MFES_統合理論サマリー_v8完結.md、sha256 605dbcc5c367d7b2b69dec794057549b8f256d9672f1c061aaa4b74905b0965d）。<br/>位置づけ: XC-03 周辺の概説・引き継ぎ文書の Ver2 再整備版。位置: 旧版（M-FES の v3.5〜v8 サマリー。現行は XC-02 M-FES 原稿）。<br/>正本: Ver2 本体6本と ~/papers/vc-ver2/、拡張 ~/Downloads/ver2-extension/、索引 ~/papers/vc-ver2-xc/VER2_XC_INDEX.md。<br/><br/><strong>主な注記</strong><br/>- VC/EC-O の旧相関 <strong>r=0.83 / r=0.87</strong> は撤回（入力消失・再現不能）。本サマリー内の <strong>Mantel r ≈ 0.87</strong> は系統相関の別量。<br/>- 重みの層は枠組み・座標・定理・対応表・命名を変更しない。<br/>- 本文の数値（Mantel r・OU / Bayesian λ 推定等）は当時の原稿内の値で、Ver2 で独立再検証していない。拡張は M-FES の新規 OU 推定と FC の母集団重みを未計算。<br/>- 旧論文番号・旧ファイル名は当時の記録。現行索引 ID（RW / OC / SP / XC / CL）とは一致しない箇所がある。</p></blockquote>
 <blockquote><p>superseded — 旧版。現行版: XC-02 M-FES（MFES_paper_draft.md）。本文は当時のまま保存。</p></blockquote>
 <p><strong>M-FES 統合理論サマリー</strong></p>
 <p>Manifold-Fiber Evolutionary Space</p>
@@ -96,7 +96,7 @@ figure.fig figcaption{margin-top:.55em;font-size:.88em;line-height:1.65}
 <p>        D7_NB           Neural-Behavioral        神経行動 (学習・道具使用)             0.365</p>
 <p>        D7_LH        Life History Deviation    生活史逸脱指数 (寿命予測残差)           0.131</p>
 <p>         D8             Social Complexity         社会複雑性・文化的行動               0.647<br/>  ----------------------------------------------------------------------------------------------------</p>
-<p>λ_j は各次元の系統シグナル (Pagel's λ の代替推定値) であり、λ_j → 1 は系統的ドリフト支配 (M-FES1 的)、λ_j → 0 は強い自然選択による収斂 (M-FES2 的) を示す。D6 (Neural) と D4 (Reproductive) が最も高い系統シグナルを持ち、D7_LH (Life History Deviation) が最も低い。</p>
+<p>λ_j は各次元の系統シグナル (Pagel's λ (Pagel 1999) の代替推定値) であり、λ_j → 1 は系統的ドリフト支配 (M-FES1 的)、λ_j → 0 は強い自然選択による収斂 (M-FES2 的) を示す。D6 (Neural) と D4 (Reproductive) が最も高い系統シグナルを持ち、D7_LH (Life History Deviation) が最も低い。</p>
 <h2><strong>2.1 重要な次元間相関</strong></h2>
 <p>D6 (Neural) と D8 (Social) の間には強い相関 (r = 0.889) が存在する。これは「神経容量」が社会行動の基盤となるという生物学的事実を反映しており、設計上の問題ではない。D8 は D6 と D4 の媒介変数として機能しており、D8 を除去すると D4↔D6 偏相関が悪化する (0.753 → 0.848)。</p>
 <p>D7 は神経行動 (D7_NB) と生活史逸脱 (D7_LH) に分割して使用する。両者の相関は r = 0.049 (独立) であり、真に独立した 2 次元を与える。</p>
@@ -111,11 +111,11 @@ figure.fig figcaption{margin-top:.55em;font-size:.88em;line-height:1.65}
 <h2><strong>3.3 Iterated Fiber Bundle (IFB) 構造</strong></h2>
 <p>k &gt; 7 での平坦な積構造の限界を超えるため、Iterated Fiber Bundle (IFB) として底空間を階層化する手法を導入した。</p>
 <blockquote><p>E_IFB = F ×_{G₂} (V ×_{G₁} L)<br/><br/>L : l 次元基底 (F との相関が最も高い次元集合)<br/><br/>V : (k−l) 次元条件付きファイバー (L を所与とした残差変動)<br/><br/>d_IFB(x,y)² = d_L(x,y)² + α² · d_V(x,y)²</p></blockquote>
-<p>Forward Mantel 選択法により l = 2、L = {D6, D4} が最適基底として同定された。最適 α = 0.25 のもとで IFB Mantel r = 0.6913 (k=7 平坦 0.640 より +0.051) を達成した。Whitney 層別化との対応から、この IFB 構造は系統グレードによる状態空間の自然な層別化と整合していることが確認された。</p>
+<p>Forward Mantel 選択法 (Mantel 1967)により l = 2、L = {D6, D4} が最適基底として同定された。最適 α = 0.25 のもとで IFB Mantel r = 0.6913 (k=7 平坦 0.640 より +0.051) を達成した。Whitney 層別化との対応から、この IFB 構造は系統グレードによる状態空間の自然な層別化と整合していることが確認された。</p>
 <h1><strong>4. M-FES モデル体系</strong></h1>
 <p>M-FES は「系統の反映を優先するか、生物独自の逸脱の捕捉を優先するか」という二つの目標の緊張から生じる複数のモデルを包含する。これらは全て tM-FES_λ の特殊ケースとして統一される。</p>
 <h2><strong>4.1 M-FES1 --- 系統反映型 (Phylogeny-reflecting)</strong></h2>
-<p>λ_j &gt; θ の次元 (D4, D6, D8 など) のみを使用し、系統距離との整合を最大化するモデル。Brownian motion (OU 過程の α → 0 極限) に対応し、Sidlauskas (2008) の phylomorphospace の直接の拡張となる。</p>
+<p>λ_j &gt; θ の次元 (D4, D6, D8 など) のみを使用し、系統距離との整合を最大化するモデル。Brownian motion (OU 過程の α → 0 極限; Hansen 1997; Butler &amp; King 2004) に対応し、Sidlauskas (2008) の phylomorphospace の直接の拡張となる。</p>
 <blockquote><p>d₁(x,y)² = Σ_{j∈Λ₁} (xⱼ − yⱼ)² <span class="imath">Λ₁ = {j \| λⱼ &gt; θ}</span></p></blockquote>
 <p>適用範囲: 大型形態進化、化石記録の解釈、系統比較研究。投稿先候補: Systematic Biology, Evolution, J. Evolutionary Biology。</p>
 <h2><strong>4.2 M-FES2 --- 逸脱捕捉型 (Deviation-capturing)</strong></h2>
@@ -312,6 +312,16 @@ figure.fig figcaption{margin-top:.55em;font-size:.88em;line-height:1.65}
 <p>上記の Φ ナラティブを輯にした最終的な論文化推奨は以下の通りである。</p>
 <blockquote><p><strong>論文1の再構成案 (Systematic Biology / Methods Ecol. Evol.):</strong><br/><br/>Section 1「背景: 系統比較法の現状と限界」 → Section 2「M-FES の数学的定式化 (命題 A・B・C の証明)」 → Section 3「Φ 依存性の実証: 分類群横断検証」 → Section 4「Φ&lt;0.7 領域での崩壊と U-FES 展望」 → Section 5「考察: M-FES の射程と限界」<br/><br/><strong>論文2 (Proc. Royal Soc. B / Evolution):</strong><br/><br/>Branch 2 収權クレード ({Axolotl, Penguin, Dolphin, Whale}, θ≈−106°) の定量分析。D3 の μ_j=2.02 を用いた U-FES-I→U-FES-II 遷移の個体レベル記述を中心に置く。</p></blockquote>
 <p><em>---以上，本サマリーの更新は v7.0 および v8.0 内容の追記により v8.0完結 (2026-03-27) バージョンである。</em></p>
+<hr/>
+<h2>References</h2>
+<p class="li">• Felsenstein, J. (1985). Phylogenies and the comparative method. <em>Am. Nat.</em>, 125(1), 1--15.</p>
+<p class="li">• Mantel, N. (1967). The detection of disease clustering and a generalized regression approach. <em>Cancer Res.</em>, 27(2), 209--220.</p>
+<p class="li">• Hansen, T. F. (1997). Stabilizing selection and the comparative analysis of adaptation. <em>Evolution</em>, 51(5), 1341--1351.</p>
+<p class="li">• Pagel, M. (1999). Inferring the historical patterns of biological evolution. <em>Nature</em>, 401(6756), 877--884.</p>
+<p class="li">• Blomberg, S. P., Garland, T. &amp; Ives, A. R. (2003). Testing for phylogenetic signal in comparative data. <em>Evolution</em>, 57(4), 717--745.</p>
+<p class="li">• Butler, M. A. &amp; King, A. A. (2004). Phylogenetic comparative analysis: a modeling approach for adaptive evolution. <em>Am. Nat.</em>, 164(6), 683--695.</p>
+<p class="li">• Sidlauskas, B. (2008). Continuous and arrested morphological diversification in sister clades of characiform fishes: a phylomorphospace approach. <em>Evolution</em>, 62(12), 3135--3156.</p>
+<p class="li">• Beaulieu, J. M., Jhwueng, D. C., Boettiger, C. &amp; O'Meara, B. C. (2012). Modeling stabilizing selection: expanding the Ornstein--Uhlenbeck model of adaptive evolution. <em>Evolution</em>, 66(8), 2369--2383.</p>
 <blockquote><p><strong>Ver2 注記（2026-12-18）:</strong> M-FES の現行位置は XC-02（MFES_paper_draft.md）で、UC-O/MC-O との接続は拡張の M-FES–UC-O 橋渡し Ver2 と FC_BEC_MFES_Ver2.md を参照。このサマリーの Mantel r・OU / Bayesian λ 推定・ホロノミー 0.00°（当時の5分岐での測定値）は原稿内の値であり、Ver2 で独立に再検証した数値ではない。拡張は M-FES の新規 OU 推定と FC の母集団重みを再計算していない（未計算）。本文の Mantel r ≈ 0.87（Reptilia）は系統相関の値で、撤回された VC/EC-O の r=0.83 / r=0.87 とは別の量。画像参照（media/image*.png、各5件）は画像が本パッケージに含まれないため、Ver2 本文ではリンクを外して図版名の注記に置き換えた。</p></blockquote>
 </div><section class="figures" id="figures">
 <h2>図</h2>

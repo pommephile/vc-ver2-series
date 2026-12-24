@@ -71,7 +71,7 @@ figure.fig figcaption{margin-top:.55em;font-size:.88em;line-height:1.65}
 .figid{display:block;font-size:.8em;opacity:.55;margin-top:.25em}
 </style>
 </head><body><div class="wrap">
-<blockquote><p><strong>Ver2 概説・引き継ぎ版（2026-12-18）</strong> — 原本は変更していません（originals/HANDOFF_RNA_World_Series.md、sha256 4b0c81b75b3a40ecb4456a53f2955acc3501f36f12be18d89f8b4a968770b9e2）。<br/>位置づけ: 2026-04-14 の旧引き継ぎ文書（Paper I–VIII 時点）の Ver2 再整備版。現行の正本は ~/papers/vc-ver2/papers/VER2_INDEX.md。<br/><br/><strong>主な注記</strong><br/>- 当時「Paper IX（未着手）」だった研究は、その後 PaperIX_Leibniz_LifeIndicator_v2.md（RW-09）として作成済み。旧記述の「Paper IX = 代謝閉鎖数 n_mc」は計画時の候補。<br/>- VC/EC-O の旧相関 r=0.83 / r=0.87 は撤回（入力消失・再現不能）。<br/>- Paper I–VIII のファイル名は当時の HTML 保存名で、現行の原稿ファイル名・索引 ID とは一致しない。</p></blockquote>
+<blockquote><p><strong>Ver2 概説・引き継ぎ版（2026-12-18）</strong> — 原本は変更していません（originals/HANDOFF_RNA_World_Series.md、sha256 81e83474a908e94863bfe9edc35a11d0af9419a93a10c0003572faa141d9f5f0）。<br/>位置づけ: 2026-04-14 の旧引き継ぎ文書（Paper I–VIII 時点）の Ver2 再整備版。現行の正本は ~/papers/vc-ver2/papers/VER2_INDEX.md。<br/><br/><strong>主な注記</strong><br/>- 当時「Paper IX（未着手）」だった研究は、その後 PaperIX_Leibniz_LifeIndicator_v2.md（RW-09）として作成済み。旧記述の「Paper IX = 代謝閉鎖数 n_mc」は計画時の候補。<br/>- VC/EC-O の旧相関 r=0.83 / r=0.87 は撤回（入力消失・再現不能）。<br/>- Paper I–VIII のファイル名は当時の HTML 保存名で、現行の原稿ファイル名・索引 ID とは一致しない。</p></blockquote>
 <blockquote><p>superseded — 旧版。現行版: XC-03 解説（RNAWorldTrilogy_CoalgebraicCompanion_Complete.md）。本文は当時のまま保存。</p></blockquote>
 <h1>RNA World Mathematical Framework — 引き継ぎドキュメント</h1>
 <p><strong>作成日</strong>: 2026-04-14<br/><strong>対象</strong>: 論文シリーズ Paper I–VIII の全改訂・BioRxiv整形完了後の引き継ぎ</p>
@@ -110,7 +110,7 @@ figure.fig figcaption{margin-top:.55em;font-size:.88em;line-height:1.65}
 <p class="li">• VC ×_role RC-O のファイバー積</p>
 <p class="li">• 対角写像 = 余乗算（comultiplication）</p>
 <h3>4.5 Hopf 代数 H_RNA（Paper VII）</h3>
-<p class="li">• <strong>連結性</strong>: H₀ = k·1（1次元）→ Milnor-Moore 定理が適用可能</p>
+<p class="li">• <strong>連結性</strong>: H₀ = k·1（1次元）→ Milnor-Moore 定理（Milnor &amp; Moore 1965）が適用可能</p>
 <p class="li">• <strong>余根排除定理（T1–T3）</strong>: C₀ ∩ C₂ = ∅（リボソームは自己複製不可）</p>
 <hr/>
 <h2>5. 物理的タイムライン</h2>
@@ -181,6 +181,16 @@ figure.fig figcaption{margin-top:.55em;font-size:.88em;line-height:1.65}
 <div class="tablewrap"><table><thead><tr><th>値</th><th>内容</th></tr></thead><tbody><tr><td>190,512</td><td>VC 座標系の総位置数</td></tr><tr><td>46,656</td><td>EC-O 座標系の総位置数</td></tr><tr><td>~3.5 Gya</td><td>f₁（Q_J ゲート / RNA-DNA 分岐）</td></tr><tr><td>~2.0 Gya</td><td>f₂ = t*（Σ 獲得 / 翻訳開始）</td></tr><tr><td>~1.8 Gyr</td><td>Ghost Life 期間の長さ</td></tr><tr><td>50–60°C</td><td>T_diverge（Q_J 熱ゲート閾値）</td></tr><tr><td>+32%</td><td>Q_C ATP コスト増（DNA vs RNA）</td></tr><tr><td>≥99%</td><td>Q_G ROS / ΔΦ*_photo</td></tr><tr><td>1.0</td><td>ΔΦ*(Σ)（正規化主要エネルギー障壁）</td></tr><tr><td>0.13–0.19</td><td>ΔΦ*_photo（色素体障壁）</td></tr></tbody></table></div>
 <hr/>
 <p><em>このドキュメントは次のセッションへの完全な引き継ぎを目的として作成。</em><br/><em>論文間の論理一貫性は全 8 本で検証・確保済み（April 2026 v4 基準）。</em></p>
+<hr/>
+<h2>References</h2>
+<p class="li">• Gilbert, W. (1986). Origin of life: the RNA world. <em>Nature</em>, 319(6055), 618.</p>
+<p class="li">• Cech, T. R., Zaug, A. J. &amp; Grabowski, P. J. (1981). In vitro splicing of the ribosomal RNA precursor of Tetrahymena: involvement of a guanosine nucleotide in the excision of the intervening sequence. <em>Cell</em>, 27(3), 487--496.</p>
+<p class="li">• Kruger, K. et al. (1982). Self-splicing RNA: autoexcision and autocyclization of the ribosomal RNA intervening sequence of Tetrahymena. <em>Cell</em>, 31(1), 147--157.</p>
+<p class="li">• Guerrier-Takada, C. et al. (1983). The RNA moiety of ribonuclease P is the catalytic subunit of the enzyme. <em>Cell</em>, 35(3), 849--857.</p>
+<p class="li">• Nissen, P. et al. (2000). The structural basis of ribosome activity in peptide bond synthesis. <em>Science</em>, 289(5481), 920--930.</p>
+<p class="li">• Cech, T. R. (2000). The ribosome is a ribozyme. <em>Science</em>, 289(5481), 878--879.</p>
+<p class="li">• Steitz, T. A. &amp; Moore, P. B. (2003). RNA, the first macromolecular catalyst: the ribosome is a ribozyme. <em>Trends Biochem. Sci.</em>, 28(8), 411--418.</p>
+<p class="li">• Milnor, J. W. &amp; Moore, J. C. (1965). On the structure of Hopf algebras. <em>Ann. Math.</em>, 81(2), 211--264.</p>
 </div><section class="figures" id="figures">
 <h2>Figures</h2>
 <figure class="fig" id="fig-FIG-HANDOFF-1">
