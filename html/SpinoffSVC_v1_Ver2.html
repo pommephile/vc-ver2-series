@@ -71,7 +71,7 @@ figure.fig figcaption{margin-top:.55em;font-size:.88em;line-height:1.65}
 .figid{display:block;font-size:.8em;opacity:.55;margin-top:.25em}
 </style>
 </head><body><div class="wrap">
-<blockquote><p><strong>Ver2 注記（2026-12-20）</strong> — 原本 SpinoffSVC_v1.md（sha256 7771d6e78d0deff5…）の複製に Ver2 の節を追加した。本論文の定理・命題・仮説・定義・定量値は Ver1 のまま。Ver2 の重み層（w-v0・L1）は同じ台の上の見え方で、Δ・m・φ・コスト関数・熱力学計算には入れない。固定重みの最適性・r=0.83/r=0.87・「重みで一致が上がる」の一般化は撤回既定。Lean は印字算術と表のみ検証し、本論文の数学的構成全体を証明しない。<br/><strong>SP-02</strong> · S-VC · Spinoff · 2026-04-07 · current</p></blockquote>
+<blockquote><p><strong>Ver2 注記（2026-12-20）</strong> — 原本 SpinoffSVC_v1.md（sha256 f592f492b8c4b0dd…）の複製に Ver2 の節を追加した。本論文の定理・命題・仮説・定義・定量値は Ver1 のまま。Ver2 の重み層（w-v0・L1）は同じ台の上の見え方で、Δ・m・φ・コスト関数・熱力学計算には入れない。固定重みの最適性・r=0.83/r=0.87・「重みで一致が上がる」の一般化は撤回既定。Lean は印字算術と表のみ検証し、本論文の数学的構成全体を証明しない。<br/><strong>SP-02</strong> · S-VC · Spinoff · 2026-04-07 · current</p></blockquote>
 <div class="f-title-block">
 <div class="f-wrap">
 <div class="f-series-label">
@@ -94,7 +94,7 @@ figure.fig figcaption{margin-top:.55em;font-size:.88em;line-height:1.65}
 <p>本論文は IC-O シリーズのホップ代数フレームワークを VC<sub>circ</sub>（原核型・環状ゲノム）と VC<sub>lin</sub>（真核型・線状ゲノム）の分岐問題に適用し、三つの柱を展開する。</p>
 <p><strong>第一の柱</strong>は「VC<sub>abstract</sub> 仮説（仮説 VC-1）」である。VC<sub>circ</sub> と VC<sub>lin</sub> の共通祖先は skew-primitive 余元を持つ擬環状ゲノム VC<sub>abstract</sub> だったと提案する。同仮説は H<sub>RNA</sub> のコラジカル拡大として自然に定式化され、余代数の型変換（skew-primitive → group-like / primitive）として分岐を記述する。</p>
 <p><strong>第二の柱</strong>は「定量的 ΔΦ\<em> 解析（Q_C・Q_G・Q_J）」である。マクロ分子クラウディング下での DNA 末端自由回転の臨界スケール（L<sub>crit</sub> ≈ 2.2 kb）を算出し、VC<sub>lin_proto</sub> が現実的ゲノムサイズ（≥ 1 Mb）では VC<sub>circ</sub> より 32% コスト高であることを示す（v3 の「84% 優位性」を否定）。ROS 防御コストを含む葉緑体獲得の再計算では ΔΦ\</em><sub>photo</sub> ≈ 13--19% × ΔΦ*<sub>lin</sub>（Σ コスト）と推定する。</p>
-<p><strong>第三の柱</strong>は「温度依存的 VC<sub>abstract</sub> 分岐（命題 VC-4・Q_J）」である。DNA ヘアピンの van't Hoff 溶融計算から臨界分岐温度 T<sub>diverge</sub> ≈ 50--60°C を導出し、Asgard 古細菌（2--10°C の冷温海底堆積物生息）が VC<sub>lin_proto</sub> の祖先的生態的地位を占めることと整合させる。LUCA が熱水域起源（&gt;70°C）とする分子時計仮説との整合性も論じる。</p>
+<p><strong>第三の柱</strong>は「温度依存的 VC<sub>abstract</sub> 分岐（命題 VC-4・Q_J）」である。DNA ヘアピンの van't Hoff 溶融計算から臨界分岐温度 T<sub>diverge</sub> ≈ 50--60°C を導出し、Asgard 古細菌（2--10°C の冷温海底堆積物生息）が VC<sub>lin_proto</sub> の祖先的生態的地位を占めることと整合させる。LUCA の温度は非好熱〜好熱の幅で再構成されており（Boussau et al. 2008; Weiss et al. 2016），本稿では好熱仮説（&gt;70°C）を仮定して整合性を論じる。</p>
 </div>
 <div class="f-toc">
 <h2>目次</h2>
@@ -408,7 +408,7 @@ v3 の推定「10〜20%」と数値は同値域だが：
 <p>仮説 VC-2　VC<sub>lin_proto</sub> の低温ニッチ起源</p>
 </div>
 <div class="f-box-body">
-<p>VC<sub>lin_proto</sub> への分岐は LUCA の生息温度（&gt;70°C，rRNA 再構成による推定）では不可能であり、VC<sub>abstract</sub> 系統の一部が低温環境（T &lt; 50°C）に進出した際に初めて実現された。</p>
+<p>VC<sub>lin_proto</sub> への分岐は，本稿が仮定する LUCA の生息温度（&gt;70°C；好熱再構成，Weiss et al. 2016）では不可能であり、VC<sub>abstract</sub> 系統の一部が低温環境（T &lt; 50°C）に進出した際に初めて実現された。</p>
 <div class="mathblock">LUCA（&gt;70°C） → VC<sub>abstract</sub> 系統 → VC<sub>circ</sub>（高温では唯一安定） ↓ 海洋温度低下 or 深海冷温ニッチへの進出 VC<sub>abstract</sub> の一系統（T ≈ 2--10°C） → VC<sub>lin_proto</sub>（Asgard 型祖先）</div>
 <p>「VC<sub>circ</sub> / VC<sub>lin_proto</sub> 同時出現仮説」（TheoreticalNotes v1--v3）の修正：<strong>代数的・潜在的には同時出現可能だが、時間的な実現は順序を持つ</strong>------VC<sub>circ</sub> が先行し、VC<sub>lin_proto</sub> は後に低温ニッチで実現した。Asgard 古細菌の冷温生息がその直接的証拠となる。</p>
 </div>
@@ -456,7 +456,7 @@ VClin_full → +P元（葉緑体）                0.15     0.15     Q_G：ROS �
 <p>本論文は三つの定量的修正を通じて TheoreticalNotes v1--v3 の知見を統合・改訂した。</p>
 <p><strong>第一の修正（Q_C）</strong>は VC<sub>lin_proto</sub> の DNA 維持コスト優位性という v3 の主張を否定した。マクロ分子クラウディング下では末端の自由回転は L &lt; 2.2 kb のゲノムにのみ有効であり、現実的なゲノムサイズ（≥ 1 Mb）では VC<sub>lin_proto</sub> は VC<sub>circ</sub> より 32% コスト高となる。この修正は Ghost Life 期の説明を「エネルギー優位性によるニッチ利用」から「エネルギー的に不利ながらも低温ニッチによる競合回避」へと刷新した。</p>
 <p><strong>第二の修正（Q_G）</strong>は葉緑体獲得障壁の物理的解釈を刷新した。ΔΦ\<em><sub>photo</sub> ≈ 13--19% × ΔΦ\</em><sub>lin</sub> という数値は v3 推定と同値域だが、その内訳は「葉緑体維持コスト」ではなく「ROS 防御・タンパク質修復コスト」が 99% 以上を占める。葉緑体獲得の稀少性は ΔΦ* の大きさだけでなく ROS 防御システム確立という生化学的障壁によって説明される。</p>
-<p><strong>第三の修正（Q_J）</strong>は VC<sub>abstract</sub> 分岐の物理的機構を van't Hoff 溶融計算で定量化した。臨界温度 T<sub>diverge</sub> ≈ 50--60°C（典型的ヘアピン構成）が導かれ、Asgard 古細菌の冷温生息（2--10°C）が VC<sub>lin_proto</sub> 分岐の生態学的証拠として位置づけられた。LUCA 熱水域起源（&gt;70°C）との整合性も確立した。</p>
+<p><strong>第三の修正（Q_J）</strong>は VC<sub>abstract</sub> 分岐の物理的機構を van't Hoff 溶融計算で定量化した。臨界温度 T<sub>diverge</sub> ≈ 50--60°C（典型的ヘアピン構成）が導かれ、Asgard 古細菌の冷温生息（2--10°C）が VC<sub>lin_proto</sub> 分岐の生態学的証拠として位置づけられた。LUCA の温度再構成（非好熱〜好熱：Boussau et al. 2008; Weiss et al. 2016）のうち好熱仮説（&gt;70°C）との整合性も示した。</p>
 <div class="box box-hyp">
 <div class="f-box-hdr">
 <p>仮説 VC-4　H<sub>RNA</sub> 理論の「強化された版」（v4 統合命題）</p>
@@ -490,7 +490,7 @@ VClin_full → +P元（葉緑体）                0.15     0.15     Q_G：ROS �
 <p class="li">• 本論文に異版は無い（SpinoffSVC_v1.md のみ）。</p>
 <h3>Ver2-5 限界と再現</h3>
 <p class="li">• 本論文は生物・地質・熱力学の数値を含む理論的計算論文である。引用文献（Santa Lucia 1998、Martin &amp; Koonin 2006、Zaremba-Niedzwiedzka et al. 2017 等）と本文の仮定に基づく計算で、独立検証は未実施。</p>
-<p class="li">• 原本: originals/SpinoffSVC_v1.md（sha256 7771d6e78d0deff5ebcb8cc6b8c5a9d45c0aad35f24edbd78fc480b0a8e22c0d、変更なし）。</p>
+<p class="li">• 原本: originals/SpinoffSVC_v1.md（sha256 f592f492b8c4b0ddb84ea5aa0a7c00b8c63cec9932f407eda9801a1aba29b2be、変更なし）。</p>
 <p class="li">• 生成: python3 tools/build_sp02_ver2.py、検査: bash verify.sh（原本 SHA・再生成バイト一致・必須マーカー・Lean コンパイル/公理検査）。</p>
 <p class="li">• 関連: Ver2 I〜VI、VER2_JUDGEMENT.md、~/papers/vc-ver2-xc/LEAN_COVERAGE.md。</p>
 <h1 id="refs" class="sec">参考文献</h1>
@@ -510,6 +510,11 @@ VClin_full → +P元（葉緑体）                0.15     0.15     Q_G：ROS �
 </div>
 <div class="f-ref-group">
 <h3>Asgard 古細菌・真核生物系統</h3>
+</div>
+<div class="f-ref-group">
+<h3>LUCA 温度・初期進化</h3>
+<p class="li">• Boussau, B., Blanquart, S., Necsulea, A., Lartillot, N. &amp; Gouy, M. (2008). Parallel adaptations to high temperatures in the Archaean eon. <em>Nature</em>, 456(7224), 942--945.</p>
+<p class="li">• Weiss, M. C. et al. (2016). The physiology and habitat of the last universal common ancestor. <em>Nature Microbiology</em>, 1(9), 16116.</p>
 </div>
 <div class="f-ref-group">
 <h3>DNA 熱力学・核酸構造</h3>
